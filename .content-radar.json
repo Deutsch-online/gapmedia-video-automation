@@ -1,29 +1,29 @@
 {
-  "at": "2026-11-26T19:35:44.140Z",
+  "at": "2026-11-28T20:54:38.145Z",
   "rows": [
     {
-      "cat": "tools",
-      "title": "Four AI video features to try this week, from Krea to X",
-      "url": "https://sloptvnews.com/five-ai-video-features-to-try-november-2026/",
-      "date": "2026-11-26",
+      "cat": "tiktok",
+      "title": "TikTok Shop lets sellers suggest 5 searches under creators' videos",
+      "url": "https://ppc.land/tiktok-shop-lets-sellers-suggest-5-searches-under-creators-videos/",
+      "date": "2026-11-28",
       "sources": 7,
       "clear": true,
       "score": 30
     },
     {
-      "cat": "instagram",
-      "title": "PYMNTS | Meta Lets Instagram Creators Add Amazon Affiliate Links to Posts",
-      "url": "https://www.pymnts.com/facebook-meta/2026/meta-lets-instagram-creators-add-amazon-affiliate-links-posts/",
-      "date": "2026-11-25",
-      "sources": 6,
+      "cat": "tools",
+      "title": "AI Image & Video Model News Roundup – November 28, 2026",
+      "url": "https://www.kombitz.com/2026/11/28/ai-image-video-model-news-roundup-november-28-2026/",
+      "date": "2026-11-28",
+      "sources": 8,
       "clear": true,
-      "score": 29
+      "score": 30
     },
     {
-      "cat": "instagram",
-      "title": "Meta brings its Muse AI assistant directly into Instagram DMs | TechCrunch",
-      "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/",
-      "date": "2026-11-24",
+      "cat": "tools",
+      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "date": "2026-11-27",
       "sources": 8,
       "clear": true,
       "score": 28
@@ -35,16 +35,25 @@
       "date": "2026-11-24",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "instagram",
-      "title": "Instagram extends creator protections weeks after WRAL investigation :: WRAL.com",
-      "url": "https://www.wral.com/news/investigates/instagram-creator-protections-ai-avatars-november-2026/",
+      "title": "Instagram introduces \"Features\"",
+      "url": "https://www.medianug.com/blog/instagram-introduces-features",
       "date": "2026-11-23",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok takes its deepfake detection tool global and adds an AI checker",
+      "url": "https://thenextweb.com/news/tiktok-ai-checker-likeness-detection-global",
+      "date": "2026-11-23",
+      "sources": 8,
+      "clear": true,
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -53,25 +62,16 @@
       "date": "2026-11-24",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
-      "cat": "tools",
-      "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
-      "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/",
-      "date": "2026-11-23",
+      "cat": "tiktok",
+      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
+      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150",
+      "date": "2026-11-24",
       "sources": 7,
       "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tools",
-      "title": "SenseTime Open-Sources SenseNova U1.6 with Enhanced Aestheti",
-      "url": "https://www.sensetime.com/en/news/sensenova-u1-6-open-source-20261126-1454",
-      "date": "2026-11-24",
-      "sources": 6,
-      "clear": true,
-      "score": 27
+      "score": 25
     },
     {
       "cat": "tools",
@@ -80,117 +80,69 @@
       "date": "2026-11-24",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
-      "cat": "instagram",
-      "title": "Instagram's Long-Form Video Push: A Game Changer for Creators?, ETBrandEquity",
-      "url": "https://brandequity.economictimes.indiatimes.com/news/digital/reels-got-creators-hooked-can-instagrams-long-form-bet-take-them-further/136087128",
+      "cat": "tools",
+      "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
+      "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/",
       "date": "2026-11-23",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 25
     },
     {
       "cat": "tiktok",
-      "title": "TikTok adds new AI transparency and parental controls",
-      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-ai-transparency-parental-214548238.html",
+      "title": "TikTok adds new AI transparency and parental controls | Social Media Today",
+      "url": "https://www.socialmediatoday.com/news/tiktok-adds-new-ai-transparency-and-parental-controls/875424/",
       "date": "2026-11-22",
-      "sources": 6,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tiktok",
-      "title": "Updates from the 2026 TikTok Safety and Innovation Forum - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/TikTok-updates-from-the-2026-tiktok-safety-and-innovation-forum?lang=en-150",
-      "date": "2026-11-23",
-      "sources": 5,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok lets users verify AI content, giving brands a new guard against reputational risk",
-      "url": "https://www.emarketer.com/content/tiktok-lets-users-verify-ai-content-giving-brands-new-guard-against-reputational-risk",
-      "date": "2026-11-23",
-      "sources": 8,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Content Protection Helps Creators Block Stolen Reels - Self Employed",
-      "url": "https://www.selfemployed.com/news/instagram-content-protection-creators-stolen-reels-ai-2026/",
-      "date": "2026-11-20",
-      "sources": 8,
+      "sources": 7,
       "clear": true,
       "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok rolls out deepfake detection tool for public figures to fight back against disinformation | Euronews",
-      "url": "https://www.euronews.com/2026/11/20/tiktok-rolls-out-deepfake-detection-tool-for-public-figures-to-fight-back-against-disinfor",
-      "date": "2026-11-20",
-      "sources": 8,
-      "clear": false,
-      "score": 21
     }
   ],
   "shown": [
     {
       "n": 1,
-      "cat": "tools",
-      "title": "Four AI video features to try this week, from Krea to X",
-      "url": "https://sloptvnews.com/five-ai-video-features-to-try-november-2026/"
+      "cat": "tiktok",
+      "title": "TikTok Shop lets sellers suggest 5 searches under creators' videos",
+      "url": "https://ppc.land/tiktok-shop-lets-sellers-suggest-5-searches-under-creators-videos/"
     },
     {
       "n": 2,
-      "cat": "tools",
-      "title": "Google brings 15-second clips and scene extension to Flow with Omni 1.2 - Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/google-brings-15-second-clips-and-scene-extension-to-flow-with-omni-1-2/"
+      "cat": "tiktok",
+      "title": "TikTok takes its deepfake detection tool global and adds an AI checker",
+      "url": "https://thenextweb.com/news/tiktok-ai-checker-likeness-detection-global"
     },
     {
       "n": 3,
-      "cat": "tools",
-      "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
-      "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/"
-    },
-    {
-      "n": 4,
-      "cat": "instagram",
-      "title": "PYMNTS | Meta Lets Instagram Creators Add Amazon Affiliate Links to Posts",
-      "url": "https://www.pymnts.com/facebook-meta/2026/meta-lets-instagram-creators-add-amazon-affiliate-links-posts/"
-    },
-    {
-      "n": 5,
-      "cat": "instagram",
-      "title": "Meta brings its Muse AI assistant directly into Instagram DMs | TechCrunch",
-      "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/"
-    },
-    {
-      "n": 6,
-      "cat": "instagram",
-      "title": "Instagram extends creator protections weeks after WRAL investigation :: WRAL.com",
-      "url": "https://www.wral.com/news/investigates/instagram-creator-protections-ai-avatars-november-2026/"
-    },
-    {
-      "n": 7,
       "cat": "tiktok",
       "title": "TikTok Officially Debuts AI Tools Including 'Likeness Detection'",
       "url": "https://www.digitalmusicnews.com/2026/11/23/tiktok-likeness-detection-release/"
     },
     {
-      "n": 8,
-      "cat": "tiktok",
-      "title": "TikTok adds new AI transparency and parental controls",
-      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-ai-transparency-parental-214548238.html"
+      "n": 4,
+      "cat": "tools",
+      "title": "AI Image & Video Model News Roundup – November 28, 2026",
+      "url": "https://www.kombitz.com/2026/11/28/ai-image-video-model-news-roundup-november-28-2026/"
     },
     {
-      "n": 9,
-      "cat": "tiktok",
-      "title": "Updates from the 2026 TikTok Safety and Innovation Forum - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/TikTok-updates-from-the-2026-tiktok-safety-and-innovation-forum?lang=en-150"
+      "n": 5,
+      "cat": "tools",
+      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "url": "https://huggingface.co/blog/video-trainium3"
+    },
+    {
+      "n": 6,
+      "cat": "tools",
+      "title": "Google brings 15-second clips and scene extension to Flow with Omni 1.2 - Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/google-brings-15-second-clips-and-scene-extension-to-flow-with-omni-1-2/"
+    },
+    {
+      "n": 7,
+      "cat": "instagram",
+      "title": "Instagram introduces \"Features\"",
+      "url": "https://www.medianug.com/blog/instagram-introduces-features"
     }
   ]
 }
