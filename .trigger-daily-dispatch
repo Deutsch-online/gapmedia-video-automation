@@ -1,7 +1,7 @@
 {
-  "requestedAt": "2026-11-28T16:00:58.136Z",
+  "requestedAt": "2026-11-29T07:30:58.051Z",
   "source": "cloudflare-scheduled",
-  "requestId": "d9c795f1-15a7-42e6-b695-dd4add240a4b",
-  "date": "2026-11-28",
-  "batch": "evening"
+  "requestId": "cd43d271-f239-45e2-982b-707bb80d4851",
+  "date": "2026-11-29",
+  "batch": "morning"
 }
