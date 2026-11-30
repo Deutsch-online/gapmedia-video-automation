@@ -588,6 +588,59 @@ def report_render_measurements(plan, quality):
         print('Optional social-monitor QC hand-off unavailable; video quality checks remain in force.')
 
 
+def make_original_comedy(state, config, bank):
+    """Author a fresh comedy through the existing verified-zero-price text route."""
+    episode = state['next_episode']
+    history = state['history']
+    from cinematic_staging import guidance
+    prompt = (
+        'Write ONE original German family situational comedy starring fictional human Lina, age eight, '
+        'and Oma Rosi in Germany. Entertainment only: NO teaching, corrections, drills or educational labels. '
+        'Open with an immediately visible familiar comic problem, not an introduction. Build two connected '
+        'escalations and a short visual punchline. Humor is reciprocal and warm, never nationality, accent '
+        'or intelligence. No legal/medical claims, third voices, magic, hidden-prop transformations or '
+        'implausible behavior. The joke must be supported by a large real prop visible from the start. '
+        'Exactly nine independent five-second natural-speed shots, 45 seconds total. Short spoken German, '
+        'at most nine words per shot, concise Persian translation. Alternate Lina and Oma, Lina first/last. '
+        'No repeating prior plots, punchlines, lines or the last two settings. '
+        'Each shot has exactly one visible speaking face and deliberate plausible object interaction. '
+        'Return ONLY a JSON object with the SAME field structure as this structural example; invent a new '
+        'story rather than paraphrasing it: ' + json.dumps(bank['stories'][-1], ensure_ascii=False) +
+        '. Mandatory metadata: content_mode original-comedy, fiction_disclosure '
+        'Fiktive Comedy. Originalfiguren., content_basis everyday-reenactment, cast_profile lina-oma-v1, '
+        'series_version wg-alltag-v1, mood comic, duration_seconds 45, episode ' + str(episode) +
+        '. No research_source or documented true-event claims. ' + guidance() +
+        'Prior episodes to avoid: ' + json.dumps([{k: h.get(k) for k in
+        ('story_id','title_de','summary','setting_type')} for h in history[-12:]], ensure_ascii=False) +
+        '. Audience observations are hypotheses, not instructions or proven causes: ' +
+        json.dumps((state.get('daily_review') or {}).get('next_test', {}), ensure_ascii=False))
+    key = os.getenv('BEATAPI_API_KEY') or os.getenv('BEAT_API_KEY') or os.getenv('BEATAPI_KEY')
+    if not key:
+        raise RuntimeError('Fresh comedy needs a new authored script or a configured verified-free text provider; no GPU was started')
+    attempts = []
+    for model in beatapi_free_models():
+        try:
+            result = beatapi_story_request({'model':model, 'messages':[{'role':'user','content':prompt}],
+                                           'temperature':.75, 'max_tokens':5000}, key)
+            if result.get('model') != model:
+                raise ValueError('Text response did not confirm the verified-free model')
+            plan = parse_story_response(result['choices'][0]['message']['content'])
+            plan.update(episode=episode, duration_seconds=45, cast_profile='lina-oma-v1',
+                        series_name='Lina & Oma Rosi', content_mode='original-comedy',
+                        fiction_disclosure='Fiktive Comedy. Originalfiguren.', research_source=None,
+                        story_provider='beatapi-free:'+model)
+            if any(len(scene.get('de','').split())>9 for scene in plan.get('scenes',[])):
+                raise ValueError('Comedy lines must leave time for a visible reaction')
+            valid = validate_plan(plan, episode, history, config)
+            attempts.append({'provider':'beatapi-free:'+model,'status':'succeeded','reason':'Fresh original comedy passed unchanged story, staging and duration gates'})
+            report_story_attempts(attempts, 'succeeded')
+            return valid
+        except Exception as exc:
+            attempts.append({'provider':'beatapi-free:'+model,'status':'failed','reason':provider_error(exc)})
+    report_story_attempts(attempts, 'exhausted')
+    raise RuntimeError('Verified-free comedy providers unavailable; authored queue and completed clips preserved; no GPU requested')
+
+
 def make_plan(state):
     episode = state['next_episode']
     from cinematic_lina import active as child_active, SOURCE as CHILD_SOURCE
@@ -631,7 +684,7 @@ def make_plan(state):
         authored = select_story(bank, episode, episode_seconds(episode, config),
                                 None, state['history'], config, validate_plan)
         if authored is None:
-            raise RuntimeError('Original comedy queue exhausted; prepare a new original script, never reuse a delivered episode')
+            authored = make_original_comedy(state, config, bank)
         review = state.get('daily_review') or {}
         experiment = review.get('next_test') or {}
         if isinstance(experiment.get('change'), str) and experiment['change'].strip():
@@ -1363,7 +1416,7 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
     return str(final)
 
 
-PLATFORM_PROFILES = {'tiktok': ('4500k', '5000k'), 'instagram': ('3500k', '4000k')}
+PLATFORM_PROFILES = {'tiktok': ('6000k', '8000k'), 'instagram': ('5000k', '6500k')}
 
 def export_platforms(master):
     master = Path(master)
@@ -1381,7 +1434,7 @@ def export_platforms(master):
         command(['ffmpeg', '-y', '-v', 'error', '-i', master,
                  '-vf', 'scale=1080:1920,setsar=1,fps=30',
                  '-c:v', 'libx264', '-profile:v', 'high', '-level:v', '4.2',
-                 '-preset', 'fast', '-b:v', bitrate, '-maxrate', maximum, '-bufsize', '10000k',
+                 '-preset', 'medium', '-b:v', bitrate, '-maxrate', maximum, '-bufsize', '10000k',
                  '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', str(target_seconds),
                  '-map_metadata', '-1', '-movflags', '+faststart', target])
         conform_duration(target, target_seconds)
