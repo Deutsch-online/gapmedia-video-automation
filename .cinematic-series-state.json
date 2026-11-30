@@ -6047,7 +6047,7 @@
       }
     },
     "date": "2026-11-30",
-    "status": "dispatching",
+    "status": "exporting",
     "image_preview": {
       "file": "renders/cinematic-series/e0033-lina-oma-v1/image-preview.jpg",
       "sha256": "c265ad58451edda24ca83ac39d226155aa13ed513ff4c82dd3b57ed520671a1a",
@@ -6055,7 +6055,8 @@
       "message_id": 3069
     },
     "platform_receipts": {
-      "tiktok": 3070
+      "tiktok": 3070,
+      "instagram": 3071
     },
     "platform_files": {
       "tiktok": "renders/cinematic-series/e0033-lina-oma-v1/tiktok/e0033-tiktok-45s.mp4",
