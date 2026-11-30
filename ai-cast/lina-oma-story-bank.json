@@ -2277,6 +2277,240 @@
       "setting_type": "hallway",
       "content_mode": "original-comedy",
       "fiction_disclosure": "Fiktive Comedy. Originalfiguren."
+    },
+    {
+      "story_id": "lina-oma-kartoffel-kraftsport-v1",
+      "cast_profile": "lina-oma-v1",
+      "serial_id": "lina-oma-daily-v1",
+      "serial_chapter": 12,
+      "title_de": "Omas Fitnessstudio kostet zwei Kartoffeln!",
+      "title_fa": "باشگاه اوما دو کچالو قیمت دارد!",
+      "summary": "Lina sees Oma carrying two enormous shopping bags and mistakes the effort for a workout. Oma says the weights are bargain potatoes. Lina generously offers to take one; Oma thinks she means a bag. Lina instead holds a single potato and declares that she is starting small. The bags and single potato are visible evidence for the warm reciprocal family joke.",
+      "cliffhanger": "Tomorrow the two meet another familiar daily inconvenience, in a fresh location and original self-contained family joke.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Lina & Oma Rosi",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "lina-oma-supermarket-bags-bench",
+      "location_description": "Outside a small German supermarket entrance in daylight, beside one plain wooden shop bench. Oma holds two large visibly heavy canvas grocery bags with potatoes at the open tops. Lina has a small empty cloth bag at the bench; later she holds one large real potato. No other people, visible shop text or logos. Consistent doorway, bench, eyelines and prop appearance. Complete human heads and natural hands in the central phone-safe area, props above the lower captions.",
+      "visual_hook": "Oma's two large grocery bags sit prominently beside Lina's small empty bag while Lina stares at their weight.",
+      "everyday_problem": "Oma needs help carrying two heavy bags home from grocery shopping.",
+      "practical_resolution": "Lina offers a comically tiny amount of help by taking one potato, while Oma recognizes her playful excuse.",
+      "marta_goal": "Lina wants to understand Oma's heavy shopping and find an easy way to help.",
+      "marta_decision": "Lina chooses to carry a single potato rather than one of the large bags.",
+      "visual_payoff": "Lina proudly displays one large potato next to her still-empty little bag; Oma is still holding both enormous bags.",
+      "creative_review": {
+        "previous_weakness_addressed": "Keep the comic evidence visible: two large bags versus one single potato, rather than relying on the absent sock effect in episode 31. New supermarket setting, simple real bag lifts and a visible final potato.",
+        "visible_comic_action": "Oma lifts two heavy bags like weights; Lina claims to help by proudly holding just one potato.",
+        "next_experiment": "Test an immediate large-prop contrast and an understated single-potato punchline. Compare valid matched-age completion and shares; no proven causal view uplift is claimed."
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          4,
+          6
+        ],
+        "payoff": 8
+      },
+      "research_urls": [],
+      "variants": {
+        "45": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "scenes": [
+        {
+          "speaker": "lina",
+          "de": "Oma! Seit wann machst du Kraftsport?",
+          "fa": "اوما! از کی ورزش قدرتی می‌کنی؟",
+          "scene": "Lina sets her small empty cloth bag on the wooden shop bench beside the two large grocery bags.",
+          "motion": "Lina sets her small empty cloth bag on the wooden shop bench beside the two large grocery bags.",
+          "object_action": "Lina sets her small empty cloth bag on the wooden shop bench beside the two large grocery bags.",
+          "visible_objects": [
+            "small cloth bag",
+            "wooden shop bench",
+            "large grocery bags"
+          ],
+          "demonstrated_object": "small cloth bag",
+          "demonstration": "Lina sets her small empty cloth bag on the wooden shop bench beside the two large grocery bags.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "problem",
+          "keyframe_group": "lina-bags",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Seit es Kartoffeln im Angebot gibt!",
+          "fa": "از وقتی کچالو تخفیف خورده!",
+          "scene": "Oma lifts the handles of her two large potato-filled bags a little, then lowers them carefully.",
+          "motion": "Oma lifts the handles of her two large potato-filled bags a little, then lowers them carefully.",
+          "object_action": "Oma lifts the handles of her two large potato-filled bags a little, then lowers them carefully.",
+          "visible_objects": [
+            "large grocery bags",
+            "potatoes",
+            "wooden shop bench"
+          ],
+          "demonstrated_object": "large grocery bags",
+          "demonstration": "Oma lifts the handles of her two large potato-filled bags a little, then lowers them carefully.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "oma-heavy",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Sind das deine neuen Hanteln?",
+          "fa": "این‌ها وزنه‌های تازه‌ات هستند؟",
+          "scene": "Lina lifts her empty little cloth bag beside the full bags to compare their sizes.",
+          "motion": "Lina lifts her empty little cloth bag beside the full bags to compare their sizes.",
+          "object_action": "Lina lifts her empty little cloth bag beside the full bags to compare their sizes.",
+          "visible_objects": [
+            "small cloth bag",
+            "wooden shop bench",
+            "large grocery bags"
+          ],
+          "demonstrated_object": "small cloth bag",
+          "demonstration": "Lina lifts her empty little cloth bag beside the full bags to compare their sizes.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "lina-bags",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Ja. Nach dem Training gibt’s Kartoffelsuppe!",
+          "fa": "بله. بعد از تمرین، سوپ کچالو داریم!",
+          "scene": "Oma rests one heavy bag against the bench while keeping both handles securely in her hands.",
+          "motion": "Oma rests one heavy bag against the bench while keeping both handles securely in her hands.",
+          "object_action": "Oma rests one heavy bag against the bench while keeping both handles securely in her hands.",
+          "visible_objects": [
+            "large grocery bags",
+            "potatoes",
+            "wooden shop bench"
+          ],
+          "demonstrated_object": "large grocery bags",
+          "demonstration": "Oma rests one heavy bag against the bench while keeping both handles securely in her hands.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "oma-heavy",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Ich helfe dir. Gib mir eine!",
+          "fa": "کمکت می‌کنم. یکی را به من بده!",
+          "scene": "Lina opens her small empty cloth bag wide above the bench, ready to help.",
+          "motion": "Lina opens her small empty cloth bag wide above the bench, ready to help.",
+          "object_action": "Lina opens her small empty cloth bag wide above the bench, ready to help.",
+          "visible_objects": [
+            "small cloth bag",
+            "wooden shop bench",
+            "large grocery bags"
+          ],
+          "demonstrated_object": "small cloth bag",
+          "demonstration": "Lina opens her small empty cloth bag wide above the bench, ready to help.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "lina-bags",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Eine Tasche? Wie lieb von dir!",
+          "fa": "یک ساک؟ چقدر مهربانی!",
+          "scene": "Oma nudges one large bag forward toward off-camera Lina, keeping its handles visible.",
+          "motion": "Oma nudges one large bag forward toward off-camera Lina, keeping its handles visible.",
+          "object_action": "Oma nudges one large bag forward toward off-camera Lina, keeping its handles visible.",
+          "visible_objects": [
+            "large grocery bags",
+            "potatoes",
+            "wooden shop bench"
+          ],
+          "demonstrated_object": "large grocery bags",
+          "demonstration": "Oma nudges one large bag forward toward off-camera Lina, keeping its handles visible.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "oma-heavy",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Nein. Eine Kartoffel reicht!",
+          "fa": "نه. یک کچالو کافی است!",
+          "scene": "Lina holds one large real potato prominently above her open empty cloth bag on the bench.",
+          "motion": "Lina holds one large real potato prominently above her open empty cloth bag on the bench.",
+          "object_action": "Lina holds one large real potato prominently above her open empty cloth bag on the bench.",
+          "visible_objects": [
+            "small cloth bag",
+            "wooden shop bench",
+            "single potato"
+          ],
+          "demonstrated_object": "small cloth bag",
+          "demonstration": "Lina holds one large real potato prominently above her open empty cloth bag on the bench.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "lina-potato",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Das nennst du Hilfe?",
+          "fa": "به این می‌گویی کمک؟",
+          "scene": "Oma grips both heavy bag handles and raises one eyebrow toward off-camera Lina.",
+          "motion": "Oma grips both heavy bag handles and raises one eyebrow toward off-camera Lina.",
+          "object_action": "Oma grips both heavy bag handles and raises one eyebrow toward off-camera Lina.",
+          "visible_objects": [
+            "large grocery bags",
+            "potatoes",
+            "wooden shop bench"
+          ],
+          "demonstrated_object": "large grocery bags",
+          "demonstration": "Oma grips both heavy bag handles and raises one eyebrow toward off-camera Lina.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "act",
+          "keyframe_group": "oma-heavy",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Ich fange eben klein an!",
+          "fa": "خب، من از کم شروع می‌کنم!",
+          "scene": "Lina proudly raises her single potato like a tiny exercise weight and gives a cheeky warm smile.",
+          "motion": "Lina proudly raises her single potato like a tiny exercise weight and gives a cheeky warm smile.",
+          "object_action": "Lina proudly raises her single potato like a tiny exercise weight and gives a cheeky warm smile.",
+          "visible_objects": [
+            "small cloth bag",
+            "wooden shop bench",
+            "single potato"
+          ],
+          "demonstrated_object": "small cloth bag",
+          "demonstration": "Lina proudly raises her single potato like a tiny exercise weight and gives a cheeky warm smile.",
+          "location_key": "lina-oma-supermarket-bags-bench",
+          "story_beat": "resolve",
+          "keyframe_group": "lina-potato",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        }
+      ],
+      "setting_type": "shop",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren."
     }
   ]
 }
