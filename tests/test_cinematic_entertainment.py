@@ -51,5 +51,42 @@ class EntertainmentTests(unittest.TestCase):
             series.validate_plan(plan, 31, state['history'], config)
 
 
+class FreshComedyTests(unittest.TestCase):
+    def setUp(self):
+        self.state = series.load_json(series.STATE)
+        self.state['next_episode'] = 33
+        self.state['history'] = [h for h in self.state['history'] if h.get('episode',0) < 33]
+        self.config = series.load_json(series.CONFIG)
+        self.bank = series.load_json(ROOT / 'ai-cast/lina-oma-story-bank.json')
+        self.candidate = copy.deepcopy(next(p for p in self.bank['stories'] if p['story_id']=='lina-oma-kartoffel-kraftsport-v1'))
+        self.candidate.update(episode=33, duration_seconds=45)
+
+    def test_verified_free_story_fallback_keeps_production_validation(self):
+        response = {'model':'free-fixture','choices':[{'message':{'content':json.dumps(self.candidate)}}]}
+        with patch.dict(series.os.environ, {'BEATAPI_KEY':'fixture'}), \
+             patch.object(series, 'beatapi_free_models', return_value=['free-fixture']), \
+             patch.object(series, 'beatapi_story_request', return_value=response), \
+             patch.object(series, 'report_story_attempts'), \
+             patch.object(series, 'research_source', side_effect=AssertionError('original fiction needs no source')):
+            plan = series.make_original_comedy(self.state, self.config, self.bank)
+        self.assertEqual(plan['duration_seconds'],45)
+        self.assertEqual(plan['story_provider'],'beatapi-free:free-fixture')
+        self.assertEqual(plan['content_mode'],'original-comedy')
+
+    def test_provider_substitution_and_invalid_staging_fail_closed(self):
+        for mismatch in (True, False):
+            candidate = copy.deepcopy(self.candidate)
+            if not mismatch:
+                candidate['scenes'][0]['demonstrated_object'] = 'absent prop'
+            response = {'model':'paid-substitute' if mismatch else 'free-fixture',
+                        'choices':[{'message':{'content':json.dumps(candidate)}}]}
+            with self.subTest(mismatch=mismatch), \
+                 patch.dict(series.os.environ, {'BEATAPI_KEY':'fixture'}), \
+                 patch.object(series,'beatapi_free_models',return_value=['free-fixture']), \
+                 patch.object(series,'beatapi_story_request',return_value=response), \
+                 patch.object(series,'report_story_attempts'), self.assertRaises(RuntimeError):
+                series.make_original_comedy(self.state,self.config,self.bank)
+
+
 if __name__ == '__main__':
     unittest.main()
