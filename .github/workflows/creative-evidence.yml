@@ -25,4 +25,6 @@ jobs:
           const response=await fetch(root+'/internal/creative-feedback',{headers,signal:AbortSignal.timeout(30000)});
           if(!response.ok)throw Error('Evidence HTTP '+response.status);
           console.log('ACTUAL_CREATIVE_EVIDENCE='+JSON.stringify(await response.json()));
+          const provider=await fetch(root+'/internal/provider-report',{headers,signal:AbortSignal.timeout(30000)});
+          if(provider.ok){const safe=JSON.stringify(await provider.json()).replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A');console.log('::notice title=Verified provider failures::'+safe);}
           JS
