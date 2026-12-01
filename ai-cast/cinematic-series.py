@@ -588,6 +588,27 @@ def report_render_measurements(plan, quality):
         print('Optional social-monitor QC hand-off unavailable; video quality checks remain in force.')
 
 
+def expand_comedy_response(plan):
+    """Expand a compact provider response without inventing actions or weakening validation."""
+    groups = plan.get('keyframes')
+    if groups is None:
+        return plan  # Existing full-plan providers keep the same validation path.
+    if not isinstance(groups, dict) or len(groups) != 3:
+        raise ValueError('Compact comedy requires exactly three keyframe definitions')
+    for scene in plan.get('scenes', []):
+        group = groups.get(scene.get('keyframe_group'))
+        if not isinstance(group, dict) or scene.get('speaker') != group.get('speaker'):
+            raise ValueError('Compact scene speaker must match its keyframe definition')
+        action = scene.get('action')
+        if not isinstance(action, str) or len(action.strip()) < 25:
+            raise ValueError('Compact scenes need a concrete visible action')
+        scene.update(scene=action, motion=action, object_action=action, demonstration=action,
+                     visible_objects=copy.deepcopy(group['visible_objects']),
+                     framing=group['framing'], location_key=plan['location_key'],
+                     camera_action=scene.get('camera_action', 'locked'))
+    return plan
+
+
 def make_original_comedy(state, config, bank):
     """Author a fresh comedy through the existing verified-zero-price text route."""
     episode = state['next_episode']
@@ -604,8 +625,19 @@ def make_original_comedy(state, config, bank):
         'at most nine words per shot, concise Persian translation. Alternate Lina and Oma, Lina first/last. '
         'No repeating prior plots, punchlines, lines or the last two settings. '
         'Each shot has exactly one visible speaking face and deliberate plausible object interaction. '
-        'Return ONLY a JSON object with the SAME field structure as this structural example; invent a new '
-        'story rather than paraphrasing it: ' + json.dumps(bank['stories'][-1], ensure_ascii=False) +
+        'Return ONLY compact valid JSON. Include unique story_id, title_de, title_fa, English summary, '
+        'cliffhanger, location_key, location_description, setting_type, visual_hook, everyday_problem, '
+        'practical_resolution, marta_goal (Lina goal), marta_decision (Lina decision), visual_payoff, '
+        'creative_review with previous_weakness_addressed, visible_comic_action and next_experiment; '
+        'comedy_beats with setup:0, escalations:[two increasing indices], payoff:8. '
+        'Include keyframes: an object with EXACTLY three named groups, TWO Lina action stages and ONE Oma '
+        'stage. Each group has speaker (lina or oma), visible_objects (1-3 real named props), framing '
+        '(medium-wide-action, medium-demonstration or closer-face-and-object). Include scenes: exactly '
+        'nine objects with speaker, de, fa, keyframe_group, demonstrated_object (one exact group prop), '
+        'story_beat (problem/act/resolve), camera_action (locked), and action: one concrete English '
+        'physical sentence of 25-180 characters showing the named prop. Do NOT repeat action as scene, '
+        'motion, object_action or demonstration: the application expands those identical fields. '
+        'This compact wire format leaves enough response space for complete valid JSON. ' +
         '. Mandatory metadata: content_mode original-comedy, fiction_disclosure '
         'Fiktive Comedy. Originalfiguren., content_basis everyday-reenactment, cast_profile lina-oma-v1, '
         'series_version wg-alltag-v1, mood comic, duration_seconds 45, episode ' + str(episode) +
@@ -624,7 +656,7 @@ def make_original_comedy(state, config, bank):
                                            'temperature':.75, 'max_tokens':5000}, key)
             if result.get('model') != model:
                 raise ValueError('Text response did not confirm the verified-free model')
-            plan = parse_story_response(result['choices'][0]['message']['content'])
+            plan = expand_comedy_response(parse_story_response(result['choices'][0]['message']['content']))
             plan.update(episode=episode, duration_seconds=45, cast_profile='lina-oma-v1',
                         series_name='Lina & Oma Rosi', content_mode='original-comedy',
                         fiction_disclosure='Fiktive Comedy. Originalfiguren.', research_source=None,
@@ -637,8 +669,10 @@ def make_original_comedy(state, config, bank):
             return valid
         except Exception as exc:
             attempts.append({'provider':'beatapi-free:'+model,'status':'failed','reason':provider_error(exc)})
+            safe_reason = provider_error(exc).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+            print('Comedy provider rejected: ' + model + ': ' + safe_reason, flush=True)
     report_story_attempts(attempts, 'exhausted')
-    raise RuntimeError('Verified-free comedy providers unavailable; authored queue and completed clips preserved; no GPU requested')
+    raise RuntimeError('Verified-free comedy providers unavailable: ' + '; '.join(item['provider'] + ': ' + item['reason'] for item in attempts) + '; authored queue preserved; no GPU requested')
 
 
 def make_plan(state):
