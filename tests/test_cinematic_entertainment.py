@@ -73,6 +73,24 @@ class FreshComedyTests(unittest.TestCase):
         self.assertEqual(plan['story_provider'],'beatapi-free:free-fixture')
         self.assertEqual(plan['content_mode'],'original-comedy')
 
+
+    def test_compact_response_expands_only_identical_fields_and_keeps_guards(self):
+        wire = copy.deepcopy(self.candidate)
+        wire['keyframes'] = {}
+        for scene in wire['scenes']:
+            wire['keyframes'][scene['keyframe_group']] = {k:copy.deepcopy(scene[k]) for k in ('speaker','visible_objects','framing')}
+            scene['action'] = scene['object_action']
+            for k in ('scene','motion','object_action','demonstration','visible_objects','framing','location_key'):
+                scene.pop(k)
+        expanded = series.expand_comedy_response(copy.deepcopy(wire))
+        series.validate_plan(expanded,33,self.state['history'],self.config)
+        self.assertEqual(expanded['scenes'][0]['object_action'],wire['scenes'][0]['action'])
+        self.assertEqual(expanded['scenes'][0]['motion'],wire['scenes'][0]['action'])
+        wire['keyframes'][wire['scenes'][0]['keyframe_group']]['speaker']='oma'
+        with self.assertRaises(ValueError):
+            series.expand_comedy_response(wire)
+
+
     def test_provider_substitution_and_invalid_staging_fail_closed(self):
         for mismatch in (True, False):
             candidate = copy.deepcopy(self.candidate)
