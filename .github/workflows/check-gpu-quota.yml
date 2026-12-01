@@ -29,4 +29,5 @@ jobs:
           with urllib.request.urlopen(req,timeout=20) as response: data=json.load(response)
           safe={k:v for k,v in data.items() if any(word in k.lower() for word in ('reset','current','limit','grant','period','expire'))}
           print('QUOTA_RESET_METADATA='+json.dumps(safe))
+          print('::notice title=Verified HF quota::'+json.dumps({'current':data.get('current'),'resetsAt':data.get('resetsAt'),'response_fields':list(data)}))
           PY
