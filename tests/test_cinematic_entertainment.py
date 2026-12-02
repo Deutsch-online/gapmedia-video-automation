@@ -106,5 +106,52 @@ class FreshComedyTests(unittest.TestCase):
                 series.make_original_comedy(self.state,self.config,self.bank)
 
 
+class AuthoredTimingRepairTests(unittest.TestCase):
+    def plan(self):
+        from cinematic_story_bank import select_story
+        config = series.load_json(series.CONFIG)
+        state = series.load_json(series.STATE)
+        history = [h for h in state['history'] if h.get('episode',0)<34]
+        bank = series.load_json(ROOT/'ai-cast/lina-oma-story-bank.json')
+        return select_story(bank,34,45,None,history,config,series.validate_plan), history, config
+
+    def test_exact_authored_repair_is_measured_before_persist_without_model(self):
+        import tempfile
+        plan, history, config = self.plan()
+        original = copy.deepcopy(plan)
+        def measure(scene, audio, **kwargs):
+            audio.write_bytes(b'fixture-audio')
+            audio.with_suffix('.audio.sig').write_text(series.narration_signature(scene,episode=34))
+            return 4.63 if scene['de']==original['scenes'][8]['de'] else 3.0
+        saved=[]
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(series,'measured_narration',side_effect=measure), \
+             patch.object(series,'seconds',return_value=3.0), \
+             patch.object(series,'beatapi_free_models',side_effect=AssertionError('no external model needed')):
+            series.prepare_narration(plan,tmp,config,history,persist=lambda p:saved.append(copy.deepcopy(p)))
+        self.assertEqual(len(saved),1)
+        self.assertEqual(plan['scenes'][8]['de'],'Zwei Gabeln. Wir teilen!')
+        self.assertEqual(plan['scenes'][:8],original['scenes'][:8])
+        for key in original['scenes'][8]:
+            if key not in ('de','fa'):
+                self.assertEqual(plan['scenes'][8][key],original['scenes'][8][key])
+
+    def test_unmatched_text_or_short_silence_cannot_use_authored_repair(self):
+        plan,_,_=self.plan()
+        self.assertIsNone(series.authored_timing_repair(plan,{8:0.1}))
+        plan['scenes'][8]['de']='A different signed line'
+        self.assertIsNone(series.authored_timing_repair(plan,{8:4.63}))
+
+    def test_existing_clip_is_never_reworded(self):
+        import tempfile
+        plan,history,config=self.plan()
+        original=copy.deepcopy(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp)/'08.mp4').write_bytes(b'existing-signed-clip')
+            with patch.object(series,'measured_narration',side_effect=lambda scene,audio,**kwargs:4.63 if scene['de']==original['scenes'][8]['de'] else 3.0), self.assertRaisesRegex(series.NarrationTimingError,'Cached video exists'):
+                series.prepare_narration(plan,tmp,config,history)
+        self.assertEqual(plan,original)
+
+
 if __name__ == '__main__':
     unittest.main()
