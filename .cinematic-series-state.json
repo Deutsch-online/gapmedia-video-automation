@@ -6053,7 +6053,287 @@
       }
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "lina-oma-ein-stueck-kuchen-v1",
+      "cast_profile": "lina-oma-v1",
+      "serial_id": "lina-oma-daily-v1",
+      "serial_chapter": 13,
+      "title_de": "Nur EIN Stück Kuchen?!",
+      "title_fa": "فقط یک تکه کیک؟!",
+      "summary": "Lina insists she took only one piece, but her slice is much larger than Oma's. Oma proposes swapping their plates. Lina suddenly declares it is too large for Oma. Oma exposes the convenient new concern; Lina negotiates two forks instead. Original affectionate family comedy about portion sizes, not an actual reported event.",
+      "cliffhanger": "Another small family comedy tomorrow, with a different everyday problem and setting.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Lina & Oma Rosi",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "lina-oma-ein-stueck-kuchen-v1",
+      "location_description": "A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.",
+      "visual_hook": "Lina holds a small plate piled with one comically large cake slice, while the contrasting smaller slice is established in Oma's next shot.",
+      "everyday_problem": "Lina has taken a much larger cake portion than Oma but calls it just one piece.",
+      "practical_resolution": "Lina gives up claiming the large slice for herself and places two forks beside it to share.",
+      "marta_goal": "Lina wants to keep her large cake slice while appearing to have taken only one piece.",
+      "marta_decision": "Lina abandons her convenient portion argument and offers to share the large slice using two forks.",
+      "visual_payoff": "Lina places a second dessert fork beside the large cake slice, turning her oversized single portion into a shared family treat.",
+      "creative_review": {
+        "previous_weakness_addressed": "Use a simple visible prop contrast and a complete reciprocal joke, not hidden prop transformations, language lessons or repeated old scenes.",
+        "visible_comic_action": "Lina places a second dessert fork beside the large cake slice, turning her oversized single portion into a shared family treat.",
+        "next_experiment": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+        "daily_evidence_review": {
+          "day": "2026-12-02",
+          "status": "available",
+          "selected_test": {
+            "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+            "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          4,
+          6
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "lina",
+          "de": "Oma, ich hab nur ein Stück genommen!",
+          "fa": "اوما، من فقط یک تکه برداشتم!",
+          "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina raises the plate with her very large cake slice beside her face, keeping it level.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina raises the plate with her very large cake slice beside her face, keeping it level.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina raises the plate with her very large cake slice beside her face, keeping it level.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina raises the plate with her very large cake slice beside her face, keeping it level.",
+          "visible_objects": [
+            "large cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "large cake slice",
+          "demonstration": "Lina raises the plate with her very large cake slice beside her face, keeping it level.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "problem",
+          "keyframe_group": "lina-large",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Ein Stück? Das ist der halbe Kuchen!",
+          "fa": "یک تکه؟ این نصف کیک است!",
+          "scene": "One visible human character oma in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Oma raises her plate with a much smaller slice and compares it with off-camera Lina's portion.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma raises her plate with a much smaller slice and compares it with off-camera Lina's portion.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma raises her plate with a much smaller slice and compares it with off-camera Lina's portion.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma raises her plate with a much smaller slice and compares it with off-camera Lina's portion.",
+          "visible_objects": [
+            "small cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "small cake slice",
+          "demonstration": "Oma raises her plate with a much smaller slice and compares it with off-camera Lina's portion.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-small",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Du hast nicht gesagt, wie groß!",
+          "fa": "تو نگفتی چقدر بزرگ باشد!",
+          "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina places her large slice back on the table and protectively rests one hand beside the plate.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina places her large slice back on the table and protectively rests one hand beside the plate.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina places her large slice back on the table and protectively rests one hand beside the plate.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina places her large slice back on the table and protectively rests one hand beside the plate.",
+          "visible_objects": [
+            "large cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "large cake slice",
+          "demonstration": "Lina places her large slice back on the table and protectively rests one hand beside the plate.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-large",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Dann tauschen wir einfach die Teller.",
+          "fa": "پس بشقاب‌ها را عوض می‌کنیم.",
+          "scene": "One visible human character oma in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Oma slides her small-slice plate gently forward on the table, without taking any other plate.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma slides her small-slice plate gently forward on the table, without taking any other plate.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma slides her small-slice plate gently forward on the table, without taking any other plate.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma slides her small-slice plate gently forward on the table, without taking any other plate.",
+          "visible_objects": [
+            "small cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "small cake slice",
+          "demonstration": "Oma slides her small-slice plate gently forward on the table, without taking any other plate.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-small",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Aber das ist viel zu groß für dich!",
+          "fa": "ولی این برای تو خیلی بزرگ است!",
+          "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina pulls her large-slice plate a little closer and looks toward off-camera Oma.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina pulls her large-slice plate a little closer and looks toward off-camera Oma.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina pulls her large-slice plate a little closer and looks toward off-camera Oma.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina pulls her large-slice plate a little closer and looks toward off-camera Oma.",
+          "visible_objects": [
+            "large cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "large cake slice",
+          "demonstration": "Lina pulls her large-slice plate a little closer and looks toward off-camera Oma.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-large",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Ach, jetzt machst du dir Sorgen?",
+          "fa": "آها، حالا نگران من شدی؟",
+          "scene": "One visible human character oma in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Oma sets her fork down beside her small plate and gives off-camera Lina a knowing smile.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma sets her fork down beside her small plate and gives off-camera Lina a knowing smile.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma sets her fork down beside her small plate and gives off-camera Lina a knowing smile.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma sets her fork down beside her small plate and gives off-camera Lina a knowing smile.",
+          "visible_objects": [
+            "small cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "small cake slice",
+          "demonstration": "Oma sets her fork down beside her small plate and gives off-camera Lina a knowing smile.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-small",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Nur um deine Gesundheit!",
+          "fa": "فقط نگران سلامتی تو هستم!",
+          "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina pauses with her fork above the large cake slice and gives a sheepish smile.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina pauses with her fork above the large cake slice and gives a sheepish smile.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina pauses with her fork above the large cake slice and gives a sheepish smile.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina pauses with her fork above the large cake slice and gives a sheepish smile.",
+          "visible_objects": [
+            "large cake slice",
+            "dessert plate",
+            "two dessert forks"
+          ],
+          "demonstrated_object": "large cake slice",
+          "demonstration": "Lina pauses with her fork above the large cake slice and gives a sheepish smile.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-share",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Und wer sorgt sich um meine Portion?",
+          "fa": "پس چه کسی نگران سهم من است؟",
+          "scene": "One visible human character oma in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Oma lifts her small plate a little with a mock-serious expression, then lowers it safely.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma lifts her small plate a little with a mock-serious expression, then lowers it safely.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma lifts her small plate a little with a mock-serious expression, then lowers it safely.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma lifts her small plate a little with a mock-serious expression, then lowers it safely.",
+          "visible_objects": [
+            "small cake slice",
+            "dessert plate",
+            "dessert fork"
+          ],
+          "demonstrated_object": "small cake slice",
+          "demonstration": "Oma lifts her small plate a little with a mock-serious expression, then lowers it safely.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-small",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Gut. Ein Stück, aber zwei Gabeln!",
+          "fa": "قبول. یک تکه، ولی دو چنگال!",
+          "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.",
+          "visible_objects": [
+            "large cake slice",
+            "dessert plate",
+            "two dessert forks"
+          ],
+          "demonstrated_object": "large cake slice",
+          "demonstration": "Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.",
+          "location_key": "lina-oma-ein-stueck-kuchen-v1",
+          "story_beat": "resolve",
+          "keyframe_group": "lina-share",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        }
+      ],
+      "setting_type": "kitchen",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "episode": 34,
+      "duration_seconds": 45,
+      "research_source": null,
+      "story_provider": "project-authored-bank-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "lina-oma-human-v2",
+      "audience_review": {
+        "day": "2026-12-02",
+        "status": "available",
+        "source_updated_at": "2026-12-02T02:55:58.052000+00:00",
+        "evidence_level": "matched_observations_not_causal",
+        "prior_post_observations": [
+          {
+            "id": "7707919548778876192",
+            "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
+            "views": 928,
+            "relative_to_median": 1.4836131095123901
+          }
+        ],
+        "missing": [
+          "watch-time or completion may be unavailable; views alone do not prove causes"
+        ],
+        "platform_research": {
+          "version": 2,
+          "day": "2026-12-02",
+          "checked_at": "2026-12-02T03:39:38.883229+00:00",
+          "sources": [
+            {
+              "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
+              "status": "fetched",
+              "content_sha256": "a40945cf6030e9ba4349be71f68ac27fcb6af2bc90378667824236a0b33e9875",
+              "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
+              "semantic_guidance_found": true
+            },
+            {
+              "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
+              "status": "fetched",
+              "content_sha256": "6ca1251cc3746060f40aa97bd5d22eba23cff081478e75087b904a04ce7edd02",
+              "relevant_excerpt": null,
+              "semantic_guidance_found": false
+            }
+          ],
+          "viral_guarantee": false,
+          "experiment": "Test an immediately visible comic conflict and a genuinely visible payoff; compare matched-age completion and shares per view when available.",
+          "status": "available"
+        }
+      }
+    },
+    "date": "2026-12-02",
+    "status": "rendering"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -6107,7 +6387,8 @@
     "2026-11-25#owner-e30-finish-two-clips-20261125": 1,
     "2026-11-27": 1,
     "2026-11-28": 1,
-    "2026-11-30": 1
+    "2026-11-30": 1,
+    "2026-12-02": 1
   },
   "manual_recovery": {
     "2026-10-16": 1,
@@ -6119,7 +6400,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-01T07:10:02.738277+00:00",
+    "checked_at": "2026-12-02T03:39:42.987958+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -6128,7 +6409,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 796.5841469999996,
+    "remaining_seconds": 2400.0,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -6222,9 +6503,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-01",
+    "day": "2026-12-02",
     "attempted": true,
-    "checked_at": "2026-12-01T07:09:59.892603+00:00",
+    "checked_at": "2026-12-02T03:39:38.883138+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -6250,7 +6531,7 @@
         "id": "7707919548778876192",
         "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
         "views": 928,
-        "relative_to_median": 1.5064935064935066
+        "relative_to_median": 1.4836131095123901
       }
     ],
     "missing": [
@@ -6258,8 +6539,8 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-01",
-      "checked_at": "2026-12-01T07:09:59.892687+00:00",
+      "day": "2026-12-02",
+      "checked_at": "2026-12-02T03:39:38.883229+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -6271,7 +6552,7 @@
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "880ed97625ca8e8d24056d527f2dc72c60905ef3d9830ebabb992ac3061319a8",
+          "content_sha256": "6ca1251cc3746060f40aa97bd5d22eba23cff081478e75087b904a04ce7edd02",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -6281,7 +6562,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-01T06:20:58.020000+00:00",
+    "source_updated_at": "2026-12-02T02:55:58.052000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -6314,25 +6595,25 @@
       "cached_videos": 0
     },
     "available_units": 2400.0,
-    "estimated_generation_units": 2029.8732551999965,
-    "required_units_with_headroom": 2332.279375199997,
+    "estimated_generation_units": 2011.9712184000011,
+    "required_units_with_headroom": 2316.366453600001,
     "admitted": true,
     "image_bound": 53.84277839999995,
-    "video_bound": 207.59387999999961,
+    "video_bound": 205.60476480000014,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 272.4061200000004,
+    "final_request_headroom": 274.3952351999999,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-11-30",
-    "episode": 33,
-    "plan_sha": "eb122ac055b7c0f6a42590a1937b6620eedc3c1a52d441f2cd5afb964e9b7caf",
+    "day": "2026-12-02",
+    "episode": 34,
+    "plan_sha": "279bc334c77f13c5d60f6c30e31a7c28131ea5185ab79799a98e474b6b25fdc8",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-11-30T10:50:58.053000+00:00",
+    "review_source_at": "2026-12-02T02:55:58.052000+00:00",
     "selected_test": {
       "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
       "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
