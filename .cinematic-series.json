@@ -32,8 +32,8 @@
     "daily_improvement": "Use research/series-improvement-rules.json and real available analytics. Record one small experiment and one previous weakness addressed; do not promise more views or invent measurements."
   },
   "next_story": {
-    "from_episode": 30,
-    "story_id": "lina-oma-durst-schule-v1",
+    "from_episode": 34,
+    "story_id": "lina-oma-ein-stueck-kuchen-v1",
     "duration_seconds": 45,
     "require_graphics": false
   },
@@ -141,13 +141,13 @@
     "require_documented_basis": true
   },
   "owner_included_request": {
-    "id": "owner-e30-finish-two-clips-20261125",
-    "berlin_day": "2026-11-25",
-    "episode": 30,
-    "story_id": "lina-oma-durst-schule-v1",
+    "id": "owner-e34-narration-repair-20261202",
+    "berlin_day": "2026-12-02",
+    "episode": 34,
+    "story_id": "lina-oma-ein-stueck-kuchen-v1",
     "included_only": true,
-    "expires_at": "2026-11-25T23:00:00+00:00",
-    "authorization": "Owner explicitly said to proceed and finish episode 30. Resume the same signed plan with seven accepted cached clips; last error occurred before submitting clip 8. One included-only continuation, no new episode, no paid or anonymous fallback. Whole remaining budget and per-call maxima remain enforced."
+    "expires_at": "2026-12-02T23:00:00+00:00",
+    "authorization": "Owner explicitly requested fixing the failed production and starting it. Continue the same episode after measured pre-GPU narration failure; preserve all counters and signed media, complete live budget and per-call checks. One dated continuation; no paid or anonymous fallback."
   },
   "serial_story": {
     "id": "marta-first-job-s01",
@@ -211,5 +211,16 @@
     "purpose": "original situational comedy; no German lessons, corrections or drills",
     "research": "optional creative inspiration; original fiction does not require external research availability",
     "preserve_quality_budget_and_delivery": true
-  }
+  },
+  "owner_included_request_history": [
+    {
+      "id": "owner-e30-finish-two-clips-20261125",
+      "berlin_day": "2026-11-25",
+      "episode": 30,
+      "story_id": "lina-oma-durst-schule-v1",
+      "included_only": true,
+      "expires_at": "2026-11-25T23:00:00+00:00",
+      "authorization": "Owner explicitly said to proceed and finish episode 30. Resume the same signed plan with seven accepted cached clips; last error occurred before submitting clip 8. One included-only continuation, no new episode, no paid or anonymous fallback. Whole remaining budget and per-call maxima remain enforced."
+    }
+  ]
 }
