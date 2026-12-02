@@ -1246,7 +1246,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return ass
 
 
-def render(plan, config, preview=False, history=(), persist_plan=None, persist_preview=None):
+def render(plan, config, preview=False, history=(), persist_plan=None, persist_preview=None, before_gpu=None):
     if preview and len(plan.get('scenes', [])) != 3:
         raise ValueError('A short preview must contain exactly three scenes')
     from cinematic_readiness import assert_prepared, active as readiness_active
@@ -1353,6 +1353,8 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
                 if paired:
                     prompt = paired_prompt
                 def create_still():
+                    if before_gpu:
+                        before_gpu()
                     # Strict time accounting reserves one provider maximum per wrapper.
                     # Do not hide a second GPU submission inside first_working's fallback loop.
                     candidates = shots.KONTEXT[:1] if budget.time_policy() else shots.KONTEXT
@@ -1380,6 +1382,8 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
                   scene['motion'] + ' Object action: ' + scene.get('object_action', '') +
                   ' Start the physical action promptly; add a readable natural facial reaction. '
                   ' Keep these objects visible and stable: ' + ', '.join(scene.get('visible_objects', [])))
+        if before_gpu:
+            before_gpu()
         if paired:
             speech.ensure_clip(png, audios[i], clip, motion, plan['episode'] * 1009 + i * 11,
                                backend_name=config['visual_profile']['speech_backend'])
@@ -1600,8 +1604,14 @@ def production(force=False):
     if pending:
         for key in ('time_budget_blocked', 'budget_reason'):
             pending.pop(key, None)
-    # Story/validation failures are not a GPU production start and cannot consume the daily slot.
-    state['attempts'][date] = state['attempts'].get(date, 0) + 1
+    # CPU-only preparation failures must not consume the one actual production start.
+    start_recorded = False
+    def record_start():
+        nonlocal start_recorded
+        if not start_recorded:
+            state['attempts'][date] = state['attempts'].get(date, 0) + 1
+            checkpoint(state)  # Durable before any remote generation request.
+            start_recorded = True
     state['pending'] = {**(pending or {}), 'plan': plan, 'date': date, 'status': 'rendering'}
     if not cinematic_budget.time_policy() and approved_credit(state):
         if not os.getenv('GITHUB_RUN_ID'):
@@ -1626,7 +1636,7 @@ def production(force=False):
         def persist_preview(info):
             from cinematic_lina import deliver_preview
             deliver_preview(state, info, checkpoint, bot)
-        final = render(plan, config, history=state['history'], persist_plan=persist_narration, persist_preview=persist_preview)
+        final = render(plan, config, history=state['history'], persist_plan=persist_narration, persist_preview=persist_preview, before_gpu=record_start)
     except Exception as exc:
         close_credit_attempt('attempt-failed')
         state['pending']['status'] = 'render-failed'
