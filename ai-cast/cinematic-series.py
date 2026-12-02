@@ -1038,6 +1038,28 @@ def shorten_narration(plan, failures, model, key):
     return candidate
 
 
+def authored_timing_repair(plan, failures):
+    """Use a reviewed shorter line only for its exact original story and text."""
+    if not failures or any(duration <= 4.5 for duration in failures.values()):
+        return None
+    bank = load_json(ROOT / 'ai-cast/lina-oma-story-bank.json', {'stories': []})
+    item = next((story for story in bank['stories'] if story.get('story_id') == plan.get('story_id')), None)
+    if item is None:
+        return None
+    candidate = copy.deepcopy(plan)
+    for index in failures:
+        edit = item.get('timing_alternatives', {}).get(str(index))
+        original = plan['scenes'][index]['de']
+        if not isinstance(edit, dict) or edit.get('original_de') != original:
+            return None
+        de, fa = edit.get('de'), edit.get('fa')
+        if (not isinstance(de, str) or not isinstance(fa, str) or not fa.strip()
+                or not 2 <= len(de.split()) <= 7 or len(de) >= len(original)):
+            return None
+        candidate['scenes'][index].update(de=de, fa=fa)
+    return candidate
+
+
 def prepare_narration(plan, cache, config, history=(), persist=None):
     """All real audio must pass before the first image/video GPU request.
 
@@ -1062,8 +1084,11 @@ def prepare_narration(plan, cache, config, history=(), persist=None):
         print('Narration preflight: timing repair needed for scenes ' +
               ','.join(str(i) for i in failures) + '; no GPU requested.', flush=True)
         key = os.getenv('BEATAPI_API_KEY') or os.getenv('BEAT_API_KEY') or os.getenv('BEATAPI_KEY')
-        models = []
-        if key and all(d > 4.5 for d in failures.values()):
+        if any((cache / f'{i:02}.mp4').exists() for i in failures):
+            raise NarrationTimingError('Cached video exists for failed narration; preserve signed media and do not rewrite it')
+        local_candidate = authored_timing_repair(working, failures)
+        models = ['project-authored-timing'] if local_candidate is not None else []
+        if local_candidate is None and key and all(d > 4.5 for d in failures.values()):
             try:
                 models = beatapi_free_models()[:2]
             except Exception as exc:
@@ -1071,7 +1096,7 @@ def prepare_narration(plan, cache, config, history=(), persist=None):
                                  'reason': provider_error(exc)[:300]})
         for model in models:
             try:
-                candidate = shorten_narration(working, failures, model, key)
+                candidate = copy.deepcopy(local_candidate) if model == 'project-authored-timing' else shorten_narration(working, failures, model, key)
                 validate_plan(candidate, candidate['episode'], history, config)
                 # An unvalidated candidate never replaces the saved plan or audio.
                 with tempfile.TemporaryDirectory(dir=cache) as scratch:
