@@ -70,7 +70,7 @@ class DailyTests(unittest.TestCase):
              patch.object(budget,'preflight',return_value={'status':'verified','can_admit_minimum_stage':True}), \
              patch.object(m,'make_plan',return_value=plan),patch.object(m,'validate_plan'), \
              patch.object(m,'approved_credit') as approved,patch.object(m,'close_credit_attempt'), \
-             patch.object(m,'render',side_effect=RuntimeError('quota: no included time')),patch.object(m,'bot') as bot:
+             patch.object(m,'render',side_effect=lambda *args,**kwargs: (kwargs['before_gpu'](), (_ for _ in ()).throw(RuntimeError('quota: no included time')))[-1]),patch.object(m,'bot') as bot:
             with self.assertRaisesRegex(RuntimeError,'quota'):m.production(force=True)
         approved.assert_not_called()
         self.assertEqual([call.args[0] for call in bot.call_args_list],['verify'])
@@ -78,6 +78,20 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(state['pending']['status'],'render-failed')
         self.assertEqual(sum(state['attempts'].values()),1)
         self.assertNotIn('credit_approval_required',state['pending'])
+
+    def test_narration_failure_before_gpu_does_not_consume_daily_start(self):
+        import cinematic_budget as budget
+        state=m.new_state();plan=m.first_episode()
+        with patch.object(m,'load_json',side_effect=[CONFIG,state]), patch.object(m,'checkpoint'), \
+             patch.object(budget,'time_policy',return_value={'reserve_seconds':30}), \
+             patch.object(budget,'preflight',return_value={'status':'verified','can_admit_minimum_stage':True}), \
+             patch.object(m,'make_plan',return_value=plan),patch.object(m,'validate_plan'), \
+             patch.object(m,'close_credit_attempt'),patch.object(m,'bot'), \
+             patch.object(m,'render',side_effect=m.NarrationTimingError('speech too long; no GPU')):
+            with self.assertRaises(m.NarrationTimingError):m.production(force=True)
+        self.assertEqual(state['attempts'],{})
+        self.assertEqual(state['pending']['status'],'render-failed')
+        self.assertFalse(state['pending']['render_error']['automatic_gpu_replay'])
 
     def test_deployed_config_wires_schedule_to_verified_allowance_only(self):
         import cinematic_budget as budget
