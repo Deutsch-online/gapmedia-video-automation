@@ -6345,7 +6345,8 @@
     "image_preview": {
       "file": "renders/cinematic-series/e0034-lina-oma-v1/image-preview.jpg",
       "sha256": "cbb82b7a0ed8179ae40bced80541169f0e3c97d90f9372f9a6a76f7fa8a04f08",
-      "status": "dispatching"
+      "status": "sent",
+      "message_id": 3079
     }
   },
   "attempts": {
