@@ -6332,7 +6332,15 @@
       }
     },
     "date": "2026-12-02",
-    "status": "rendering"
+    "status": "render-failed",
+    "render_error": {
+      "type": "NarrationTimingError",
+      "detail": "NarrationTimingError",
+      "scene": null,
+      "at": "2026-12-02T03:42:20.465401+00:00",
+      "automatic_gpu_replay": false
+    },
+    "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 8=4.63s"
   },
   "attempts": {
     "2026-10-15": 2,
