@@ -6332,7 +6332,7 @@
       }
     },
     "date": "2026-12-02#owner-e34-narration-repair-20261202",
-    "status": "exporting",
+    "status": "dispatching",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -6355,8 +6355,8 @@
       "tiktok": "renders/cinematic-series/e0034-lina-oma-v1/tiktok/e0034-tiktok-45s.mp4",
       "instagram": "renders/cinematic-series/e0034-lina-oma-v1/instagram/e0034-instagram-45s.mp4"
     },
-    "file": "renders/cinematic-series/e0034-lina-oma-v1/tiktok/e0034-tiktok-45s.mp4",
-    "platform": "tiktok"
+    "file": "renders/cinematic-series/e0034-lina-oma-v1/instagram/e0034-instagram-45s.mp4",
+    "platform": "instagram"
   },
   "attempts": {
     "2026-10-15": 2,
