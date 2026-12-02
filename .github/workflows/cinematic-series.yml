@@ -65,6 +65,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Serialized runs must load fresh branch state, including daily counters.
+          ref: ${{ github.ref }}
           fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
