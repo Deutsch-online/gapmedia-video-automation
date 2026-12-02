@@ -6261,8 +6261,8 @@
         },
         {
           "speaker": "lina",
-          "de": "Gut. Ein Stück, aber zwei Gabeln!",
-          "fa": "قبول. یک تکه، ولی دو چنگال!",
+          "de": "Zwei Gabeln. Wir teilen!",
+          "fa": "دو چنگال. با هم تقسیم می‌کنیم!",
           "scene": "One visible human character lina in the same A bright home kitchen with a small wooden table. Lina has a small plate with one unusually large but believable cake slice and a dessert fork. Oma has a small plate with a modest cake slice and a dessert fork. No knives, logos, candles or other faces. All pieces already served; no cutting or changing their sizes. Three stable single-speaker compositions, complete heads and hands above the phone-safe caption panel.. The friend is off camera. Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.",
           "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.. Preserve human anatomy, natural eye size and believable contact with the real object.",
           "object_action": "Lina places a second fork beside the large slice and nudges the shared plate toward off-camera Oma.",
@@ -6340,7 +6340,8 @@
       "at": "2026-12-02T03:42:20.465401+00:00",
       "automatic_gpu_replay": false
     },
-    "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 8=4.63s"
+    "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 8=4.63s",
+    "narration_repaired": true
   },
   "attempts": {
     "2026-10-15": 2,
@@ -6618,7 +6619,7 @@
     "quota_status": "verified",
     "day": "2026-12-02",
     "episode": 34,
-    "plan_sha": "279bc334c77f13c5d60f6c30e31a7c28131ea5185ab79799a98e474b6b25fdc8",
+    "plan_sha": "2fd2dcac56d86f69fc18741be91e9c35b33ef84cfbafdc6a1b4e94abd9b9b37d",
     "review_attempted": true,
     "review_status": "available",
     "review_source_at": "2026-12-02T10:25:58.146000+00:00",
