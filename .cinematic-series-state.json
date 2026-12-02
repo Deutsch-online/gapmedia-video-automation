@@ -6341,7 +6341,12 @@
       "automatic_gpu_replay": false
     },
     "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 8=4.63s",
-    "narration_repaired": true
+    "narration_repaired": true,
+    "image_preview": {
+      "file": "renders/cinematic-series/e0034-lina-oma-v1/image-preview.jpg",
+      "sha256": "cbb82b7a0ed8179ae40bced80541169f0e3c97d90f9372f9a6a76f7fa8a04f08",
+      "status": "dispatching"
+    }
   },
   "attempts": {
     "2026-10-15": 2,
