@@ -2744,7 +2744,14 @@
       ],
       "setting_type": "kitchen",
       "content_mode": "original-comedy",
-      "fiction_disclosure": "Fiktive Comedy. Originalfiguren."
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "timing_alternatives": {
+        "8": {
+          "original_de": "Gut. Ein Stück, aber zwei Gabeln!",
+          "de": "Zwei Gabeln. Wir teilen!",
+          "fa": "دو چنگال. با هم تقسیم می‌کنیم!"
+        }
+      }
     },
     {
       "story_id": "lina-oma-keksdose-hoerprobe-v1",
