@@ -1,14 +1,86 @@
 {
-  "at": "2026-12-01T01:52:55.383Z",
+  "at": "2026-12-03T18:07:31.681Z",
   "rows": [
+    {
+      "cat": "instagram",
+      "title": "Instagram cracks down on undisclosed realistic AI-generated content | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+      "date": "2026-12-02",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations | The Verge",
+      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "date": "2026-12-02",
+      "sources": 7,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tools",
+      "title": "Octopus Cinema's Colori: Prompt-to-GPU Video Effects Tool — Filmmaking News",
+      "url": "https://filmmaking.news/articles/octopus-cinema-s-colori-turns-prompts-into-gpu-video-tools",
+      "date": "2026-12-03",
+      "sources": 7,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "instagram",
+      "title": "Preparing to compete with YouTube, videos of up to 90 minutes will also be uploaded to Instagram",
+      "url": "https://speaks.co.in/technology/preparing-to-compete-with-youtube-videos-of-up-to-90-minutes-will-also-be-uploaded-to-instagram/",
+      "date": "2026-12-02",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Tests an iPhone Duo Optimized Layout in Latest Beta",
+      "url": "https://betaprofiles.com/in-the-loop/2026/12/tiktok-tests-an-iphone-duo-optimized-layout-in-latest-beta/",
+      "date": "2026-12-01",
+      "sources": 6,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Candid XL 3, a Whole New Explore, Video v5 and a New Look | Promptchan Updates",
+      "url": "https://promptchan.com/updates/december-2026",
+      "date": "2026-12-02",
+      "sources": 6,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok lanza nuevas herramientas para detectar videos e imágenes creados con IA | Agencia Andina",
+      "url": "https://andina.pe/agencia/noticia-tiktok-lanza-nuevas-herramientas-para-detectar-videos-e-imagenes-creados-ia-1101770.aspx",
+      "date": "2026-11-30",
+      "sources": 8,
+      "clear": true,
+      "score": 27
+    },
     {
       "cat": "tools",
       "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
       "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/",
       "date": "2026-11-30",
+      "sources": 7,
+      "clear": true,
+      "score": 27
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram's 90-Minute Videos Could Reshape Beauty Marketing | BeautyMatter",
+      "url": "https://www.beautymatter.com/articles/instagrams-90-minute-videos-could-reshape-beauty-marketing",
+      "date": "2026-11-29",
       "sources": 8,
       "clear": true,
-      "score": 30
+      "score": 26
     },
     {
       "cat": "instagram",
@@ -17,7 +89,7 @@
       "date": "2026-11-29",
       "sources": 8,
       "clear": true,
-      "score": 29
+      "score": 26
     },
     {
       "cat": "tiktok",
@@ -26,171 +98,99 @@
       "date": "2026-11-29",
       "sources": 8,
       "clear": true,
-      "score": 29
+      "score": 25
+    },
+    {
+      "cat": "tiktok",
+      "title": "(December 2) 2026 TikTok updates, news, and features - SocialBee",
+      "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
+      "date": "2026-12-02",
+      "sources": 4,
+      "clear": true,
+      "score": 25
     },
     {
       "cat": "tiktok",
       "title": "TikTok Shop lets sellers suggest 5 searches under creators' videos",
       "url": "https://ppc.land/tiktok-shop-lets-sellers-suggest-5-searches-under-creators-videos/",
       "date": "2026-11-28",
-      "sources": 6,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "Kandinsky 6.5: 10-second 2K video, no published scores | Genativity",
-      "url": "https://genativity.com/news/kandinsky-6-5-ten-seconds-2k-no-published-scores",
-      "date": "2026-11-29",
-      "sources": 8,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "MAGI-2 Hands-On Review — What Sand AI's 480B Single-Stream Video Model Actually Delivers",
-      "url": "https://techbullion.com/magi-2-hands-on-review-what-sand-ais-480b-single-stream-video-model-actually-delivers/",
-      "date": "2026-11-27",
-      "sources": 8,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "instagram",
-      "title": "PYMNTS | Meta Lets Instagram Creators Add Amazon Affiliate Links to Posts",
-      "url": "https://www.pymnts.com/facebook-meta/2026/meta-lets-instagram-creators-add-amazon-affiliate-links-posts/",
-      "date": "2026-11-25",
       "sources": 8,
       "clear": true,
       "score": 25
     },
     {
-      "cat": "instagram",
-      "title": "Meta brings its Muse AI assistant directly into Instagram DMs | TechCrunch",
-      "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/",
-      "date": "2026-11-24",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram’s Edits app now lets users create custom carousels",
-      "url": "https://usa.inquirer.net/216444/instagrams-edits-app-now-lets-users-create-custom-carousels",
-      "date": "2026-11-25",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok AI Content Slider and Watermarks | Influencers Digest",
-      "url": "https://influencersdigest.co.uk/tiktok-ai-content-slider-and-invisible-watermarks-explained/",
-      "date": "2026-11-25",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok launches tool to help public figures detect deepfakes globally | Internationly",
-      "url": "https://www.internationly.com/news/tiktok-launches-tool-to-help-public-figures-detect-deepfakes-globally",
-      "date": "2026-11-25",
-      "sources": 7,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Officially Debuts AI Tools Including 'Likeness Detection'",
-      "url": "https://www.digitalmusicnews.com/2026/11/23/tiktok-likeness-detection-release/",
-      "date": "2026-11-24",
-      "sources": 8,
-      "clear": true,
-      "score": 23
-    },
-    {
       "cat": "tools",
-      "title": "Google brings 15-second clips and scene extension to Flow with Omni 1.2 - Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/google-brings-15-second-clips-and-scene-extension-to-flow-with-omni-1-2/",
-      "date": "2026-11-24",
-      "sources": 8,
-      "clear": true,
-      "score": 23
-    },
-    {
-      "cat": "tools",
-      "title": "Four models for working from image and video references · SUPERMODELS",
-      "url": "https://supermodels.phototypelabs.com/post/four-models-for-image-and-video-references/",
-      "date": "2026-11-27",
+      "title": "Creative AI Briefing: December 3, 2026 (Morning) | Fervor Creative AI",
+      "url": "https://fervorcreativeai.com/briefings/2026-12-03-0511/",
+      "date": "2026-12-03",
       "sources": 4,
       "clear": true,
-      "score": 22
+      "score": 25
     },
     {
-      "cat": "instagram",
-      "title": "Instagram long form video is back: who should actually care about 90-minute Features » Creators Network",
-      "url": "https://creatorsnetwork.co/instagram-long-form-video-is-back-who-should-actually-care-about-90-minute-features/",
-      "date": "2026-11-25",
-      "sources": 8,
-      "clear": false,
-      "score": 21
+      "cat": "tools",
+      "title": "What's new at Envato | AI tools, features & product updates (2026)",
+      "url": "https://elements.envato.com/learn/whats-new-at-envato",
+      "date": "2026-11-30",
+      "sources": 2,
+      "clear": true,
+      "score": 15
     }
   ],
   "shown": [
     {
       "n": 1,
+      "cat": "instagram",
+      "title": "Instagram cracks down on undisclosed realistic AI-generated content | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+    },
+    {
+      "n": 2,
+      "cat": "instagram",
+      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations | The Verge",
+      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
+    },
+    {
+      "n": 3,
+      "cat": "instagram",
+      "title": "Preparing to compete with YouTube, videos of up to 90 minutes will also be uploaded to Instagram",
+      "url": "https://speaks.co.in/technology/preparing-to-compete-with-youtube-videos-of-up-to-90-minutes-will-also-be-uploaded-to-instagram/"
+    },
+    {
+      "n": 4,
+      "cat": "tools",
+      "title": "Octopus Cinema's Colori: Prompt-to-GPU Video Effects Tool — Filmmaking News",
+      "url": "https://filmmaking.news/articles/octopus-cinema-s-colori-turns-prompts-into-gpu-video-tools"
+    },
+    {
+      "n": 5,
+      "cat": "tools",
+      "title": "Candid XL 3, a Whole New Explore, Video v5 and a New Look | Promptchan Updates",
+      "url": "https://promptchan.com/updates/december-2026"
+    },
+    {
+      "n": 6,
       "cat": "tools",
       "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
       "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/"
     },
     {
-      "n": 2,
-      "cat": "tools",
-      "title": "Kandinsky 6.5: 10-second 2K video, no published scores | Genativity",
-      "url": "https://genativity.com/news/kandinsky-6-5-ten-seconds-2k-no-published-scores"
-    },
-    {
-      "n": 3,
-      "cat": "tools",
-      "title": "MAGI-2 Hands-On Review — What Sand AI's 480B Single-Stream Video Model Actually Delivers",
-      "url": "https://techbullion.com/magi-2-hands-on-review-what-sand-ais-480b-single-stream-video-model-actually-delivers/"
-    },
-    {
-      "n": 4,
-      "cat": "instagram",
-      "title": "Instagram Tests 90-Minute 'Features' Video Format With U.S. Trial' – Archyde",
-      "url": "https://www.archyde.com/instagram-tests-90-minute-features-video-format-with-u-s-trial/"
-    },
-    {
-      "n": 5,
-      "cat": "instagram",
-      "title": "PYMNTS | Meta Lets Instagram Creators Add Amazon Affiliate Links to Posts",
-      "url": "https://www.pymnts.com/facebook-meta/2026/meta-lets-instagram-creators-add-amazon-affiliate-links-posts/"
-    },
-    {
-      "n": 6,
-      "cat": "instagram",
-      "title": "Meta brings its Muse AI assistant directly into Instagram DMs | TechCrunch",
-      "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/"
-    },
-    {
       "n": 7,
       "cat": "tiktok",
-      "title": "TikTok's Likeness Detection lets creators hunt AI copies of their face — with fine print — MoKhames",
-      "url": "https://mokhames.com/en/articles/tiktok-likeness-detection/"
+      "title": "TikTok Tests an iPhone Duo Optimized Layout in Latest Beta",
+      "url": "https://betaprofiles.com/in-the-loop/2026/12/tiktok-tests-an-iphone-duo-optimized-layout-in-latest-beta/"
     },
     {
       "n": 8,
       "cat": "tiktok",
-      "title": "TikTok Shop lets sellers suggest 5 searches under creators' videos",
-      "url": "https://ppc.land/tiktok-shop-lets-sellers-suggest-5-searches-under-creators-videos/"
+      "title": "TikTok lanza nuevas herramientas para detectar videos e imágenes creados con IA | Agencia Andina",
+      "url": "https://andina.pe/agencia/noticia-tiktok-lanza-nuevas-herramientas-para-detectar-videos-e-imagenes-creados-ia-1101770.aspx"
     },
     {
       "n": 9,
       "cat": "tiktok",
-      "title": "TikTok AI Content Slider and Watermarks | Influencers Digest",
-      "url": "https://influencersdigest.co.uk/tiktok-ai-content-slider-and-invisible-watermarks-explained/"
+      "title": "TikTok's Likeness Detection lets creators hunt AI copies of their face — with fine print — MoKhames",
+      "url": "https://mokhames.com/en/articles/tiktok-likeness-detection/"
     }
   ]
 }
