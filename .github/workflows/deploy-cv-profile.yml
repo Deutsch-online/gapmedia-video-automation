@@ -1,0 +1,34 @@
+name: Publish CV panel on free hosting
+on:
+  push:
+    branches: [main]
+    paths:
+      - cv-profile/**
+      - .github/workflows/deploy-cv-profile.yml
+permissions:
+  contents: read
+concurrency:
+  group: cv-profile-free-hosting
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deployment and PDF clients
+        run: python -m pip install --disable-pip-version-check 'huggingface_hub>=0.34,<2' 'PyMuPDF==1.26.7'
+      - name: Deploy free CPU Space and verify dated PDF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python cv-profile/deploy.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cv-profile-deployment
+          path: /tmp/cv-profile-deployment.json
+          if-no-files-found: ignore
