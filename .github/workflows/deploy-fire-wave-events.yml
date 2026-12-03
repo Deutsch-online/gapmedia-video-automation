@@ -36,6 +36,12 @@ jobs:
           owner=api.whoami()['name']
           repo=owner+'/fire-wave-events'
           api.create_repo(repo,repo_type='space',space_sdk='docker',space_hardware='cpu-basic',private=False,exist_ok=True)
+          aliases={'EULER_API_KEY','EULERSTREAM_API_KEY','EULER_STREAM_API_KEY','SIGN_API_KEY'}
+          secret_names=set(api.get_space_secrets(repo))
+          variable_names=set(api.get_space_variables(repo))
+          print('Recognized signing secret names:',','.join(sorted(secret_names & aliases)) or 'none')
+          print('Recognized signing variable names:',','.join(sorted(variable_names & aliases)) or 'none')
+          print('Custom signing endpoint configured:', 'SIGN_API_URL' in (secret_names|variable_names))
           runtime=api.get_space_runtime(repo)
           if runtime.raw.get('devMode'):
               api.disable_space_dev_mode(repo)
