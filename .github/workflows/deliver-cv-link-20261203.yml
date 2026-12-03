@@ -1,0 +1,53 @@
+name: Deliver CV link to owner Telegram
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/deliver-cv-link-20261203.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: deliver-cv-link-20261203
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send CV link to verified private owner chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get('TELEGRAM_BOT_TOKEN')
+          if not token:
+              raise SystemExit('Telegram bot credential missing')
+          with open('.telegram-bot-chat.json', encoding='utf-8') as file:
+              chat = json.load(file)
+          if chat.get('type') != 'private' or str(chat.get('id')) != '7993801735':
+              raise SystemExit('Configured private owner chat changed; delivery stopped')
+          url = 'https://mohsen-necoo-lebenslauf.takrun00.chatgpt.site'
+          payload = {
+              'chat_id': str(chat['id']),
+              'text': 'سی‌وی آنلاین محسن نکو آماده است.\n\nپنل نیونی برای موبایل و دسکتاپ، بخش‌های جداگانه و دانلود همان PDF نهایی:\n' + url,
+              'link_preview_options': {'is_disabled': True},
+              'reply_markup': {'inline_keyboard': [
+                  [{'text': 'باز کردن سی‌وی آنلاین', 'url': url}],
+                  [{'text': 'دانلود سی‌وی PDF', 'url': url + '/assets/Mohsen-Necoo-Lebenslauf.pdf'}]
+              ]}
+          }
+          request = urllib.request.Request(
+              'https://api.telegram.org/bot' + token + '/sendMessage',
+              data=json.dumps(payload).encode('utf-8'),
+              headers={'Content-Type': 'application/json'})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  result = json.load(response)
+          except Exception:
+              raise SystemExit('Telegram result unavailable; do not retry automatically')
+          message = result.get('result', {})
+          if not result.get('ok') or str(message.get('chat', {}).get('id')) != str(chat['id']):
+              raise SystemExit('Telegram delivery not confirmed')
+          print('CV_LINK_DELIVERED message_id=' + str(message['message_id']))
+          PY
