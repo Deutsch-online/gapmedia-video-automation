@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/social-watchdog.yml, scripts/social-watchdog.mjs]
+    paths: [.github/workflows/social-watchdog.yml, scripts/social-watchdog.mjs, scripts/production-recovery.mjs, scripts/test-production-recovery.mjs]
 permissions:
   contents: read
-  actions: read
+  actions: write
 concurrency:
   group: social-learning-watchdog
   cancel-in-progress: false
@@ -26,8 +26,11 @@ jobs:
           path: |
             .cache/social-watchdog.json
             .cache/platform-research
-          key: social-watchdog-v2-${{ github.run_id }}
-          restore-keys: social-watchdog-v2-
+            .cache/production-recovery.json
+          key: social-watchdog-v3-${{ github.run_id }}
+          restore-keys: |
+            social-watchdog-v3-
+            social-watchdog-v2-
       - name: Refresh daily public platform guidance independently of video quota
         run: |
           python - <<'PY'
@@ -37,6 +40,13 @@ jobs:
           from cinematic_readiness import platform_research,berlin_day
           print(json.dumps(platform_research(berlin_day(),Path('.cache/platform-research'))))
           PY
+      - name: Recover only a verified missed daily start
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          node scripts/test-production-recovery.mjs
+          node scripts/production-recovery.mjs
       - name: Monitor accounts and report operational blockers
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -48,4 +58,5 @@ jobs:
           path: |
             .cache/social-watchdog.json
             .cache/platform-research
-          key: social-watchdog-v2-${{ github.run_id }}
+            .cache/production-recovery.json
+          key: social-watchdog-v3-${{ github.run_id }}
