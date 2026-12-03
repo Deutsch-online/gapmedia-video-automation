@@ -6619,7 +6619,12 @@
     },
     "date": "2026-12-03",
     "status": "rendering",
-    "narration_repaired": true
+    "narration_repaired": true,
+    "image_preview": {
+      "file": "renders/cinematic-series/e0035-lina-oma-v1/image-preview.jpg",
+      "sha256": "2311e5245c7db20445fe1444bcd38013cbac5538f7d6575362459f18c9ce7d6d",
+      "status": "dispatching"
+    }
   },
   "attempts": {
     "2026-10-15": 2,
