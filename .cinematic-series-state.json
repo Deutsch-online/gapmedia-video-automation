@@ -6346,7 +6346,280 @@
       }
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "lina-oma-keksdose-hoerprobe-v1",
+      "cast_profile": "lina-oma-v1",
+      "serial_id": "lina-oma-daily-v1",
+      "serial_chapter": 14,
+      "title_de": "Oma hört ALLES!",
+      "title_fa": "اوما همه‌چیز را می‌شنود!",
+      "summary": "Lina thinks relaxed Oma cannot hear her and announces she is going to tidy her room. Oma gives no enthusiasm. When Lina opens a biscuit packet, Oma immediately asks for one. Lina tests her selective hearing; Oma admits she hears only the important things. Lina hands over a biscuit and jokingly orders silence for her secret snack. Warm family banter, not a medical claim about hearing.",
+      "cliffhanger": "Another small family comedy tomorrow, with a different everyday problem and setting.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Lina & Oma Rosi",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "lina-oma-keksdose-hoerprobe-v1",
+      "location_description": "A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.",
+      "visual_hook": "Lina deliberately tilts a plainly visible open biscuit packet beside relaxed Oma's armchair, tempting a quick response.",
+      "everyday_problem": "Lina wants to snack quietly while Oma is taking a peaceful rest.",
+      "practical_resolution": "Oma recognizes the snack and Lina shares a biscuit instead of keeping the packet to herself.",
+      "marta_goal": "Lina wants to know why Oma responds to biscuits but not to a promise about tidying.",
+      "marta_decision": "Lina tests Oma's selective attention and chooses to share the snack with her.",
+      "visual_payoff": "Lina places a biscuit on Oma's side table, raises a playful quiet finger away from her mouth before speaking, and smiles at her fellow snack conspirator.",
+      "creative_review": {
+        "previous_weakness_addressed": "Use a simple visible prop contrast and a complete reciprocal joke, not hidden prop transformations, language lessons or repeated old scenes.",
+        "visible_comic_action": "Lina places a biscuit on Oma's side table, raises a playful quiet finger away from her mouth before speaking, and smiles at her fellow snack conspirator.",
+        "next_experiment": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+        "daily_evidence_review": {
+          "day": "2026-12-03",
+          "status": "unavailable",
+          "selected_test": {
+            "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+            "measure": "Compare retention/completion and shares per view at the same post age when available.",
+            "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          4,
+          6
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "lina",
+          "de": "Oma? Ich räume jetzt mein Zimmer auf.",
+          "fa": "اوما؟ حالا اتاقم را مرتب می‌کنم.",
+          "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina rests the visible biscuit packet on the side table and looks toward off-camera Oma.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina rests the visible biscuit packet on the side table and looks toward off-camera Oma.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina rests the visible biscuit packet on the side table and looks toward off-camera Oma.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina rests the visible biscuit packet on the side table and looks toward off-camera Oma.",
+          "visible_objects": [
+            "biscuit packet",
+            "single biscuit",
+            "side table"
+          ],
+          "demonstrated_object": "biscuit packet",
+          "demonstration": "Lina rests the visible biscuit packet on the side table and looks toward off-camera Oma.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "problem",
+          "keyframe_group": "lina-packet",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Mhm. Sehr schön.",
+          "fa": "هوم. خیلی خوب.",
+          "scene": "One visible human character oma in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Oma settles the closed book on her lap and leans comfortably against the chair.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma settles the closed book on her lap and leans comfortably against the chair.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma settles the closed book on her lap and leans comfortably against the chair.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma settles the closed book on her lap and leans comfortably against the chair.",
+          "visible_objects": [
+            "closed book",
+            "armchair",
+            "side table"
+          ],
+          "demonstrated_object": "closed book",
+          "demonstration": "Oma settles the closed book on her lap and leans comfortably against the chair.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-chair",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Und danach esse ich alle Kekse.",
+          "fa": "و بعدش همهٔ بیسکویت‌ها را می‌خورم.",
+          "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina lifts the already-open biscuit packet and gently rustles its top edge.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina lifts the already-open biscuit packet and gently rustles its top edge.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina lifts the already-open biscuit packet and gently rustles its top edge.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina lifts the already-open biscuit packet and gently rustles its top edge.",
+          "visible_objects": [
+            "biscuit packet",
+            "single biscuit",
+            "side table"
+          ],
+          "demonstrated_object": "biscuit packet",
+          "demonstration": "Lina lifts the already-open biscuit packet and gently rustles its top edge.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-packet",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Alle? Einen lässt du mir bitte!",
+          "fa": "همه را؟ لطفاً یکی برای من بگذار!",
+          "scene": "One visible human character oma in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Oma lifts her hand from the closed book toward the side table, suddenly alert.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma lifts her hand from the closed book toward the side table, suddenly alert.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma lifts her hand from the closed book toward the side table, suddenly alert.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma lifts her hand from the closed book toward the side table, suddenly alert.",
+          "visible_objects": [
+            "closed book",
+            "armchair",
+            "side table"
+          ],
+          "demonstrated_object": "closed book",
+          "demonstration": "Oma lifts her hand from the closed book toward the side table, suddenly alert.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-chair",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Ach! Du hörst mich also doch!",
+          "fa": "آها! پس صدایم را می‌شنوی!",
+          "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina sets the open packet on the side table and raises one biscuit beside it.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina sets the open packet on the side table and raises one biscuit beside it.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-wide-action. Camera: locked. Physically demonstrate: Lina sets the open packet on the side table and raises one biscuit beside it.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina sets the open packet on the side table and raises one biscuit beside it.",
+          "visible_objects": [
+            "biscuit packet",
+            "single biscuit",
+            "side table"
+          ],
+          "demonstrated_object": "biscuit packet",
+          "demonstration": "Lina sets the open packet on the side table and raises one biscuit beside it.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-packet",
+          "framing": "medium-wide-action",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Natürlich. Ich höre nur das Wichtige.",
+          "fa": "البته. من فقط چیزهای مهم را می‌شنوم.",
+          "scene": "One visible human character oma in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Oma taps the closed book on her lap and smiles knowingly toward off-camera Lina.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma taps the closed book on her lap and smiles knowingly toward off-camera Lina.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma taps the closed book on her lap and smiles knowingly toward off-camera Lina.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma taps the closed book on her lap and smiles knowingly toward off-camera Lina.",
+          "visible_objects": [
+            "closed book",
+            "armchair",
+            "side table"
+          ],
+          "demonstrated_object": "closed book",
+          "demonstration": "Oma taps the closed book on her lap and smiles knowingly toward off-camera Lina.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-chair",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Mein Zimmer ist also nicht wichtig?",
+          "fa": "پس اتاق من مهم نیست؟",
+          "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina holds two biscuits above the open packet and gives a questioning smile.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina holds two biscuits above the open packet and gives a questioning smile.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina holds two biscuits above the open packet and gives a questioning smile.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina holds two biscuits above the open packet and gives a questioning smile.",
+          "visible_objects": [
+            "biscuit packet",
+            "two biscuits",
+            "side table"
+          ],
+          "demonstrated_object": "biscuit packet",
+          "demonstration": "Lina holds two biscuits above the open packet and gives a questioning smile.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "lina-share",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "oma",
+          "de": "Doch. Aber die Kekse werden sonst kalt!",
+          "fa": "هست. ولی بیسکویت‌ها سرد می‌شود!",
+          "scene": "One visible human character oma in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Oma reaches one open hand toward the side table and gives a deliberately cheeky smile.",
+          "motion": "Only the visible grandmother Rosi speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Oma reaches one open hand toward the side table and gives a deliberately cheeky smile.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: medium-demonstration. Camera: locked. Physically demonstrate: Oma reaches one open hand toward the side table and gives a deliberately cheeky smile.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Oma reaches one open hand toward the side table and gives a deliberately cheeky smile.",
+          "visible_objects": [
+            "closed book",
+            "armchair",
+            "side table"
+          ],
+          "demonstrated_object": "closed book",
+          "demonstration": "Oma reaches one open hand toward the side table and gives a deliberately cheeky smile.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "act",
+          "keyframe_group": "oma-chair",
+          "framing": "medium-demonstration",
+          "camera_action": "locked"
+        },
+        {
+          "speaker": "lina",
+          "de": "Die sind kalt! Hier, du Schlaumeierin.",
+          "fa": "این‌ها سرد است! بفرما، زرنگ خانم.",
+          "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.",
+          "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.. Preserve human anatomy, natural eye size and believable contact with the real object.",
+          "object_action": "Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.",
+          "visible_objects": [
+            "biscuit packet",
+            "two biscuits",
+            "side table"
+          ],
+          "demonstrated_object": "biscuit packet",
+          "demonstration": "Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.",
+          "location_key": "lina-oma-keksdose-hoerprobe-v1",
+          "story_beat": "resolve",
+          "keyframe_group": "lina-share",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked"
+        }
+      ],
+      "setting_type": "living-room",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "episode": 35,
+      "duration_seconds": 45,
+      "research_source": null,
+      "story_provider": "project-authored-bank-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "lina-oma-human-v2",
+      "audience_review": {
+        "day": "2026-12-03",
+        "status": "unavailable",
+        "source_updated_at": null,
+        "evidence_level": null,
+        "prior_post_observations": [],
+        "missing": [
+          "watch-time or completion may be unavailable; views alone do not prove causes"
+        ],
+        "platform_research": {
+          "version": 2,
+          "day": "2026-12-03",
+          "checked_at": "2026-12-03T19:57:49.328300+00:00",
+          "sources": [
+            {
+              "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
+              "status": "fetched",
+              "content_sha256": "9f0b8f35f05ebf0eddcecf2c904072d23b6d35df7bd0cdd9c3a43a65fcb82f2e",
+              "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
+              "semantic_guidance_found": true
+            },
+            {
+              "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
+              "status": "fetched",
+              "content_sha256": "07d1a705c7d30ea9844c85eb4373042046e6295420c05afb9436ab85820d7a77",
+              "relevant_excerpt": null,
+              "semantic_guidance_found": false
+            }
+          ],
+          "viral_guarantee": false,
+          "experiment": "Test an immediately visible comic conflict and a genuinely visible payoff; compare matched-age completion and shares per view when available.",
+          "status": "available"
+        }
+      }
+    },
+    "date": "2026-12-03",
+    "status": "rendering"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -6414,7 +6687,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-02T10:40:24.747111+00:00",
+    "checked_at": "2026-12-03T19:57:58.721594+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -6517,56 +6790,33 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-02",
+    "day": "2026-12-03",
     "attempted": true,
-    "checked_at": "2026-12-02T10:40:21.867764+00:00",
-    "status": "available",
+    "checked_at": "2026-12-03T19:57:49.328209+00:00",
+    "status": "unavailable",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
-    "experiments": [
-      {
-        "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-        "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-        "evidence": "proposed_test_not_proven"
-      },
-      {
-        "change": "یک نمای عمل و یک نمای نزدیکِ شیء را متناوب کن؛ زیرنویس از صورت و شیء دور باشد و در ناحیهٔ امن بماند.",
-        "measure": "افت نگه‌داشت در کات‌ها و مقایسهٔ تکمیل در بازهٔ زمانی مشابه",
-        "evidence": "proposed_test_not_proven"
-      },
-      {
-        "change": "یک گرفتاری آشنا، دو تشدید کوتاه و یک نتیجهٔ شاد و کمیک دیدنی در همان ۴۵ ثانیه طراحی کن؛ هر بار فقط یک تغییر آزمایش شود.",
-        "measure": "نرخ تکمیل، اشتراک‌گذاری به ازای بازدید و بازخورد واقعی مخاطب",
-        "evidence": "test_against_matched_baseline"
-      }
-    ],
-    "prior_post_observations": [
-      {
-        "id": "7707919548778876192",
-        "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
-        "views": 928,
-        "relative_to_median": 1.4836131095123901
-      }
-    ],
+    "experiments": [],
+    "prior_post_observations": [],
     "missing": [
       "watch-time or completion may be unavailable; views alone do not prove causes"
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-02",
-      "checked_at": "2026-12-02T03:39:38.883229+00:00",
+      "day": "2026-12-03",
+      "checked_at": "2026-12-03T19:57:49.328300+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
           "status": "fetched",
-          "content_sha256": "a40945cf6030e9ba4349be71f68ac27fcb6af2bc90378667824236a0b33e9875",
+          "content_sha256": "9f0b8f35f05ebf0eddcecf2c904072d23b6d35df7bd0cdd9c3a43a65fcb82f2e",
           "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
           "semantic_guidance_found": true
         },
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "6ca1251cc3746060f40aa97bd5d22eba23cff081478e75087b904a04ce7edd02",
+          "content_sha256": "07d1a705c7d30ea9844c85eb4373042046e6295420c05afb9436ab85820d7a77",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -6576,19 +6826,11 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-02T10:25:58.146000+00:00",
-    "evidence_level": "matched_observations_not_causal",
-    "render_qc": {
-      "duration": null,
-      "width": 1080,
-      "height": 1920,
-      "frozen_seconds": 0,
-      "lip_sync_measured": null
-    },
+    "evidence_error": "ValueError",
     "next_test": {
-      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-      "evidence": "proposed_test_not_proven"
+      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+      "measure": "Compare retention/completion and shares per view at the same post age when available.",
+      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
     }
   },
   "full_episode_admission": {
@@ -6609,29 +6851,29 @@
       "cached_videos": 0
     },
     "available_units": 2400.0,
-    "estimated_generation_units": 2011.9712184000011,
-    "required_units_with_headroom": 2316.366453600001,
+    "estimated_generation_units": 2043.0430524000014,
+    "required_units_with_headroom": 2344.566987600001,
     "admitted": true,
-    "image_bound": 53.84277839999995,
-    "video_bound": 205.60476480000014,
+    "image_bound": 55.58615640000007,
+    "video_bound": 208.47606480000013,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 274.3952351999999,
+    "final_request_headroom": 271.52393519999987,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-02",
-    "episode": 34,
-    "plan_sha": "2fd2dcac56d86f69fc18741be91e9c35b33ef84cfbafdc6a1b4e94abd9b9b37d",
+    "day": "2026-12-03",
+    "episode": 35,
+    "plan_sha": "aec1773a4a3527bfd9ecd8463e16607e5f0aefb150e6182c1c1ddd48c67d058c",
     "review_attempted": true,
-    "review_status": "available",
-    "review_source_at": "2026-12-02T10:25:58.146000+00:00",
+    "review_status": "unavailable",
+    "review_source_at": null,
     "selected_test": {
-      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-      "evidence": "proposed_test_not_proven"
+      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+      "measure": "Compare retention/completion and shares per view at the same post age when available.",
+      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
     }
   }
 }
