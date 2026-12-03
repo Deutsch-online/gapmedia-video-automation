@@ -36,7 +36,30 @@ jobs:
           owner=api.whoami()['name']
           repo=owner+'/fire-wave-events'
           api.create_repo(repo,repo_type='space',space_sdk='docker',space_hardware='cpu-basic',private=False,exist_ok=True)
+          runtime=api.get_space_runtime(repo)
+          if runtime.raw.get('devMode'):
+              api.disable_space_dev_mode(repo)
+              print('Disabled development mode for the production event service.')
           api.upload_folder(repo_id=repo,repo_type='space',folder_path='fire-wave-bridge',commit_message='Deploy Fire Wave signed username event transport')
+          api.restart_space(repo)
           print('FIRE_WAVE_EVENTS_URL=https://'+owner+'-fire-wave-events.hf.space')
           print('Hardware requested: cpu-basic; no GPU or paid-provider fallback.')
+          PY
+
+      - name: Verify the production event service becomes healthy
+        run: |
+          python - <<'PY'
+          import json,time,urllib.request
+          endpoint='https://afgtakrun-fire-wave-events.hf.space/health'
+          for attempt in range(60):
+              try:
+                  with urllib.request.urlopen(endpoint,timeout=10) as response:
+                      health=json.load(response)
+                  if health.get('ok') is True and str(health.get('service','')).startswith('fire-wave-events-'):
+                      print('Event transport health verified:',health['service'])
+                      break
+              except Exception:
+                  pass
+              if attempt==59:raise SystemExit('Event service did not become healthy; inspect Space build/runtime status.')
+              time.sleep(8)
           PY
