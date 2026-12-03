@@ -7,12 +7,11 @@ ROOT=Path(__file__).resolve().parent
 STAGE=Path('/tmp/cv-profile-deploy');shutil.copytree(ROOT,STAGE,dirs_exist_ok=True)
 (STAGE/'deploy.py').unlink(missing_ok=True)
 assets=STAGE/'public'/'assets';assets.mkdir(parents=True,exist_ok=True)
-origin='https://mohsen-necoo-lebenslauf.takrun00.chatgpt.site'
-expected={'portrait.jpg':'b453f1cf7073e2c709f457bbaf9ad8ec06332fe61ac3af707b5016e8cd3c90b1','Mohsen-Necoo-Lebenslauf.pdf':'5bba94485a144bb5df4a631efcf7f1a608e95f1bf21850f2fe3b2c8eea59a4de'}
+# CV assets are versioned with the source; verify their integrity before upload.
+expected={'portrait.jpg':'b453f1cf7073e2c709f457bbaf9ad8ec06332fe61ac3af707b5016e8cd3c90b1','Mohsen-Necoo-Lebenslauf.pdf':'98455d81370c8921e4f38747bca08ab2360cfdc30005c7a7f9e4c2cb43c4857f'}
 for name,sha in expected.items():
-    with urllib.request.urlopen(origin+'/assets/'+name,timeout=60) as response:data=response.read()
-    if hashlib.sha256(data).hexdigest()!=sha:raise RuntimeError('CV asset integrity check failed')
-    (assets/name).write_bytes(data)
+    if hashlib.sha256((assets/name).read_bytes()).hexdigest()!=sha:
+        raise RuntimeError('CV asset integrity check failed')
 api=HfApi(token=os.environ['HF_TOKEN']);owner=api.whoami()['name'];repo=owner+'/mohsen-necoo-bewerbungsprofil-20261203'
 try:
     info=api.space_info(repo)
