@@ -6554,7 +6554,7 @@
         },
         {
           "speaker": "lina",
-          "de": "Die sind kalt! Hier, du Schlaumeierin.",
+          "de": "Die sind kalt! Hier, Schlaumeierin.",
           "fa": "این‌ها سرد است! بفرما، زرنگ خانم.",
           "scene": "One visible human character lina in the same A cozy German living room with one armchair and a low side table. Oma rests comfortably with a closed book in her lap and her glasses on. Lina stands beside the side table holding a clearly visible biscuit packet and two biscuits. No TV graphics, labels or additional faces. Do not depict sleep-talking; Oma has relaxed open eyes when speaking. Complete heads, hands and props remain above the phone-safe lower captions.. The friend is off camera. Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.",
           "motion": "Only the visible girl Lina speaks; the listener is off camera. Use exactly the supplied German audio; lips close in silence. One readable gentle action: Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.. Small natural mouth movements, lively restrained eyebrows, stable eyes and hands, no face drift, no extra face, exaggeration, camera shake or new props. Framing: closer-face-and-object. Camera: locked. Physically demonstrate: Lina places one biscuit on Oma's side table and keeps the other beside the packet, laughing warmly.. Preserve human anatomy, natural eye size and believable contact with the real object.",
@@ -6618,7 +6618,8 @@
       }
     },
     "date": "2026-12-03",
-    "status": "rendering"
+    "status": "rendering",
+    "narration_repaired": true
   },
   "attempts": {
     "2026-10-15": 2,
@@ -6866,7 +6867,7 @@
     "quota_status": "verified",
     "day": "2026-12-03",
     "episode": 35,
-    "plan_sha": "aec1773a4a3527bfd9ecd8463e16607e5f0aefb150e6182c1c1ddd48c67d058c",
+    "plan_sha": "8766565f5d70639dbc57a0067218ded4b66e4732c58f19a574dab1b26b4653c9",
     "review_attempted": true,
     "review_status": "unavailable",
     "review_source_at": null,
