@@ -1,4 +1,4 @@
-name: Add manual host control for Crown LIVE
+name: Publish Crown LIVE host speaking notes
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: aa778b8bc6d26c07fe41b3e3d3052c7c8e93c8d9
+      CROWN_PARENT: 2d8987d396022078963e254084c150eabedaaac7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/host-control121.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/host-notes122.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
           git diff --check
@@ -96,18 +96,18 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Add a manual host mode and TikTok LIVE guidance',
+              commit_message='Add bilingual host speaking notes and live reactions',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=121', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=122', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
                   with urllib.request.urlopen(origin+'/health', timeout=15) as response:
                       health = json.load(response)
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=121' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=120' in html and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=122' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=122' in html and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
