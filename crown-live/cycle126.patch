@@ -1,0 +1,143 @@
+diff --git a/public/expanded-general.mjs b/public/expanded-general.mjs
+index 9ae4d6f..f8d97a7 100644
+--- a/public/expanded-general.mjs
++++ b/public/expanded-general.mjs
+@@ -43,3 +43,34 @@ export const LIVE_GENERAL_QUESTIONS=rows.map(([category,en,fa,enChoices,faChoice
+  };
+  return{id:'live-topics-125-'+(index+1),category,en,fa,enOptions:options(enChoices),faOptions:options(faChoices),answer:answer+1};
+ });
++
++// Generate a distinct direction of inquiry from the verified source facts.
++const countryCodes=EXPANDED_GENERAL.flatMap(q=>q.en.match(/^Which country has the ISO code ([A-Z]{2})\?$/)?.[1]||[]);
++export const GENERATED_GENERAL=EXPANDED_GENERAL.flatMap(q=>{
++ const choices=q.enOptions;
++ const country=choices[q.answer-1];
++ const countryFa=q.faOptions[q.answer-1];
++ const code=q.en.match(/^Which country has the ISO code ([A-Z]{2})\?$/)?.[1];
++ const atomic=q.en.match(/^Which element has atomic number (\d+)\?$/)?.[1];
++ if(!code&&!atomic)return [];
++ let options;
++ if(code){
++  const codes=countryCodes.filter(value=>value!==code);
++  const position=Number.parseInt(q.id.slice(-4),16)%codes.length;
++  options=[code,...[0,7,17].map(offset=>codes[(position+offset)%codes.length])];
++ }else{
++  const number=Number(atomic);
++  const first=Math.min(115,Math.max(1,number-1));
++  options=[atomic,...Array.from({length:4},(_,i)=>String(first+i)).filter(value=>value!==atomic)];
++ }
++ const answer=Number.parseInt(q.id.slice(-2),16)%4;
++ const [correct,...wrong]=options.slice(0,4);
++ wrong.splice(answer,0,correct);
++ return [{
++  id:'inverse-'+q.id,
++  category:code?'world':'science',
++  en:code?`What is the two-letter ISO country code for ${country}?`:`What is the atomic number of ${country}?`,
++  fa:code?`کد دوحرفی استاندارد کشور «${countryFa}» چیست؟`:`عدد اتمی «${countryFa}» چند است؟`,
++  enOptions:wrong,faOptions:wrong,answer:answer+1,
++ }];
++});
+diff --git a/public/math-duel.html b/public/math-duel.html
+index c50fa09..9a1c29b 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -34,4 +34,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=125"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=126"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index db51de9..c5a1515 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -1,5 +1,5 @@
+ import {enlargeMathPools,canonicalQuestionId} from './large-math-bank.mjs';
+-import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS} from './expanded-general.mjs';
++import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS,GENERATED_GENERAL} from './expanded-general.mjs';
+ import {challengePools,chooseChallengePool} from './challenge-plan.mjs';
+ import {SHOW_QUESTIONS,categoryFor,rankViews,recordQuizScore,beginQuizScoreSession} from './quiz-show-data.mjs';
+ import {normalizeLiveEvent} from './supporters.mjs';
+@@ -7,7 +7,7 @@ import {profileCountryFromComment,profileCountry} from './fun-styles.mjs';
+ import {QUIZ_BANK} from './question-bank.mjs';
+ export const MATH_VERSION=105;
+ const baseGeneral=[...new Map([...QUIZ_BANK,...SHOW_QUESTIONS].filter(q=>!/^What is \d|^Which number follows/.test(q.en)).map(q=>[q.en.toLowerCase().replace(/[^a-z0-9]/g,''),q])).values()];
+-const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS].filter(q=>!baseTexts.has(questionTextKey(q)))];
++const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL].filter(q=>!baseTexts.has(questionTextKey(q)))];
+ const pool=[];for(let a=2;a<=20;a++)for(let b=a;b<=20;b++)for(const op of ['×','+'])pool.push({id:`math:${a}:${op}:${b}`,en:`${a} ${op} ${b} = ?`,fa:`${a} ${op} ${b} = ?`,answer:op==='×'?a*b:a+b,spoken:`What is ${a} ${op==='×'?'times':'plus'} ${b}?`,kind:'math',enOptions:[],faOptions:[]});
+ const challenge=enlargeMathPools(challengePools(pool)),allMathPool=[...challenge.easy,...challenge.medium,...challenge.hard];
+ const generalPool=general.map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
+@@ -42,6 +42,15 @@ function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId
+  if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
+   s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
+  }
++ const generalExhausted=preferred===generalPool&&!list.length&&generalPool.every(q=>used.has(q.id));
++ if(generalExhausted&&used.size>2000){
++  const reviewed=new Set(s.generalCycleUsed||[]);
++  list=generalPool.filter(q=>!reviewed.has(q.id));
++  if(!list.length){
++   s.generalCycleUsed=[];
++   list=generalPool.filter(q=>q.id!==s.lastGeneralId);
++  }
++ }
+  if(!list.length&&s.questionMode!=='numbers'){
+   list=(preferred===generalPool?[...challenge.medium,...challenge.easy,...challenge.hard]:generalPool).filter(eligible);
+  }
+@@ -49,7 +58,10 @@ function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId
+   const differentCategory=list.filter(q=>categoryFor(q)!==s.lastGeneralCategory);
+   if(differentCategory.length)list=differentCategory;
+  }
+- if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];s.used.push(q.id);s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
++ if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];if(!used.has(q.id))s.used.push(q.id);
++ else if(q.kind==='general')(s.generalCycleUsed??=[]).push(q.id);
++ if(q.kind==='general')s.lastGeneralId=q.id;
++ s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
+ function announceQuestion(s,now){if(!s.current)return;const lang=s.language==='fa'?'fa':'en',q=s.current,options=q[lang+'Options']||[],letters=['A','B','C','D'],text=(lang==='en'?'Question '+s.serial+'. ':'سؤال '+s.serial+'. ')+(lang==='en'?(q.spoken||q.en):q.fa)+(options.length?' '+options.map((v,i)=>letters[i]+'. '+v).join('. ')+'. '+(lang==='en'?'Choose A, B, C or D, or type the answer.':'حرف گزینه یا خود پاسخ را بنویس.'):' '+phrase(s,'invite','',now));speak(s,text,'question',now);}
+ function closeQuestion(s,now,endRound=false){if(s.phase!=='playing')return false;const choices=(s.choices||[]).filter(isRealQuizPerson),correct=choices.filter(p=>p.answer===s.answer),counts=[1,2,3,4].map(n=>choices.filter(p=>p.answer===n).length);s.lastAnswer=s.current?.enOptions?.[s.answer-1]||s.answer;s.reveal={serial:s.serial,correctOption:s.current?.enOptions?.length?s.answer:null,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),counts,total:choices.length,correct:correct.length,fastest:[...correct].sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity)).slice(0,3)};revealCorrect(s,now);s.roundRemaining=Math.max(0,s.deadline-now);s.remaining=s.roundRemaining;s.endRoundAfterReveal=endRound||s.roundRemaining<=0;s.phase='reveal';s.deadline=null;s.questionDeadline=null;s.questionRemaining=0;const awards=Math.max(now,s.celebration?.endsAt||now)+(s.celebrationQueue||[]).reduce((n,p)=>n+p.duration,0);s.revealBreakMs=(s.questionBreak||2)*1000;s.revealBreakAnnounced=false;s.revealUntil=Math.max(now+6500,awards)+s.revealBreakMs;if(s.voice?.kind==='question')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>v.kind!=='question');const lang=s.language==='fa'?'fa':'en',letter=s.reveal.correctOption?'ABCD'[s.reveal.correctOption-1]+', ':'',answer=lang==='fa'?s.reveal.answerFa:s.reveal.answerEn,first=s.reveal.fastest[0];const text=lang==='en'?'The correct answer is '+letter+answer+'. '+s.reveal.correct+' of '+s.reveal.total+' got it right.'+(first?(spokenName(first.name)?' Fastest was '+spokenName(first.name)+'.':' The fastest answer took '+((first.elapsed||0)/1000).toFixed(1)+' seconds.'):''):'پاسخ درست '+letter+answer+' است. '+s.reveal.correct+' نفر از '+s.reveal.total+' نفر درست پاسخ دادند.'+(first?(spokenName(first.name)?' سریع‌ترین پاسخ از '+spokenName(first.name)+' بود.':' سریع‌ترین پاسخ در '+((first.elapsed||0)/1000).toFixed(1)+' ثانیه ثبت شد.'):'');speak(s,text,'reveal',now);return true;}
+ function finishShowRound(s,now){if(s.voice?.kind==='reveal')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>!['question','reveal'].includes(v.kind));revealWinners(s,now);s.phase='finished';s.finishedAt=now;s.winnerFrameMs=(s.winnerFrameSeconds??15)*1000;s.nextRoundAt=now+30000;s.remaining=0;s.deadline=null;s.questionDeadline=null;const leaders=rankViews(s,now).match.slice(0,3);if(leaders.length){const lang=s.language==='fa'?'fa':'en',text=(lang==='en'?"Let's check the leaderboard. ":'نگاهی به جدول امتیازها بیندازیم. ')+leaders.map((p,i)=>lang==='en'?'Place '+(i+1)+', '+(spokenName(p.name)||'a player')+', '+p.score+' points.':'رتبهٔ '+(i+1)+'، '+(spokenName(p.name)||'بازیکن')+'، '+p.score+' امتیاز.').join(' ');speak(s,text,'standings',now);}}
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+index 71597d0..5aa8fd4 100644
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@ test('failed durable storage never starts a new question and a later successful
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,22972);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23283);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,5 +18,29 @@ test('two old identities of the same Persian question consume one bank entry',()
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,22971);
++ assert.equal(mathView(state,0).bankRemaining,23282);
++});
++
++test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
++ const s=mathState({},0);
++ const {general,medium}=questionInventory();
++ const fresh=general.find(id=>id.startsWith('general:inverse-'));
++ s.demoEnabled=false;
++ s.used=[...general.filter(id=>id!==fresh),...medium.slice(0,2001)];
++ s.historyReservations=[fresh];
++ mathControl(s,'start',null,1000);
++ assert.equal(s.current.id,fresh);
++ assert.equal(s.generalCycleUsed,undefined);
++ mathControl(s,'reset',null,2000);
++ s.historyReservations=[];
++ const usedCount=s.used.length;
++ mathControl(s,'start',null,3000);
++ assert.equal(s.current.kind,'general');
++ const reviewed=s.current.id;
++ mathControl(s,'reset',null,4000);
++ mathControl(s,'start',null,5000);
++ assert.equal(s.current.kind,'general');
++ assert.notEqual(s.current.id,reviewed);
++ assert.equal(s.used.length,usedCount);
++ assert.equal(s.generalCycleUsed.length,2);
+ });
