@@ -6847,7 +6847,7 @@
       "episode": 36
     },
     "date": "2026-12-04",
-    "status": "dispatching",
+    "status": "exporting",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -6863,7 +6863,9 @@
       "status": "sent",
       "message_id": 3097
     },
-    "platform_receipts": {},
+    "platform_receipts": {
+      "tiktok": 3098
+    },
     "platform_files": {
       "tiktok": "renders/cinematic-series/e0036-pedro-mani-human-v1/tiktok/e0036-tiktok-45s.mp4",
       "instagram": "renders/cinematic-series/e0036-pedro-mani-human-v1/instagram/e0036-instagram-45s.mp4"
