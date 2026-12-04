@@ -6624,7 +6624,233 @@
       }
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-first-salary-balcony-v1",
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 1,
+      "title_de": "Gehalt da. Urlaub weg.",
+      "title_fa": "معاش آمد، سفر رفت!",
+      "summary": "Pedro plans a holiday after his first salary, counts household bills and turns their own balcony into a private hotel. Mani joins his joke.",
+      "cliffhanger": "This episode ends with a complete joke; the next story needs approval.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Lina & Oma Rosi",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-flat-01",
+      "location_description": "A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.",
+      "visual_hook": "Pedro raises his salary notification beside an already packed suitcase.",
+      "everyday_problem": "The first salary seems generous until rent, electricity and internet are counted.",
+      "practical_resolution": "They postpone spending money on a trip and enjoy tea together on their own balcony.",
+      "marta_goal": "Pedro wants to treat his German girlfriend Mani to a holiday with his first salary.",
+      "marta_decision": "Pedro recalculates honestly and makes a playful balcony hotel instead of overspending.",
+      "visual_payoff": "The packed suitcase stands beside Pedro drinking tea on the tiny apartment balcony.",
+      "creative_review": {
+        "previous_weakness_addressed": "Replace harsh child voice with two natural distinct adult voices, and disconnected jokes with one escalating everyday money problem.",
+        "visible_comic_action": "The travel plan shrinks as real bills are counted, ending visibly on their own tiny balcony.",
+        "next_experiment": "Test immediate salary-and-suitcase hook; compare same-age shares and comments without inventing unavailable retention.",
+        "daily_evidence_review": {
+          "day": "2026-12-04",
+          "status": "available",
+          "selected_test": {
+            "change": "Incorporate 3D comics into educational content",
+            "measure": "Views and watch time",
+            "evidence": "hypothesis_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Gehalt ist da! Pack den Koffer!",
+          "fa": "معاش آمد! چمدان را ببند!",
+          "scene": "One visible human character pedro in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Pedro lifts his phone and beams toward Mani off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro lifts his phone and beams toward Mani off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "laptop",
+            "smartphone",
+            "small suitcase"
+          ],
+          "object_action": "Pedro lifts his phone and beams toward Mani off camera.",
+          "keyframe_group": "table-pedro",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Pedro lifts his phone and beams toward Mani off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Erst die Miete, mein Reiseleiter.",
+          "fa": "اول کرایه خانه، راهنمای سفر من.",
+          "scene": "One visible human character mani in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Mani slides a rental bill toward Pedro outside the frame.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani slides a rental bill toward Pedro outside the frame.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "rental bill",
+            "tea mug"
+          ],
+          "object_action": "Mani slides a rental bill toward Pedro outside the frame.",
+          "keyframe_group": "table-mani",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "rental bill",
+          "demonstration": "Mani slides a rental bill toward Pedro outside the frame."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Gut. Dann eben ein Wochenende in der Nähe.",
+          "fa": "خوب، پس آخر هفته همین نزدیکی می‌رویم.",
+          "scene": "One visible human character pedro in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Pedro changes a beach photo on his laptop to a nearby city photo.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro changes a beach photo on his laptop to a nearby city photo.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "laptop",
+            "smartphone",
+            "small suitcase"
+          ],
+          "object_action": "Pedro changes a beach photo on his laptop to a nearby city photo.",
+          "keyframe_group": "table-pedro",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "laptop",
+          "demonstration": "Pedro changes a beach photo on his laptop to a nearby city photo."
+        },
+        {
+          "speaker": "mani",
+          "de": "Strom und Internet fehlen noch.",
+          "fa": "برق و اینترنت هنوز مانده.",
+          "scene": "One visible human character mani in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Mani taps the expense list printed on her rental bill.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani taps the expense list printed on her rental bill.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "rental bill",
+            "tea mug"
+          ],
+          "object_action": "Mani taps the expense list printed on her rental bill.",
+          "keyframe_group": "table-mani",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "rental bill",
+          "demonstration": "Mani taps the expense list printed on her rental bill."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann machen wir einen Tagesausflug.",
+          "fa": "پس یک گردش یک‌روزه می‌رویم.",
+          "scene": "One visible human character pedro in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Pedro counts expenses on his phone and his hopeful smile grows smaller.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro counts expenses on his phone and his hopeful smile grows smaller.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "laptop",
+            "smartphone",
+            "small suitcase"
+          ],
+          "object_action": "Pedro counts expenses on his phone and his hopeful smile grows smaller.",
+          "keyframe_group": "table-pedro",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Pedro counts expenses on his phone and his hopeful smile grows smaller."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Zieh dich warm an. Wir fahren los!",
+          "fa": "گرم بپوش. راه می‌افتیم!",
+          "scene": "One visible human character pedro in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Pedro shuts the laptop and grips the small suitcase handle.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro shuts the laptop and grips the small suitcase handle.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "laptop",
+            "smartphone",
+            "small suitcase"
+          ],
+          "object_action": "Pedro shuts the laptop and grips the small suitcase handle.",
+          "keyframe_group": "table-pedro",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "laptop",
+          "demonstration": "Pedro shuts the laptop and grips the small suitcase handle."
+        },
+        {
+          "speaker": "mani",
+          "de": "Moment. Wir bleiben auf unserem Balkon?",
+          "fa": "صبر کن، روی بالکن خودمان می‌مانیم؟",
+          "scene": "One visible human character mani in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Mani lifts her tea mug and turns toward the open balcony door.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani lifts her tea mug and turns toward the open balcony door.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "rental bill",
+            "tea mug"
+          ],
+          "object_action": "Mani lifts her tea mug and turns toward the open balcony door.",
+          "keyframe_group": "table-mani",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "tea mug",
+          "demonstration": "Mani lifts her tea mug and turns toward the open balcony door."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Privathotel! Stadtblick und kostenlose Getränke!",
+          "fa": "هتل خصوصی! منظره شهر و نوشیدنی رایگان!",
+          "scene": "One visible human character pedro in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "tea mug",
+            "small suitcase"
+          ],
+          "object_action": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.",
+          "keyframe_group": "balcony-pedro",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "tea mug",
+          "demonstration": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly."
+        },
+        {
+          "speaker": "mani",
+          "de": "Nur der Hotelchef rechnet zu viel!",
+          "fa": "فقط صاحب هتل زیاد حساب می‌کند!",
+          "scene": "One visible human character mani in the same A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.. The friend is off camera. Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-flat-01",
+          "visible_objects": [
+            "rental bill",
+            "tea mug"
+          ],
+          "object_action": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.",
+          "keyframe_group": "table-mani",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "tea mug",
+          "demonstration": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera."
+        }
+      ],
+      "setting_type": "apartment-with-balcony",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "duration_seconds": 45,
+      "story_provider": "owner-approved-script-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1",
+      "episode": 36
+    },
+    "date": "2026-12-04",
+    "status": "render-failed",
+    "time_budget_blocked": true,
+    "budget_reason": "full-episode forecast does not fit"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -6693,7 +6919,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-04T15:19:19.365890+00:00",
+    "checked_at": "2026-12-04T19:48:38.160304+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -6803,7 +7029,7 @@
   "daily_review": {
     "day": "2026-12-04",
     "attempted": true,
-    "checked_at": "2026-12-04T15:12:32.532847+00:00",
+    "checked_at": "2026-12-04T19:48:35.583758+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -6860,7 +7086,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-04T14:15:58.014000+00:00",
+    "source_updated_at": "2026-12-04T19:40:58.136000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -6892,30 +7118,37 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 2400.0,
-    "estimated_generation_units": 2043.0430524000014,
-    "required_units_with_headroom": 2344.566987600001,
-    "admitted": true,
-    "image_bound": 55.58615640000007,
-    "video_bound": 208.47606480000013,
+    "available_units": 786.4175800000003,
+    "estimated_generation_units": 2061.8252640000005,
+    "required_units_with_headroom": 2361.8700096000007,
+    "admitted": false,
+    "image_bound": 57.4093248000001,
+    "video_bound": 209.9552544,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 271.52393519999987,
+    "final_request_headroom": 270.0447456,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-03",
-    "episode": 35,
-    "plan_sha": "8766565f5d70639dbc57a0067218ded4b66e4732c58f19a574dab1b26b4653c9",
+    "day": "2026-12-04",
+    "episode": 36,
+    "plan_sha": "66dab4007a11ad6bdbd3e628e2c752cb1af3f87c25f9b82478bdac2c823c8a9d",
     "review_attempted": true,
-    "review_status": "unavailable",
-    "review_source_at": null,
+    "review_status": "available",
+    "review_source_at": "2026-12-04T19:40:58.136000+00:00",
     "selected_test": {
-      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
-      "measure": "Compare retention/completion and shares per view at the same post age when available.",
-      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
+      "change": "Incorporate 3D comics into educational content",
+      "measure": "Views and watch time",
+      "evidence": "hypothesis_not_proven"
     }
+  },
+  "quota_recovery": {
+    "date": "2026-12-04",
+    "kind": "included-quota",
+    "not_before": "2026-12-04T20:01:13.537000+00:00",
+    "reason": "Waiting for verified included quota",
+    "reset_verified": true
   }
 }
