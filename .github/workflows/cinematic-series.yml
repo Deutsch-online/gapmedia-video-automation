@@ -52,6 +52,10 @@ on:
       - tests/test_cinematic_time_budget.py
   workflow_dispatch:
     inputs:
+      wait_for_included_reset:
+        description: Wait at most 15 minutes for a verified pending episode allowance reset; no generation during wait
+        type: boolean
+        default: false
       force:
         description: Build today's next episode now (never resend a delivered day)
         type: boolean
@@ -136,6 +140,35 @@ jobs:
           python ai-cast/cinematic-series.py check
           node --check ai-cast/cinematic-series-bot.mjs
           node --test tests/test-cinematic-credit.mjs
+      - name: Wait for verified included reset when explicitly requested
+        if: github.event_name == 'workflow_dispatch' && inputs.wait_for_included_reset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -u - <<'PYWAIT'
+          import json, os, time, urllib.request
+          from datetime import datetime, timezone
+          state=json.load(open('.cinematic-series-state.json'))
+          pending=state.get('pending') or {}
+          if not pending.get('time_budget_blocked') or pending.get('status')!='render-failed':
+              raise SystemExit('No matching pending budget wait; no automatic production retry')
+          req=urllib.request.Request('https://huggingface.co/api/spaces/zero-gpu/quota',headers={'Authorization':'Bearer '+os.environ['HF_TOKEN']})
+          with urllib.request.urlopen(req,timeout=20) as response: quota=json.load(response)
+          needed=state.get('full_episode_admission',{}).get('required_units_with_headroom')
+          if not isinstance(needed,(int,float)) or not isinstance(quota.get('current'),(int,float)):
+              raise SystemExit('Unverified whole-episode requirement or current allowance')
+          if quota['current']<needed:
+              reset=datetime.fromisoformat(quota['resetsAt'].replace('Z','+00:00'))
+              if reset.tzinfo is None: raise SystemExit('Quota reset timezone is missing')
+              delay=(reset-datetime.now(timezone.utc)).total_seconds()+120
+              if not 0<delay<=900: raise SystemExit('Quota reset outside bounded manual wait; existing daily recovery remains active')
+              print('Verified included allowance reset: '+reset.isoformat()+'; waiting with no GPU calls.')
+              deadline=time.monotonic()+delay
+              while time.monotonic()<deadline:
+                  time.sleep(min(45,max(0,deadline-time.monotonic())))
+                  print('Included reset wait remaining: '+str(max(0,round(deadline-time.monotonic())))+' seconds')
+          print('Continue through unchanged daily, live quota and full episode guards.')
+          PYWAIT
       - name: Select one undelivered Berlin day
         id: gate
         env:
