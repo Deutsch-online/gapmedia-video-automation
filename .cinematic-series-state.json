@@ -6847,9 +6847,7 @@
       "episode": 36
     },
     "date": "2026-12-04",
-    "status": "render-failed",
-    "time_budget_blocked": true,
-    "budget_reason": "full-episode forecast does not fit"
+    "status": "rendering"
   },
   "attempts": {
     "2026-10-15": 2,
@@ -6919,7 +6917,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-04T19:48:38.160304+00:00",
+    "checked_at": "2026-12-04T20:01:49.831100+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -6928,7 +6926,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 786.4175800000003,
+    "remaining_seconds": 2400.0,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -7118,10 +7116,10 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 786.4175800000003,
+    "available_units": 2400.0,
     "estimated_generation_units": 2061.8252640000005,
     "required_units_with_headroom": 2361.8700096000007,
-    "admitted": false,
+    "admitted": true,
     "image_bound": 57.4093248000001,
     "video_bound": 209.9552544,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
@@ -7143,12 +7141,5 @@
       "measure": "Views and watch time",
       "evidence": "hypothesis_not_proven"
     }
-  },
-  "quota_recovery": {
-    "date": "2026-12-04",
-    "kind": "included-quota",
-    "not_before": "2026-12-04T20:01:13.537000+00:00",
-    "reason": "Waiting for verified included quota",
-    "reset_verified": true
   }
 }
