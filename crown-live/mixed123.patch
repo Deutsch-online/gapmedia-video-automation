@@ -1,0 +1,86 @@
+diff --git a/public/challenge-plan.mjs b/public/challenge-plan.mjs
+index a79f928..5687b10 100644
+--- a/public/challenge-plan.mjs
++++ b/public/challenge-plan.mjs
+@@ -1,2 +1,9 @@
+ export function challengePools(pool){const easy=pool.filter(q=>q.en.includes('+')&&Number(q.id.split(':')[1])<=10&&Number(q.id.split(':')[1])+Number(q.id.split(':')[3])<=20),medium=pool.filter(q=>q.en.includes('×')&&Number(q.id.split(':')[1])>=8);const hard=[];for(let a=23;a<=47;a+=2)for(let b=17;b<=35;b+=2){const c=11+(a+b)%19;hard.push({id:`math:hard:${a}:${b}:${c}`,en:`(${a} × ${b}) − ${c} = ?`,fa:`(${a} × ${b}) − ${c} = ?`,spoken:`What is ${a} times ${b}, minus ${c}?`,answer:a*b-c,kind:'math',enOptions:[],faOptions:[]});}return{easy,medium,hard};}
+-export function chooseChallengePool(s,pools,general){const slot=(s.roundQuestionIndex||0)+1;return{slot,difficulty:slot===1?'easy':slot===2?'very-hard':'medium',pool:slot===1?pools.easy:slot===2?pools.hard:s.questionMode==='numbers'?pools.medium:(s.serial+1)%3!==1?general:pools.medium};}
++export function chooseChallengePool(s,pools,general){
++ const slot=(s.roundQuestionIndex||0)+1;
++ const difficulty=slot===1?'easy':slot===2?'very-hard':'medium';
++ if(s.questionMode!=='numbers'&&slot%2===1){
++  return{slot,difficulty:slot===1?'easy':'medium',pool:general};
++ }
++ return{slot,difficulty,pool:slot===1?pools.easy:slot===2?pools.hard:pools.medium};
++}
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index 7eee04e..ec11275 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -51,6 +51,8 @@ Object.assign(labels.fa,{
+  hostClosing:'ممنون که امروز با من بازی کردید! برای لایو بعدی چه موضوعی دوست دارید؟ تا دیدار بعدی!',
+  hostNoReactions:'منتظر فعالیت واقعی بیننده‌ها',
+ });
++labels.en.mixed='Mixed · general knowledge and maths';
++labels.fa.mixed='مختلط · معلومات عمومی و ریاضی';
+ function translate(){document.documentElement.lang=language();document.documentElement.dir=language()==='fa'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));$('host').placeholder=panelLang==='fa'?'نام کاربری تیک‌تاک':'TikTok username';$('testName').placeholder=panelLang==='fa'?'نام بازیکن':'Viewer name';$('testAnswer').placeholder=panelLang==='fa'?'پاسخ عددی':'Numeric answer'}
+ function row(name,score,person){const r=document.createElement('div'),n=document.createElement('span'),p=document.createElement('b');r.className='row';n.textContent=name;p.textContent=score;if(person){const a=document.createElement('i');a.className='player-avatar';a.textContent=Array.from(person.name||'?')[0];if(person.avatar){try{const u=new URL(person.avatar,location.origin);if(u.protocol==='https:'||u.origin===location.origin){const im=document.createElement('img');im.src=u.href;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();a.append(im)}}catch{}}if(person.countryCode){const flag=document.createElement('span');flag.className='country-flag';flag.textContent=profileFlag(person.countryCode);flag.title=person.countryName||person.countryCode;flag.setAttribute('aria-label',person.countryCode+' · '+flag.title);const im=document.createElement('img');im.src=profileFlagUrl(person.countryCode);im.alt='';im.onerror=()=>im.remove();flag.append(im);a.append(flag)}r.append(a)}r.append(n);if(person?.demo){const badge=document.createElement('em');badge.className='demo-badge';badge.textContent=language()==='fa'?'دمو':'Demo';r.append(badge)}r.append(p);return r}function send(d){if(!authed||socket?.readyState!==1){$('message').textContent=t('offline');return false}socket.send(JSON.stringify(d));return true}function control(action,value){send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action,value})}function disabled(){for(const b of $('controls').querySelectorAll('button,input,select'))b.disabled=(b.dataset.settings||['panelMonitor','monitorVolume','enableAudio','panelLanguage','copy'].includes(b.id))?false:!authed;updateLiveButtons();}
+ 
+diff --git a/public/math-duel.html b/public/math-duel.html
+index e55998b..3a5c321 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -34,4 +34,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=122"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=123"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index 51e04b9..0a3d4fa 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -38,7 +38,18 @@ export function mathState(fun,now=Date.now()){const s=fun.math81??={enabled:true
+ const allQuestionIds=new Set([...allMathPool,...generalPool].map(q=>q.id));
+ export function questionInventory(){return{easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),general:generalPool.map(q=>q.id)};}
+ 
+-function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=plan.pool;let list=preferred.filter(eligible);if(!list.length&&plan.slot>2)list=(s.questionMode==='numbers'?challenge.medium:[...challenge.medium,...generalPool]).filter(eligible);if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;}if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];s.used.push(q.id);s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
++function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=plan.pool;let list=preferred.filter(eligible);
++ if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
++  s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
++ }
++ if(!list.length&&s.questionMode!=='numbers'){
++  list=(preferred===generalPool?[...challenge.medium,...challenge.easy,...challenge.hard]:generalPool).filter(eligible);
++ }
++ if(list[0]?.kind==='general'&&s.lastGeneralCategory){
++  const differentCategory=list.filter(q=>categoryFor(q)!==s.lastGeneralCategory);
++  if(differentCategory.length)list=differentCategory;
++ }
++ if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];s.used.push(q.id);s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
+ function announceQuestion(s,now){if(!s.current)return;const lang=s.language==='fa'?'fa':'en',q=s.current,options=q[lang+'Options']||[],letters=['A','B','C','D'],text=(lang==='en'?'Question '+s.serial+'. ':'سؤال '+s.serial+'. ')+(lang==='en'?(q.spoken||q.en):q.fa)+(options.length?' '+options.map((v,i)=>letters[i]+'. '+v).join('. ')+'. '+(lang==='en'?'Choose A, B, C or D, or type the answer.':'حرف گزینه یا خود پاسخ را بنویس.'):' '+phrase(s,'invite','',now));speak(s,text,'question',now);}
+ function closeQuestion(s,now,endRound=false){if(s.phase!=='playing')return false;const choices=(s.choices||[]).filter(isRealQuizPerson),correct=choices.filter(p=>p.answer===s.answer),counts=[1,2,3,4].map(n=>choices.filter(p=>p.answer===n).length);s.lastAnswer=s.current?.enOptions?.[s.answer-1]||s.answer;s.reveal={serial:s.serial,correctOption:s.current?.enOptions?.length?s.answer:null,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),counts,total:choices.length,correct:correct.length,fastest:[...correct].sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity)).slice(0,3)};revealCorrect(s,now);s.roundRemaining=Math.max(0,s.deadline-now);s.remaining=s.roundRemaining;s.endRoundAfterReveal=endRound||s.roundRemaining<=0;s.phase='reveal';s.deadline=null;s.questionDeadline=null;s.questionRemaining=0;const awards=Math.max(now,s.celebration?.endsAt||now)+(s.celebrationQueue||[]).reduce((n,p)=>n+p.duration,0);s.revealBreakMs=(s.questionBreak||2)*1000;s.revealBreakAnnounced=false;s.revealUntil=Math.max(now+6500,awards)+s.revealBreakMs;if(s.voice?.kind==='question')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>v.kind!=='question');const lang=s.language==='fa'?'fa':'en',letter=s.reveal.correctOption?'ABCD'[s.reveal.correctOption-1]+', ':'',answer=lang==='fa'?s.reveal.answerFa:s.reveal.answerEn,first=s.reveal.fastest[0];const text=lang==='en'?'The correct answer is '+letter+answer+'. '+s.reveal.correct+' of '+s.reveal.total+' got it right.'+(first?(spokenName(first.name)?' Fastest was '+spokenName(first.name)+'.':' The fastest answer took '+((first.elapsed||0)/1000).toFixed(1)+' seconds.'):''):'پاسخ درست '+letter+answer+' است. '+s.reveal.correct+' نفر از '+s.reveal.total+' نفر درست پاسخ دادند.'+(first?(spokenName(first.name)?' سریع‌ترین پاسخ از '+spokenName(first.name)+' بود.':' سریع‌ترین پاسخ در '+((first.elapsed||0)/1000).toFixed(1)+' ثانیه ثبت شد.'):'');speak(s,text,'reveal',now);return true;}
+ function finishShowRound(s,now){if(s.voice?.kind==='reveal')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>!['question','reveal'].includes(v.kind));revealWinners(s,now);s.phase='finished';s.finishedAt=now;s.winnerFrameMs=(s.winnerFrameSeconds??15)*1000;s.nextRoundAt=now+30000;s.remaining=0;s.deadline=null;s.questionDeadline=null;const leaders=rankViews(s,now).match.slice(0,3);if(leaders.length){const lang=s.language==='fa'?'fa':'en',text=(lang==='en'?"Let's check the leaderboard. ":'نگاهی به جدول امتیازها بیندازیم. ')+leaders.map((p,i)=>lang==='en'?'Place '+(i+1)+', '+(spokenName(p.name)||'a player')+', '+p.score+' points.':'رتبهٔ '+(i+1)+'، '+(spokenName(p.name)||'بازیکن')+'، '+p.score+' امتیاز.').join(' ');speak(s,text,'standings',now);}}
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+index 1af0469..aac7f02 100644
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -18,3 +18,17 @@ test('a later low-resolution event does not replace a sharper viewer portrait',(
+  mathEvent(state,{type:'like',user:{idStr:id,avatarThumb:{urlList:['https://example.com/40.jpg']}},likeCount:1},1200);
+  assert.equal(state.viewerProfiles[id].avatar,'https://example.com/720.jpg');
+ });
++
++test('mixed rounds start with general knowledge and alternate topics with maths',()=>{
++ const s=mathState({},0);
++ mathControl(s,'duration',3600,0);
++ mathControl(s,'start',null,1000);
++ const categories=[];
++ for(let i=0;i<6;i++){
++  assert.equal(s.current.kind,i%2===0?'general':'math');
++  if(i%2===0)categories.push(s.category);
++  advance(s,2000+i*20000);
++ }
++ assert.notEqual(categories[0],categories[1]);
++ assert.notEqual(categories[1],categories[2]);
++});
