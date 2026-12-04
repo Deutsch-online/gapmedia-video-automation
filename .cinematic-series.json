@@ -1,5 +1,5 @@
 {
-  "series": "Lina & Oma Rosi",
+  "series": "Pedro & Mani",
   "timezone": "Europe/Berlin",
   "time": "07:30",
   "minimum_seconds": 45,
@@ -16,7 +16,7 @@
     "instagram"
   ],
   "series_version": "wg-alltag-v1",
-  "genre": "child-grandmother-german-learning-comedy",
+  "genre": "adult-couple-everyday-situational-comedy",
   "single_speaker_takes": false,
   "manual_request": {
     "id": "owner-resume-3d-e8-20261021",
@@ -32,8 +32,8 @@
     "daily_improvement": "Use research/series-improvement-rules.json and real available analytics. Record one small experiment and one previous weakness addressed; do not promise more views or invent measurements."
   },
   "next_story": {
-    "from_episode": 34,
-    "story_id": "lina-oma-ein-stueck-kuchen-v1",
+    "from_episode": 36,
+    "story_id": "pedro-mani-first-salary-balcony-v1",
     "duration_seconds": 45,
     "require_graphics": false
   },
@@ -222,5 +222,36 @@
       "expires_at": "2026-11-25T23:00:00+00:00",
       "authorization": "Owner explicitly said to proceed and finish episode 30. Resume the same signed plan with seven accepted cached clips; last error occurred before submitting clip 8. One included-only continuation, no new episode, no paid or anonymous fallback. Whole remaining budget and per-call maxima remain enforced."
     }
-  ]
+  ],
+  "couple_series": {
+    "enabled": true,
+    "from_episode": 36,
+    "profile": "pedro-mani-human-v1",
+    "approved_script": "ai-cast/pedro-mani-first-salary.json",
+    "approved_stories": [
+      "pedro-mani-first-salary-balcony-v1"
+    ],
+    "next_script_requires_approval": true,
+    "reference_image": "public/ai-cast/pedro-mani/reference.jpg",
+    "reference_sha256": "74a084646be1f2d6c0ed12a731cbb8a19fa2620c578c90b622e5acb3cfc2fea8",
+    "speaker_regions": {
+      "pedro": [
+        0,
+        0,
+        0.49,
+        1
+      ],
+      "mani": [
+        0.51,
+        0,
+        1,
+        1
+      ]
+    },
+    "voices": {
+      "pedro": "de-DE-ConradNeural",
+      "mani": "de-DE-KatjaNeural"
+    },
+    "visual_style": "photorealistic live-action original adult humans; no animation; natural facial proportions"
+  }
 }

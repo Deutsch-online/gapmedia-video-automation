@@ -1,15 +1,18 @@
 """Story-specific human staging with three reviewed starting compositions."""
 FROM_EPISODE=29
-SETTINGS=('park-path','school-entrance','bus-stop','shop','hallway','laundry-room','library','living-room','kitchen')
+SETTINGS=('park-path','school-entrance','bus-stop','shop','hallway','laundry-room','library','living-room','kitchen','apartment-with-balcony')
 FRAMINGS=('medium-wide-action','medium-demonstration','closer-face-and-object')
 CAMERAS=('locked','gentle-push','gentle-follow')
 
 
 def human(plan):
-    return plan.get('cast_profile')=='lina-oma-v1' and plan.get('episode',0)>=FROM_EPISODE
+    return plan.get('cast_profile')=='pedro-mani-human-v1' or (plan.get('cast_profile')=='lina-oma-v1' and plan.get('episode',0)>=FROM_EPISODE)
 
 
 def reference_spec(config,episode):
+    couple=config.get('couple_series',{})
+    if couple.get('enabled') is True and episode>=couple.get('from_episode',10**9):
+        return {'image':couple['reference_image'],'sha':couple['reference_sha256'],'regions':couple['speaker_regions']}
     rule=config['visual_profile'].get('human_cast',{})
     if rule and episode>=rule['from_episode']:
         return {'image':rule['reference_image'],'sha':rule['speaker_reference_sha256'],'regions':rule['speaker_regions']}
@@ -49,7 +52,8 @@ def validate(plan,history=()):
             if obj not in scene['visible_objects'] or len(scene.get('demonstration',''))<25:
                 raise ValueError('Demonstrations must name an actually visible prop and its physical action')
             demonstrations+=1
-    if len(groups)!=3 or {value[0] for value in groups.values()}!={'lina','oma'}:
+    roles={'pedro','mani'} if plan.get('cast_profile')=='pedro-mani-human-v1' else {'lina','oma'}
+    if len(groups)!=3 or {value[0] for value in groups.values()}!=roles:
         raise ValueError('Use exactly three distinct compositions across the two speakers')
     if demonstrations<5:raise ValueError('Show at least five concrete object demonstrations, not a portrait-only conversation')
 

@@ -138,7 +138,7 @@ def speaker_references(reference, folder, expected_sha, regions=None):
         raise ValueError('The character reference changed; review speaker regions before generation')
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
     regions=regions or {'lina':(0,.08,.53,.77),'oma':(.54,.04,1,.77)}
-    if set(regions)!={'lina','oma'} or any(len(v)!=4 or not 0<=v[0]<v[2]<=1 or not 0<=v[1]<v[3]<=1 for v in regions.values()):
+    if set(regions) not in ({'lina','oma'},{'pedro','mani'}) or any(len(v)!=4 or not 0<=v[0]<v[2]<=1 or not 0<=v[1]<v[3]<=1 for v in regions.values()):
         raise ValueError('Invalid reviewed single-speaker crop regions')
     outputs={name:folder/(name+'-single-reference.png') for name in regions}
     marker=folder/'reference-regions.json'
@@ -164,7 +164,10 @@ def speaker_references(reference, folder, expected_sha, regions=None):
 def still_prompt(plan,scene):
     from cinematic_staging import human
     if human(plan):
-        from cinematic_lina import DESCRIPTIONS
+        if plan.get('cast_profile')=='pedro-mani-human-v1':
+            from cinematic_couple import DESCRIPTIONS
+        else:
+            from cinematic_lina import DESCRIPTIONS
         identity=DESCRIPTIONS[scene['speaker']].replace('cartoon','human')
         return ('Photorealistic live-action photograph of an ORIGINAL FICTIONAL human. Preserve the exact '
                 'identity, age, hair and outfit palette of the supplied neutral identity reference. Show ONLY '+identity+
@@ -238,7 +241,7 @@ def apply_plan(plan):
     plan['location_description']=location
     plan['visual_profile']=PROFILE
     from cinematic_staging import human
-    plan['render_style']=('lina-oma-human-v2' if human(plan) else 'lina-oma-stylized-v1' if plan.get('cast_profile')=='lina-oma-v1' else 'original-cast-realistic-comedy-v1')
+    plan['render_style']=('pedro-mani-live-action-v1' if plan.get('cast_profile')=='pedro-mani-human-v1' else 'lina-oma-human-v2' if human(plan) else 'lina-oma-stylized-v1' if plan.get('cast_profile')=='lina-oma-v1' else 'original-cast-realistic-comedy-v1')
     for scene in plan['scenes']:
         scene['scene']=('One visible '+('human character ' if human(plan) else 'cartoon character ' if plan.get('cast_profile')=='lina-oma-v1' else 'adult ')+scene['speaker']+' in the same '+location+
                         '. The friend is off camera. '+scene['object_action'])

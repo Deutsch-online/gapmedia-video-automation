@@ -114,7 +114,8 @@ def remaining_work(plan,config,cache,narration_signature):
     ref_spec=reference_spec(config,plan['episode'])
     refs=design.speaker_references(ref_spec['image'],cache/'single-speaker-references',
                                   ref_spec['sha'],regions=ref_spec['regions'])
-    reference_sha=hashlib.sha256(b''.join(refs[role].read_bytes() for role in ('lina','oma'))).hexdigest()
+    roles=('pedro','mani') if plan.get('cast_profile')=='pedro-mani-human-v1' else ('lina','oma')
+    reference_sha=hashlib.sha256(b''.join(refs[role].read_bytes() for role in roles)).hexdigest()
     pooled=keyframe_anchors(plan,config);anchors=pooled or list(range(len(plan['scenes'])))
     image_valid=[];video_missing=[]
     for i,scene in enumerate(plan['scenes']):
@@ -178,7 +179,7 @@ def prepare(plan,config,quota,review,narration_signature):
     if not active(config,plan['episode']):return None
     if config['visual_profile'].get('speech_backend')!='longcat-light':
         raise ValueError('Whole-episode budget profile needs a reviewed provider cost model')
-    cache=Path('renders/cinematic-series-cache')/f"e{plan['episode']:04}-lina-oma-v1"
+    cache=Path('renders/cinematic-series-cache')/f"e{plan['episode']:04}-{plan.get('cast_profile') or 'lina-oma-v1'}"
     work=remaining_work(plan,config,cache,lambda scene:narration_signature(scene,episode=plan['episode']))
     if (work['images'] or work['videos']) and quota.get('status')!='verified':
         raise RuntimeError('quota: full episode allowance is unverified')

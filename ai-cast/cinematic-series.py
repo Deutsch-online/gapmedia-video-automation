@@ -262,11 +262,22 @@ def first_episode():
             'scenes': [dict(speaker=s, de=d, fa=f, scene=p, motion=m, asset=a)
                        for s, d, f, p, m, a in SEED_LINES]}
 
+from cinematic_couple import VOICES as COUPLE_VOICES
+VOICES.update(COUPLE_VOICES)
+
 def validate_plan(plan, episode, history, config=None):
+    from cinematic_couple import is_plan as couple_plan
     from cinematic_lina import is_plan as child_plan, validate as validate_child, entertainment
     config = config if config is not None else load_json(CONFIG)
-    comedy = child_plan(plan) and entertainment(config, episode)
-    protagonist = 'lina' if child_plan(plan) else 'marta'
+    comedy = (child_plan(plan) or couple_plan(plan)) and entertainment(config, episode)
+    protagonist = 'pedro' if couple_plan(plan) else 'lina' if child_plan(plan) else 'marta'
+    if couple_plan(plan):
+        from cinematic_staging import validate
+        validate(plan, history)
+        if plan.get('content_mode') != 'original-comedy' or plan.get('fiction_disclosure') != 'Fiktive Comedy. Originalfiguren.':
+            raise ValueError('Adult comedy requires explicit original-fiction disclosure')
+        if {s['speaker'] for s in plan['scenes']} != {'pedro', 'mani'}:
+            raise ValueError('Adult cast must contain only Pedro and Mani')
     if child_plan(plan):
         validate_child(plan, history, config)
     if episode >= 7:
@@ -309,7 +320,7 @@ def validate_plan(plan, episode, history, config=None):
             if not isinstance(plan.get(key), str) or len(plan[key].strip()) < 25:
                 raise ValueError('The newcomer must have a concrete goal, decision and visual payoff: ' + key)
         scenes = plan['scenes']
-        if scenes[0].get('speaker') != protagonist or scenes[-1].get('speaker') != protagonist:
+        if scenes[0].get('speaker') != protagonist or (not couple_plan(plan) and scenes[-1].get('speaker') != protagonist):
             raise ValueError('Marta must own the opening problem and closing reaction')
         if sum(scene.get('speaker') == protagonist for scene in scenes) < (len(scenes) // 2 + 1):
             raise ValueError('The newcomer must remain the focus of the episode')
@@ -679,6 +690,9 @@ def make_plan(state):
     episode = state['next_episode']
     from cinematic_lina import active as child_active, SOURCE as CHILD_SOURCE
     config = load_json(CONFIG)
+    from cinematic_couple import active as couple_active, approved_plan
+    if couple_active(config, episode):
+        return approved_plan(ROOT, config, episode, state['history'], validate_plan)
     new_cast = child_active(config, episode)
     if episode == 5:
         return validate_plan(load_json(ROOT / 'ai-cast/everyday-micro-dialogues.json'), episode, state['history'])
@@ -1284,7 +1298,7 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
     ref_spec=reference_spec(config,plan['episode']) if paired else None
     speaker_refs = ({name: Path(ref_spec['image']) for name in cast_names}
                     if paired else {name: art / (name + '-speaking.png') for name in cast_names})
-    if plan.get('cast_profile')=='lina-oma-v1' and plan['episode']>=23:
+    if plan.get('cast_profile') in ('lina-oma-v1','pedro-mani-human-v1') and plan['episode']>=23:
         speaker_refs=design.speaker_references(ref_spec['image'],
             cache/'single-speaker-references',ref_spec['sha'],regions=ref_spec['regions'])
     reference_signature = hashlib.sha256(b''.join(p.read_bytes() for p in speaker_refs.values())).hexdigest()
@@ -1368,7 +1382,7 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
             sigfile.write_text(signature)
         budget.set_scene(plan['episode'], i)  # A reused keyframe must not change the speaking-take quota scope.
         return png, clip
-    if plan.get('cast_profile') == 'lina-oma-v1':
+    if plan.get('cast_profile') in ('lina-oma-v1','pedro-mani-human-v1'):
         if persist_preview is None:
             raise RuntimeError('Child-series images must be delivered before video generation')
         for i, scene in enumerate(plan['scenes']):

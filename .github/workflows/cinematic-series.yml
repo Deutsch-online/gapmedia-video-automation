@@ -12,6 +12,10 @@ on:
       - .cinematic-series.json
       - .github/workflows/cinematic-series.yml
       - ai-cast/cinematic-series.py
+      - ai-cast/cinematic_couple.py
+      - ai-cast/pedro-mani-first-salary.json
+      - public/ai-cast/pedro-mani/**
+      - tests/test_cinematic_couple.py
       - ai-cast/cinematic_openfilm.py
       - ai-cast/cinematic_lina.py
       - ai-cast/lina-oma-story-bank.json
@@ -112,6 +116,7 @@ jobs:
         run: |
           python -m py_compile ai-cast/cinematic-series.py ai-cast/cinematic_openfilm.py
           python -m unittest discover -s tests -p test_cinematic_openfilm.py -v
+          python -m unittest discover -s tests -p test_cinematic_couple.py -v
           python -m unittest discover -s tests -p test_cinematic_economy.py -v
           python -m unittest discover -s tests -p test_cinematic_readiness.py -v
           python -m unittest discover -s tests -p test_cinematic_series.py -v

@@ -1,0 +1,210 @@
+{
+  "story_id": "pedro-mani-first-salary-balcony-v1",
+  "cast_profile": "pedro-mani-human-v1",
+  "serial_id": "pedro-mani-alltag-v1",
+  "serial_chapter": 1,
+  "title_de": "Gehalt da. Urlaub weg.",
+  "title_fa": "معاش آمد، سفر رفت!",
+  "summary": "Pedro plans a holiday after his first salary, counts household bills and turns their own balcony into a private hotel. Mani joins his joke.",
+  "cliffhanger": "This episode ends with a complete joke; the next story needs approval.",
+  "series_version": "wg-alltag-v1",
+  "series_name": "Lina & Oma Rosi",
+  "content_basis": "everyday-reenactment",
+  "mood": "comic",
+  "location_key": "pedro-mani-flat-01",
+  "location_description": "A modest rented German apartment, wooden dining table beside an open balcony door, same narrow balcony visible behind, natural daylight, ordinary city rooftops outside.",
+  "visual_hook": "Pedro raises his salary notification beside an already packed suitcase.",
+  "everyday_problem": "The first salary seems generous until rent, electricity and internet are counted.",
+  "practical_resolution": "They postpone spending money on a trip and enjoy tea together on their own balcony.",
+  "marta_goal": "Pedro wants to treat his German girlfriend Mani to a holiday with his first salary.",
+  "marta_decision": "Pedro recalculates honestly and makes a playful balcony hotel instead of overspending.",
+  "visual_payoff": "The packed suitcase stands beside Pedro drinking tea on the tiny apartment balcony.",
+  "creative_review": {
+    "previous_weakness_addressed": "Replace harsh child voice with two natural distinct adult voices, and disconnected jokes with one escalating everyday money problem.",
+    "visible_comic_action": "The travel plan shrinks as real bills are counted, ending visibly on their own tiny balcony.",
+    "next_experiment": "Test immediate salary-and-suitcase hook; compare same-age shares and comments without inventing unavailable retention."
+  },
+  "comedy_beats": {
+    "setup": 0,
+    "escalations": [
+      3,
+      5
+    ],
+    "payoff": 8
+  },
+  "scenes": [
+    {
+      "speaker": "pedro",
+      "de": "Gehalt ist da! Pack den Koffer!",
+      "fa": "معاش آمد! چمدان را ببند!",
+      "scene": "Pedro lifts his phone and beams toward Mani off camera.",
+      "motion": "Pedro lifts his phone and beams toward Mani off camera.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "laptop",
+        "smartphone",
+        "small suitcase"
+      ],
+      "object_action": "Pedro lifts his phone and beams toward Mani off camera.",
+      "keyframe_group": "table-pedro",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "smartphone",
+      "demonstration": "Pedro lifts his phone and beams toward Mani off camera."
+    },
+    {
+      "speaker": "mani",
+      "de": "Erst die Miete, mein Reiseleiter.",
+      "fa": "اول کرایه خانه، راهنمای سفر من.",
+      "scene": "Mani slides a rental bill toward Pedro outside the frame.",
+      "motion": "Mani slides a rental bill toward Pedro outside the frame.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "rental bill",
+        "tea mug"
+      ],
+      "object_action": "Mani slides a rental bill toward Pedro outside the frame.",
+      "keyframe_group": "table-mani",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "rental bill",
+      "demonstration": "Mani slides a rental bill toward Pedro outside the frame."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Gut. Dann eben ein Wochenende in der Nähe.",
+      "fa": "خوب، پس آخر هفته همین نزدیکی می‌رویم.",
+      "scene": "Pedro changes a beach photo on his laptop to a nearby city photo.",
+      "motion": "Pedro changes a beach photo on his laptop to a nearby city photo.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "laptop",
+        "smartphone",
+        "small suitcase"
+      ],
+      "object_action": "Pedro changes a beach photo on his laptop to a nearby city photo.",
+      "keyframe_group": "table-pedro",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "laptop",
+      "demonstration": "Pedro changes a beach photo on his laptop to a nearby city photo."
+    },
+    {
+      "speaker": "mani",
+      "de": "Strom und Internet fehlen noch.",
+      "fa": "برق و اینترنت هنوز مانده.",
+      "scene": "Mani taps the expense list printed on her rental bill.",
+      "motion": "Mani taps the expense list printed on her rental bill.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "rental bill",
+        "tea mug"
+      ],
+      "object_action": "Mani taps the expense list printed on her rental bill.",
+      "keyframe_group": "table-mani",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "rental bill",
+      "demonstration": "Mani taps the expense list printed on her rental bill."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Dann machen wir einen Tagesausflug.",
+      "fa": "پس یک گردش یک‌روزه می‌رویم.",
+      "scene": "Pedro counts expenses on his phone and his hopeful smile grows smaller.",
+      "motion": "Pedro counts expenses on his phone and his hopeful smile grows smaller.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "laptop",
+        "smartphone",
+        "small suitcase"
+      ],
+      "object_action": "Pedro counts expenses on his phone and his hopeful smile grows smaller.",
+      "keyframe_group": "table-pedro",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "smartphone",
+      "demonstration": "Pedro counts expenses on his phone and his hopeful smile grows smaller."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Zieh dich warm an. Wir fahren los!",
+      "fa": "گرم بپوش. راه می‌افتیم!",
+      "scene": "Pedro shuts the laptop and grips the small suitcase handle.",
+      "motion": "Pedro shuts the laptop and grips the small suitcase handle.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "laptop",
+        "smartphone",
+        "small suitcase"
+      ],
+      "object_action": "Pedro shuts the laptop and grips the small suitcase handle.",
+      "keyframe_group": "table-pedro",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "laptop",
+      "demonstration": "Pedro shuts the laptop and grips the small suitcase handle."
+    },
+    {
+      "speaker": "mani",
+      "de": "Moment. Wir bleiben auf unserem Balkon?",
+      "fa": "صبر کن، روی بالکن خودمان می‌مانیم؟",
+      "scene": "Mani lifts her tea mug and turns toward the open balcony door.",
+      "motion": "Mani lifts her tea mug and turns toward the open balcony door.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "rental bill",
+        "tea mug"
+      ],
+      "object_action": "Mani lifts her tea mug and turns toward the open balcony door.",
+      "keyframe_group": "table-mani",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "tea mug",
+      "demonstration": "Mani lifts her tea mug and turns toward the open balcony door."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Privathotel! Stadtblick und kostenlose Getränke!",
+      "fa": "هتل خصوصی! منظره شهر و نوشیدنی رایگان!",
+      "scene": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.",
+      "motion": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "tea mug",
+        "small suitcase"
+      ],
+      "object_action": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly.",
+      "keyframe_group": "balcony-pedro",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "tea mug",
+      "demonstration": "Pedro sits on the narrow balcony beside the suitcase and raises his tea mug proudly."
+    },
+    {
+      "speaker": "mani",
+      "de": "Nur der Hotelchef rechnet zu viel!",
+      "fa": "فقط صاحب هتل زیاد حساب می‌کند!",
+      "scene": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.",
+      "motion": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.",
+      "location_key": "pedro-mani-flat-01",
+      "visible_objects": [
+        "rental bill",
+        "tea mug"
+      ],
+      "object_action": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera.",
+      "keyframe_group": "table-mani",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "tea mug",
+      "demonstration": "Mani at the dining table beside the open balcony doorway sets the bill aside and raises her tea mug toward Pedro off camera."
+    }
+  ],
+  "setting_type": "apartment-with-balcony",
+  "content_mode": "original-comedy",
+  "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+  "duration_seconds": 45,
+  "story_provider": "project-authored-bank-v1",
+  "visual_profile": "storybook-duo-glass-v2",
+  "render_style": "lina-oma-human-v2"
+}

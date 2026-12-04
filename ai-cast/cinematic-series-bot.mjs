@@ -15,11 +15,11 @@ if (action === 'verify') {
 } else if (action === 'preview') {
   const state=JSON.parse(readFileSync('.cinematic-series-state.json','utf8'));
   const preview=state.pending?.image_preview;
-  if(state.pending?.plan?.cast_profile!=='lina-oma-v1'||preview?.status!=='dispatching'||preview.file!==file)
+  if(!['lina-oma-v1','pedro-mani-human-v1'].includes(state.pending?.plan?.cast_profile)||preview?.status!=='dispatching'||preview.file!==file)
     throw new Error('No matching durable image-preview intent');
   if(createHash('sha256').update(readFileSync(file)).digest('hex')!==preview.sha256)
     throw new Error('Image preview differs from durable intent');
-  const result=await sendPhoto({token:tg.token,chatId:tg.reviewChatId,file,caption:'Lina &amp; Oma · Bildvorschau'});
+  const result=await sendPhoto({token:tg.token,chatId:tg.reviewChatId,file,caption:state.pending.plan.cast_profile==='pedro-mani-human-v1'?'Pedro &amp; Mani · Bildvorschau':'Lina &amp; Oma · Bildvorschau'});
   if(!result?.message_id)throw new Error('Image preview receipt missing');
   console.log(JSON.stringify({message_id:result.message_id}));
 } else if (action === 'request-credit') {
@@ -56,7 +56,7 @@ if (action === 'verify') {
     ? 'Eine neue Geschichte' : p.plan.title_de;
   const shortTitle = Array.from(String(germanTitle || "Deutsch im Alltag").replace(/\s+/g, " ").trim()).slice(0, 70).join("");
   const tags = p.plan.content_mode === 'original-comedy'
-    ? '#Familiencomedy #OmaUndEnkelin'
+    ? (p.plan.cast_profile==='pedro-mani-human-v1'?'#Alltagscomedy #PedroUndMani':'#Familiencomedy #OmaUndEnkelin')
     : `#DeutschLernen ${platform === "instagram" ? "#Alltagsdeutsch" : "#LearnGerman"}`;
   const caption = `${shortTitle}\n${tags}`;
   const result = await sendVideo({ token: tg.token, chatId: tg.reviewChatId, file, attempts: 1, caption });
