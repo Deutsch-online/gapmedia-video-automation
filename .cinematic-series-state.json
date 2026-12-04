@@ -6856,7 +6856,12 @@
       "automatic_gpu_replay": false
     },
     "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 7=4.82s",
-    "narration_repaired": true
+    "narration_repaired": true,
+    "image_preview": {
+      "file": "renders/cinematic-series/e0036-pedro-mani-human-v1/image-preview.jpg",
+      "sha256": "5299405f82c0f989e0fd51ba6379c3cbecd70caa54bd7792b04c20e5d2c1a15e",
+      "status": "dispatching"
+    }
   },
   "attempts": {
     "2026-10-15": 2,
