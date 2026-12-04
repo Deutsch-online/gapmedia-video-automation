@@ -1,4 +1,4 @@
-name: Publish and enable the LIVE quiz bot
+name: Publish rotating repeat-winner celebrations
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: 8f1aac41f7765f29a728c6a7084052cd8da4a8d7
+      CROWN_PARENT: 5e279b70e96211972553ee5705fe63f42f31aeae
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/bot128.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/winner129.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
           git diff --check
@@ -96,18 +96,18 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Add the automatic LIVE quiz controller',
+              commit_message='Rotate the crown and frame of consecutive winners',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=128', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=129', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
                   with urllib.request.urlopen(origin+'/health', timeout=15) as response:
                       health = json.load(response)
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=128' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=124' in html and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=129' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=129' in html and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
@@ -121,13 +121,12 @@ jobs:
           node --input-type=module - <<'JS'
           import WebSocket from 'ws';
           const ws=new WebSocket(process.env.CROWN_ORIGIN.replace('https:','wss:')+'/relay?client=castle80');
-          const id=crypto.randomUUID(), botId=crypto.randomUUID();
+          const id=crypto.randomUUID();
           const timer=setTimeout(()=>{ws.terminate();process.exitCode=1;},10000);
           ws.on('open',()=>ws.send(JSON.stringify({type:'mathPanelAccess'})));
           ws.on('message',raw=>{
             const message=JSON.parse(raw);
-            if(message.type==='mathPanelOK')ws.send(JSON.stringify({type:'uiCommand',command:'mathControl',action:'quizBot',value:true,id:botId}));
-            if(message.type==='uiAck'&&message.id===botId)ws.send(JSON.stringify({type:'uiCommand',command:'mathRefresh',id}));
+            if(message.type==='mathPanelOK')ws.send(JSON.stringify({type:'uiCommand',command:'mathRefresh',id}));
             if(message.type==='uiAck'&&message.id===id){clearTimeout(timer);ws.close();}
           });
           ws.on('error',()=>{clearTimeout(timer);process.exitCode=1;});
