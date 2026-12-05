@@ -1,95 +1,104 @@
 {
-  "at": "2026-12-03T18:07:31.681Z",
+  "at": "2026-12-05T19:14:33.488Z",
   "rows": [
     {
-      "cat": "instagram",
-      "title": "Instagram cracks down on undisclosed realistic AI-generated content | TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-      "date": "2026-12-02",
+      "cat": "tools",
+      "title": "I Tried Kling's NEW AI Image Generator So You Don't Have To - Frontier Models",
+      "url": "https://frontiermodels.cc/video/i-tried-klings-new-ai-image-generator-so-you-dont-have-to/",
+      "date": "2026-12-04",
       "sources": 8,
       "clear": true,
       "score": 29
     },
     {
-      "cat": "instagram",
-      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations | The Verge",
-      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
-      "date": "2026-12-02",
-      "sources": 7,
+      "cat": "tools",
+      "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
+      "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
+      "date": "2026-12-04",
+      "sources": 8,
       "clear": true,
       "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
+      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150",
+      "date": "2026-12-04",
+      "sources": 7,
+      "clear": true,
+      "score": 28
     },
     {
       "cat": "tools",
-      "title": "Octopus Cinema's Colori: Prompt-to-GPU Video Effects Tool — Filmmaking News",
-      "url": "https://filmmaking.news/articles/octopus-cinema-s-colori-turns-prompts-into-gpu-video-tools",
-      "date": "2026-12-03",
-      "sources": 7,
-      "clear": true,
-      "score": 29
-    },
-    {
-      "cat": "instagram",
-      "title": "Preparing to compete with YouTube, videos of up to 90 minutes will also be uploaded to Instagram",
-      "url": "https://speaks.co.in/technology/preparing-to-compete-with-youtube-videos-of-up-to-90-minutes-will-also-be-uploaded-to-instagram/",
-      "date": "2026-12-02",
+      "title": "Hands-on with FLUX 3.1 Image: Eight Prompts… · AIPress.IM",
+      "url": "https://aipress.im/en/article/recraft-flux-3-1-image-test-160b8534a2c2",
+      "date": "2026-12-04",
       "sources": 8,
       "clear": true,
       "score": 28
     },
     {
       "cat": "tiktok",
-      "title": "TikTok Tests an iPhone Duo Optimized Layout in Latest Beta",
-      "url": "https://betaprofiles.com/in-the-loop/2026/12/tiktok-tests-an-iphone-duo-optimized-layout-in-latest-beta/",
-      "date": "2026-12-01",
-      "sources": 6,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "Candid XL 3, a Whole New Explore, Video v5 and a New Look | Promptchan Updates",
-      "url": "https://promptchan.com/updates/december-2026",
+      "title": "TikTok Voice Comments: A New Path to Social Commerce — Reach Brief",
+      "url": "https://reachbrief.com/articles/tiktok-s-60-second-voice-comments-open-a-new-sales-path-with-no-link",
       "date": "2026-12-02",
       "sources": 6,
       "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "tiktok",
       "title": "TikTok lanza nuevas herramientas para detectar videos e imágenes creados con IA | Agencia Andina",
       "url": "https://andina.pe/agencia/noticia-tiktok-lanza-nuevas-herramientas-para-detectar-videos-e-imagenes-creados-ia-1101770.aspx",
       "date": "2026-11-30",
-      "sources": 8,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tools",
-      "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
-      "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/",
-      "date": "2026-11-30",
       "sources": 7,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
       "cat": "instagram",
       "title": "Instagram's 90-Minute Videos Could Reshape Beauty Marketing | BeautyMatter",
-      "url": "https://www.beautymatter.com/articles/instagrams-90-minute-videos-could-reshape-beauty-marketing",
+      "url": "https://beautymatter.com/articles/instagrams-90-minute-videos-could-reshape-beauty-marketing",
       "date": "2026-11-29",
-      "sources": 8,
+      "sources": 6,
       "clear": true,
-      "score": 26
+      "score": 24
     },
     {
       "cat": "instagram",
-      "title": "Instagram Tests 90-Minute 'Features' Video Format With U.S. Trial' – Archyde",
-      "url": "https://www.archyde.com/instagram-tests-90-minute-features-video-format-with-u-s-trial/",
-      "date": "2026-11-29",
+      "title": "Instagram quiere convertir los Reels en series para competir con TikTok: así cambiaría la forma de consumir videos",
+      "url": "https://www.merca20.com/instagram-quiere-convertir-los-reels-en-series-para-competir-con-tiktok-asi-cambiaria-la-forma-de-consumir-videos/",
+      "date": "2026-12-02",
+      "sources": 8,
+      "clear": false,
+      "score": 24
+    },
+    {
+      "cat": "instagram",
+      "title": "Meta Introduces Instagram for TV for Shared Viewing in India",
+      "url": "https://smestreet.in/technology/meta-instagram-for-tv-launch-india-12852374",
+      "date": "2026-11-30",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
+    },
+    {
+      "cat": "tools",
+      "title": "MAGI-2 Just Became the NEW Best AI Video Generator! - Frontier Models",
+      "url": "https://frontiermodels.cc/video/magi-2-just-became-the-new-best-ai-video-generator/",
+      "date": "2026-11-29",
+      "sources": 7,
+      "clear": true,
+      "score": 24
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram new features, December 2026: what is new and what matters · postd.ai",
+      "url": "https://postd.ai/blog/news/instagram-new-features-december-2026",
+      "date": "2026-12-02",
+      "sources": 4,
+      "clear": true,
+      "score": 23
     },
     {
       "cat": "tiktok",
@@ -98,99 +107,90 @@
       "date": "2026-11-29",
       "sources": 8,
       "clear": true,
-      "score": 25
+      "score": 23
+    },
+    {
+      "cat": "tools",
+      "title": "Kling 4.0, MAGI-2, Pika Enact and Topview Film Studio – What the Latest AI Video Tools Mean for Filmmakers | CineD",
+      "url": "https://www.cined.com/kling-4-0-magi-2-pika-enact-topview-ai-video-tools-filmmakers/",
+      "date": "2026-12-01",
+      "sources": 7,
+      "clear": false,
+      "score": 23
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
+      "url": "https://pulsetech.news/article.php?id=20908",
+      "date": "2026-11-30",
+      "sources": 7,
+      "clear": false,
+      "score": 21
     },
     {
       "cat": "tiktok",
       "title": "(December 2) 2026 TikTok updates, news, and features - SocialBee",
       "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
       "date": "2026-12-02",
-      "sources": 4,
+      "sources": 3,
       "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Shop lets sellers suggest 5 searches under creators' videos",
-      "url": "https://ppc.land/tiktok-shop-lets-sellers-suggest-5-searches-under-creators-videos/",
-      "date": "2026-11-28",
-      "sources": 8,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tools",
-      "title": "Creative AI Briefing: December 3, 2026 (Morning) | Fervor Creative AI",
-      "url": "https://fervorcreativeai.com/briefings/2026-12-03-0511/",
-      "date": "2026-12-03",
-      "sources": 4,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tools",
-      "title": "What's new at Envato | AI tools, features & product updates (2026)",
-      "url": "https://elements.envato.com/learn/whats-new-at-envato",
-      "date": "2026-11-30",
-      "sources": 2,
-      "clear": true,
-      "score": 15
+      "score": 19
     }
   ],
   "shown": [
     {
       "n": 1,
-      "cat": "instagram",
-      "title": "Instagram cracks down on undisclosed realistic AI-generated content | TechCrunch",
-      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+      "cat": "tools",
+      "title": "I Tried Kling's NEW AI Image Generator So You Don't Have To - Frontier Models",
+      "url": "https://frontiermodels.cc/video/i-tried-klings-new-ai-image-generator-so-you-dont-have-to/"
     },
     {
       "n": 2,
-      "cat": "instagram",
-      "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations | The Verge",
-      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
+      "cat": "tools",
+      "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
+      "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/"
     },
     {
       "n": 3,
-      "cat": "instagram",
-      "title": "Preparing to compete with YouTube, videos of up to 90 minutes will also be uploaded to Instagram",
-      "url": "https://speaks.co.in/technology/preparing-to-compete-with-youtube-videos-of-up-to-90-minutes-will-also-be-uploaded-to-instagram/"
+      "cat": "tools",
+      "title": "Hands-on with FLUX 3.1 Image: Eight Prompts… · AIPress.IM",
+      "url": "https://aipress.im/en/article/recraft-flux-3-1-image-test-160b8534a2c2"
     },
     {
       "n": 4,
-      "cat": "tools",
-      "title": "Octopus Cinema's Colori: Prompt-to-GPU Video Effects Tool — Filmmaking News",
-      "url": "https://filmmaking.news/articles/octopus-cinema-s-colori-turns-prompts-into-gpu-video-tools"
+      "cat": "tiktok",
+      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
+      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150"
     },
     {
       "n": 5,
-      "cat": "tools",
-      "title": "Candid XL 3, a Whole New Explore, Video v5 and a New Look | Promptchan Updates",
-      "url": "https://promptchan.com/updates/december-2026"
+      "cat": "tiktok",
+      "title": "TikTok Voice Comments: A New Path to Social Commerce — Reach Brief",
+      "url": "https://reachbrief.com/articles/tiktok-s-60-second-voice-comments-open-a-new-sales-path-with-no-link"
     },
     {
       "n": 6,
-      "cat": "tools",
-      "title": "Seedance 2.5 guide: specs, prices and access, updated weekly",
-      "url": "https://sloptvnews.com/seedance-2-5-everything-you-need-to-know/"
-    },
-    {
-      "n": 7,
-      "cat": "tiktok",
-      "title": "TikTok Tests an iPhone Duo Optimized Layout in Latest Beta",
-      "url": "https://betaprofiles.com/in-the-loop/2026/12/tiktok-tests-an-iphone-duo-optimized-layout-in-latest-beta/"
-    },
-    {
-      "n": 8,
       "cat": "tiktok",
       "title": "TikTok lanza nuevas herramientas para detectar videos e imágenes creados con IA | Agencia Andina",
       "url": "https://andina.pe/agencia/noticia-tiktok-lanza-nuevas-herramientas-para-detectar-videos-e-imagenes-creados-ia-1101770.aspx"
     },
     {
+      "n": 7,
+      "cat": "instagram",
+      "title": "Instagram's 90-Minute Videos Could Reshape Beauty Marketing | BeautyMatter",
+      "url": "https://beautymatter.com/articles/instagrams-90-minute-videos-could-reshape-beauty-marketing"
+    },
+    {
+      "n": 8,
+      "cat": "instagram",
+      "title": "Instagram quiere convertir los Reels en series para competir con TikTok: así cambiaría la forma de consumir videos",
+      "url": "https://www.merca20.com/instagram-quiere-convertir-los-reels-en-series-para-competir-con-tiktok-asi-cambiaria-la-forma-de-consumir-videos/"
+    },
+    {
       "n": 9,
-      "cat": "tiktok",
-      "title": "TikTok's Likeness Detection lets creators hunt AI copies of their face — with fine print — MoKhames",
-      "url": "https://mokhames.com/en/articles/tiktok-likeness-detection/"
+      "cat": "instagram",
+      "title": "Meta Introduces Instagram for TV for Shared Viewing in India",
+      "url": "https://smestreet.in/technology/meta-instagram-for-tv-launch-india-12852374"
     }
   ]
 }
