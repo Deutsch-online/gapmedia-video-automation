@@ -6853,7 +6853,234 @@
       "episode": 36
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-nur-milch-v1",
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 2,
+      "title_de": "Wir wollten doch nur Milch!",
+      "title_fa": "قرار بود فقط شیر بخریم!",
+      "summary": "Pedro and Mani enter a supermarket for milk, justify several impulse purchases and finally discover the one thing missing from their full trolley.",
+      "cliffhanger": "A complete everyday joke; a new situation follows in the next approved episode.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Pedro & Mani",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "location_description": "One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.",
+      "visual_hook": "Pedro confidently holds a shopping list with a single item while looking at tempting supermarket shelves.",
+      "everyday_problem": "A quick cheap milk purchase grows into an expensive unplanned shopping trip.",
+      "practical_resolution": "They check their original list before leaving and discover the missing milk.",
+      "marta_goal": "Pedro wants a quick economical supermarket trip for just one carton of milk.",
+      "marta_decision": "Pedro keeps justifying extra purchases until Mani asks him to check the list.",
+      "visual_payoff": "Pedro unfolds the tiny one-item list above a full trolley containing no milk.",
+      "creative_review": {
+        "previous_weakness_addressed": "Keep the two photoreal adult identities and distinct natural voices; avoid an abstract explanation by showing each temptation and the visibly full trolley.",
+        "visible_comic_action": "The one-item list contrasts with impulse buys accumulating in a real trolley, with the missing milk revealed at the end.",
+        "next_experiment": "Test a familiar just-one-item supermarket hook and a clear visual final reveal; compare shares and comments at equal post ages without inventing watch-time data.",
+        "daily_evidence_review": {
+          "day": "2026-12-05",
+          "status": "available",
+          "selected_test": {
+            "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+            "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Nur Milch. Heute kaufen wir nichts anderes.",
+          "fa": "فقط شیر. امروز چیز دیگری نمی‌خریم.",
+          "scene": "One visible human character pedro in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Pedro studies a tiny shopping list while bread and chips remain on the shelf.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro studies a tiny shopping list while bread and chips remain on the shelf.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "shopping list",
+            "bread loaf",
+            "chips bag"
+          ],
+          "object_action": "Pedro studies a tiny shopping list while bread and chips remain on the shelf.",
+          "keyframe_group": "pedro-shelf",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping list",
+          "demonstration": "Pedro studies a tiny shopping list while bread and chips remain on the shelf."
+        },
+        {
+          "speaker": "mani",
+          "de": "Dann brauchen wir auch keinen Wagen.",
+          "fa": "پس چرخ خرید هم لازم نداریم.",
+          "scene": "One visible human character mani in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Mani folds her empty reusable shopping bag beside the chocolate shelf.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani folds her empty reusable shopping bag beside the chocolate shelf.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "chocolate bar",
+            "reusable shopping bag"
+          ],
+          "object_action": "Mani folds her empty reusable shopping bag beside the chocolate shelf.",
+          "keyframe_group": "mani-chocolate",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "reusable shopping bag",
+          "demonstration": "Mani folds her empty reusable shopping bag beside the chocolate shelf."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Nur ein Brot. Das zählt nicht.",
+          "fa": "فقط یک نان. این حساب نیست.",
+          "scene": "One visible human character pedro in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Pedro lifts one loaf of bread from the shelf with an innocent smile.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro lifts one loaf of bread from the shelf with an innocent smile.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "shopping list",
+            "bread loaf",
+            "chips bag"
+          ],
+          "object_action": "Pedro lifts one loaf of bread from the shelf with an innocent smile.",
+          "keyframe_group": "pedro-shelf",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "bread loaf",
+          "demonstration": "Pedro lifts one loaf of bread from the shelf with an innocent smile."
+        },
+        {
+          "speaker": "mani",
+          "de": "Und diese riesige Tüte Chips?",
+          "fa": "پس این پاکت بزرگ چیپس چیست؟",
+          "scene": "One visible human character mani in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "chocolate bar",
+            "reusable shopping bag"
+          ],
+          "object_action": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.",
+          "keyframe_group": "mani-chocolate",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "reusable shopping bag",
+          "demonstration": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Für den Film. Statt Kinokarten!",
+          "fa": "برای فیلم است. به‌جای بلیت سینما!",
+          "scene": "One visible human character pedro in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Pedro holds the large chips bag proudly toward Mani off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro holds the large chips bag proudly toward Mani off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "shopping list",
+            "bread loaf",
+            "chips bag"
+          ],
+          "object_action": "Pedro holds the large chips bag proudly toward Mani off camera.",
+          "keyframe_group": "pedro-shelf",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "chips bag",
+          "demonstration": "Pedro holds the large chips bag proudly toward Mani off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Schokolade ist heute im Angebot.",
+          "fa": "شکلات امروز تخفیف دارد.",
+          "scene": "One visible human character mani in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "chocolate bar",
+            "reusable shopping bag"
+          ],
+          "object_action": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.",
+          "keyframe_group": "mani-chocolate",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "chocolate bar",
+          "demonstration": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Siehst du? Wir können richtig sparen!",
+          "fa": "دیدی؟ ما خوب بلدیم صرفه‌جویی کنیم!",
+          "scene": "One visible human character pedro in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "shopping list",
+            "full shopping trolley",
+            "reusable shopping bag"
+          ],
+          "object_action": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.",
+          "keyframe_group": "pedro-trolley",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping list",
+          "demonstration": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list."
+        },
+        {
+          "speaker": "mani",
+          "de": "Pedro. Wo ist eigentlich die Milch?",
+          "fa": "پدرو، راستی شیر کجاست؟",
+          "scene": "One visible human character mani in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "chocolate bar",
+            "reusable shopping bag"
+          ],
+          "object_action": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.",
+          "keyframe_group": "mani-chocolate",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "chocolate bar",
+          "demonstration": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Die holen wir morgen. Heute sparen wir!",
+          "fa": "آن را فردا می‌گیریم. امروز صرفه‌جویی می‌کنیم!",
+          "scene": "One visible human character pedro in the same One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.. The friend is off camera. Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-supermarket-aisle-01",
+          "visible_objects": [
+            "shopping list",
+            "full shopping trolley",
+            "reusable shopping bag"
+          ],
+          "object_action": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.",
+          "keyframe_group": "pedro-trolley",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping list",
+          "demonstration": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile."
+        }
+      ],
+      "setting_type": "shop",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "duration_seconds": 45,
+      "story_provider": "owner-approved-script-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1",
+      "episode": 37
+    },
+    "date": "2026-12-05",
+    "status": "render-failed",
+    "time_budget_blocked": true,
+    "budget_reason": "full-episode forecast does not fit"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -6923,7 +7150,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-05T14:38:33.278728+00:00",
+    "checked_at": "2026-12-05T20:47:33.583733+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7038,7 +7265,7 @@
   "daily_review": {
     "day": "2026-12-05",
     "attempted": true,
-    "checked_at": "2026-12-05T14:36:58.954733+00:00",
+    "checked_at": "2026-12-05T20:47:31.213643+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7095,7 +7322,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-05T14:00:58.067000+00:00",
+    "source_updated_at": "2026-12-05T20:30:58.111000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7127,30 +7354,37 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 2400.0,
-    "estimated_generation_units": 2061.8252640000005,
-    "required_units_with_headroom": 2361.8700096000007,
-    "admitted": true,
+    "available_units": 763.7423129999997,
+    "estimated_generation_units": 2109.4476480000035,
+    "required_units_with_headroom": 2404.201017600003,
+    "admitted": false,
     "image_bound": 57.4093248000001,
-    "video_bound": 209.9552544,
+    "video_bound": 215.24663040000033,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 270.0447456,
+    "final_request_headroom": 264.7533695999997,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-04",
-    "episode": 36,
-    "plan_sha": "4f0ddb93999acbd65ce076550157d6fbf4065f5e9c95bd69b06468c8fc1e19ea",
+    "day": "2026-12-05",
+    "episode": 37,
+    "plan_sha": "9f4e7df0c85b9b99de5a84001e43dfa3bd97b9127bcab5e23de00395642a722d",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-04T21:50:58.110000+00:00",
+    "review_source_at": "2026-12-05T20:30:58.111000+00:00",
     "selected_test": {
-      "change": "Incorporate 3D comics into educational content",
-      "measure": "Views and watch time",
-      "evidence": "hypothesis_not_proven"
+      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+      "evidence": "proposed_test_not_proven"
     }
+  },
+  "quota_recovery": {
+    "date": "2026-12-05",
+    "kind": "included-quota",
+    "not_before": "2026-12-05T22:44:28.956000+00:00",
+    "reason": "Waiting for verified included quota",
+    "reset_verified": true
   }
 }
