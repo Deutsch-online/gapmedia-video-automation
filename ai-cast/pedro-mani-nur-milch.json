@@ -1,0 +1,211 @@
+{
+  "story_id": "pedro-mani-nur-milch-v1",
+  "cast_profile": "pedro-mani-human-v1",
+  "serial_id": "pedro-mani-alltag-v1",
+  "serial_chapter": 2,
+  "title_de": "Wir wollten doch nur Milch!",
+  "title_fa": "قرار بود فقط شیر بخریم!",
+  "summary": "Pedro and Mani enter a supermarket for milk, justify several impulse purchases and finally discover the one thing missing from their full trolley.",
+  "cliffhanger": "A complete everyday joke; a new situation follows in the next approved episode.",
+  "series_version": "wg-alltag-v1",
+  "series_name": "Pedro & Mani",
+  "content_basis": "everyday-reenactment",
+  "mood": "comic",
+  "location_key": "pedro-mani-supermarket-aisle-01",
+  "location_description": "One coherent real German supermarket aisle with a bread and snack shelf on one side, a chocolate shelf opposite, neutral practical store lighting, one shopping trolley between the shelves. No other visible people.",
+  "visual_hook": "Pedro confidently holds a shopping list with a single item while looking at tempting supermarket shelves.",
+  "everyday_problem": "A quick cheap milk purchase grows into an expensive unplanned shopping trip.",
+  "practical_resolution": "They check their original list before leaving and discover the missing milk.",
+  "marta_goal": "Pedro wants a quick economical supermarket trip for just one carton of milk.",
+  "marta_decision": "Pedro keeps justifying extra purchases until Mani asks him to check the list.",
+  "visual_payoff": "Pedro unfolds the tiny one-item list above a full trolley containing no milk.",
+  "creative_review": {
+    "previous_weakness_addressed": "Keep the two photoreal adult identities and distinct natural voices; avoid an abstract explanation by showing each temptation and the visibly full trolley.",
+    "visible_comic_action": "The one-item list contrasts with impulse buys accumulating in a real trolley, with the missing milk revealed at the end.",
+    "next_experiment": "Test a familiar just-one-item supermarket hook and a clear visual final reveal; compare shares and comments at equal post ages without inventing watch-time data."
+  },
+  "comedy_beats": {
+    "setup": 0,
+    "escalations": [
+      3,
+      5
+    ],
+    "payoff": 8
+  },
+  "scenes": [
+    {
+      "speaker": "pedro",
+      "de": "Nur Milch. Heute kaufen wir nichts anderes.",
+      "fa": "فقط شیر. امروز چیز دیگری نمی‌خریم.",
+      "scene": "Pedro studies a tiny shopping list while bread and chips remain on the shelf.",
+      "motion": "Pedro studies a tiny shopping list while bread and chips remain on the shelf.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "shopping list",
+        "bread loaf",
+        "chips bag"
+      ],
+      "object_action": "Pedro studies a tiny shopping list while bread and chips remain on the shelf.",
+      "keyframe_group": "pedro-shelf",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "shopping list",
+      "demonstration": "Pedro studies a tiny shopping list while bread and chips remain on the shelf."
+    },
+    {
+      "speaker": "mani",
+      "de": "Dann brauchen wir auch keinen Wagen.",
+      "fa": "پس چرخ خرید هم لازم نداریم.",
+      "scene": "Mani folds her empty reusable shopping bag beside the chocolate shelf.",
+      "motion": "Mani folds her empty reusable shopping bag beside the chocolate shelf.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "chocolate bar",
+        "reusable shopping bag"
+      ],
+      "object_action": "Mani folds her empty reusable shopping bag beside the chocolate shelf.",
+      "keyframe_group": "mani-chocolate",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "reusable shopping bag",
+      "demonstration": "Mani folds her empty reusable shopping bag beside the chocolate shelf."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Nur ein Brot. Das zählt nicht.",
+      "fa": "فقط یک نان. این حساب نیست.",
+      "scene": "Pedro lifts one loaf of bread from the shelf with an innocent smile.",
+      "motion": "Pedro lifts one loaf of bread from the shelf with an innocent smile.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "shopping list",
+        "bread loaf",
+        "chips bag"
+      ],
+      "object_action": "Pedro lifts one loaf of bread from the shelf with an innocent smile.",
+      "keyframe_group": "pedro-shelf",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "bread loaf",
+      "demonstration": "Pedro lifts one loaf of bread from the shelf with an innocent smile."
+    },
+    {
+      "speaker": "mani",
+      "de": "Und diese riesige Tüte Chips?",
+      "fa": "پس این پاکت بزرگ چیپس چیست؟",
+      "scene": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.",
+      "motion": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "chocolate bar",
+        "reusable shopping bag"
+      ],
+      "object_action": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera.",
+      "keyframe_group": "mani-chocolate",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "reusable shopping bag",
+      "demonstration": "Mani opens the reusable shopping bag and looks skeptically toward Pedro off camera."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Für den Film. Statt Kinokarten!",
+      "fa": "برای فیلم است. به‌جای بلیت سینما!",
+      "scene": "Pedro holds the large chips bag proudly toward Mani off camera.",
+      "motion": "Pedro holds the large chips bag proudly toward Mani off camera.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "shopping list",
+        "bread loaf",
+        "chips bag"
+      ],
+      "object_action": "Pedro holds the large chips bag proudly toward Mani off camera.",
+      "keyframe_group": "pedro-shelf",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "chips bag",
+      "demonstration": "Pedro holds the large chips bag proudly toward Mani off camera."
+    },
+    {
+      "speaker": "mani",
+      "de": "Schokolade ist heute im Angebot.",
+      "fa": "شکلات امروز تخفیف دارد.",
+      "scene": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.",
+      "motion": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "chocolate bar",
+        "reusable shopping bag"
+      ],
+      "object_action": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag.",
+      "keyframe_group": "mani-chocolate",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "chocolate bar",
+      "demonstration": "Mani lifts a chocolate bar from the shelf and puts it in her reusable shopping bag."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Siehst du? Wir können richtig sparen!",
+      "fa": "دیدی؟ ما خوب بلدیم صرفه‌جویی کنیم!",
+      "scene": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.",
+      "motion": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "shopping list",
+        "full shopping trolley",
+        "reusable shopping bag"
+      ],
+      "object_action": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list.",
+      "keyframe_group": "pedro-trolley",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "shopping list",
+      "demonstration": "Pedro rests one hand on the visibly full shopping trolley and proudly unfolds his tiny shopping list."
+    },
+    {
+      "speaker": "mani",
+      "de": "Pedro. Wo ist eigentlich die Milch?",
+      "fa": "پدرو، راستی شیر کجاست؟",
+      "scene": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.",
+      "motion": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "chocolate bar",
+        "reusable shopping bag"
+      ],
+      "object_action": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look.",
+      "keyframe_group": "mani-chocolate",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "chocolate bar",
+      "demonstration": "Mani pauses with her chocolate bar and gives Pedro off camera a knowing look."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Die holen wir morgen. Heute sparen wir!",
+      "fa": "آن را فردا می‌گیریم. امروز صرفه‌جویی می‌کنیم!",
+      "scene": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.",
+      "motion": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.",
+      "location_key": "pedro-mani-supermarket-aisle-01",
+      "visible_objects": [
+        "shopping list",
+        "full shopping trolley",
+        "reusable shopping bag"
+      ],
+      "object_action": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile.",
+      "keyframe_group": "pedro-trolley",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "shopping list",
+      "demonstration": "Pedro looks from his one-item list down into the full trolley, notices there is no milk and gives an embarrassed half-smile."
+    }
+  ],
+  "setting_type": "shop",
+  "content_mode": "original-comedy",
+  "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+  "duration_seconds": 45,
+  "story_provider": "project-authored-bank-v1",
+  "visual_profile": "storybook-duo-glass-v2",
+  "render_style": "lina-oma-human-v2"
+}

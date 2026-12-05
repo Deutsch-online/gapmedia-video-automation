@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'ai-cast'))
 import cinematic_couple as c,cinematic_design as d,cinematic_staging as st
 class AdultCastTests(unittest.TestCase):
  def setUp(self):
-  self.config=json.loads((ROOT/'.cinematic-series.json').read_text());self.plan=json.loads((ROOT/'ai-cast/pedro-mani-first-salary.json').read_text());self.plan['episode']=36
+  self.config=json.loads((ROOT/'.cinematic-series.json').read_text());self.plan=json.loads((ROOT/self.config['couple_series']['approved_script']).read_text());self.plan['episode']=36
  def test_distinct_voices_and_human_prompt(self):
   self.assertEqual(len(set(c.VOICES.values())),2)
   for scene in self.plan['scenes']:
