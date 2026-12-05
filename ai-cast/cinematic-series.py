@@ -188,6 +188,14 @@ def close_credit_attempt(status):
 
 def due(state, config, now=None, force=False):
     local = local_date(now)
+    # A finite approved script queue being exhausted is a planning hold, not a render failure.
+    # Pending signed media always resumes through the existing gates.
+    from cinematic_couple import active as couple_active
+    if not state.get('pending') and couple_active(config, state.get('next_episode', 0)):
+        approved = set(config.get('couple_series', {}).get('approved_stories', []))
+        delivered = {item.get('story_id') for item in state.get('history', [])}
+        if not approved or approved.issubset(delivered):
+            return False, 'waiting-for-next-approved-script', local.date().isoformat()
     from cinematic_daily import daily_slot,owner_included_slot
     scheduled = daily_slot(state, config, local, force)
     if scheduled is not None:
