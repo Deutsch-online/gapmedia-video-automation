@@ -1342,6 +1342,9 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
         else:
             signature = hashlib.sha256(json.dumps(['single-speaker-props-v2', config.get('single_speaker_takes', False), STYLE, CAST, reference_signature, scene], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         sigfile = cache / f'{i:02}.sig'
+        if anchor_index==i:
+            from cinematic_prebuilt import materialize
+            materialize(plan,scene,png,signature)
         if not sigfile.exists() or sigfile.read_text() != signature:
             png.unlink(missing_ok=True)
             clip.unlink(missing_ok=True)

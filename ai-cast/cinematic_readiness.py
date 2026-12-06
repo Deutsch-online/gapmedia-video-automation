@@ -123,6 +123,9 @@ def remaining_work(plan,config,cache,narration_signature):
         sig=design.image_signature(reference_sha,design.still_prompt(plan,plan['scenes'][anchor]),seed)
         if pooled:sig=hashlib.sha256((profile_id(plan,config)+':'+sig).encode()).hexdigest()
         image,audio,wav=cache/f'{i:02}.png',cache/f'{i:02}.mp3',cache/f'{i:02}.aligned.wav'
+        if i==anchor:
+            from cinematic_prebuilt import materialize
+            materialize(plan,scene,image,sig)
         valid=False;clip_valid=False
         try:
             valid=image.is_file() and image.with_suffix('.sig').read_text()==sig

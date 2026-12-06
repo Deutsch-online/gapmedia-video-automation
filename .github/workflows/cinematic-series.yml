@@ -120,6 +120,7 @@ jobs:
         run: |
           python -m py_compile ai-cast/cinematic-series.py ai-cast/cinematic_openfilm.py
           python -m unittest discover -s tests -p test_cinematic_openfilm.py -v
+          python -m unittest discover -s tests -p test_cinematic_prebuilt.py -v
           python -m unittest discover -s tests -p test_cinematic_couple.py -v
           python -m unittest discover -s tests -p test_cinematic_economy.py -v
           python -m unittest discover -s tests -p test_cinematic_readiness.py -v

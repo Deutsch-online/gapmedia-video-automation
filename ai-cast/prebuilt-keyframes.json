@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "story_id": "pedro-mani-nur-milch-v1",
+      "keyframe_group": "pedro-shelf",
+      "file": "public/ai-cast/prebuilt/pedro-mani-nur-milch-shelf.png",
+      "sha256": "594eb8993936927f78f35479c457deba8a95964f7ba596554241c863fbe30ed8",
+      "prompt_sha256": "73098d80afa99c3af79646df15dec8e828f5b4de8c137bf54694f3798b070d60",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-06; no Hugging Face generation"
+    }
+  ]
+}
