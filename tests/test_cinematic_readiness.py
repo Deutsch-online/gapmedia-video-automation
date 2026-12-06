@@ -46,6 +46,22 @@ class ReadinessTests(unittest.TestCase):
         finish=r.forecast({'images':0,'videos':0},0,self.root)
         self.assertTrue(finish['admitted']);self.assertEqual(finish['required_units_with_headroom'],0)
 
+    def test_unverified_allowance_blocks_gpu_work_but_not_a_fully_cached_finish(self):
+        plan={'episode':37};proof=self.root/'proof.json'
+        config={'production_readiness':{'enabled':True,'from_episode':24},
+                'visual_profile':{'speech_backend':'longcat-light'},
+                'time_budget':{'reserve_seconds':30}}
+        quota={'status':'unverified','remaining_seconds':None}
+        with patch.object(r,'proof_path',return_value=proof), \
+             patch.object(r,'remaining_work',side_effect=[{'images':0,'videos':1},{'images':0,'videos':0}]):
+            held=r.prepare(plan,config,quota,{'attempted':True},Mock())
+            self.assertFalse(held['admitted'])
+            self.assertEqual(r.read(proof)['quota_status'],'unverified')
+            with self.assertRaises(RuntimeError):r.assert_prepared(plan,config)
+            ready=r.prepare(plan,config,quota,{'attempted':True},Mock())
+            self.assertTrue(ready['admitted'])
+            r.assert_prepared(plan,config)
+
     def test_direct_render_cannot_skip_the_matching_daily_review_and_budget_proof(self):
         config={'production_readiness':{'enabled':True,'from_episode':24}}
         plan={'episode':24,'story_id':'exact-story'};path=self.root/'proof.json'
@@ -72,6 +88,33 @@ class ReadinessTests(unittest.TestCase):
             m.production(force=True)
         self.assertEqual(state['attempts'],{});render.assert_not_called()
         self.assertTrue(state['pending']['time_budget_blocked'])
+
+    def test_lost_second_quota_read_persists_recovery_and_summarizes_no_delivery(self):
+        spec=importlib.util.spec_from_file_location('readiness_series',ROOT/'ai-cast/cinematic-series.py')
+        m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+        config=m.load_json(m.CONFIG);config['production_readiness']={'enabled':True,'from_episode':24}
+        state=m.new_state();state['next_episode']=37
+        plan={'episode':37,'creative_review':{}}
+        review={'day':'2026-11-15','status':'unavailable','attempted':True,'next_test':{}}
+        quota={'status':'verified','remaining_seconds':2400,'can_admit_minimum_stage':True}
+        summary=self.root/'summary.md'
+        with patch.object(m,'load_json',side_effect=lambda path,*args:config if path==m.CONFIG else state), \
+             patch.object(m,'due',return_value=(True,'daily','2026-11-15')),patch.object(m,'make_plan',return_value=plan), \
+             patch.object(m,'validate_plan'),patch.object(m,'bot'),patch.object(m,'checkpoint'), \
+             patch.object(m,'render') as render,patch.object(r,'collect_review',return_value=review), \
+             patch.object(r,'remaining_work',return_value={'images':0,'videos':1}), \
+             patch.object(r,'proof_path',return_value=self.root/'proof.json'), \
+             patch.object(budget,'time_policy',return_value={'mode':'verified-included-only'}), \
+             patch.object(budget,'preflight',side_effect=[quota,{'status':'unverified'}]), \
+             patch.dict(m.os.environ,{'GITHUB_STEP_SUMMARY':str(summary)}):
+            m.production(force=True)
+        render.assert_not_called()
+        self.assertEqual(state['attempts'],{})
+        self.assertTrue(state['pending']['time_budget_blocked'])
+        self.assertEqual(state['pending']['plan']['episode'],37)
+        self.assertIn('verification',state['quota_recovery']['kind'])
+        self.assertIn('Episode 37 was not rendered or sent',summary.read_text())
+
 
 
 if __name__=='__main__':unittest.main()

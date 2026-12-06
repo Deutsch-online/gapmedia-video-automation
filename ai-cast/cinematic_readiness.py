@@ -181,8 +181,8 @@ def prepare(plan,config,quota,review,narration_signature):
         raise ValueError('Whole-episode budget profile needs a reviewed provider cost model')
     cache=Path('renders/cinematic-series-cache')/f"e{plan['episode']:04}-{plan.get('cast_profile') or 'lina-oma-v1'}"
     work=remaining_work(plan,config,cache,lambda scene:narration_signature(scene,episode=plan['episode']))
-    if (work['images'] or work['videos']) and quota.get('status')!='verified':
-        raise RuntimeError('quota: full episode allowance is unverified')
+    # A missing live reading is a recoverable hold, not a workflow crash.
+    # A fully cached episode still needs no GPU quota.
     available=quota.get('remaining_seconds') if quota.get('status')=='verified' else 0
     value=forecast(work,available,cache.parent/'budgets',config['time_budget']['reserve_seconds'])
     value['quota_status']=quota.get('status','unverified')

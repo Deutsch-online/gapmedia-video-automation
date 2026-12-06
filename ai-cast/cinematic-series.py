@@ -1610,15 +1610,22 @@ def production(force=False):
         admission=readiness.prepare(plan,config,state['gpu_preflight'],review,narration_signature)
         state['full_episode_admission']=admission
         if not admission['admitted']:
-            state['pending']={**(pending or {}),'plan':plan,'date':date,'status':'render-failed',
-                              'time_budget_blocked':True,'budget_reason':'full-episode forecast does not fit'}
             unavailable=state['gpu_preflight'].get('status')!='verified'
+            block_reason = ('live included allowance could not be verified' if unavailable
+                            else 'full-episode forecast does not fit')
+            state['pending']={**(pending or {}),'plan':plan,'date':date,'status':'render-failed',
+                              'time_budget_blocked':True,'budget_reason':block_reason}
             error=(cinematic_budget.QuotaVerificationError('Live allowance unavailable') if unavailable
                    else RuntimeError('quota: full episode budget does not fit'))
             state['quota_recovery']=cinematic_budget.recovery_record(
                 error,date,datetime.now(timezone.utc),cinematic_budget.read_reset_at)
             checkpoint(state)
-            print('Full episode does not fit the verified daily allowance; no GPU production start or paid fallback.',flush=True)
+            notice = (f"Episode {plan['episode']} was not rendered or sent: {block_reason}. "
+                      "The same episode is saved for recovery. No GPU production or paid fallback was started.")
+            print(notice, flush=True)
+            if summary_path := os.getenv('GITHUB_STEP_SUMMARY'):
+                with open(summary_path, 'a', encoding='utf-8') as summary:
+                    summary.write(f"### Waiting for included GPU allowance\n\n{notice}\n")
             return
     # Accepted live admission supersedes earlier quota waits; do not carry stale flags
     # into a later, unrelated render failure.
