@@ -7150,7 +7150,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-06T13:49:23.891836+00:00",
+    "checked_at": "2026-12-06T14:38:19.566777+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7265,12 +7265,35 @@
   "daily_review": {
     "day": "2026-12-06",
     "attempted": true,
-    "checked_at": "2026-12-06T13:49:18.562725+00:00",
-    "status": "unavailable",
+    "checked_at": "2026-12-06T14:38:17.591997+00:00",
+    "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
-    "experiments": [],
-    "prior_post_observations": [],
+    "experiments": [
+      {
+        "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+        "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+        "evidence": "proposed_test_not_proven"
+      },
+      {
+        "change": "یک نمای عمل و یک نمای نزدیکِ شیء را متناوب کن؛ زیرنویس از صورت و شیء دور باشد و در ناحیهٔ امن بماند.",
+        "measure": "افت نگه‌داشت در کات‌ها و مقایسهٔ تکمیل در بازهٔ زمانی مشابه",
+        "evidence": "proposed_test_not_proven"
+      },
+      {
+        "change": "یک گرفتاری آشنا، دو تشدید کوتاه و یک نتیجهٔ شاد و کمیک دیدنی در همان ۴۵ ثانیه طراحی کن؛ هر بار فقط یک تغییر آزمایش شود.",
+        "measure": "نرخ تکمیل، اشتراک‌گذاری به ازای بازدید و بازخورد واقعی مخاطب",
+        "evidence": "test_against_matched_baseline"
+      }
+    ],
+    "prior_post_observations": [
+      {
+        "id": "7707919548778876192",
+        "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
+        "views": 928,
+        "relative_to_median": 1.4777070063694266
+      }
+    ],
     "missing": [
       "watch-time or completion may be unavailable; views alone do not prove causes"
     ],
@@ -7299,11 +7322,19 @@
       "status": "available"
     },
     "refresh": "requested",
-    "evidence_error": "ValueError",
+    "source_updated_at": "2026-12-06T13:49:19.754000+00:00",
+    "evidence_level": "matched_observations_not_causal",
+    "render_qc": {
+      "duration": null,
+      "width": 1080,
+      "height": 1920,
+      "frozen_seconds": 0,
+      "lip_sync_measured": null
+    },
     "next_test": {
-      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
-      "measure": "Compare retention/completion and shares per view at the same post age when available.",
-      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
+      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+      "evidence": "proposed_test_not_proven"
     }
   },
   "full_episode_admission": {
@@ -7341,18 +7372,18 @@
     "episode": 37,
     "plan_sha": "9f4e7df0c85b9b99de5a84001e43dfa3bd97b9127bcab5e23de00395642a722d",
     "review_attempted": true,
-    "review_status": "unavailable",
-    "review_source_at": null,
+    "review_status": "available",
+    "review_source_at": "2026-12-06T13:49:19.754000+00:00",
     "selected_test": {
-      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
-      "measure": "Compare retention/completion and shares per view at the same post age when available.",
-      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
+      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+      "evidence": "proposed_test_not_proven"
     }
   },
   "quota_recovery": {
     "date": "2026-12-06",
     "kind": "reset-unverified",
-    "not_before": "2026-12-06T13:59:23.955186+00:00",
+    "not_before": "2026-12-06T14:48:19.674108+00:00",
     "reason": "Recheck live quota; service reset could not be verified",
     "reset_verified": false
   }
