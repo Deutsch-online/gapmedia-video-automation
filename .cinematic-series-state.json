@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_episode": 37,
+  "next_episode": 38,
   "deliveries": {
     "2026-10-15": {
       "episode": 1,
@@ -348,6 +348,14 @@
       "platforms": {
         "tiktok": 3098,
         "instagram": 3099
+      }
+    },
+    "2026-12-06": {
+      "episode": 37,
+      "message_id": 3108,
+      "platforms": {
+        "tiktok": 3108,
+        "instagram": 3109
       }
     }
   },
@@ -6851,10 +6859,8 @@
       "visual_profile": "storybook-duo-glass-v2",
       "render_style": "pedro-mani-live-action-v1",
       "episode": 36
-    }
-  ],
-  "pending": {
-    "plan": {
+    },
+    {
       "story_id": "pedro-mani-nur-milch-v1",
       "cast_profile": "pedro-mani-human-v1",
       "serial_id": "pedro-mani-alltag-v1",
@@ -7075,26 +7081,9 @@
       "visual_profile": "storybook-duo-glass-v2",
       "render_style": "pedro-mani-live-action-v1",
       "episode": 37
-    },
-    "date": "2026-12-06",
-    "status": "exporting",
-    "image_preview": {
-      "file": "renders/cinematic-series/e0037-pedro-mani-human-v1/image-preview.jpg",
-      "sha256": "04c24615a531d89f2eb96709bd8880b825bd7709a691cf456d21e8b946588232",
-      "status": "sent",
-      "message_id": 3107
-    },
-    "platform_receipts": {
-      "tiktok": 3108,
-      "instagram": 3109
-    },
-    "platform_files": {
-      "tiktok": "renders/cinematic-series/e0037-pedro-mani-human-v1/tiktok/e0037-tiktok-45s.mp4",
-      "instagram": "renders/cinematic-series/e0037-pedro-mani-human-v1/instagram/e0037-instagram-45s.mp4"
-    },
-    "file": "renders/cinematic-series/e0037-pedro-mani-human-v1/instagram/e0037-instagram-45s.mp4",
-    "platform": "instagram"
-  },
+    }
+  ],
+  "pending": null,
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
