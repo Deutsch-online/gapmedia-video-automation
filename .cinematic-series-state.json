@@ -7076,7 +7076,7 @@
       "render_style": "pedro-mani-live-action-v1",
       "episode": 37
     },
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "status": "render-failed",
     "time_budget_blocked": true,
     "budget_reason": "full-episode forecast does not fit"
@@ -7150,7 +7150,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-05T20:47:33.583733+00:00",
+    "checked_at": "2026-12-06T13:49:23.891836+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7159,7 +7159,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 763.7423129999997,
+    "remaining_seconds": 2400.0,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -7263,44 +7263,21 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-05",
+    "day": "2026-12-06",
     "attempted": true,
-    "checked_at": "2026-12-05T20:47:31.213643+00:00",
-    "status": "available",
+    "checked_at": "2026-12-06T13:49:18.562725+00:00",
+    "status": "unavailable",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
-    "experiments": [
-      {
-        "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-        "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-        "evidence": "proposed_test_not_proven"
-      },
-      {
-        "change": "یک نمای عمل و یک نمای نزدیکِ شیء را متناوب کن؛ زیرنویس از صورت و شیء دور باشد و در ناحیهٔ امن بماند.",
-        "measure": "افت نگه‌داشت در کات‌ها و مقایسهٔ تکمیل در بازهٔ زمانی مشابه",
-        "evidence": "proposed_test_not_proven"
-      },
-      {
-        "change": "یک گرفتاری آشنا، دو تشدید کوتاه و یک نتیجهٔ شاد و کمیک دیدنی در همان ۴۵ ثانیه طراحی کن؛ هر بار فقط یک تغییر آزمایش شود.",
-        "measure": "نرخ تکمیل، اشتراک‌گذاری به ازای بازدید و بازخورد واقعی مخاطب",
-        "evidence": "test_against_matched_baseline"
-      }
-    ],
-    "prior_post_observations": [
-      {
-        "id": "7707919548778876192",
-        "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
-        "views": 928,
-        "relative_to_median": 1.4614173228346456
-      }
-    ],
+    "experiments": [],
+    "prior_post_observations": [],
     "missing": [
       "watch-time or completion may be unavailable; views alone do not prove causes"
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-05",
-      "checked_at": "2026-12-05T14:36:58.954782+00:00",
+      "day": "2026-12-06",
+      "checked_at": "2026-12-06T13:49:18.562808+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -7322,19 +7299,11 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-05T20:30:58.111000+00:00",
-    "evidence_level": "matched_observations_not_causal",
-    "render_qc": {
-      "duration": null,
-      "width": 1080,
-      "height": 1920,
-      "frozen_seconds": 0,
-      "lip_sync_measured": null
-    },
+    "evidence_error": "ValueError",
     "next_test": {
-      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-      "evidence": "proposed_test_not_proven"
+      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+      "measure": "Compare retention/completion and shares per view at the same post age when available.",
+      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
     }
   },
   "full_episode_admission": {
@@ -7354,7 +7323,7 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 763.7423129999997,
+    "available_units": 2400.0,
     "estimated_generation_units": 2109.4476480000035,
     "required_units_with_headroom": 2404.201017600003,
     "admitted": false,
@@ -7368,23 +7337,23 @@
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-05",
+    "day": "2026-12-06",
     "episode": 37,
     "plan_sha": "9f4e7df0c85b9b99de5a84001e43dfa3bd97b9127bcab5e23de00395642a722d",
     "review_attempted": true,
-    "review_status": "available",
-    "review_source_at": "2026-12-05T20:30:58.111000+00:00",
+    "review_status": "unavailable",
+    "review_source_at": null,
     "selected_test": {
-      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-      "evidence": "proposed_test_not_proven"
+      "change": "Open with a visible comic problem within two seconds, show two connected escalations and a visible payoff; no introductions or teaching drills.",
+      "measure": "Compare retention/completion and shares per view at the same post age when available.",
+      "evidence": "baseline_quality_test; analytics unavailable, no proven cause"
     }
   },
   "quota_recovery": {
-    "date": "2026-12-05",
-    "kind": "included-quota",
-    "not_before": "2026-12-05T22:44:28.956000+00:00",
-    "reason": "Waiting for verified included quota",
-    "reset_verified": true
+    "date": "2026-12-06",
+    "kind": "reset-unverified",
+    "not_before": "2026-12-06T13:59:23.955186+00:00",
+    "reason": "Recheck live quota; service reset could not be verified",
+    "reset_verified": false
   }
 }
