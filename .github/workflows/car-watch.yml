@@ -1,11 +1,7 @@
 name: Family car search to private Telegram
 on:
-  schedule:
-    - cron: '7,37 * * * *'
+  # Automatic searches are off: the owner bought a car.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['scripts/car-watch.mjs', 'scripts/test-car-watch.mjs', '.github/workflows/car-watch.yml']
 permissions:
   contents: read
 concurrency:
