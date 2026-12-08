@@ -7316,7 +7316,8 @@
     "image_preview": {
       "file": "renders/cinematic-series/e0038-pedro-mani-human-v1/image-preview.jpg",
       "sha256": "08a4ec41287834016216d1e1c6c7ebb3070476801135874b82af61216d43bca9",
-      "status": "dispatching"
+      "status": "sent",
+      "message_id": 3113
     }
   },
   "attempts": {
