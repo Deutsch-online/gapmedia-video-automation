@@ -7083,7 +7083,236 @@
       "episode": 37
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-nur-kaffee-feast-v1",
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 3,
+      "title_de": "Nur auf einen Kaffee. Wirklich?",
+      "title_fa": "فقط برای یک قهوه؟ واقعاً؟",
+      "summary": "Mani invites one friend for a quick coffee. Pedro keeps calling his rice, chicken and many dinner plates a coincidence. Mani discovers the benefit of inviting coffee guests every day.",
+      "cliffhanger": "A complete warm couple comedy; the following story needs its own fresh situation.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Pedro & Mani",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "location_description": "One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.",
+      "visual_hook": "Pedro promises to make only coffee while a closed cooking pot and rice bag wait beside his small coffee pot.",
+      "everyday_problem": "The couple mean different things by a short coffee visit: a small drink versus generously feeding the guest.",
+      "practical_resolution": "They enjoy the generous dinner together and Mani playfully proposes inviting someone again tomorrow.",
+      "marta_goal": "Pedro wants a coffee guest to feel welcome and cannot resist preparing a proper dinner.",
+      "marta_decision": "Pedro makes rice and chicken while pretending the extra dinner was a coincidence.",
+      "visual_payoff": "Pedro presents the real dinner and a stack of many plates; Mani mischievously turns his hospitality into tomorrow’s dinner plan.",
+      "creative_review": {
+        "previous_weakness_addressed": "Keep natural adult voices and real human faces, use a linked visible food preparation and reveal instead of an abstract verbal joke.",
+        "visible_comic_action": "The small coffee pot contrasts with a full rice and chicken meal and six dinner plates; Mani turns Pedro’s excuse against him.",
+        "next_experiment": "Test warm couple banter with a visible hospitality mismatch and understated reaction; compare same-age shares and comments without claiming unknown retention.",
+        "daily_evidence_review": {
+          "day": "2026-12-08",
+          "status": "available",
+          "selected_test": {
+            "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+            "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Nur Kaffee? Klar. Ich mache nichts Großes.",
+          "fa": "فقط قهوه؟ حتماً. چیز زیادی آماده نمی‌کنم.",
+          "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee pot",
+            "closed cooking pot",
+            "rice bag"
+          ],
+          "object_action": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
+          "keyframe_group": "pedro-preparing",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee pot",
+          "demonstration": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Ein bisschen Reis schadet aber nicht.",
+          "fa": "ولی کمی برنج که ضرر ندارد.",
+          "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee pot",
+            "closed cooking pot",
+            "rice bag"
+          ],
+          "object_action": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.",
+          "keyframe_group": "pedro-preparing",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "rice bag",
+          "demonstration": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile."
+        },
+        {
+          "speaker": "mani",
+          "de": "Pedro. Warum riecht es nach Hähnchen?",
+          "fa": "پدرو، چرا بوی مرغ می‌آید؟",
+          "scene": "One visible human character mani in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee mug",
+            "smartphone",
+            "empty dinner plate"
+          ],
+          "object_action": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.",
+          "keyframe_group": "mani-table",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Das ist unser Abendessen. Ganz zufällig!",
+          "fa": "این شام خودمان است. کاملاً تصادفی!",
+          "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "rice platter",
+            "roast chicken platter",
+            "stack of white plates"
+          ],
+          "object_action": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.",
+          "keyframe_group": "pedro-feast",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "rice platter",
+          "demonstration": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other."
+        },
+        {
+          "speaker": "mani",
+          "de": "Und so viele Teller? Auch Zufall?",
+          "fa": "این همه بشقاب هم تصادفی است؟",
+          "scene": "One visible human character mani in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee mug",
+            "smartphone",
+            "empty dinner plate"
+          ],
+          "object_action": "Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera.",
+          "keyframe_group": "mani-table",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Vielleicht bringt sie ja jemanden mit.",
+          "fa": "شاید کسی را هم با خودش بیاورد.",
+          "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "rice platter",
+            "roast chicken platter",
+            "stack of white plates"
+          ],
+          "object_action": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.",
+          "keyframe_group": "pedro-feast",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "stack of white plates",
+          "demonstration": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken."
+        },
+        {
+          "speaker": "mani",
+          "de": "Isst du eigentlich jeden Tag so?",
+          "fa": "راستی هر روز این‌طوری غذا می‌خوری؟",
+          "scene": "One visible human character mani in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Mani lowers her coffee mug beside the empty plate and smiles with a new idea.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani lowers her coffee mug beside the empty plate and smiles with a new idea.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee mug",
+            "smartphone",
+            "empty dinner plate"
+          ],
+          "object_action": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea.",
+          "keyframe_group": "mani-table",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Nur wenn jemand zum Kaffee kommt.",
+          "fa": "فقط وقتی کسی برای قهوه می‌آید.",
+          "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "rice platter",
+            "roast chicken platter",
+            "stack of white plates"
+          ],
+          "object_action": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.",
+          "keyframe_group": "pedro-feast",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "stack of white plates",
+          "demonstration": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal."
+        },
+        {
+          "speaker": "mani",
+          "de": "Dann lade ich morgen wieder jemanden ein!",
+          "fa": "پس فردا باز هم کسی را دعوت می‌کنم!",
+          "scene": "One visible human character mani in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Mani raises her coffee mug in a mischievous toast toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani raises her coffee mug in a mischievous toast toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-kitchen-coffee-01",
+          "visible_objects": [
+            "coffee mug",
+            "smartphone",
+            "empty dinner plate"
+          ],
+          "object_action": "Mani raises her coffee mug in a mischievous toast toward Pedro off camera.",
+          "keyframe_group": "mani-table",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani raises her coffee mug in a mischievous toast toward Pedro off camera."
+        }
+      ],
+      "setting_type": "kitchen",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "duration_seconds": 45,
+      "story_provider": "owner-approved-script-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1",
+      "episode": 38
+    },
+    "date": "2026-12-08",
+    "status": "rendering"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -7154,7 +7383,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-06T16:41:38.654828+00:00",
+    "checked_at": "2026-12-08T12:01:04.751644+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7267,9 +7496,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-06",
+    "day": "2026-12-08",
     "attempted": true,
-    "checked_at": "2026-12-06T16:41:35.900446+00:00",
+    "checked_at": "2026-12-08T12:01:01.936236+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7295,7 +7524,7 @@
         "id": "7707919548778876192",
         "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
         "views": 928,
-        "relative_to_median": 1.4777070063694266
+        "relative_to_median": 1.4614173228346456
       }
     ],
     "missing": [
@@ -7303,8 +7532,8 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-06",
-      "checked_at": "2026-12-06T13:49:18.562808+00:00",
+      "day": "2026-12-08",
+      "checked_at": "2026-12-08T12:01:01.936302+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -7316,7 +7545,7 @@
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "e86292f8d5783bf66cbe66ea98031a480c069effd9b12276d03d98aaceb4d4ec",
+          "content_sha256": "9c345b602e1a3aaceec51f102e3841a9cf87d26cbad9e004831dfcd6c729fcd6",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -7326,7 +7555,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-06T15:55:58.077000+00:00",
+    "source_updated_at": "2026-12-08T11:15:57.999000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7343,7 +7572,7 @@
   },
   "full_episode_admission": {
     "work": {
-      "images": 2,
+      "images": 0,
       "videos": 9,
       "video_indices": [
         0,
@@ -7359,25 +7588,25 @@
       "cached_videos": 0
     },
     "available_units": 2400.0,
-    "estimated_generation_units": 2052.038323200003,
-    "required_units_with_headroom": 2346.7916928000027,
+    "estimated_generation_units": 1898.6156999999996,
+    "required_units_with_headroom": 2197.6584,
     "admitted": true,
     "image_bound": 57.4093248000001,
-    "video_bound": 215.24663040000033,
+    "video_bound": 210.95729999999995,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 264.7533695999997,
+    "final_request_headroom": 269.0427000000001,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-06",
-    "episode": 37,
-    "plan_sha": "9f4e7df0c85b9b99de5a84001e43dfa3bd97b9127bcab5e23de00395642a722d",
+    "day": "2026-12-08",
+    "episode": 38,
+    "plan_sha": "a5d4cb97c88adf87cb80ede1e71d0c9222d92f77da8b11f622c5f35487c6907a",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-06T15:55:58.077000+00:00",
+    "review_source_at": "2026-12-08T11:15:57.999000+00:00",
     "selected_test": {
       "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
       "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
