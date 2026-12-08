@@ -7131,8 +7131,8 @@
       "scenes": [
         {
           "speaker": "pedro",
-          "de": "Nur Kaffee? Klar. Ich mache nichts Großes.",
-          "fa": "فقط قهوه؟ حتماً. چیز زیادی آماده نمی‌کنم.",
+          "de": "Nur Kaffee? Klar, nichts Großes.",
+          "fa": "فقط قهوه؟ حتماً، چیز بزرگی نمی‌پزم.",
           "scene": "One visible human character pedro in the same One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.. The friend is off camera. Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
           "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
           "location_key": "pedro-mani-kitchen-coffee-01",
@@ -7311,7 +7311,8 @@
       "episode": 38
     },
     "date": "2026-12-08",
-    "status": "rendering"
+    "status": "rendering",
+    "narration_repaired": true
   },
   "attempts": {
     "2026-10-15": 2,
@@ -7603,7 +7604,7 @@
     "quota_status": "verified",
     "day": "2026-12-08",
     "episode": 38,
-    "plan_sha": "a5d4cb97c88adf87cb80ede1e71d0c9222d92f77da8b11f622c5f35487c6907a",
+    "plan_sha": "416c36012332f87f564e2024e4a31f1fafa6f44384074397d7648f8fc1041a83",
     "review_attempted": true,
     "review_status": "available",
     "review_source_at": "2026-12-08T11:15:57.999000+00:00",
