@@ -7312,7 +7312,12 @@
     },
     "date": "2026-12-08",
     "status": "rendering",
-    "narration_repaired": true
+    "narration_repaired": true,
+    "image_preview": {
+      "file": "renders/cinematic-series/e0038-pedro-mani-human-v1/image-preview.jpg",
+      "sha256": "08a4ec41287834016216d1e1c6c7ebb3070476801135874b82af61216d43bca9",
+      "status": "dispatching"
+    }
   },
   "attempts": {
     "2026-10-15": 2,
