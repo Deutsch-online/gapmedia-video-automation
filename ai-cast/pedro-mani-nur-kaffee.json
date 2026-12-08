@@ -1,0 +1,215 @@
+{
+  "story_id": "pedro-mani-nur-kaffee-feast-v1",
+  "cast_profile": "pedro-mani-human-v1",
+  "serial_id": "pedro-mani-alltag-v1",
+  "serial_chapter": 3,
+  "title_de": "Nur auf einen Kaffee. Wirklich?",
+  "title_fa": "فقط برای یک قهوه؟ واقعاً؟",
+  "summary": "Mani invites one friend for a quick coffee. Pedro keeps calling his rice, chicken and many dinner plates a coincidence. Mani discovers the benefit of inviting coffee guests every day.",
+  "cliffhanger": "A complete warm couple comedy; the following story needs its own fresh situation.",
+  "series_version": "wg-alltag-v1",
+  "series_name": "Pedro & Mani",
+  "content_basis": "everyday-reenactment",
+  "mood": "comic",
+  "location_key": "pedro-mani-kitchen-coffee-01",
+  "location_description": "One modest German apartment kitchen with cream cabinets, pale sage wall, white tile backsplash and light oak dining table beside the counter, soft afternoon window light. Coffee preparation at the counter and dinner reveal at the adjacent table belong to this same room.",
+  "visual_hook": "Pedro promises to make only coffee while a closed cooking pot and rice bag wait beside his small coffee pot.",
+  "everyday_problem": "The couple mean different things by a short coffee visit: a small drink versus generously feeding the guest.",
+  "practical_resolution": "They enjoy the generous dinner together and Mani playfully proposes inviting someone again tomorrow.",
+  "marta_goal": "Pedro wants a coffee guest to feel welcome and cannot resist preparing a proper dinner.",
+  "marta_decision": "Pedro makes rice and chicken while pretending the extra dinner was a coincidence.",
+  "visual_payoff": "Pedro presents the real dinner and a stack of many plates; Mani mischievously turns his hospitality into tomorrow’s dinner plan.",
+  "creative_review": {
+    "previous_weakness_addressed": "Keep natural adult voices and real human faces, use a linked visible food preparation and reveal instead of an abstract verbal joke.",
+    "visible_comic_action": "The small coffee pot contrasts with a full rice and chicken meal and six dinner plates; Mani turns Pedro’s excuse against him.",
+    "next_experiment": "Test warm couple banter with a visible hospitality mismatch and understated reaction; compare same-age shares and comments without claiming unknown retention."
+  },
+  "comedy_beats": {
+    "setup": 0,
+    "escalations": [
+      3,
+      5
+    ],
+    "payoff": 8
+  },
+  "scenes": [
+    {
+      "speaker": "pedro",
+      "de": "Nur Kaffee? Klar. Ich mache nichts Großes.",
+      "fa": "فقط قهوه؟ حتماً. چیز زیادی آماده نمی‌کنم.",
+      "scene": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
+      "motion": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee pot",
+        "closed cooking pot",
+        "rice bag"
+      ],
+      "object_action": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag.",
+      "keyframe_group": "pedro-preparing",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "coffee pot",
+      "demonstration": "Pedro raises his small coffee pot innocently while the cooking pot stays closed beside the rice bag."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Ein bisschen Reis schadet aber nicht.",
+      "fa": "ولی کمی برنج که ضرر ندارد.",
+      "scene": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.",
+      "motion": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee pot",
+        "closed cooking pot",
+        "rice bag"
+      ],
+      "object_action": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile.",
+      "keyframe_group": "pedro-preparing",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "rice bag",
+      "demonstration": "Pedro sets down the coffee pot and rests one hand on the upright rice bag with a restrained smile."
+    },
+    {
+      "speaker": "mani",
+      "de": "Pedro. Warum riecht es nach Hähnchen?",
+      "fa": "پدرو، چرا بوی مرغ می‌آید؟",
+      "scene": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.",
+      "motion": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee mug",
+        "smartphone",
+        "empty dinner plate"
+      ],
+      "object_action": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera.",
+      "keyframe_group": "mani-table",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "coffee mug",
+      "demonstration": "Mani lifts her white coffee mug toward her nose and glances skeptically toward Pedro off camera."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Das ist unser Abendessen. Ganz zufällig!",
+      "fa": "این شام خودمان است. کاملاً تصادفی!",
+      "scene": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.",
+      "motion": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "rice platter",
+        "roast chicken platter",
+        "stack of white plates"
+      ],
+      "object_action": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other.",
+      "keyframe_group": "pedro-feast",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "rice platter",
+      "demonstration": "Pedro presents his real rice and roast chicken platters with one open hand, holding a white dinner plate in the other."
+    },
+    {
+      "speaker": "mani",
+      "de": "Und so viele Teller? Auch Zufall?",
+      "fa": "این همه بشقاب هم تصادفی است؟",
+      "scene": "Mani touches the single empty dinner plate beside her phone and raises an eyebrow toward Pedro off camera.",
+      "motion": "Mani touches the single empty dinner plate beside her phone and raises an eyebrow toward Pedro off camera.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee mug",
+        "smartphone",
+        "empty dinner plate"
+      ],
+      "object_action": "Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera.",
+      "keyframe_group": "mani-table",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "coffee mug",
+      "demonstration": "Mani grips her coffee mug with both hands, then lowers it slightly with an incredulous amused smile toward Pedro off camera."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Vielleicht bringt sie ja jemanden mit.",
+      "fa": "شاید کسی را هم با خودش بیاورد.",
+      "scene": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.",
+      "motion": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "rice platter",
+        "roast chicken platter",
+        "stack of white plates"
+      ],
+      "object_action": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken.",
+      "keyframe_group": "pedro-feast",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "stack of white plates",
+      "demonstration": "Pedro carefully lifts a white dinner plate from the stack beside the rice and chicken."
+    },
+    {
+      "speaker": "mani",
+      "de": "Isst du eigentlich jeden Tag so?",
+      "fa": "راستی هر روز این‌طوری غذا می‌خوری؟",
+      "scene": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea.",
+      "motion": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee mug",
+        "smartphone",
+        "empty dinner plate"
+      ],
+      "object_action": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea.",
+      "keyframe_group": "mani-table",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "coffee mug",
+      "demonstration": "Mani lowers her coffee mug beside the empty plate and smiles with a new idea."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Nur wenn jemand zum Kaffee kommt.",
+      "fa": "فقط وقتی کسی برای قهوه می‌آید.",
+      "scene": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.",
+      "motion": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "rice platter",
+        "roast chicken platter",
+        "stack of white plates"
+      ],
+      "object_action": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal.",
+      "keyframe_group": "pedro-feast",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "stack of white plates",
+      "demonstration": "Pedro sets his white plate back on the stack and gives a modest proud shrug beside the meal."
+    },
+    {
+      "speaker": "mani",
+      "de": "Dann lade ich morgen wieder jemanden ein!",
+      "fa": "پس فردا باز هم کسی را دعوت می‌کنم!",
+      "scene": "Mani picks up her smartphone to arrange tomorrow’s coffee visit and gives Pedro off camera a mischievous smile.",
+      "motion": "Mani picks up her smartphone to arrange tomorrow’s coffee visit and gives Pedro off camera a mischievous smile.",
+      "location_key": "pedro-mani-kitchen-coffee-01",
+      "visible_objects": [
+        "coffee mug",
+        "smartphone",
+        "empty dinner plate"
+      ],
+      "object_action": "Mani raises her coffee mug in a mischievous toast toward Pedro off camera.",
+      "keyframe_group": "mani-table",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "coffee mug",
+      "demonstration": "Mani raises her coffee mug in a mischievous toast toward Pedro off camera."
+    }
+  ],
+  "setting_type": "kitchen",
+  "content_mode": "original-comedy",
+  "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+  "duration_seconds": 45,
+  "story_provider": "project-authored-bank-v1",
+  "visual_profile": "storybook-duo-glass-v2",
+  "render_style": "lina-oma-human-v2"
+}

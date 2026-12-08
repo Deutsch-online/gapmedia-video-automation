@@ -32,8 +32,8 @@
     "daily_improvement": "Use research/series-improvement-rules.json and real available analytics. Record one small experiment and one previous weakness addressed; do not promise more views or invent measurements."
   },
   "next_story": {
-    "from_episode": 37,
-    "story_id": "pedro-mani-nur-milch-v1",
+    "from_episode": 38,
+    "story_id": "pedro-mani-nur-kaffee-feast-v1",
     "duration_seconds": 45,
     "require_graphics": false
   },
@@ -227,10 +227,11 @@
     "enabled": true,
     "from_episode": 36,
     "profile": "pedro-mani-human-v1",
-    "approved_script": "ai-cast/pedro-mani-nur-milch.json",
+    "approved_script": "ai-cast/pedro-mani-nur-kaffee.json",
     "approved_stories": [
       "pedro-mani-first-salary-balcony-v1",
-      "pedro-mani-nur-milch-v1"
+      "pedro-mani-nur-milch-v1",
+      "pedro-mani-nur-kaffee-feast-v1"
     ],
     "next_script_requires_approval": true,
     "reference_image": "public/ai-cast/pedro-mani/reference.jpg",

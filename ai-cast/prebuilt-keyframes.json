@@ -9,6 +9,33 @@
       "prompt_sha256": "73098d80afa99c3af79646df15dec8e828f5b4de8c137bf54694f3798b070d60",
       "reviewed": true,
       "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-06; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-nur-kaffee-feast-v1",
+      "keyframe_group": "pedro-preparing",
+      "file": "public/ai-cast/prebuilt/pedro-mani-coffee-preparing.png",
+      "sha256": "51ddc47e3bac19ac7e7136fafa5e4b12668e8d4e29e32f2ee095d49d6e07712f",
+      "prompt_sha256": "838bb195f1653e9e0d5577e53318a4e5b189aa71e3f206362f6db78bb7c2a2a9",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-08; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-nur-kaffee-feast-v1",
+      "keyframe_group": "mani-table",
+      "file": "public/ai-cast/prebuilt/pedro-mani-coffee-mani.png",
+      "sha256": "62fa75fc36e54f7ab32ce1c887a565f16a5fd498c4fe6ad7db0e4c8571698e97",
+      "prompt_sha256": "1d99f9a0328c55003faddafa09e108fe24fa0003837b198415ca294b67428516",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-08; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-nur-kaffee-feast-v1",
+      "keyframe_group": "pedro-feast",
+      "file": "public/ai-cast/prebuilt/pedro-mani-coffee-feast.png",
+      "sha256": "b817cd529c1497229425a5b6a18936a5f4ca9d8a033727973fb4019cd924b904",
+      "prompt_sha256": "eedc214a2ba33a0bdfb6e7550a53d3f2a04888fd242e2cc41779fd3fb6e981a0",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-08; no Hugging Face generation"
     }
   ]
 }
