@@ -7317,7 +7317,228 @@
       "episode": 38
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-sauber-vorne-v1",
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 4,
+      "title_de": "Sauber? Nur von vorne!",
+      "title_fa": "تمیز شده؟ فقط از روبه‌رو!",
+      "summary": "Pedro proudly finishes cleaning before guests arrive. Mani notices the missing belongings. The view behind the sofa reveals his shortcut, and when she threatens to seat everyone there he suggests a video visit instead.",
+      "cliffhanger": "This episode ends with a complete visual joke; the next episode needs a fresh situation.",
+      "series_version": "wg-alltag-v1",
+      "series_name": "Pedro & Mani",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "location_description": "One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.",
+      "visual_hook": "Pedro proudly announces a cleaning record while holding a basket with one book and a gray sweatshirt above its rim.",
+      "everyday_problem": "Before a guest visit, one partner wants a truly tidy home while the other hides the clutter out of sight.",
+      "practical_resolution": "Mani discovers the hidden clutter and calls out the shortcut; Pedro tries one last playful excuse.",
+      "marta_goal": "Pedro wants to finish tidying their shared home quickly before guests arrive.",
+      "marta_decision": "Pedro hides the books and clothes behind the sofa and declares the visible front clean.",
+      "visual_payoff": "The back angle clearly reveals the hidden untidy pile; Pedro raises his phone and proposes inviting guests by video instead.",
+      "creative_review": {
+        "previous_weakness_addressed": "Keep two natural adult voices and real human identities; ensure the hidden-mess reveal is visibly present in its reviewed source frame instead of relying on the video model to invent it.",
+        "visible_comic_action": "The tidy sofa front contrasts with an unmistakably untidy book and clothes pile behind it; Pedro’s final phone gesture makes his escape plan visible.",
+        "next_experiment": "Test the immediate suspicious cleaning-record claim and a clear visual reveal; compare same-age comments and shares without inventing watch-time data.",
+        "daily_evidence_review": {
+          "day": "2026-12-09",
+          "status": "available",
+          "selected_test": {
+            "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+            "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Fertig! Rekordzeit. Alles sauber.",
+          "fa": "تمام شد! وقت رکوردی. همه‌جا تمیز است.",
+          "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "laundry basket",
+            "book",
+            "gray sweatshirt"
+          ],
+          "object_action": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
+          "keyframe_group": "pedro-front",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "laundry basket",
+          "demonstration": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim."
+        },
+        {
+          "speaker": "mani",
+          "de": "Du hast doch erst angefangen.",
+          "fa": "تو که همین حالا شروع کردی.",
+          "scene": "One visible human character mani in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "dust cloth"
+          ],
+          "object_action": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.",
+          "keyframe_group": "mani-dusting",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "dust cloth",
+          "demonstration": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Ich habe ein neues System.",
+          "fa": "من یک روش تازه دارم.",
+          "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "laundry basket",
+            "book",
+            "gray sweatshirt"
+          ],
+          "object_action": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.",
+          "keyframe_group": "pedro-front",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "book",
+          "demonstration": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible."
+        },
+        {
+          "speaker": "mani",
+          "de": "Und wo sind die ganzen Sachen?",
+          "fa": "پس آن همه وسایل کجا شدند؟",
+          "scene": "One visible human character mani in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "dust cloth"
+          ],
+          "object_action": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.",
+          "keyframe_group": "mani-dusting",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "dust cloth",
+          "demonstration": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Da, wo unsere Gäste nicht sitzen.",
+          "fa": "جایی که مهمان‌های ما نمی‌نشینند.",
+          "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "book pile",
+            "gray clothes",
+            "smartphone"
+          ],
+          "object_action": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.",
+          "keyframe_group": "pedro-behind",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "book pile",
+          "demonstration": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile."
+        },
+        {
+          "speaker": "mani",
+          "de": "Hinter dem Sofa ist kein Schrank.",
+          "fa": "پشت مبل که کمد نیست.",
+          "scene": "One visible human character mani in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "dust cloth"
+          ],
+          "object_action": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.",
+          "keyframe_group": "mani-dusting",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "dust cloth",
+          "demonstration": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Aber es hat viel mehr Platz!",
+          "fa": "ولی جا خیلی بیشتر دارد!",
+          "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "book pile",
+            "gray clothes",
+            "smartphone"
+          ],
+          "object_action": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.",
+          "keyframe_group": "pedro-behind",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "gray clothes",
+          "demonstration": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug."
+        },
+        {
+          "speaker": "mani",
+          "de": "Gut. Dann sitzen wir heute dahinter.",
+          "fa": "خوب. پس امروز همان پشت می‌نشینیم.",
+          "scene": "One visible human character mani in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "dust cloth"
+          ],
+          "object_action": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.",
+          "keyframe_group": "mani-dusting",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "dust cloth",
+          "demonstration": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann machen wir den Besuch per Video!",
+          "fa": "پس مهمانی را از طریق ویدیو می‌گیریم!",
+          "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-livingroom-sofa-01",
+          "visible_objects": [
+            "book pile",
+            "gray clothes",
+            "smartphone"
+          ],
+          "object_action": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.",
+          "keyframe_group": "pedro-behind",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa."
+        }
+      ],
+      "setting_type": "living-room",
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "duration_seconds": 45,
+      "story_provider": "owner-approved-script-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1",
+      "episode": 39
+    },
+    "date": "2026-12-09",
+    "status": "rendering"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -7389,7 +7610,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-08T12:01:04.751644+00:00",
+    "checked_at": "2026-12-09T16:38:09.048406+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7502,9 +7723,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-08",
+    "day": "2026-12-09",
     "attempted": true,
-    "checked_at": "2026-12-08T12:01:01.936236+00:00",
+    "checked_at": "2026-12-09T16:38:05.447454+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7530,7 +7751,7 @@
         "id": "7707919548778876192",
         "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
         "views": 928,
-        "relative_to_median": 1.4614173228346456
+        "relative_to_median": 1.4706814580031695
       }
     ],
     "missing": [
@@ -7538,8 +7759,8 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-08",
-      "checked_at": "2026-12-08T12:01:01.936302+00:00",
+      "day": "2026-12-09",
+      "checked_at": "2026-12-09T16:38:05.447508+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -7551,7 +7772,7 @@
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "9c345b602e1a3aaceec51f102e3841a9cf87d26cbad9e004831dfcd6c729fcd6",
+          "content_sha256": "b40d7035bc1d6435c47d0a9d6e6257094203f0a574250f01a9240754508659a7",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -7561,7 +7782,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-08T11:15:57.999000+00:00",
+    "source_updated_at": "2026-12-09T16:25:58.249000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7594,25 +7815,25 @@
       "cached_videos": 0
     },
     "available_units": 2400.0,
-    "estimated_generation_units": 1898.6156999999996,
-    "required_units_with_headroom": 2197.6584,
+    "estimated_generation_units": 1925.7005232000013,
+    "required_units_with_headroom": 2221.733798400001,
     "admitted": true,
     "image_bound": 57.4093248000001,
-    "video_bound": 210.95729999999995,
+    "video_bound": 213.96672480000015,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 269.0427000000001,
+    "final_request_headroom": 266.0332751999998,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-08",
-    "episode": 38,
-    "plan_sha": "416c36012332f87f564e2024e4a31f1fafa6f44384074397d7648f8fc1041a83",
+    "day": "2026-12-09",
+    "episode": 39,
+    "plan_sha": "56a5f492647e3353d7bd94984d5eed60d54772a92bb312f4263a2de7d52b5898",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-08T11:15:57.999000+00:00",
+    "review_source_at": "2026-12-09T16:25:58.249000+00:00",
     "selected_test": {
       "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
       "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
