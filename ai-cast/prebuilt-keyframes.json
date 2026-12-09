@@ -36,6 +36,33 @@
       "prompt_sha256": "eedc214a2ba33a0bdfb6e7550a53d3f2a04888fd242e2cc41779fd3fb6e981a0",
       "reviewed": true,
       "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-08; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-sauber-vorne-v1",
+      "keyframe_group": "pedro-front",
+      "file": "public/ai-cast/prebuilt/pedro-mani-cleaning-front.png",
+      "sha256": "f8c89b422fe765b21940afb48acccc881779c06911921095a9559b0ba3df0603",
+      "prompt_sha256": "a844129eb73f25115e47ebceebd46b1007db6cb42727f81ea30eeb71615b1126",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-09; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-sauber-vorne-v1",
+      "keyframe_group": "mani-dusting",
+      "file": "public/ai-cast/prebuilt/pedro-mani-cleaning-mani.png",
+      "sha256": "07cf8d212b34e2608ea4cf7e7273f23c92c7199cce41eb63a586eda2f476a2a9",
+      "prompt_sha256": "ac9e1bcc6fd1f72c2eb6a365a4885ea2196f5e8b2e9eb4075544e510e81c35ca",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-09; no Hugging Face generation"
+    },
+    {
+      "story_id": "pedro-mani-sauber-vorne-v1",
+      "keyframe_group": "pedro-behind",
+      "file": "public/ai-cast/prebuilt/pedro-mani-cleaning-behind.png",
+      "sha256": "d311219498d433503dc633f753540710526c7027bd7e24203c661edf824d9371",
+      "prompt_sha256": "2f1086fe99a3b1ea8ed9a443afbd8486e2a3865a3077b3008ac51a2415acefe7",
+      "reviewed": true,
+      "authoring_provider": "ChatGPT image generation; separately authored and visually reviewed 2026-12-09; no Hugging Face generation"
     }
   ]
 }

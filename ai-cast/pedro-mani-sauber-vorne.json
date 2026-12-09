@@ -1,0 +1,207 @@
+{
+  "story_id": "pedro-mani-sauber-vorne-v1",
+  "cast_profile": "pedro-mani-human-v1",
+  "serial_id": "pedro-mani-alltag-v1",
+  "serial_chapter": 4,
+  "title_de": "Sauber? Nur von vorne!",
+  "title_fa": "تمیز شده؟ فقط از روبه‌رو!",
+  "summary": "Pedro proudly finishes cleaning before guests arrive. Mani notices the missing belongings. The view behind the sofa reveals his shortcut, and when she threatens to seat everyone there he suggests a video visit instead.",
+  "cliffhanger": "This episode ends with a complete visual joke; the next episode needs a fresh situation.",
+  "series_version": "wg-alltag-v1",
+  "series_name": "Pedro & Mani",
+  "content_basis": "everyday-reenactment",
+  "mood": "comic",
+  "location_key": "pedro-mani-livingroom-sofa-01",
+  "location_description": "One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.",
+  "visual_hook": "Pedro proudly announces a cleaning record while holding a basket with one book and a gray sweatshirt above its rim.",
+  "everyday_problem": "Before a guest visit, one partner wants a truly tidy home while the other hides the clutter out of sight.",
+  "practical_resolution": "Mani discovers the hidden clutter and calls out the shortcut; Pedro tries one last playful excuse.",
+  "marta_goal": "Pedro wants to finish tidying their shared home quickly before guests arrive.",
+  "marta_decision": "Pedro hides the books and clothes behind the sofa and declares the visible front clean.",
+  "visual_payoff": "The back angle clearly reveals the hidden untidy pile; Pedro raises his phone and proposes inviting guests by video instead.",
+  "creative_review": {
+    "previous_weakness_addressed": "Keep two natural adult voices and real human identities; ensure the hidden-mess reveal is visibly present in its reviewed source frame instead of relying on the video model to invent it.",
+    "visible_comic_action": "The tidy sofa front contrasts with an unmistakably untidy book and clothes pile behind it; Pedro’s final phone gesture makes his escape plan visible.",
+    "next_experiment": "Test the immediate suspicious cleaning-record claim and a clear visual reveal; compare same-age comments and shares without inventing watch-time data."
+  },
+  "comedy_beats": {
+    "setup": 0,
+    "escalations": [
+      3,
+      5
+    ],
+    "payoff": 8
+  },
+  "scenes": [
+    {
+      "speaker": "pedro",
+      "de": "Fertig! Rekordzeit. Alles sauber.",
+      "fa": "تمام شد! وقت رکوردی. همه‌جا تمیز است.",
+      "scene": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
+      "motion": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "laundry basket",
+        "book",
+        "gray sweatshirt"
+      ],
+      "object_action": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
+      "keyframe_group": "pedro-front",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "laundry basket",
+      "demonstration": "Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim."
+    },
+    {
+      "speaker": "mani",
+      "de": "Du hast doch erst angefangen.",
+      "fa": "تو که همین حالا شروع کردی.",
+      "scene": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.",
+      "motion": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "dust cloth"
+      ],
+      "object_action": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile.",
+      "keyframe_group": "mani-dusting",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "dust cloth",
+      "demonstration": "Mani folds her dust cloth at chest height and gives Pedro off camera a suspicious smile."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Ich habe ein neues System.",
+      "fa": "من یک روش تازه دارم.",
+      "scene": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.",
+      "motion": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "laundry basket",
+        "book",
+        "gray sweatshirt"
+      ],
+      "object_action": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible.",
+      "keyframe_group": "pedro-front",
+      "framing": "medium-wide-action",
+      "camera_action": "locked",
+      "demonstrated_object": "book",
+      "demonstration": "Pedro slides his one book into the laundry basket while keeping the gray sweatshirt visible."
+    },
+    {
+      "speaker": "mani",
+      "de": "Und wo sind die ganzen Sachen?",
+      "fa": "پس آن همه وسایل کجا شدند؟",
+      "scene": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.",
+      "motion": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "dust cloth"
+      ],
+      "object_action": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back.",
+      "keyframe_group": "mani-dusting",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "dust cloth",
+      "demonstration": "Mani holds up her dust cloth and slowly turns her skeptical gaze toward the sofa back."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Da, wo unsere Gäste nicht sitzen.",
+      "fa": "جایی که مهمان‌های ما نمی‌نشینند.",
+      "scene": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.",
+      "motion": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "book pile",
+        "gray clothes",
+        "smartphone"
+      ],
+      "object_action": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile.",
+      "keyframe_group": "pedro-behind",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "book pile",
+      "demonstration": "Pedro rests one hand on the untidy books and clothes behind the sofa, trying to hide his sheepish smile."
+    },
+    {
+      "speaker": "mani",
+      "de": "Hinter dem Sofa ist kein Schrank.",
+      "fa": "پشت مبل که کمد نیست.",
+      "scene": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.",
+      "motion": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "dust cloth"
+      ],
+      "object_action": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow.",
+      "keyframe_group": "mani-dusting",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "dust cloth",
+      "demonstration": "Mani grips her dust cloth with both hands and gives Pedro off camera a knowing raised eyebrow."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Aber es hat viel mehr Platz!",
+      "fa": "ولی جا خیلی بیشتر دارد!",
+      "scene": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.",
+      "motion": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "book pile",
+        "gray clothes",
+        "smartphone"
+      ],
+      "object_action": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug.",
+      "keyframe_group": "pedro-behind",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "gray clothes",
+      "demonstration": "Pedro lightly presses a gray sweatshirt onto the book pile behind the sofa with an innocent shrug."
+    },
+    {
+      "speaker": "mani",
+      "de": "Gut. Dann sitzen wir heute dahinter.",
+      "fa": "خوب. پس امروز همان پشت می‌نشینیم.",
+      "scene": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.",
+      "motion": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "dust cloth"
+      ],
+      "object_action": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera.",
+      "keyframe_group": "mani-dusting",
+      "framing": "medium-demonstration",
+      "camera_action": "locked",
+      "demonstrated_object": "dust cloth",
+      "demonstration": "Mani folds the dust cloth decisively and smiles mischievously toward Pedro off camera."
+    },
+    {
+      "speaker": "pedro",
+      "de": "Dann machen wir den Besuch per Video!",
+      "fa": "پس مهمانی را از طریق ویدیو می‌گیریم!",
+      "scene": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.",
+      "motion": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.",
+      "location_key": "pedro-mani-livingroom-sofa-01",
+      "visible_objects": [
+        "book pile",
+        "gray clothes",
+        "smartphone"
+      ],
+      "object_action": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa.",
+      "keyframe_group": "pedro-behind",
+      "framing": "closer-face-and-object",
+      "camera_action": "locked",
+      "demonstrated_object": "smartphone",
+      "demonstration": "Pedro raises his smartphone at chest height with a sudden hopeful grin, the untidy pile still clearly visible behind the sofa."
+    }
+  ],
+  "setting_type": "living-room",
+  "content_mode": "original-comedy",
+  "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+  "duration_seconds": 45,
+  "story_provider": "project-authored-bank-v1",
+  "visual_profile": "storybook-duo-glass-v2",
+  "render_style": "lina-oma-human-v2"
+}
