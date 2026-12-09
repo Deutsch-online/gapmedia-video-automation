@@ -7537,7 +7537,7 @@
       "episode": 39
     },
     "date": "2026-12-09",
-    "status": "render-failed",
+    "status": "rendering",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -7618,7 +7618,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-09T16:38:09.048406+00:00",
+    "checked_at": "2026-12-09T17:12:04.418706+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
