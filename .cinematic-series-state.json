@@ -7537,7 +7537,7 @@
       "episode": 39
     },
     "date": "2026-12-09",
-    "status": "render-failed",
+    "status": "rendering",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -7618,7 +7618,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-09T19:17:08.834381+00:00",
+    "checked_at": "2026-12-09T20:45:45.514322+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7733,7 +7733,7 @@
   "daily_review": {
     "day": "2026-12-09",
     "attempted": true,
-    "checked_at": "2026-12-09T19:17:06.557696+00:00",
+    "checked_at": "2026-12-09T20:45:42.970292+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7790,7 +7790,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-09T18:35:58.391000+00:00",
+    "source_updated_at": "2026-12-09T20:43:33.871000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7841,7 +7841,7 @@
     "plan_sha": "56a5f492647e3353d7bd94984d5eed60d54772a92bb312f4263a2de7d52b5898",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-09T18:35:58.391000+00:00",
+    "review_source_at": "2026-12-09T20:43:33.871000+00:00",
     "selected_test": {
       "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
       "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
