@@ -1,32 +1,77 @@
 {
-  "at": "2026-12-08T01:55:12.932Z",
+  "at": "2026-12-10T02:57:21.368Z",
   "rows": [
     {
-      "cat": "tiktok",
-      "title": "TikTok’s free checker identifies content made with its AI tools – DailySynapse",
-      "url": "https://dailysynapse.com/news/tiktok-free-checker-identifies-content-made-with-its-ai-tools/",
-      "date": "2026-12-07",
+      "cat": "instagram",
+      "title": "Live Instagram Bisa Dimonetisasi, Apa Saja Fiturnya?",
+      "url": "https://www.cnnindonesia.com/teknologi/20261209154650-185-1436827/live-instagram-bisa-dimonetisasi-apa-saja-fiturnya",
+      "date": "2026-12-09",
       "sources": 8,
-      "clear": true,
-      "score": 30
-    },
-    {
-      "cat": "tiktok",
-      "title": "(December 7) 2026 TikTok updates, news, and features - SocialBee",
-      "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
-      "date": "2026-12-07",
-      "sources": 5,
       "clear": true,
       "score": 29
     },
     {
       "cat": "tools",
-      "title": "HappyWan: Alibaba's 45-second video model, ex-Black Falcon",
-      "url": "https://thereelstack.com/lab/happywan-alibaba-45-second-video-model-black-falcon-higgsfield-fal",
-      "date": "2026-12-07",
+      "title": "Nano Banana 3: Google's Most Precise Image Model Moves Into Professional Territory | CineD",
+      "url": "https://www.cined.com/google-nano-banana-3-released-object-isolation-editable-layers-hex-color-8k-upscaling/",
+      "date": "2026-12-09",
       "sources": 8,
       "clear": true,
       "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok tests comment search feature | Social Media Today",
+      "url": "https://www.socialmediatoday.com/news/tiktok-tests-comment-search-feature/876631/",
+      "date": "2026-12-07",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Officially Adds Q&A: How It Works & How to Use [Guide] - SoftGuides.blog",
+      "url": "https://softguides.blog/tiktok-qa-feature-how-it-works-guide",
+      "date": "2026-12-07",
+      "sources": 7,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "HappyWan Review: Wan AI Video Model Tested at 45 Seconds",
+      "url": "https://www.aiformortals.co/blog/happywan-wan-ai-video-tested",
+      "date": "2026-12-07",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Nano Banana 3: Editability is All You Need — Latent Space",
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+      "date": "2026-12-08",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "The AI Video Race Has a New Leader (HappyWan) · CHOOSETO.AI",
+      "url": "https://chooseto.ai/watch/hDcMWE0FtTU",
+      "date": "2026-12-07",
+      "sources": 6,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Luncurkan Pembaruan Besar Fitur Live, Hadirkan Monetisasi hingga Insight untuk Kreator : Okezone Ototekno",
+      "url": "https://ototekno.okezone.com/read/2026/12/09/16/3258820/instagram-luncurkan-pembaruan-besar-fitur-live-hadirkan-monetisasi-hingga-insight-untuk-kreator",
+      "date": "2026-12-09",
+      "sources": 8,
+      "clear": false,
+      "score": 26
     },
     {
       "cat": "instagram",
@@ -35,25 +80,25 @@
       "date": "2026-12-04",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
+    },
+    {
+      "cat": "instagram",
+      "title": "Meta will let you secretly watch Stories if you pay for Instagram Plus in limited test | PulseTech.news",
+      "url": "https://pulsetech.news/article.php?id=4446",
+      "date": "2026-12-08",
+      "sources": 6,
+      "clear": false,
+      "score": 25
     },
     {
       "cat": "tools",
-      "title": "I Tried Kling's NEW AI Image Generator So You Don't Have To - Frontier Models",
-      "url": "https://frontiermodels.cc/video/i-tried-klings-new-ai-image-generator-so-you-dont-have-to/",
-      "date": "2026-12-04",
-      "sources": 8,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tools",
-      "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
-      "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
-      "date": "2026-12-04",
-      "sources": 8,
-      "clear": true,
-      "score": 27
+      "title": "Hands-On With Alibaba's HappyWan: Finally Feeling the Joy of Shooting Cinematic Video With AI — AI NewsCove",
+      "url": "https://ainewscove.com/news/16562/",
+      "date": "2026-12-08",
+      "sources": 7,
+      "clear": false,
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -62,135 +107,90 @@
       "date": "2026-12-04",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
     },
     {
       "cat": "tiktok",
-      "title": "TikTok launches a tool to check whether a video was made with AI",
-      "url": "https://teamtox.com/en/platform-news/tiktok-ai-transparency-tool/",
-      "date": "2026-12-04",
-      "sources": 8,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tools",
-      "title": "Hands-on with FLUX 3.1 Image: Eight Prompts… · AIPress.IM",
-      "url": "https://aipress.im/en/article/recraft-flux-3-1-image-test-160b8534a2c2",
-      "date": "2026-12-04",
-      "sources": 8,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram tests 90-minute videos: what Features means for creators · postd.ai",
-      "url": "https://postd.ai/blog/news/instagram-longer-videos-test",
-      "date": "2026-12-02",
-      "sources": 7,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram’s ‘First Draft’ trims your Reels clips for you | PulseTech.news",
-      "url": "https://pulsetech.news/article.php?id=20827",
+      "title": "TikTok Shop Updates Creator LIVE Auction Feature in Mexico | Niceggie",
+      "url": "https://www.niceggie.com/en/news/tiktok-shop-updates-creator-live-auction-feature-in-mexico-2026-6b11b72f5d03117902b424c2",
       "date": "2026-12-03",
-      "sources": 7,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Voice Comments: A New Path to Social Commerce — Reach Brief",
-      "url": "https://reachbrief.com/articles/tiktok-s-60-second-voice-comments-open-a-new-sales-path-with-no-link",
-      "date": "2026-12-02",
       "sources": 6,
       "clear": true,
       "score": 24
     },
     {
       "cat": "instagram",
-      "title": "Instagram organiza Reels em séries para facilitar vídeos em capítulos — TV GUARARAPES",
-      "url": "https://www.tvguararapes.com.br/tecnologia/2026/12/01/instagram-organiza-reels-em-series-para-facilitar-videos-em-capitulos.html",
-      "date": "2026-12-01",
+      "title": "Meta execs lay out ambitious plans for Instagram TV push in 2027 | News | C21Media",
+      "url": "https://www.c21media.net/news/meta-execs-lay-out-ambitious-plans-for-instagram-tv-push-in-2027/",
+      "date": "2026-12-03",
       "sources": 8,
       "clear": true,
       "score": 23
     },
     {
-      "cat": "tools",
-      "title": "Kling 4.0, MAGI-2, Pika Enact and Topview Film Studio – What the Latest AI Video Tools Mean for Filmmakers | CineD",
-      "url": "https://www.cined.com/kling-4-0-magi-2-pika-enact-topview-ai-video-tools-filmmakers/",
-      "date": "2026-12-01",
-      "sources": 7,
-      "clear": false,
-      "score": 20
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram new features, December 2026: what is new and what matters · postd.ai",
-      "url": "https://postd.ai/blog/news/instagram-new-features-december-2026",
-      "date": "2026-12-02",
-      "sources": 3,
+      "cat": "tiktok",
+      "title": "(December 7) 2026 TikTok updates, news, and features - SocialBee",
+      "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
+      "date": "2026-12-07",
+      "sources": 4,
       "clear": true,
-      "score": 17
+      "score": 23
     }
   ],
   "shown": [
     {
       "n": 1,
-      "cat": "tiktok",
-      "title": "TikTok’s free checker identifies content made with its AI tools – DailySynapse",
-      "url": "https://dailysynapse.com/news/tiktok-free-checker-identifies-content-made-with-its-ai-tools/"
+      "cat": "instagram",
+      "title": "Live Instagram Bisa Dimonetisasi, Apa Saja Fiturnya?",
+      "url": "https://www.cnnindonesia.com/teknologi/20261209154650-185-1436827/live-instagram-bisa-dimonetisasi-apa-saja-fiturnya"
     },
     {
       "n": 2,
-      "cat": "tiktok",
-      "title": "(December 7) 2026 TikTok updates, news, and features - SocialBee",
-      "url": "https://socialbee.com/blog/tiktok-updates-news-features/"
+      "cat": "instagram",
+      "title": "Instagram Luncurkan Pembaruan Besar Fitur Live, Hadirkan Monetisasi hingga Insight untuk Kreator : Okezone Ototekno",
+      "url": "https://ototekno.okezone.com/read/2026/12/09/16/3258820/instagram-luncurkan-pembaruan-besar-fitur-live-hadirkan-monetisasi-hingga-insight-untuk-kreator"
     },
     {
       "n": 3,
-      "cat": "tiktok",
-      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150"
-    },
-    {
-      "n": 4,
-      "cat": "tools",
-      "title": "HappyWan: Alibaba's 45-second video model, ex-Black Falcon",
-      "url": "https://thereelstack.com/lab/happywan-alibaba-45-second-video-model-black-falcon-higgsfield-fal"
-    },
-    {
-      "n": 5,
-      "cat": "tools",
-      "title": "I Tried Kling's NEW AI Image Generator So You Don't Have To - Frontier Models",
-      "url": "https://frontiermodels.cc/video/i-tried-klings-new-ai-image-generator-so-you-dont-have-to/"
-    },
-    {
-      "n": 6,
-      "cat": "tools",
-      "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
-      "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/"
-    },
-    {
-      "n": 7,
       "cat": "instagram",
       "title": "Instagram lança vídeos horizontais de até 90 minutos",
       "url": "https://www.otempo.com.br/tecnologia-e-games/2026/12/4/instagram-features-rede-social-aposta-em-videos-horizontais-de-ate-90-minutos"
     },
     {
+      "n": 4,
+      "cat": "tools",
+      "title": "Nano Banana 3: Google's Most Precise Image Model Moves Into Professional Territory | CineD",
+      "url": "https://www.cined.com/google-nano-banana-3-released-object-isolation-editable-layers-hex-color-8k-upscaling/"
+    },
+    {
+      "n": 5,
+      "cat": "tools",
+      "title": "HappyWan Review: Wan AI Video Model Tested at 45 Seconds",
+      "url": "https://www.aiformortals.co/blog/happywan-wan-ai-video-tested"
+    },
+    {
+      "n": 6,
+      "cat": "tools",
+      "title": "Nano Banana 3: Editability is All You Need — Latent Space",
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/"
+    },
+    {
+      "n": 7,
+      "cat": "tiktok",
+      "title": "TikTok tests comment search feature | Social Media Today",
+      "url": "https://www.socialmediatoday.com/news/tiktok-tests-comment-search-feature/876631/"
+    },
+    {
       "n": 8,
-      "cat": "instagram",
-      "title": "Instagram tests 90-minute videos: what Features means for creators · postd.ai",
-      "url": "https://postd.ai/blog/news/instagram-longer-videos-test"
+      "cat": "tiktok",
+      "title": "TikTok Officially Adds Q&A: How It Works & How to Use [Guide] - SoftGuides.blog",
+      "url": "https://softguides.blog/tiktok-qa-feature-how-it-works-guide"
     },
     {
       "n": 9,
-      "cat": "instagram",
-      "title": "Instagram’s ‘First Draft’ trims your Reels clips for you | PulseTech.news",
-      "url": "https://pulsetech.news/article.php?id=20827"
+      "cat": "tiktok",
+      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
+      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150"
     }
   ]
 }
