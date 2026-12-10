@@ -190,8 +190,8 @@ def due(state, config, now=None, force=False):
     local = local_date(now)
     # A finite approved script queue being exhausted is a planning hold, not a render failure.
     # Pending signed media always resumes through the existing gates.
-    from cinematic_couple import active as couple_active
-    if not state.get('pending') and couple_active(config, state.get('next_episode', 0)):
+    from cinematic_couple import active as couple_active, autonomous
+    if not state.get('pending') and couple_active(config, state.get('next_episode', 0)) and not autonomous(config,state.get('next_episode',0)):
         approved = set(config.get('couple_series', {}).get('approved_stories', []))
         delivered = {item.get('story_id') for item in state.get('history', [])}
         if not approved or approved.issubset(delivered):
@@ -694,13 +694,43 @@ def make_original_comedy(state, config, bank):
     raise RuntimeError('Verified-free comedy providers unavailable: ' + '; '.join(item['provider'] + ': ' + item['reason'] for item in attempts) + '; authored queue preserved; no GPU requested')
 
 
+def generate_daily_couple(history, recent_settings):
+    key=os.getenv('BEATAPI_API_KEY') or os.getenv('BEAT_API_KEY') or os.getenv('BEATAPI_KEY')
+    if not key:raise RuntimeError('Daily reserve exhausted and no verified-free text key configured')
+    prompt=('Write one original warm situational comedy about fictional adults Pedro, an immigrant man, and Mani, his German girlfriend. '
+        'Entertainment only; no language lessons, no accent mockery, no cartoons. One real everyday problem, two linked escalations, a clear final reversal. '
+        'Return ONLY compact JSON: id (unique slug), title (German), fa (Persian title), setting, location (English real same room), '
+        'p (1-3 visible practical Pedro props), m (1-3 Mani props), goal (English, 60+ characters), '
+        'lines (exactly nine [German,Persian] pairs alternating Pedro,Mani, ending Pedro), short (nine shorter German alternatives). '
+        'Each German line 2-6 words, ONE sentence, no multi-sentence pauses, alternatives 2-4 words preserving the meaning. '
+        'All Pedro shots use the same props; the third composition is a modest closer crop, never a new location or object. '
+        'Allowed settings: kitchen,living-room,shop,hallway,laundry-room,bus-stop,park-path,apartment-with-balcony,library. '
+        'Exclude recent settings '+json.dumps(sorted(x for x in recent_settings if x))+'. '
+        'Never repeat these delivered stories: '+json.dumps([{k:h.get(k) for k in ('story_id','title_de','summary')} for h in history[-12:]],ensure_ascii=False))
+    failures=[]
+    for model in beatapi_free_models()[:2]:
+        try:
+            response=beatapi_story_request({'model':model,'messages':[{'role':'user','content':prompt}],
+                'temperature':.8,'max_tokens':2200},key)
+            raw=response['choices'][0]['message']['content'].strip()
+            if raw.startswith('```'):raw=re.sub(r'^```(?:json)?\s*|\s*```$','',raw)
+            value=json.loads(raw)
+            from cinematic_couple import compile_story
+            from cinematic_design import apply_plan
+            episode=max((int(h.get('episode',0)) for h in history),default=39)+1
+            candidate=apply_plan(compile_story(value,episode))
+            validate_plan(candidate,episode,history,load_json(CONFIG))
+            return value
+        except Exception as exc:failures.append(model+': '+provider_error(exc))
+    raise RuntimeError('Verified-free daily story providers unavailable: '+'; '.join(failures))
+
 def make_plan(state):
     episode = state['next_episode']
     from cinematic_lina import active as child_active, SOURCE as CHILD_SOURCE
     config = load_json(CONFIG)
     from cinematic_couple import active as couple_active, approved_plan
     if couple_active(config, episode):
-        return approved_plan(ROOT, config, episode, state['history'], validate_plan)
+        return approved_plan(ROOT, config, episode, state['history'], validate_plan, generate=generate_daily_couple)
     new_cast = child_active(config, episode)
     if episode == 5:
         return validate_plan(load_json(ROOT / 'ai-cast/everyday-micro-dialogues.json'), episode, state['history'])
@@ -1064,8 +1094,16 @@ def authored_timing_repair(plan, failures):
     """Use a reviewed shorter line only for its exact original story and text."""
     if not failures or any(duration <= 4.5 for duration in failures.values()):
         return None
-    bank = load_json(ROOT / 'ai-cast/lina-oma-story-bank.json', {'stories': []})
-    item = next((story for story in bank['stories'] if story.get('story_id') == plan.get('story_id')), None)
+    if plan.get('cast_profile') == 'pedro-mani-human-v1':
+        # Alternatives are part of the signed daily plan; the active authored script can also repair a pre-GPU pending episode.
+        item = plan if plan.get('timing_alternatives') else None
+        if item is None:
+            rule = load_json(CONFIG).get('couple_series', {})
+            authored = load_json(ROOT / rule.get('approved_script', 'missing-script'), {})
+            item = authored if authored.get('story_id') == plan.get('story_id') else None
+    else:
+        bank = load_json(ROOT / 'ai-cast/lina-oma-story-bank.json', {'stories': []})
+        item = next((story for story in bank['stories'] if story.get('story_id') == plan.get('story_id')), None)
     if item is None:
         return None
     candidate = copy.deepcopy(plan)
@@ -1325,8 +1363,9 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
         audios.append(aligned)
     parts = []
     native_takes = []
-    from cinematic_economy import keyframe_anchors, profile_id, report as economy_report
+    from cinematic_economy import keyframe_anchors, profile_id, report as economy_report, derived_sources, materialize_derived
     still_anchors = keyframe_anchors(plan, config) if not preview else None
+    derived_frames=derived_sources(plan,config) if still_anchors else {}
     atomic_json(folder / 'economy.json', economy_report(plan, config if not preview else {}))
     def prepare_still(i, scene):
         budget.set_scene(plan['episode'], i)
@@ -1342,7 +1381,12 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
         else:
             signature = hashlib.sha256(json.dumps(['single-speaker-props-v2', config.get('single_speaker_takes', False), STYLE, CAST, reference_signature, scene], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         sigfile = cache / f'{i:02}.sig'
-        if anchor_index==i:
+        if anchor_index==i and i in derived_frames:
+            parent=derived_frames[i]
+            prepare_still(parent,plan['scenes'][parent])
+            materialize_derived(plan,config,cache,i,signature)
+            if not png.exists():raise RuntimeError('Missing reviewed derived still; no extra GPU request')
+        if anchor_index==i and i not in derived_frames:
             from cinematic_prebuilt import materialize
             materialize(plan,scene,png,signature)
         if not sigfile.exists() or sigfile.read_text() != signature:
@@ -1605,6 +1649,12 @@ def production(force=False):
         checkpoint(state)
         raise
     if enforce_readiness:
+        from cinematic_couple import is_plan as couple_plan
+        if couple_plan(plan):
+            review['external_suggestion_not_applied']=review.get('next_test')
+            review['next_test']={'change':plan['creative_review']['next_experiment'],
+                'measure':'Same-age views, shares and comments; watch time only when verified',
+                'evidence':'proposed_test_not_proven'}
         if not pending:
             plan['creative_review']['daily_evidence_review']={
                 'day':review['day'],'status':review['status'],'selected_test':review['next_test'],

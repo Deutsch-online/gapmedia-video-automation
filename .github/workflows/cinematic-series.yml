@@ -13,6 +13,8 @@ on:
       - .github/workflows/cinematic-series.yml
       - ai-cast/cinematic-series.py
       - ai-cast/cinematic_couple.py
+      - ai-cast/pedro-mani-daily-bank.json
+      - tests/test_daily_couple_autonomy.py
       - ai-cast/pedro-mani-first-salary.json
       - public/ai-cast/pedro-mani/**
       - tests/test_cinematic_couple.py
@@ -120,6 +122,7 @@ jobs:
         run: |
           python -m py_compile ai-cast/cinematic-series.py ai-cast/cinematic_openfilm.py
           python -m unittest discover -s tests -p test_cinematic_openfilm.py -v
+          python -m unittest discover -s tests -p test_daily_couple_autonomy.py -v
           python -m unittest discover -s tests -p test_cinematic_prebuilt.py -v
           python -m unittest discover -s tests -p test_cinematic_couple.py -v
           python -m unittest discover -s tests -p test_cinematic_economy.py -v

@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "pedro-mani-auto-heizung-fenster-v1",
+      "title": "Wir heizen jetzt die Straße?",
+      "fa": "حالا سرک را گرم می‌کنیم؟",
+      "setting": "apartment-with-balcony",
+      "location": "A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.",
+      "p": [
+        "window latch",
+        "heating bill",
+        "warm tea mug"
+      ],
+      "m": [
+        "warm scarf",
+        "coffee mug"
+      ],
+      "goal": "Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "lines": [
+        [
+          "Mir ist kalt!",
+          "سردم است!"
+        ],
+        [
+          "Ich lüfte nur kurz.",
+          "فقط کمی هوا عوض می‌کنم."
+        ],
+        [
+          "Die Heizung läuft noch!",
+          "بخاری هنوز روشن است!"
+        ],
+        [
+          "Die bleibt schön warm.",
+          "آن گرم می‌ماند."
+        ],
+        [
+          "Für die ganze Straße?",
+          "برای تمام سرک؟"
+        ],
+        [
+          "Frische Luft ist gesund.",
+          "هوای تازه برای صحت خوب است."
+        ],
+        [
+          "Dann heize ich draußen.",
+          "پس بیرون را گرم می‌کنم."
+        ],
+        [
+          "Aber auf deine Rechnung.",
+          "ولی به حساب خودت."
+        ],
+        [
+          "Dann lieber Fenster zu!",
+          "پس بهتر است پنجره بسته شود!"
+        ]
+      ],
+      "short": [
+        "Mir ist kalt!",
+        "Nur kurz lüften.",
+        "Heizung läuft noch!",
+        "Sie bleibt warm.",
+        "Für die Straße?",
+        "Luft ist gesund.",
+        "Ich heize draußen.",
+        "Deine Rechnung!",
+        "Fenster zu!"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-verspaetung-fruehstueck-v1",
+      "title": "Der Bus wartet auf mein Frühstück",
+      "fa": "بس منتظر صبحانه من می‌ماند",
+      "setting": "bus-stop",
+      "location": "A safe bus-stop shelter bench set back from the roadway, dry pavement, daylight, no moving vehicle or passengers in frame.",
+      "p": [
+        "smartphone",
+        "paper breakfast bag",
+        "coffee cup"
+      ],
+      "m": [
+        "wristwatch",
+        "shoulder bag"
+      ],
+      "goal": "Pedro rushes for a delayed bus, buys a second breakfast while waiting and suddenly wishes the bus would wait for him.",
+      "lines": [
+        [
+          "Wir sind zu spät!",
+          "ما دیر کردیم!"
+        ],
+        [
+          "Der Bus auch.",
+          "بس هم دیر کرده."
+        ],
+        [
+          "Seit wann denn?",
+          "از چه وقت؟"
+        ],
+        [
+          "Seit deiner ersten Nachricht.",
+          "از اولین پیام تو."
+        ],
+        [
+          "Dann frühstücken wir hier.",
+          "پس اینجا صبحانه می‌خوریم."
+        ],
+        [
+          "Du hast schon gefrühstückt.",
+          "تو قبلاً صبحانه خوردی."
+        ],
+        [
+          "Das war zu Hause.",
+          "آن در خانه بود."
+        ],
+        [
+          "Jetzt kommt der Bus.",
+          "حالا بس می‌آید."
+        ],
+        [
+          "Jetzt muss er warten!",
+          "حالا او باید منتظر بماند!"
+        ]
+      ],
+      "short": [
+        "Wir sind spät!",
+        "Bus auch.",
+        "Seit wann?",
+        "Seit deiner Nachricht.",
+        "Frühstücken wir hier.",
+        "Du hast gefrühstückt.",
+        "Zu Hause!",
+        "Bus kommt!",
+        "Er muss warten!"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-briefberg-v1",
+      "title": "Unser Schreibtisch ist verschwunden",
+      "fa": "میز کار ما ناپدید شده",
+      "setting": "hallway",
+      "location": "A real rented apartment hallway with a small writing desk, mail tray and coat hooks; the desk surface is covered by ordinary envelopes.",
+      "p": [
+        "envelope pile",
+        "pen",
+        "desk tray"
+      ],
+      "m": [
+        "large envelope",
+        "letter opener"
+      ],
+      "goal": "Pedro wants to handle one letter but a growing mail pile hides the desk and even the pen.",
+      "lines": [
+        [
+          "Nur ein Brief?",
+          "فقط یک نامه؟"
+        ],
+        [
+          "Mach ihn erst auf.",
+          "اول آن را باز کن."
+        ],
+        [
+          "Noch ein Formular!",
+          "باز هم یک فورم!"
+        ],
+        [
+          "Es sind drei Seiten.",
+          "سه صفحه است."
+        ],
+        [
+          "Wo ist mein Stift?",
+          "قلم من کجاست؟"
+        ],
+        [
+          "Unter dem Briefberg.",
+          "زیر کوه نامه‌ها."
+        ],
+        [
+          "Ich brauche einen Schreibtisch.",
+          "من یک میز کار لازم دارم."
+        ],
+        [
+          "Wir haben einen.",
+          "ما یک میز داریم."
+        ],
+        [
+          "Auch unter dem Briefberg?",
+          "آن هم زیر کوه نامه‌هاست؟"
+        ]
+      ],
+      "short": [
+        "Ein Brief?",
+        "Erst aufmachen.",
+        "Ein Formular!",
+        "Drei Seiten.",
+        "Mein Stift?",
+        "Unter den Briefen.",
+        "Ich brauche Platz.",
+        "Wir haben Platz.",
+        "Unter den Briefen?"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-einkaufstuete-v1",
+      "title": "Alle Einkaufstaschen sind zu Hause",
+      "fa": "تمام خریطه‌های خرید در خانه مانده",
+      "setting": "shop",
+      "location": "A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.",
+      "p": [
+        "shopping bag",
+        "melon",
+        "bread loaf"
+      ],
+      "m": [
+        "shopping basket",
+        "smartphone"
+      ],
+      "goal": "Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "lines": [
+        [
+          "Eine Tüte bitte.",
+          "یک خریطه لطفاً."
+        ],
+        [
+          "Wir haben doch genug.",
+          "ما که به اندازه کافی داریم."
+        ],
+        [
+          "Alle sind zu Hause.",
+          "همه در خانه هستند."
+        ],
+        [
+          "Dann keine neue.",
+          "پس خریطه تازه نگیریم."
+        ],
+        [
+          "Ich trage einfach alles.",
+          "خودم همه را می‌برم."
+        ],
+        [
+          "Auch die Melone?",
+          "تربوز را هم؟"
+        ],
+        [
+          "Die rollt allein.",
+          "آن خودش قل می‌خورد."
+        ],
+        [
+          "Bis zur nächsten Kreuzung?",
+          "تا چهارراه بعدی؟"
+        ],
+        [
+          "Dann doch die Tüte!",
+          "پس همان خریطه را بگیریم!"
+        ]
+      ],
+      "short": [
+        "Eine Tüte.",
+        "Wir haben genug.",
+        "Alle zu Hause.",
+        "Keine neue.",
+        "Ich trage alles.",
+        "Die Melone auch?",
+        "Sie rollt allein.",
+        "Bis zur Kreuzung?",
+        "Doch die Tüte!"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-paketlager-v1",
+      "title": "Die Kartons zahlen keine Miete",
+      "fa": "کارتن‌ها کرایه نمی‌پردازند",
+      "setting": "living-room",
+      "location": "A modest living room entrance with several neighbor parcels along one wall, sofa and side table visible; no address labels readable.",
+      "p": [
+        "parcel boxes",
+        "rent envelope",
+        "smartphone"
+      ],
+      "m": [
+        "small parcel",
+        "tea mug"
+      ],
+      "goal": "Pedro and Mani keep receiving a neighbor’s parcels until their living room feels like a warehouse.",
+      "lines": [
+        [
+          "Schon wieder ein Paket?",
+          "باز هم یک بسته؟"
+        ],
+        [
+          "Für unsere Nachbarin.",
+          "برای همسایه ماست."
+        ],
+        [
+          "Wir brauchen ein Lager.",
+          "ما یک انبار لازم داریم."
+        ],
+        [
+          "Nur bis heute Abend.",
+          "فقط تا امشب."
+        ],
+        [
+          "Das sagtest du gestern.",
+          "دیروز هم همین را گفتی."
+        ],
+        [
+          "Sie ist noch weg.",
+          "او هنوز برنگشته."
+        ],
+        [
+          "Ich verlange jetzt Miete.",
+          "حالا من کرایه می‌خواهم."
+        ],
+        [
+          "Von den Kartons?",
+          "از کارتن‌ها؟"
+        ],
+        [
+          "Die zahlen wenigstens pünktlich!",
+          "این‌ها دست‌کم به وقت می‌پردازند!"
+        ]
+      ],
+      "short": [
+        "Wieder ein Paket?",
+        "Für die Nachbarin.",
+        "Ein Lager fehlt.",
+        "Nur bis abends.",
+        "Wie gestern?",
+        "Sie ist weg.",
+        "Ich will Miete.",
+        "Von Kartons?",
+        "Die zahlen pünktlich!"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-waesche-sofa-v1",
+      "title": "Heute gibt es eine Stehparty",
+      "fa": "امروز مهمانی ایستاده داریم",
+      "setting": "laundry-room",
+      "location": "A dry shared apartment laundry corner with a drying rack and a small upholstered bench; washing machine closed, no wet electrical surfaces.",
+      "p": [
+        "laundry basket",
+        "gray shirt",
+        "drying rack"
+      ],
+      "m": [
+        "clothespins",
+        "hand towel"
+      ],
+      "goal": "Pedro wants to avoid hanging laundry and offers the only upholstered bench as a drying surface, leaving nowhere to sit.",
+      "lines": [
+        [
+          "Die Wäsche ist fertig.",
+          "لباس‌ها شسته شدند."
+        ],
+        [
+          "Dann häng alles auf.",
+          "پس همه را آویزان کن."
+        ],
+        [
+          "Sie trocknet auch allein.",
+          "خودش هم خشک می‌شود."
+        ],
+        [
+          "Auf unserer Sitzbank?",
+          "روی چوکی خودمان؟"
+        ],
+        [
+          "Das spart den Ständer.",
+          "دیگر پایه خشک‌کن نمی‌خواهیم."
+        ],
+        [
+          "Und wo sitzen wir?",
+          "پس ما کجا بنشینیم؟"
+        ],
+        [
+          "Wir bleiben einfach stehen.",
+          "ما ایستاده می‌مانیم."
+        ],
+        [
+          "Auch unsere Gäste?",
+          "مهمان‌های ما هم؟"
+        ],
+        [
+          "Heute gibt es Stehparty!",
+          "امروز مهمانی ایستاده داریم!"
+        ]
+      ],
+      "short": [
+        "Wäsche fertig.",
+        "Alles aufhängen.",
+        "Sie trocknet allein.",
+        "Auf der Bank?",
+        "Spart den Ständer.",
+        "Wo sitzen wir?",
+        "Wir bleiben stehen.",
+        "Die Gäste auch?",
+        "Heute Stehparty!"
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-lieferkoch-v1",
+      "title": "Der Koch hat Verspätung",
+      "fa": "آشپز دیر کرده",
+      "setting": "kitchen",
+      "location": "A real home kitchen with a dining table, ordinary saucepan and tea kettle; no visible courier or third person.",
+      "p": [
+        "smartphone",
+        "saucepan",
+        "tea kettle"
+      ],
+      "m": [
+        "dinner plate",
+        "fork"
+      ],
+      "goal": "Pedro promises to cook dinner but secretly orders delivery; his cooking turns out to be making tea while waiting.",
+      "lines": [
+        [
+          "Ich koche heute!",
+          "امروز من آشپزی می‌کنم!"
+        ],
+        [
+          "Ganz ohne Lieferdienst?",
+          "کاملاً بدون سفارش غذا؟"
+        ],
+        [
+          "Natürlich alles selbst.",
+          "البته، همه را خودم."
+        ],
+        [
+          "Warum klingelt dein Handy?",
+          "پس چرا تلفنت زنگ می‌زند؟"
+        ],
+        [
+          "Der Koch hat Verspätung.",
+          "آشپز دیر کرده."
+        ],
+        [
+          "Du bist doch hier.",
+          "تو که اینجا هستی."
+        ],
+        [
+          "Ich bin der Gastgeber.",
+          "من میزبان هستم."
+        ],
+        [
+          "Und was kochst du?",
+          "پس تو چه می‌پزی؟"
+        ],
+        [
+          "Den Tee fürs Warten.",
+          "چای برای زمان انتظار."
+        ]
+      ],
+      "short": [
+        "Ich koche!",
+        "Ohne Lieferdienst?",
+        "Alles selbst.",
+        "Dein Handy klingelt.",
+        "Der Koch verspätet sich.",
+        "Du bist hier.",
+        "Ich bin Gastgeber.",
+        "Was kochst du?",
+        "Tee fürs Warten."
+      ]
+    },
+    {
+      "id": "pedro-mani-auto-parkplatz-v1",
+      "title": "Wir haben das Auto gefunden",
+      "fa": "موتر را پیدا کردیم",
+      "setting": "park-path",
+      "location": "A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.",
+      "p": [
+        "car key",
+        "smartphone",
+        "folded parking ticket"
+      ],
+      "m": [
+        "shoulder bag",
+        "water bottle"
+      ],
+      "goal": "The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "lines": [
+        [
+          "Hier stand unser Auto.",
+          "موتر ما همین‌جا بود."
+        ],
+        [
+          "Das war letzte Woche.",
+          "آن هفته گذشته بود."
+        ],
+        [
+          "Ich habe ein Foto.",
+          "من یک عکس دارم."
+        ],
+        [
+          "Dann zeig es mir.",
+          "پس به من نشان بده."
+        ],
+        [
+          "Hier neben dem Baum.",
+          "اینجا کنار درخت."
+        ],
+        [
+          "Welchem von diesen Bäumen?",
+          "کدام یک از این درخت‌ها؟"
+        ],
+        [
+          "Der sah eindeutig aus.",
+          "آن درخت کاملاً مشخص بود."
+        ],
+        [
+          "Da steht unser Fahrrad.",
+          "آنجا بایسکل ماست."
+        ],
+        [
+          "Dann fehlt nur das Auto!",
+          "پس فقط موتر مانده است!"
+        ]
+      ],
+      "short": [
+        "Hier stand es.",
+        "Letzte Woche!",
+        "Ich habe Fotos.",
+        "Zeig das Foto.",
+        "Neben dem Baum.",
+        "Welcher Baum?",
+        "Er war eindeutig.",
+        "Unser Fahrrad steht da.",
+        "Nur das Auto fehlt!"
+      ]
+    }
+  ]
+}

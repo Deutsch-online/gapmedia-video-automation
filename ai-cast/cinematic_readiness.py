@@ -108,7 +108,7 @@ def collect_review(fetch, now=None, root=Path('renders/cinematic-series-cache/re
 def remaining_work(plan,config,cache,narration_signature):
     import cinematic_design as design
     import cinematic_speech as speech
-    from cinematic_economy import keyframe_anchors, profile_id
+    from cinematic_economy import keyframe_anchors, profile_id, derived_sources, materialize_derived
     cache=Path(cache);cache.mkdir(parents=True,exist_ok=True)
     from cinematic_staging import reference_spec
     ref_spec=reference_spec(config,plan['episode'])
@@ -117,13 +117,16 @@ def remaining_work(plan,config,cache,narration_signature):
     roles=('pedro','mani') if plan.get('cast_profile')=='pedro-mani-human-v1' else ('lina','oma')
     reference_sha=hashlib.sha256(b''.join(refs[role].read_bytes() for role in roles)).hexdigest()
     pooled=keyframe_anchors(plan,config);anchors=pooled or list(range(len(plan['scenes'])))
+    derived=derived_sources(plan,config)
     image_valid=[];video_missing=[]
     for i,scene in enumerate(plan['scenes']):
         anchor=anchors[i];seed=plan['episode']*1009+anchor*11
         sig=design.image_signature(reference_sha,design.still_prompt(plan,plan['scenes'][anchor]),seed)
         if pooled:sig=hashlib.sha256((profile_id(plan,config)+':'+sig).encode()).hexdigest()
         image,audio,wav=cache/f'{i:02}.png',cache/f'{i:02}.mp3',cache/f'{i:02}.aligned.wav'
-        if i==anchor:
+        if i==anchor and i in derived:
+            materialize_derived(plan,config,cache,i,sig)
+        if i==anchor and i not in derived:
             from cinematic_prebuilt import materialize
             materialize(plan,scene,image,sig)
         valid=False;clip_valid=False
@@ -140,7 +143,7 @@ def remaining_work(plan,config,cache,narration_signature):
         except OSError:clip_valid=False
         image_valid.append(valid)
         if not clip_valid:video_missing.append(i)
-    image_missing=[i for i in sorted(set(anchors)) if not image_valid[i]]
+    image_missing=[i for i in sorted(set(anchors)) if i not in derived and not image_valid[i]]
     return {'images':len(image_missing),'videos':len(video_missing),'video_indices':video_missing,
             'cached_videos':len(plan['scenes'])-len(video_missing)}
 

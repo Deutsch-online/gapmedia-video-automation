@@ -203,5 +203,12 @@
   "duration_seconds": 45,
   "story_provider": "project-authored-bank-v1",
   "visual_profile": "storybook-duo-glass-v2",
-  "render_style": "lina-oma-human-v2"
+  "render_style": "lina-oma-human-v2",
+  "timing_alternatives": {
+    "0": {
+      "original_de": "Fertig! Rekordzeit. Alles sauber.",
+      "de": "Alles sauber!",
+      "fa": "همه‌جا تمیز شد!"
+    }
+  }
 }

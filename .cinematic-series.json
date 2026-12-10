@@ -234,7 +234,7 @@
       "pedro-mani-nur-kaffee-feast-v1",
       "pedro-mani-sauber-vorne-v1"
     ],
-    "next_script_requires_approval": true,
+    "next_script_requires_approval": false,
     "reference_image": "public/ai-cast/pedro-mani/reference.jpg",
     "reference_sha256": "74a084646be1f2d6c0ed12a731cbb8a19fa2620c578c90b622e5acb3cfc2fea8",
     "speaker_regions": {
@@ -255,6 +255,20 @@
       "pedro": "de-DE-ConradNeural",
       "mani": "de-DE-KatjaNeural"
     },
-    "visual_style": "photorealistic live-action original adult humans; no animation; natural facial proportions"
+    "visual_style": "photorealistic live-action original adult humans; no animation; natural facial proportions",
+    "daily_story_generation": {
+      "enabled": true,
+      "from_episode": 40,
+      "bank": "ai-cast/pedro-mani-daily-bank.json",
+      "on_exhaustion": "verified-free-provider",
+      "never_repeat_delivered": true,
+      "owner_authorization": "2026-12-10: create a fresh episode every day automatically without reminders or individual script approval"
+    },
+    "image_economy": {
+      "id": "derived-speaker-framing-v1",
+      "from_episode": 40,
+      "maximum_generated_stills": 2,
+      "staged_compositions": 3
+    }
   }
 }
