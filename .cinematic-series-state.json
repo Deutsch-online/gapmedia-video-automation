@@ -7365,8 +7365,8 @@
       "scenes": [
         {
           "speaker": "pedro",
-          "de": "Fertig! Rekordzeit. Alles sauber.",
-          "fa": "تمام شد! وقت رکوردی. همه‌جا تمیز است.",
+          "de": "Alles sauber!",
+          "fa": "همه‌جا تمیز شد!",
           "scene": "One visible human character pedro in the same One modest German apartment living room: muted blue fabric sofa, cream walls, tall window at left with white curtains, light oak coffee table, pale gray rug, small leafy plant. A narrow low shelf immediately behind the sofa holds the hidden untidy heap. Front and back views stay within this same room.. The friend is off camera. Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.",
           "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro raises the small laundry basket proudly, with one book and gray sweatshirt visibly peeking above its rim.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
           "location_key": "pedro-mani-livingroom-sofa-01",
@@ -7545,7 +7545,8 @@
       "at": "2026-12-10T09:32:48.350324+00:00",
       "automatic_gpu_replay": false
     },
-    "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 0=4.97s"
+    "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 0=4.97s",
+    "narration_repaired": true
   },
   "attempts": {
     "2026-10-15": 2,
@@ -7843,7 +7844,7 @@
     "quota_status": "verified",
     "day": "2026-12-10",
     "episode": 39,
-    "plan_sha": "56a5f492647e3353d7bd94984d5eed60d54772a92bb312f4263a2de7d52b5898",
+    "plan_sha": "0f83019b77cd95c83e7f4d48f93df21194cf765aae99aedf23b311e750844db7",
     "review_attempted": true,
     "review_status": "available",
     "review_source_at": "2026-12-10T20:30:58.220000+00:00",
