@@ -7537,7 +7537,7 @@
       "episode": 39
     },
     "date": "2026-12-10",
-    "status": "rendering",
+    "status": "dispatching",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -7552,7 +7552,14 @@
       "sha256": "355819831066df5a89683cd60b97b15ab2e909b00154c52d886917f7a2f7cbf9",
       "status": "sent",
       "message_id": 3125
-    }
+    },
+    "platform_receipts": {},
+    "platform_files": {
+      "tiktok": "renders/cinematic-series/e0039-pedro-mani-human-v1/tiktok/e0039-tiktok-45s.mp4",
+      "instagram": "renders/cinematic-series/e0039-pedro-mani-human-v1/instagram/e0039-instagram-45s.mp4"
+    },
+    "file": "renders/cinematic-series/e0039-pedro-mani-human-v1/tiktok/e0039-tiktok-45s.mp4",
+    "platform": "tiktok"
   },
   "attempts": {
     "2026-10-15": 2,
