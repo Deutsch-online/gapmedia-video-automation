@@ -7536,8 +7536,8 @@
       "render_style": "pedro-mani-live-action-v1",
       "episode": 39
     },
-    "date": "2026-12-09",
-    "status": "render-failed",
+    "date": "2026-12-10",
+    "status": "rendering",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
@@ -7618,7 +7618,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-09T20:45:45.514322+00:00",
+    "checked_at": "2026-12-10T07:03:49.221603+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7731,9 +7731,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-09",
+    "day": "2026-12-10",
     "attempted": true,
-    "checked_at": "2026-12-09T20:45:42.970292+00:00",
+    "checked_at": "2026-12-10T07:03:44.635377+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7767,20 +7767,20 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-09",
-      "checked_at": "2026-12-09T16:38:05.447508+00:00",
+      "day": "2026-12-10",
+      "checked_at": "2026-12-10T07:03:44.635441+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
           "status": "fetched",
-          "content_sha256": "3fc718fe07a4d082639e050a1893fe47745dd979ab6fe5d50a77f24f56f2b8ce",
+          "content_sha256": "9f0b8f35f05ebf0eddcecf2c904072d23b6d35df7bd0cdd9c3a43a65fcb82f2e",
           "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
           "semantic_guidance_found": true
         },
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "b40d7035bc1d6435c47d0a9d6e6257094203f0a574250f01a9240754508659a7",
+          "content_sha256": "bc2d3bc61805847c4710082995787c09061c2155e4785c2c11a038150de59107",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -7790,7 +7790,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-09T20:43:33.871000+00:00",
+    "source_updated_at": "2026-12-10T06:25:58.226000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7836,12 +7836,12 @@
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-09",
+    "day": "2026-12-10",
     "episode": 39,
     "plan_sha": "56a5f492647e3353d7bd94984d5eed60d54772a92bb312f4263a2de7d52b5898",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-09T20:43:33.871000+00:00",
+    "review_source_at": "2026-12-10T06:25:58.226000+00:00",
     "selected_test": {
       "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
       "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
