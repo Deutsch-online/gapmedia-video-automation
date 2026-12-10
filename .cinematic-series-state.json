@@ -7537,12 +7537,12 @@
       "episode": 39
     },
     "date": "2026-12-10",
-    "status": "rendering",
+    "status": "render-failed",
     "render_error": {
       "type": "NarrationTimingError",
       "detail": "NarrationTimingError",
       "scene": null,
-      "at": "2026-12-10T07:06:31.176703+00:00",
+      "at": "2026-12-10T09:32:48.350324+00:00",
       "automatic_gpu_replay": false
     },
     "narration_error": "Narration timing: automatic free repair exhausted or unavailable; no GPU requested; scenes 0=4.97s"
