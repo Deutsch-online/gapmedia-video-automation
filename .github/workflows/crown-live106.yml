@@ -1,4 +1,4 @@
-name: Publish rotating repeat-winner celebrations
+name: Restore separate 52-card game URLs
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: 5e279b70e96211972553ee5705fe63f42f31aeae
+      CROWN_PARENT: cedd703de853542da8b1e07d47ce8056de1778b8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/winner129.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/cards130.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
           git diff --check
@@ -96,7 +96,7 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Rotate the crown and frame of consecutive winners',
+              commit_message='Restore direct control and screen routes for 52 cards',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
@@ -107,7 +107,9 @@ jobs:
                       state = json.load(response)['state']['fun']['math81']
                   with urllib.request.urlopen(origin+'/health', timeout=15) as response:
                       health = json.load(response)
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=129' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=129' in html and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  with urllib.request.urlopen(origin+'/cards/screen', timeout=15) as response:
+                      cards = response.read().decode()
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=129' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=129' in html and 'game.mjs?v=cards130' in cards and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
