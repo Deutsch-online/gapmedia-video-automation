@@ -7543,7 +7543,287 @@
       "episode": 39
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-auto-heizung-fenster-v1",
+      "episode": 40,
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 5,
+      "series_name": "Pedro & Mani",
+      "series_version": "wg-alltag-v1",
+      "title_de": "Wir heizen jetzt die Straße?",
+      "title_fa": "حالا سرک را گرم می‌کنیم؟",
+      "summary": "Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "cliffhanger": "A complete original comedy; tomorrow has a fresh everyday situation.",
+      "duration_seconds": 45,
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-auto-heizung-fenster-v1",
+      "setting_type": "apartment-with-balcony",
+      "location_description": "A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.",
+      "visual_hook": "Open immediately on Pedro physically handling window latch as the everyday problem becomes visible.",
+      "everyday_problem": "Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "practical_resolution": "The couple face the situation together and end with a connected playful reversal: Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "marta_goal": "Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "marta_decision": "Pedro makes one visible practical decision involving window latch, heating bill, warm tea mug in this situation: Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "visual_payoff": "Pedro reacts with a final visible object gesture connected to the opening problem: Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "creative_review": {
+        "previous_weakness_addressed": "Keep original photoreal adult identities, two distinct calm voices and short single-sentence dialogue with a prepared semantic timing alternative.",
+        "visible_comic_action": "Show the real named objects with deliberate hand contact and three coherent compositions in a fresh setting: Pedro wants a warm room while Mani briefly opens the window; they argue about heating the street.",
+        "next_experiment": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+        "daily_evidence_review": {
+          "day": "2026-12-11",
+          "status": "available",
+          "selected_test": {
+            "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+            "measure": "Same-age views, shares and comments; watch time only when verified",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "derived_keyframes": {
+        "p-close": {
+          "source_group": "p-action",
+          "crop": [
+            0.05,
+            0,
+            0.95,
+            0.9
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Mir ist kalt!",
+          "fa": "سردم است!",
+          "scene": "One visible human character pedro in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "window latch",
+            "heating bill",
+            "warm tea mug"
+          ],
+          "object_action": "Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "window latch",
+          "demonstration": "Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Ich lüfte nur kurz.",
+          "fa": "فقط کمی هوا عوض می‌کنم.",
+          "scene": "One visible human character mani in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "warm scarf",
+            "coffee mug"
+          ],
+          "object_action": "Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "warm scarf",
+          "demonstration": "Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Die Heizung läuft noch!",
+          "fa": "بخاری هنوز روشن است!",
+          "scene": "One visible human character pedro in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "window latch",
+            "heating bill",
+            "warm tea mug"
+          ],
+          "object_action": "Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "heating bill",
+          "demonstration": "Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Die bleibt schön warm.",
+          "fa": "آن گرم می‌ماند.",
+          "scene": "One visible human character mani in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "warm scarf",
+            "coffee mug"
+          ],
+          "object_action": "Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Für die ganze Straße?",
+          "fa": "برای تمام سرک؟",
+          "scene": "One visible human character pedro in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Pedro gently lifts and examines the warm tea mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the warm tea mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "window latch",
+            "heating bill",
+            "warm tea mug"
+          ],
+          "object_action": "Pedro gently lifts and examines the warm tea mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "warm tea mug",
+          "demonstration": "Pedro gently lifts and examines the warm tea mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Frische Luft ist gesund.",
+          "fa": "هوای تازه برای صحت خوب است.",
+          "scene": "One visible human character mani in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "warm scarf",
+            "coffee mug"
+          ],
+          "object_action": "Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "warm scarf",
+          "demonstration": "Mani gently lifts and examines the warm scarf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann heize ich draußen.",
+          "fa": "پس بیرون را گرم می‌کنم.",
+          "scene": "One visible human character pedro in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "window latch",
+            "heating bill",
+            "warm tea mug"
+          ],
+          "object_action": "Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "window latch",
+          "demonstration": "Pedro gently operates the window latch with one hand. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Aber auf deine Rechnung.",
+          "fa": "ولی به حساب خودت.",
+          "scene": "One visible human character mani in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "warm scarf",
+            "coffee mug"
+          ],
+          "object_action": "Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "coffee mug",
+          "demonstration": "Mani gently lifts and examines the coffee mug. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann lieber Fenster zu!",
+          "fa": "پس بهتر است پنجره بسته شود!",
+          "scene": "One visible human character pedro in the same A rented German apartment with a balcony window, radiator under it, a small side table; winter daylight, no outside traffic.. The friend is off camera. Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-heizung-fenster-v1",
+          "visible_objects": [
+            "window latch",
+            "heating bill",
+            "warm tea mug"
+          ],
+          "object_action": "Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "heating bill",
+          "demonstration": "Pedro holds and examines the heating bill. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        }
+      ],
+      "timing_alternatives": {
+        "1": {
+          "original_de": "Ich lüfte nur kurz.",
+          "de": "Nur kurz lüften.",
+          "fa": "فقط کمی هوا عوض می‌کنم."
+        },
+        "2": {
+          "original_de": "Die Heizung läuft noch!",
+          "de": "Heizung läuft noch!",
+          "fa": "بخاری هنوز روشن است!"
+        },
+        "3": {
+          "original_de": "Die bleibt schön warm.",
+          "de": "Sie bleibt warm.",
+          "fa": "آن گرم می‌ماند."
+        },
+        "4": {
+          "original_de": "Für die ganze Straße?",
+          "de": "Für die Straße?",
+          "fa": "برای تمام سرک؟"
+        },
+        "5": {
+          "original_de": "Frische Luft ist gesund.",
+          "de": "Luft ist gesund.",
+          "fa": "هوای تازه برای صحت خوب است."
+        },
+        "6": {
+          "original_de": "Dann heize ich draußen.",
+          "de": "Ich heize draußen.",
+          "fa": "پس بیرون را گرم می‌کنم."
+        },
+        "7": {
+          "original_de": "Aber auf deine Rechnung.",
+          "de": "Deine Rechnung!",
+          "fa": "ولی به حساب خودت."
+        },
+        "8": {
+          "original_de": "Dann lieber Fenster zu!",
+          "de": "Fenster zu!",
+          "fa": "پس بهتر است پنجره بسته شود!"
+        }
+      },
+      "story_provider": "daily-original-reserve-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1"
+    },
+    "date": "2026-12-11",
+    "status": "render-failed",
+    "time_budget_blocked": true,
+    "budget_reason": "full-episode forecast does not fit"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -7616,7 +7896,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-10T21:10:28.495647+00:00",
+    "checked_at": "2026-12-11T16:48:59.669435+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -7625,7 +7905,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 2400.0,
+    "remaining_seconds": 857.2956979999999,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -7729,9 +8009,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-10",
+    "day": "2026-12-11",
     "attempted": true,
-    "checked_at": "2026-12-10T21:10:25.801351+00:00",
+    "checked_at": "2026-12-11T16:48:56.333527+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -7765,20 +8045,20 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-10",
-      "checked_at": "2026-12-10T07:03:44.635441+00:00",
+      "day": "2026-12-11",
+      "checked_at": "2026-12-11T16:48:56.333644+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
           "status": "fetched",
-          "content_sha256": "9f0b8f35f05ebf0eddcecf2c904072d23b6d35df7bd0cdd9c3a43a65fcb82f2e",
+          "content_sha256": "3fc718fe07a4d082639e050a1893fe47745dd979ab6fe5d50a77f24f56f2b8ce",
           "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
           "semantic_guidance_found": true
         },
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "bc2d3bc61805847c4710082995787c09061c2155e4785c2c11a038150de59107",
+          "content_sha256": "10fb11037e39574e2686ff887141e1871d6ca6937f49a678aac5e01642e37886",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -7788,7 +8068,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-10T20:30:58.220000+00:00",
+    "source_updated_at": "2026-12-11T15:55:58.061000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -7798,7 +8078,7 @@
       "lip_sync_measured": null
     },
     "next_test": {
-      "change": "Test the immediate suspicious cleaning-record claim and a clear visual reveal; compare same-age comments and shares without inventing watch-time data.",
+      "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
       "measure": "Same-age views, shares and comments; watch time only when verified",
       "evidence": "proposed_test_not_proven"
     },
@@ -7810,7 +8090,7 @@
   },
   "full_episode_admission": {
     "work": {
-      "images": 0,
+      "images": 2,
       "videos": 9,
       "video_indices": [
         0,
@@ -7825,30 +8105,37 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 2400.0,
-    "estimated_generation_units": 1925.7005232000013,
-    "required_units_with_headroom": 2221.733798400001,
-    "admitted": true,
+    "available_units": 857.2956979999999,
+    "estimated_generation_units": 2053.938345599999,
+    "required_units_with_headroom": 2348.4806015999993,
+    "admitted": false,
     "image_bound": 57.4093248000001,
-    "video_bound": 213.96672480000015,
+    "video_bound": 215.4577439999999,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 266.0332751999998,
+    "final_request_headroom": 264.54225600000007,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-10",
-    "episode": 39,
-    "plan_sha": "0f83019b77cd95c83e7f4d48f93df21194cf765aae99aedf23b311e750844db7",
+    "day": "2026-12-11",
+    "episode": 40,
+    "plan_sha": "064626ed3f4573d8eaebd491d6afa5dcb44228126e46bf77f70921b934eea676",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-10T20:30:58.220000+00:00",
+    "review_source_at": "2026-12-11T15:55:58.061000+00:00",
     "selected_test": {
-      "change": "Test the immediate suspicious cleaning-record claim and a clear visual reveal; compare same-age comments and shares without inventing watch-time data.",
+      "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
       "measure": "Same-age views, shares and comments; watch time only when verified",
       "evidence": "proposed_test_not_proven"
     }
+  },
+  "quota_recovery": {
+    "date": "2026-12-11",
+    "kind": "included-quota",
+    "not_before": "2026-12-11T21:12:51.057000+00:00",
+    "reason": "Waiting for verified included quota",
+    "reset_verified": true
   }
 }
