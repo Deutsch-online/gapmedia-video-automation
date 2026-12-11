@@ -7820,14 +7820,16 @@
       "render_style": "pedro-mani-live-action-v1"
     },
     "date": "2026-12-11",
-    "status": "dispatching",
+    "status": "exporting",
     "image_preview": {
       "file": "renders/cinematic-series/e0040-pedro-mani-human-v1/image-preview.jpg",
       "sha256": "4f0b0f1153fd4dd662606218c72d8882ab344f4784db5d6604290904b10671c1",
       "status": "sent",
       "message_id": 3129
     },
-    "platform_receipts": {},
+    "platform_receipts": {
+      "tiktok": 3130
+    },
     "platform_files": {
       "tiktok": "renders/cinematic-series/e0040-pedro-mani-human-v1/tiktok/e0040-tiktok-45s.mp4",
       "instagram": "renders/cinematic-series/e0040-pedro-mani-human-v1/instagram/e0040-instagram-45s.mp4"
