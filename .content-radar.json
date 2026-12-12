@@ -1,12 +1,39 @@
 {
-  "at": "2026-12-10T02:57:21.368Z",
+  "at": "2026-12-12T03:19:31.323Z",
   "rows": [
     {
       "cat": "instagram",
-      "title": "Live Instagram Bisa Dimonetisasi, Apa Saja Fiturnya?",
-      "url": "https://www.cnnindonesia.com/teknologi/20261209154650-185-1436827/live-instagram-bisa-dimonetisasi-apa-saja-fiturnya",
-      "date": "2026-12-09",
+      "title": "Instagram’s Edits app has a new subscription that offers 200GB of cloud storage. | The Verge",
+      "url": "https://www.theverge.com/tech/1053855/instagrams-edits-app-has-a-new-subscription-that-offers-200gb-of-cloud-storage",
+      "date": "2026-12-10",
       "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Expands Push for Widescreen Videos with New",
+      "url": "https://newspilots.com/instagram-expands-push-for-widescreen-videos/",
+      "date": "2026-12-11",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tools",
+      "title": "We Tested Nano Banana 3. It Fixed The Worst Thing About AI Images.",
+      "url": "https://www.youtube.com/watch?v=DeUr_uC4fEo",
+      "date": "2026-12-11",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tools",
+      "title": "Flux AI Video Generator: FLUX 3.1 Video Tested vs Kling, Veo",
+      "url": "https://www.aiformortals.co/blog/flux-ai-video-generator",
+      "date": "2026-12-10",
+      "sources": 7,
       "clear": true,
       "score": 29
     },
@@ -17,7 +44,25 @@
       "date": "2026-12-09",
       "sources": 8,
       "clear": true,
-      "score": 29
+      "score": 27
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Edits gets its own free cloud storage and a paid plan with more perks for video editing - Digital Trends",
+      "url": "https://www.digitaltrends.com/phones/instagram-edits-cloud-free-10gb-storage/",
+      "date": "2026-12-10",
+      "sources": 8,
+      "clear": false,
+      "score": 26
+    },
+    {
+      "cat": "instagram",
+      "title": "What is Instagram's new feature \"Features\"? 90-minute landscape videos and availability in Japan｜KAI",
+      "url": "https://note.com/infosharing/n/n324667bc6dac?hl=en",
+      "date": "2026-12-08",
+      "sources": 6,
+      "clear": true,
+      "score": 26
     },
     {
       "cat": "tiktok",
@@ -26,153 +71,108 @@
       "date": "2026-12-07",
       "sources": 8,
       "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Officially Adds Q&A: How It Works & How to Use [Guide] - SoftGuides.blog",
-      "url": "https://softguides.blog/tiktok-qa-feature-how-it-works-guide",
-      "date": "2026-12-07",
-      "sources": 7,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "HappyWan Review: Wan AI Video Model Tested at 45 Seconds",
-      "url": "https://www.aiformortals.co/blog/happywan-wan-ai-video-tested",
-      "date": "2026-12-07",
-      "sources": 8,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "Nano Banana 3: Editability is All You Need — Latent Space",
-      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
-      "date": "2026-12-08",
-      "sources": 8,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "The AI Video Race Has a New Leader (HappyWan) · CHOOSETO.AI",
-      "url": "https://chooseto.ai/watch/hDcMWE0FtTU",
-      "date": "2026-12-07",
-      "sources": 6,
-      "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Luncurkan Pembaruan Besar Fitur Live, Hadirkan Monetisasi hingga Insight untuk Kreator : Okezone Ototekno",
-      "url": "https://ototekno.okezone.com/read/2026/12/09/16/3258820/instagram-luncurkan-pembaruan-besar-fitur-live-hadirkan-monetisasi-hingga-insight-untuk-kreator",
-      "date": "2026-12-09",
-      "sources": 8,
-      "clear": false,
       "score": 26
     },
     {
-      "cat": "instagram",
-      "title": "Instagram lança vídeos horizontais de até 90 minutos",
-      "url": "https://www.otempo.com.br/tecnologia-e-games/2026/12/4/instagram-features-rede-social-aposta-em-videos-horizontais-de-ate-90-minutos",
-      "date": "2026-12-04",
+      "cat": "tools",
+      "title": "Alibaba Drops HappyWan, New AI Video Model  vs Seedance 2.5",
+      "url": "https://www.youtube.com/watch?v=B2e6hsOx9Yc",
+      "date": "2026-12-07",
       "sources": 8,
       "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "instagram",
-      "title": "Meta will let you secretly watch Stories if you pay for Instagram Plus in limited test | PulseTech.news",
-      "url": "https://pulsetech.news/article.php?id=4446",
-      "date": "2026-12-08",
-      "sources": 6,
-      "clear": false,
-      "score": 25
+      "score": 26
     },
     {
       "cat": "tools",
-      "title": "Hands-On With Alibaba's HappyWan: Finally Feeling the Joy of Shooting Cinematic Video With AI — AI NewsCove",
-      "url": "https://ainewscove.com/news/16562/",
+      "title": "Nano Banana 3 Review: Tested vs 2.1, Pro and GPT Image 2.6 · ppl.studio",
+      "url": "https://ppl.studio/blog/nano-banana-3-review",
       "date": "2026-12-08",
-      "sources": 7,
-      "clear": false,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150",
-      "date": "2026-12-04",
       "sources": 8,
       "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Shop Updates Creator LIVE Auction Feature in Mexico | Niceggie",
-      "url": "https://www.niceggie.com/en/news/tiktok-shop-updates-creator-live-auction-feature-in-mexico-2026-6b11b72f5d03117902b424c2",
-      "date": "2026-12-03",
-      "sources": 6,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Meta execs lay out ambitious plans for Instagram TV push in 2027 | News | C21Media",
-      "url": "https://www.c21media.net/news/meta-execs-lay-out-ambitious-plans-for-instagram-tv-push-in-2027/",
-      "date": "2026-12-03",
-      "sources": 8,
-      "clear": true,
-      "score": 23
+      "score": 26
     },
     {
       "cat": "tiktok",
       "title": "(December 7) 2026 TikTok updates, news, and features - SocialBee",
       "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
       "date": "2026-12-07",
+      "sources": 5,
+      "clear": true,
+      "score": 25
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok LIVE Giveaway Update Dec 2026: Top Shoppers & More | THUNDRR",
+      "url": "https://www.thundrr.co/blog/tiktok-shop-live-giveaway-update/",
+      "date": "2026-12-07",
+      "sources": 7,
+      "clear": true,
+      "score": 25
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Now is the latest attempt to clone BeReal-December 2024-www.yitit.com",
+      "url": "https://www.yitit.com/tiktok-now-is-the-latest-attempt-to-clone-bereal-61014.htm",
+      "date": "2026-12-11",
       "sources": 4,
       "clear": true,
-      "score": 23
+      "score": 25
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram prepara vídeos horizontais de até 90 minutos e recurso para organizar séries - Por Dentro de Tudo",
+      "url": "https://pordentrodetudo.com.br/instagram-prepara-videos-horizontais-de-ate-90-minutos-e-recurso-para-organizar-series/",
+      "date": "2026-12-05",
+      "sources": 8,
+      "clear": false,
+      "score": 21
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Wish for Matches: Plan LIVE Fest Matches | THUNDRR",
+      "url": "https://www.thundrr.co/blog/live-fest-wish-for-matches/",
+      "date": "2026-12-09",
+      "sources": 1,
+      "clear": true,
+      "score": 11
     }
   ],
   "shown": [
     {
       "n": 1,
       "cat": "instagram",
-      "title": "Live Instagram Bisa Dimonetisasi, Apa Saja Fiturnya?",
-      "url": "https://www.cnnindonesia.com/teknologi/20261209154650-185-1436827/live-instagram-bisa-dimonetisasi-apa-saja-fiturnya"
+      "title": "Instagram’s Edits app has a new subscription that offers 200GB of cloud storage. | The Verge",
+      "url": "https://www.theverge.com/tech/1053855/instagrams-edits-app-has-a-new-subscription-that-offers-200gb-of-cloud-storage"
     },
     {
       "n": 2,
       "cat": "instagram",
-      "title": "Instagram Luncurkan Pembaruan Besar Fitur Live, Hadirkan Monetisasi hingga Insight untuk Kreator : Okezone Ototekno",
-      "url": "https://ototekno.okezone.com/read/2026/12/09/16/3258820/instagram-luncurkan-pembaruan-besar-fitur-live-hadirkan-monetisasi-hingga-insight-untuk-kreator"
+      "title": "Instagram Expands Push for Widescreen Videos with New",
+      "url": "https://newspilots.com/instagram-expands-push-for-widescreen-videos/"
     },
     {
       "n": 3,
       "cat": "instagram",
-      "title": "Instagram lança vídeos horizontais de até 90 minutos",
-      "url": "https://www.otempo.com.br/tecnologia-e-games/2026/12/4/instagram-features-rede-social-aposta-em-videos-horizontais-de-ate-90-minutos"
+      "title": "Instagram Edits gets its own free cloud storage and a paid plan with more perks for video editing - Digital Trends",
+      "url": "https://www.digitaltrends.com/phones/instagram-edits-cloud-free-10gb-storage/"
     },
     {
       "n": 4,
       "cat": "tools",
-      "title": "Nano Banana 3: Google's Most Precise Image Model Moves Into Professional Territory | CineD",
-      "url": "https://www.cined.com/google-nano-banana-3-released-object-isolation-editable-layers-hex-color-8k-upscaling/"
+      "title": "We Tested Nano Banana 3. It Fixed The Worst Thing About AI Images.",
+      "url": "https://www.youtube.com/watch?v=DeUr_uC4fEo"
     },
     {
       "n": 5,
       "cat": "tools",
-      "title": "HappyWan Review: Wan AI Video Model Tested at 45 Seconds",
-      "url": "https://www.aiformortals.co/blog/happywan-wan-ai-video-tested"
+      "title": "Flux AI Video Generator: FLUX 3.1 Video Tested vs Kling, Veo",
+      "url": "https://www.aiformortals.co/blog/flux-ai-video-generator"
     },
     {
       "n": 6,
       "cat": "tools",
-      "title": "Nano Banana 3: Editability is All You Need — Latent Space",
-      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/"
+      "title": "Nano Banana 3: Google's Most Precise Image Model Moves Into Professional Territory | CineD",
+      "url": "https://www.cined.com/google-nano-banana-3-released-object-isolation-editable-layers-hex-color-8k-upscaling/"
     },
     {
       "n": 7,
@@ -183,14 +183,14 @@
     {
       "n": 8,
       "cat": "tiktok",
-      "title": "TikTok Officially Adds Q&A: How It Works & How to Use [Guide] - SoftGuides.blog",
-      "url": "https://softguides.blog/tiktok-qa-feature-how-it-works-guide"
+      "title": "(December 7) 2026 TikTok updates, news, and features - SocialBee",
+      "url": "https://socialbee.com/blog/tiktok-updates-news-features/"
     },
     {
       "n": 9,
       "cat": "tiktok",
-      "title": "More tools to provide clarity and control around AI-generated content - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/TikTok-more-tools-to-provide-clarity-and-control-around-ai-generated-content?lang=en-150"
+      "title": "TikTok LIVE Giveaway Update Dec 2026: Top Shoppers & More | THUNDRR",
+      "url": "https://www.thundrr.co/blog/tiktok-shop-live-giveaway-update/"
     }
   ]
 }
