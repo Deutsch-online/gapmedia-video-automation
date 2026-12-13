@@ -8107,10 +8107,8 @@
       "visual_profile": "storybook-duo-glass-v2",
       "render_style": "pedro-mani-live-action-v1"
     },
-    "date": "2026-12-12",
-    "status": "render-failed",
-    "time_budget_blocked": true,
-    "budget_reason": "full-episode forecast does not fit"
+    "date": "2026-12-13",
+    "status": "rendering"
   },
   "attempts": {
     "2026-10-15": 2,
@@ -8185,7 +8183,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-12T08:55:33.656766+00:00",
+    "checked_at": "2026-12-13T14:53:58.134362+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -8194,7 +8192,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 843.357966,
+    "remaining_seconds": 2400.0,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -8298,27 +8296,27 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-12",
+    "day": "2026-12-13",
     "attempted": true,
-    "checked_at": "2026-12-12T08:55:30.130118+00:00",
+    "checked_at": "2026-12-13T14:53:55.040412+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
     "experiments": [
       {
-        "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-        "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-        "evidence": "proposed_test_not_proven"
+        "change": "Implement culturally sensitive, cheerful opening scene",
+        "measure": "Compare engagement metrics for videos with different hooks",
+        "evidence": "hypothesis_not_proven"
       },
       {
-        "change": "یک نمای عمل و یک نمای نزدیکِ شیء را متناوب کن؛ زیرنویس از صورت و شیء دور باشد و در ناحیهٔ امن بماند.",
-        "measure": "افت نگه‌داشت در کات‌ها و مقایسهٔ تکمیل در بازهٔ زمانی مشابه",
-        "evidence": "proposed_test_not_proven"
+        "change": "Modify visuals to enhance prop visibility relevant to immigrant life",
+        "measure": "Assess completion rates and comments for videos with enhanced vs. standard prop visibility",
+        "evidence": "hypothesis_not_proven"
       },
       {
-        "change": "یک گرفتاری آشنا، دو تشدید کوتاه و یک نتیجهٔ شاد و کمیک دیدنی در همان ۴۵ ثانیه طراحی کن؛ هر بار فقط یک تغییر آزمایش شود.",
-        "measure": "نرخ تکمیل، اشتراک‌گذاری به ازای بازدید و بازخورد واقعی مخاطب",
-        "evidence": "test_against_matched_baseline"
+        "change": "Test different caption placements within safe areas",
+        "measure": "Evaluate watch time and viewer feedback for videos with captions in safe areas",
+        "evidence": "hypothesis_not_proven"
       }
     ],
     "prior_post_observations": [
@@ -8334,20 +8332,20 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-12",
-      "checked_at": "2026-12-12T08:55:30.130196+00:00",
+      "day": "2026-12-13",
+      "checked_at": "2026-12-13T14:53:55.040485+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
           "status": "fetched",
-          "content_sha256": "3fc718fe07a4d082639e050a1893fe47745dd979ab6fe5d50a77f24f56f2b8ce",
+          "content_sha256": "9f0b8f35f05ebf0eddcecf2c904072d23b6d35df7bd0cdd9c3a43a65fcb82f2e",
           "relevant_excerpt": " feed. Recommendations are based on a number of factors, including things like: User interactions such as the videos you like or share, accounts you follow, comments you post, and content you create. Video information , which might include details like captions, sounds, and hashtags. Device and account settings like your language preference, country setting, and device type. Th",
           "semantic_guidance_found": true
         },
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "10fb11037e39574e2686ff887141e1871d6ca6937f49a678aac5e01642e37886",
+          "content_sha256": "6e1d48849a73ba616ca1aa1dcf914796040630d6e212d4bc55e15eb695ed1877",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -8357,7 +8355,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-12T08:10:58.047000+00:00",
+    "source_updated_at": "2026-12-13T14:30:58.043000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -8372,9 +8370,9 @@
       "evidence": "proposed_test_not_proven"
     },
     "external_suggestion_not_applied": {
-      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
-      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
-      "evidence": "proposed_test_not_proven"
+      "change": "Implement culturally sensitive, cheerful opening scene",
+      "measure": "Compare engagement metrics for videos with different hooks",
+      "evidence": "hypothesis_not_proven"
     }
   },
   "full_episode_admission": {
@@ -8394,10 +8392,10 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 843.357966,
+    "available_units": 2400.0,
     "estimated_generation_units": 1972.2806711999995,
     "required_units_with_headroom": 2275.2430439999994,
-    "admitted": false,
+    "admitted": true,
     "image_bound": 54.471013200000016,
     "video_bound": 207.03762719999995,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
@@ -8408,23 +8406,16 @@
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-12",
+    "day": "2026-12-13",
     "episode": 41,
     "plan_sha": "ed53eb6227fd77dcbc6d2285ac5931fe591c5c8c6100858dbad0ab949c93166e",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-12T08:10:58.047000+00:00",
+    "review_source_at": "2026-12-13T14:30:58.043000+00:00",
     "selected_test": {
       "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
       "measure": "Same-age views, shares and comments; watch time only when verified",
       "evidence": "proposed_test_not_proven"
     }
-  },
-  "quota_recovery": {
-    "date": "2026-12-12",
-    "kind": "included-quota",
-    "not_before": "2026-12-12T22:20:40.152000+00:00",
-    "reason": "Waiting for verified included quota",
-    "reset_verified": true
   }
 }
