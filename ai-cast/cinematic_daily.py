@@ -27,9 +27,10 @@ def daily_slot(state, config, local, force=False):
             raise ValueError('Quota recovery timestamp must include timezone')
         if local < ready:
             return False, 'waiting-for-gpu-quota', day
-    if not force and local.strftime('%H:%M') < config['time']:
+    overdue = overdue_quota_resume(state, config, local)
+    if not force and local.strftime('%H:%M') < config['time'] and not overdue:
         return False, 'before-daily-slot', day
-    return True, 'daily-berlin-slot', day
+    return True, 'overdue-quota-resume' if overdue else 'daily-berlin-slot', day
 
 
 def owner_included_slot(state,config,local,force=False):
@@ -61,3 +62,18 @@ def owner_included_slot(state,config,local,force=False):
     if pending and (pending.get('status')=='dispatching' or pending.get('plan',{}).get('story_id')!=grant['story_id']):
         return None
     return True,'explicit-owner-included-request',key
+
+
+def overdue_quota_resume(state, config, local):
+    """Only a prior-day, verified included-quota hold may resume before the normal slot."""
+    if config.get('resume_overdue_after_quota') is not True:return False
+    pending=state.get('pending') or {};recovery=state.get('quota_recovery') or {}
+    if (pending.get('status')!='render-failed' or pending.get('time_budget_blocked') is not True or
+        recovery.get('kind')!='included-quota' or recovery.get('reset_verified') is not True or
+        pending.get('plan',{}).get('episode')!=state.get('next_episode') or state.get('next_episode') is None or
+        recovery.get('date')!=pending.get('date')):return False
+    try:
+        day=datetime.strptime(pending['date'],'%Y-%m-%d').date()
+        ready=datetime.fromisoformat(recovery['not_before'])
+    except (KeyError,ValueError,TypeError):return False
+    return day<local.date() and ready.tzinfo is not None and ready<=local
