@@ -1,44 +1,40 @@
 --- a/public/gift-panel/index.html
 +++ b/public/gift-panel/index.html
-@@ -585,6 +585,11 @@
+@@ -585,6 +585,5 @@
  <button type="button" id="game-tab-winners" role="tab" aria-controls="game-pane-winners" aria-selected="false" tabindex="-1">برنده‌ها</button>
-+<button type="button" id="game-tab-visibility" role="tab" aria-controls="game-pane-visibility" aria-selected="false" tabindex="-1">نمایش و پنهان‌کردن</button>
+-<button type="button" id="game-tab-visibility" role="tab" aria-controls="game-pane-visibility" aria-selected="false" tabindex="-1">نمایش و پنهان‌کردن</button>
  </div>
-+<section id="game-pane-visibility" class="game-mode-pane" role="tabpanel" aria-labelledby="game-tab-visibility" hidden>
-+<p id="game-visibility-status" role="status"></p>
+-<section id="game-pane-visibility" class="game-mode-pane" role="tabpanel" aria-labelledby="game-tab-visibility" hidden>
+-<p id="game-visibility-status" role="status"></p>
++<template id="game-visibility-controls">
++<p data-game-visibility-status role="status"></p>
  <div class="tabactions">
--<button type="button" data-game-action="toggle-game-visibility" aria-pressed="false">پنهان‌کردن بازی</button>
-+<button type="button" data-game-action="show-game" disabled>نمایش بازی</button>
-+<button type="button" data-game-action="hide-game" disabled>پنهان‌کردن بازی</button>
+@@ -593,3 +592,3 @@
  </div>
-+</section>
+-</section>
++</template>
  <section id="game-pane-comments" class="game-mode-pane" role="tabpanel" aria-labelledby="game-tab-comments">
-@@ -811,3 +816,4 @@
+@@ -816,3 +815,2 @@
    "پنهان‌کردن بازی":"Hide game",
--  "نمایش دوبارهٔ بازی":"Show game again",
-+  "نمایش و پنهان‌کردن":"Show or hide game",
-+  "نمایش بازی":"Show game",
-   "نمایش فهرست در لایو":"Show winners on LIVE",
-@@ -1438,8 +1444,9 @@
+-  "نمایش و پنهان‌کردن":"Show or hide game",
+   "نمایش بازی":"Show game",
+@@ -1097,2 +1095,9 @@
+ const gameTabs = [...get('card-game-tabs').querySelectorAll('[role="tab"]')];
++if (!overlay) {
++  const controls = get('game-visibility-controls');
++  for (const tab of gameTabs) {
++    get(tab.getAttribute('aria-controls')).prepend(controls.content.cloneNode(true));
++  }
++}
++
+ const tabs = [...document.querySelectorAll('[role="tab"]')].filter(tab => !gameTabs.includes(tab));
+@@ -1444,5 +1449,8 @@
      queue.hidden = !state.queuedPlayers.length;
-+    get('game-visibility-status').textContent = state.gameHidden
-+      ? (language === 'en' ? 'The game is hidden on LIVE.' : 'بازی در لایو پنهان است.')
-+      : (language === 'en' ? 'Game display is enabled on LIVE.' : 'نمایش بازی در لایو فعال است.');
+-    get('game-visibility-status').textContent = state.gameHidden
++    const visibilityStatus = state.gameHidden
+       ? (language === 'en' ? 'The game is hidden on LIVE.' : 'بازی در لایو پنهان است.')
+       : (language === 'en' ? 'Game display is enabled on LIVE.' : 'نمایش بازی در لایو فعال است.');
++    for (const status of document.querySelectorAll('[data-game-visibility-status]')) {
++      if (status.textContent !== visibilityStatus) status.textContent = visibilityStatus;
++    }
      for (const button of document.querySelectorAll('[data-game-action]')) {
-       const action = button.dataset.gameAction;
--      if (action === 'toggle-game-visibility') {
--        button.setAttribute('aria-pressed', String(Boolean(state.gameHidden)));
--        setPanelText(button, state.gameHidden ? 'نمایش دوبارهٔ بازی' : 'پنهان‌کردن بازی');
--        button.disabled = false;
-+      if (action === 'show-game' || action === 'hide-game') {
-+        button.disabled = action === 'show-game' ? !state.gameHidden : Boolean(state.gameHidden);
-         continue;
---- a/card-game.mjs
-+++ b/card-game.mjs
-@@ -289,3 +289,5 @@
-     advance(now);
--    if (action === 'toggle-game-visibility') {
-+    if (action === 'show-game' || action === 'hide-game') {
-+      gameHidden = action === 'hide-game';
-+    } else if (action === 'toggle-game-visibility') {
-       gameHidden = !gameHidden;
