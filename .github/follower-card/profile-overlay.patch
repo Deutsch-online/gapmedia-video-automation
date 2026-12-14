@@ -1,133 +1,44 @@
 --- a/public/gift-panel/index.html
 +++ b/public/gift-panel/index.html
-@@ -124,2 +124,3 @@
- .like-lane{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-+.stage:has(> .game-board:not([hidden])) > .like-lane{z-index:7}
- .like-cards{position:absolute;left:4%;bottom:10%;width:min(44%,164px);display:flex;flex-direction:column;gap:8px;direction:ltr}
-@@ -241,7 +242,8 @@
- .arrival-toast>small{font-size:clamp(8px,2.4cqw,15px)}
--.arrival-track:has(> [data-follow]){z-index:9}
--.arrival-toast[data-follow]{width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
--.arrival-toast[data-follow] .avatar{width:min(14cqw,66px);height:min(14cqw,66px)}
--.arrival-toast[data-follow] strong{max-width:100%;font-size:clamp(12px,3.8cqw,21px);overflow-wrap:anywhere}
--.arrival-toast[data-follow]>small{font-size:clamp(10px,3.1cqw,19px);font-weight:750;color:#c1fff1}
-+.arrival-track:has(> :is([data-follow],[data-like])){z-index:9}
-+.arrival-toast:is([data-follow],[data-like]){width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
-+.arrival-toast:is([data-follow],[data-like]) .avatar{width:min(14cqw,66px);height:min(14cqw,66px)}
-+.arrival-toast:is([data-follow],[data-like]) strong{max-width:100%;font-size:clamp(12px,3.8cqw,21px);overflow-wrap:anywhere}
-+.arrival-toast[data-like]{animation-duration:3.5s}
-+.arrival-toast:is([data-follow],[data-like])>small{font-size:clamp(10px,3.1cqw,19px);font-weight:750;color:#c1fff1}
- @keyframes arrival-track{0%{bottom:2%;opacity:0}27%,87%{bottom:46%;opacity:1}100%{bottom:48%;opacity:0}}
-@@ -401,2 +403,3 @@
- .game-gift-details small{color:#ffd69e;font-size:clamp(13px,3.8cqw,25px)}
-+.game-gift-details .avatar{position:relative;justify-self:center;width:min(17cqw,84px);height:min(17cqw,84px);border:2px solid #ffc784;font-size:clamp(17px,8cqw,38px)}
- .game-board h2,.game-board p{margin:0}
-@@ -582,2 +585,5 @@
+@@ -585,6 +585,11 @@
  <button type="button" id="game-tab-winners" role="tab" aria-controls="game-pane-winners" aria-selected="false" tabindex="-1">برنده‌ها</button>
-+</div>
-+<div class="tabactions">
-+<button type="button" data-game-action="toggle-game-visibility" aria-pressed="false">پنهان‌کردن بازی</button>
++<button type="button" id="game-tab-visibility" role="tab" aria-controls="game-pane-visibility" aria-selected="false" tabindex="-1">نمایش و پنهان‌کردن</button>
  </div>
-@@ -760,3 +766,3 @@
- <script type="module">
--import { combineGiftEvents, createRankings, giftBackdropDuration, giftDisplayCards, giftFollowerReward, hasGiftBackdrop, studioDemoDuration } from "/studio/rankings.mjs?v=19";
-+import { combineGiftEvents, createRankings, giftBackdropDuration, giftDisplayCards, giftFollowerReward, hasGiftBackdrop, studioDemoDuration } from "/studio/rankings.mjs?v=20";
- import { announcement, spokenName } from "/studio/announcements.mjs?v=5";
-@@ -804,2 +810,4 @@
-   "برنده‌ها":"Winners",
-+  "پنهان‌کردن بازی":"Hide game",
-+  "نمایش دوبارهٔ بازی":"Show game again",
++<section id="game-pane-visibility" class="game-mode-pane" role="tabpanel" aria-labelledby="game-tab-visibility" hidden>
++<p id="game-visibility-status" role="status"></p>
+ <div class="tabactions">
+-<button type="button" data-game-action="toggle-game-visibility" aria-pressed="false">پنهان‌کردن بازی</button>
++<button type="button" data-game-action="show-game" disabled>نمایش بازی</button>
++<button type="button" data-game-action="hide-game" disabled>پنهان‌کردن بازی</button>
+ </div>
++</section>
+ <section id="game-pane-comments" class="game-mode-pane" role="tabpanel" aria-labelledby="game-tab-comments">
+@@ -811,3 +816,4 @@
+   "پنهان‌کردن بازی":"Hide game",
+-  "نمایش دوبارهٔ بازی":"Show game again",
++  "نمایش و پنهان‌کردن":"Show or hide game",
++  "نمایش بازی":"Show game",
    "نمایش فهرست در لایو":"Show winners on LIVE",
-@@ -1432,2 +1440,8 @@
+@@ -1438,8 +1444,9 @@
+     queue.hidden = !state.queuedPlayers.length;
++    get('game-visibility-status').textContent = state.gameHidden
++      ? (language === 'en' ? 'The game is hidden on LIVE.' : 'بازی در لایو پنهان است.')
++      : (language === 'en' ? 'Game display is enabled on LIVE.' : 'نمایش بازی در لایو فعال است.');
+     for (const button of document.querySelectorAll('[data-game-action]')) {
        const action = button.dataset.gameAction;
-+      if (action === 'toggle-game-visibility') {
-+        button.setAttribute('aria-pressed', String(Boolean(state.gameHidden)));
-+        setPanelText(button, state.gameHidden ? 'نمایش دوبارهٔ بازی' : 'پنهان‌کردن بازی');
-+        button.disabled = false;
-+        continue;
-+      }
-       if (action === 'toggle-winners-list') {
-@@ -1484,3 +1498,3 @@
-   }
--  const key = JSON.stringify([gameLanguage, state.sequence, state.winnersPage, shuffling, waitingForComment, showingCards, state.showingWinner, state.prizePreview, state.hand, draw]);
-+  const key = JSON.stringify([gameLanguage, state.sequence, state.gameHidden, state.winnersPage, shuffling, waitingForComment, showingCards, state.showingWinner, state.prizePreview, state.hand, draw]);
-   if (key === lastGameKey) return;
-@@ -1489,2 +1503,7 @@
-   const winnersBoard = get('live-winners-board');
-+  if (state.gameHidden) {
-+    board.hidden = true;
-+    winnersBoard.hidden = true;
-+    return;
-+  }
-   const winners = state.winnersPage;
-@@ -2043,3 +2062,3 @@
-   info.className = 'game-gift-details';
--  info.append(title, detail);
-+  info.append(profileAvatar(profile, '♙'), title, detail);
-   alert.dir = document.documentElement.dir;
-@@ -2150,2 +2169,19 @@
- 
-+const seenGameLikes = new Set();
-+
-+function showGameLikes(pulses) {
-+  if (!overlay || get('live-card-game').hidden) return;
-+  for (const pulse of pulses) {
-+    if (!pulse.profile || pulse.spotlight) continue;
-+    const key = pulse.at + ':' + pulse.id + ':' + pulse.profile.userId;
-+    if (seenGameLikes.has(key)) continue;
-+    seenGameLikes.add(key);
-+    if (seenGameLikes.size > 2000) seenGameLikes.delete(seenGameLikes.values().next().value);
-+    const card = { ...eventProfile({ ...pulse.profile, type:'like' }), likes:pulse.profile.total, userId:pulse.profile.userId };
-+    const pending = sideArrivals.findIndex(item => item.type === 'like' && item.userId === card.userId);
-+    if (pending >= 0) sideArrivals[pending] = card;
-+    else showSideArrival(card);
-+  }
-+}
-+
- function renderRankings(boards) {
-@@ -2155,2 +2191,3 @@
-   collectLikeThanks(boards.like.announcements ?? []);
-+  showGameLikes(boards.like.announcements ?? []);
-   for (const type of ['like', 'gift']) {
-@@ -2643,4 +2680,4 @@
-     const label = document.createElement('small');
--    if (card.type === 'follow') {
--      toast.setAttribute('data-follow', '');
-+    if (card.type === 'follow' || card.type === 'like') {
-+      toast.setAttribute('data-' + card.type, '');
-       const name = document.createElement('strong');
-@@ -2649,3 +2686,3 @@
-       label.dir = 'ltr';
--      label.textContent = 'Thanks for the follow!';
-+      label.textContent = card.type === 'like' ? '♥ ' + formatCount(card.likes) : 'Thanks for the follow!';
-       toast.append(profileAvatar(card, '♙'), name, label);
-@@ -2656,3 +2693,3 @@
-     track.append(toast);
--    sideTimer = setTimeout(showNext, welcomeDuration);
-+    sideTimer = setTimeout(showNext, card.type === 'like' ? 3500 : welcomeDuration);
-   }
---- a/public/studio/rankings.mjs
-+++ b/public/studio/rankings.mjs
-@@ -147,3 +147,3 @@
-         likePulse = { id: revision.like, at: now, count: amount,
--          name: row.name, uniqueId: row.uniqueId,
-+          name: row.name, uniqueId: row.uniqueId, profile:row,
-           milestone: milestone > previous ? milestone : 0,
+-      if (action === 'toggle-game-visibility') {
+-        button.setAttribute('aria-pressed', String(Boolean(state.gameHidden)));
+-        setPanelText(button, state.gameHidden ? 'نمایش دوبارهٔ بازی' : 'پنهان‌کردن بازی');
+-        button.disabled = false;
++      if (action === 'show-game' || action === 'hide-game') {
++        button.disabled = action === 'show-game' ? !state.gameHidden : Boolean(state.gameHidden);
+         continue;
 --- a/card-game.mjs
 +++ b/card-game.mjs
-@@ -78,2 +78,3 @@
-   let showingWinner = false;
-+  let gameHidden = false;
-   let winnersPage = null;
-@@ -288,3 +289,5 @@
+@@ -289,3 +289,5 @@
      advance(now);
--    if (action === 'set-language') {
-+    if (action === 'toggle-game-visibility') {
-+      gameHidden = !gameHidden;
-+    } else if (action === 'set-language') {
-       if (target !== 'fa' && target !== 'en') return false;
-@@ -411,3 +414,3 @@
-     return {
--      enabled, locale, cardCount, canShuffle:canShuffle(now), canGrantExtra:Boolean(extraCandidate() && enabled && !commentRound), roundBusy:Boolean(hand), showingWinner, hasWinner:Boolean(lastDraw?.picks.length), latestComment:includeViewers ? latestComment : undefined,
-+      enabled, locale, cardCount, gameHidden, canShuffle:canShuffle(now), canGrantExtra:Boolean(extraCandidate() && enabled && !commentRound), roundBusy:Boolean(hand), showingWinner, hasWinner:Boolean(lastDraw?.picks.length), latestComment:includeViewers ? latestComment : undefined,
-       winnersPage: winnersPage === null ? null : {
+-    if (action === 'toggle-game-visibility') {
++    if (action === 'show-game' || action === 'hide-game') {
++      gameHidden = action === 'hide-game';
++    } else if (action === 'toggle-game-visibility') {
+       gameHidden = !gameHidden;

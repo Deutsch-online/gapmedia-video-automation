@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
       - name: Install official Hugging Face client
         run: python -m pip install --disable-pip-version-check 'huggingface_hub>=0.34,<2'
-      - name: Commit only the three Follower Card files
+      - name: Commit only the two Follower Card files
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
@@ -34,8 +34,8 @@ jobs:
           from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
 
           repo = 'afgtakrun/fire-wave-gift-panel'
-          base = 'd36c66179a9fc0900f43e43259a1b8e9ab8c3c50'
-          paths = ('public/gift-panel/index.html', 'public/studio/rankings.mjs', 'card-game.mjs')
+          base = '39b6e035b637e1931e83721d15763f4e8cbeed6f'
+          paths = ('public/gift-panel/index.html', 'card-game.mjs')
           token = os.environ.get('HF_TOKEN')
           if not token:
               raise SystemExit('HF_TOKEN is not configured in this repository.')
@@ -53,7 +53,7 @@ jobs:
               result = api.create_commit(
                   repo_id=repo, repo_type='space', revision='main', parent_commit=base,
                   operations=[CommitOperationAdd(path_in_repo=path, path_or_fileobj=Path(work) / path) for path in paths],
-                  commit_message='Show liker and gifter profiles above the game',
+                  commit_message='Add a dedicated tab for showing and hiding the game',
               )
               print('Published Hugging Face commit:', result.oid)
           PY
@@ -70,7 +70,7 @@ jobs:
                       live = response.read().decode()
                   with urlopen(base + '/control?release=foreground-profiles', timeout=8) as response:
                       control = response.read().decode()
-                  if 'function showGameLikes' in live and '> .like-lane{z-index:7}' in live and 'toggle-game-visibility' in control:
+                  if 'function showGameLikes' in live and '> .like-lane{z-index:7}' in live and 'game-tab-visibility' in control and 'data-game-action="show-game"' in control and 'data-game-action="hide-game"' in control:
                       print('LIVE and control panel verified:', base)
                       break
               except OSError:
