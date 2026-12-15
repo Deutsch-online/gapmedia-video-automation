@@ -1,26 +1,5 @@
 --- a/public/gift-panel/index.html
 +++ b/public/gift-panel/index.html
-@@ -242,3 +242,5 @@
- .arrival-toast>small{font-size:clamp(8px,2.4cqw,15px)}
--.arrival-track:has(> [data-follow]){z-index:9}
-+.arrival-track:has(> :is([data-follow],[data-game-arrival])){z-index:9}
-+.arrival-toast[data-game-arrival]{bottom:8%;width:min(35cqw,180px);animation:none}
-+.arrival-toast[data-game-arrival] .avatar{width:min(13cqw,62px);height:min(13cqw,62px)}
- .arrival-toast[data-follow]{width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
-@@ -2741,6 +2743,7 @@
-       label.textContent = translate('خوش آمدید');
--      toast.append(profileAvatar(card), label);
-+      if (card.gameArrival) toast.setAttribute('data-game-arrival', '');
-+      toast.append(profileAvatar(card, card.gameArrival ? '♙' : ''), label);
-     }
-     track.append(toast);
--    sideTimer = setTimeout(showNext, welcomeDuration);
-+    sideTimer = setTimeout(showNext, card.gameArrival ? 5000 : welcomeDuration);
-   }
-@@ -2808,2 +2811,6 @@
-   announce('join', event);
-+  if (!get('live-card-game').hidden) {
-+    showSideArrival({ ...card, gameArrival:true });
-+    return;
-+  }
-   const now = Date.now();
+@@ -1220 +1220 @@
+-    moon:'بلیط ماه برنده شدی. موشک هنوز دنبال پارکینگ است!', socks:'یک جفت جوراب نامرئی؛ گم‌شدنی نیست!', penguin:'نصیحت‌های تیک‌تاکی را بشنو', crown:'تاج پادشاهیِ میز آشپزخانه', toast:'مدال طلای صبحانه برای نانی که نسوخت!', detective:'مدرک کارآگاهی برای پیدا کردن جایزه',
++    moon:'بلیط ماه برنده شدی. موشک هنوز دنبال پارکینگ است!', socks:'یک جفت جوراب نامرئی؛ گم‌شدنی نیست!', penguin:'نصیحت‌های تیک‌تاکی را بشنو', crown:'تاج پادشاهیِ میز آشپزخانه', toast:'مدال طلای صبحانه برای نانی که نسوخت!', detective:'او آدم، تو فقط دنبال جایزه هستی',
