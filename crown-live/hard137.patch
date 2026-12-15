@@ -1,0 +1,69 @@
+diff --git a/public/expanded-general.mjs b/public/expanded-general.mjs
+index fa923ab..352830e 100644
+--- a/public/expanded-general.mjs
++++ b/public/expanded-general.mjs
+@@ -220,6 +220,30 @@ const expertFacts=[
+  ['general','Which musical interval spans six semitones?','کدام فاصلهٔ موسیقی از شش نیم‌پرده ساخته می‌شود؟','Tritone|Perfect fourth|Perfect fifth|Minor sixth','تریتون|چهارم درست|پنجم درست|ششم کوچک'],
+  ['general','Who completed the first circumnavigation after Ferdinand Magellan died?','پس از مرگ فردیناند ماژلان، چه کسی نخستین سفر دریایی دور جهان را کامل کرد؟','Juan Sebastián Elcano|Vasco da Gama|Francis Drake|Bartolomeu Dias','خوان سباستیان الکانو|واسکو دا گاما|فرانسیس دریک|بارتولومئو دیاس'],
+  ['general','Which writing system was deciphered by Michael Ventris as a form of Greek?','مایکل ونتریس کدام خط باستانی را به‌عنوان شکلی از زبان یونانی رمزگشایی کرد؟','Linear B|Linear A|Cuneiform|Phoenician script','خط ب خطی|خط الف خطی|خط میخی|خط فنیقی'],
++ ['afghanistan','Which Ghurid ruler was nicknamed Jahan-Suz after sacking Ghazni?','کدام فرمانروای غوری پس از ویران‌کردن غزنی به جهان‌سوز مشهور شد؟','Ala al-Din Husayn|Ghiyath al-Din Muhammad|Muizz al-Din Muhammad|Qutb al-Din Muhammad','علاءالدین حسین|غیاث‌الدین محمد|معزالدین محمد|قطب‌الدین محمد'],
++ ['afghanistan','Which ruler founded the Hotak dynasty after leading the 1709 uprising in Kandahar?','چه کسی پس از رهبری قیام قندهار در سال ۱۷۰۹، دودمان هوتکی را بنیان گذاشت؟','Mirwais Hotak|Mahmud Hotak|Ashraf Hotak|Hussain Hotak','میرویس هوتک|محمود هوتک|اشرف هوتک|حسین هوتک'],
++ ['afghanistan','Which Hotak ruler captured Isfahan in 1722?','کدام فرمانروای هوتکی در سال ۱۷۲۲ میلادی اصفهان را تصرف کرد؟','Mahmud Hotak|Mirwais Hotak|Ashraf Hotak|Hussain Hotak','محمود هوتک|میرویس هوتک|اشرف هوتک|حسین هوتک'],
++ ['afghanistan','Which Afghan ruler was deposed during the First Anglo-Afghan War and returned to power in 1843?','کدام فرمانروای افغانستان در جنگ اول با بریتانیا برکنار شد و در ۱۸۴۳ دوباره به قدرت رسید؟','Dost Mohammad Khan|Shah Shuja Durrani|Sher Ali Khan|Mohammad Afzal Khan','دوست‌محمد خان|شاه شجاع درانی|شیرعلی خان|محمد افضل خان'],
++ ['afghanistan','Which Afghan emir was in power when the Durand agreement was signed in 1893?','هنگام امضای توافق دیورند در سال ۱۸۹۳، کدام امیر بر افغانستان حکومت می‌کرد؟','Abdur Rahman Khan|Habibullah Khan|Sher Ali Khan|Mohammad Yaqub Khan','عبدالرحمان خان|حبیب‌الله خان|شیرعلی خان|محمد یعقوب خان'],
++ ['afghanistan','Who edited Seraj al-Akhbar, the influential newspaper published in Kabul from 1911?','مسئول نشر سراج‌الاخبار که از سال ۱۹۱۱ در کابل منتشر شد، چه کسی بود؟','Mahmud Tarzi|Abdul Hadi Dawi|Ghulam Mohammad Ghobar|Khalilullah Khalili','محمود طرزی|عبدالهادی داوی|غلام‌محمد غبار|خلیل‌الله خلیلی'],
++ ['afghanistan','Which city served as the final capital of the Timurid ruler Husayn Bayqara?','کدام شهر پایتخت سلطان حسین بایقرا، فرمانروای تیموری، بود؟','Herat|Samarkand|Bukhara|Balkh','هرات|سمرقند|بخارا|بلخ'],
++ ['afghanistan','Which painter of the Timurid school of Herat is celebrated for his Persian miniatures?','کدام نگارگر مکتب هراتِ دورهٔ تیموری به مینیاتورهای فارسی‌اش شهرت دارد؟','Kamal al-Din Behzad|Reza Abbasi|Sultan Muhammad|Mir Sayyid Ali','کمال‌الدین بهزاد|رضا عباسی|سلطان محمد|میر سیدعلی'],
++ ['afghanistan','Which Kushan ruler is named in the Bactrian inscription discovered at Rabatak?','در کتیبهٔ باختری رباطک نام کدام فرمانروای کوشانی آمده است؟','Kanishka I|Vima Kadphises|Huvishka|Vasudeva I','کنیشکای اول|ویما کدفیسس|هوویشکا|واسودوای اول'],
++ ['afghanistan','Which French archaeologist directed the long-running excavations of Ai-Khanoum?','کدام باستان‌شناس فرانسوی کاوش‌های چندسالهٔ آی‌خانم را سرپرستی کرد؟','Paul Bernard|Alfred Foucher|Joseph Hackin|Jean-Marie Casal','پل برنار|آلفرد فوشه|ژوزف هاکن|ژان‌ماری کازال'],
++ ['afghanistan','What name is commonly given to the archaeological culture associated with Mundigak near Kandahar?','محوطهٔ مندیگک نزدیک قندهار معمولاً با کدام سنت باستان‌شناسی پیوند داده می‌شود؟','Helmand civilization|Oxus civilization|Minoan civilization|Urartu','تمدن هلمند|تمدن آمو|تمدن مینوسی|اورارتو'],
++ ['afghanistan','Which river flows from Afghanistan into Turkmenistan and ends in the Karakum Desert?','کدام دریا از افغانستان وارد ترکمنستان می‌شود و در صحرای قره‌قوم پایان می‌یابد؟','Murghab River|Hari River|Kokcha River|Kunar River','دریای مرغاب|هریرود|دریای کوکچه|دریای کنر'],
++ ['afghanistan','What is the Chitral River called after it flows from Pakistan into Afghanistan?','دریای چترال پس از ورود از پاکستان به افغانستان به چه نام شناخته می‌شود؟','Kunar River|Panjshir River|Laghman River|Logar River','دریای کنر|دریای پنجشیر|دریای لغمان|دریای لوگر'],
++ ['afghanistan','The Dahla Dam in Kandahar is built across which river?','بند دهله در قندهار روی کدام دریا ساخته شده است؟','Arghandab River|Helmand River|Tarnak River|Farah River','دریای ارغنداب|دریای هلمند|دریای ترنک|دریای فراه'],
++ ['afghanistan','Which river is impounded by the Salma Dam in Herat?','بند سلما در هرات روی کدام دریا ساخته شده است؟','Hari River|Murghab River|Farah River|Arghandab River','هریرود|دریای مرغاب|دریای فراه|دریای ارغنداب'],
++ ['afghanistan','Which Pakistani border town is opposite Spin Boldak?','سپین‌بولدک از سمت پاکستان به کدام شهر مرزی می‌رسد؟','Chaman|Landikotal|Parachinar|Quetta','چمن|لندی‌کوتل|پاراچنار|کویته'],
++ ['science','Which enzyme in saliva starts breaking down starch?','کدام آنزیم در آب دهان تجزیهٔ نشاسته را آغاز می‌کند؟','Amylase|Pepsin|Trypsin|Lactase','آمیلاز|پپسین|تریپسین|لاکتاز'],
++ ['science','Which SI unit measures catalytic activity?','در دستگاه بین‌المللی یکاها، واحد فعالیت کاتالیزوری چیست؟','Katal|Siemens|Becquerel|Weber','کاتال|زیمنس|بکرل|وبر'],
++ ['science','Which fundamental interaction binds quarks inside a proton?','کدام برهم‌کنش بنیادی کوارک‌ها را درون یک پروتون کنار هم نگه می‌دارد؟','Strong interaction|Weak interaction|Electromagnetism|Gravitation','برهم‌کنش قوی|برهم‌کنش ضعیف|الکترومغناطیس|گرانش'],
++ ['science','Which mineral defines hardness seven on the Mohs scale?','در مقیاس سختی موس، درجهٔ هفت با کدام کانی تعریف می‌شود؟','Quartz|Orthoclase|Topaz|Corundum','کوارتز|ارتوکلاز|توپاز|کروندوم'],
++ ['world','Which river drains Lake Baikal?','آب جهیل بایکال از راه کدام رود بیرون می‌رود؟','Angara|Lena|Selenga|Ob','آنگارا|لنا|سلنگا|اُب'],
++ ['world','Which European capital stands on the Vltava River?','کدام پایتخت اروپایی در کنار رود ولتاوا قرار دارد؟','Prague|Bratislava|Ljubljana|Warsaw','پراگ|براتیسلاوا|لیوبلیانا|ورشو'],
++ ['general','Which treaty created the European Economic Community in 1957?','کدام پیمان در سال ۱۹۵۷ جامعهٔ اقتصادی اروپا را تأسیس کرد؟','Treaty of Rome|Treaty of Paris|Maastricht Treaty|Treaty of Lisbon','پیمان روم|پیمان پاریس|پیمان ماستریخت|پیمان لیسبون'],
++ ['general','Which philosopher wrote the Critique of Pure Reason?','نقد عقل محض را کدام فیلسوف نوشت؟','Immanuel Kant|Georg Hegel|David Hume|Baruch Spinoza','ایمانوئل کانت|گئورگ هگل|دیوید هیوم|باروخ اسپینوزا'],
+ ];
+ 
+ export const EXPERT_QUESTIONS=expertFacts.map(([category,en,fa,enChoices,faChoices],index)=>{
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 898406f..79c2706 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -44,4 +44,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=136"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=137"></script></body></html>
+\ No newline at end of file
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+index d8e5d9d..27f1445 100644
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@ test('failed durable storage never starts a new question and a later successful
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23415);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23439);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,7 +18,7 @@ test('two old identities of the same Persian question consume one bank entry',()
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23414);
++ assert.equal(mathView(state,0).bankRemaining,23438);
+ });
+ 
+ test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
