@@ -34,7 +34,7 @@ jobs:
           from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
 
           repo = 'afgtakrun/fire-wave-gift-panel'
-          base = 'c31378135680055e1e8cfc857e7e63e51fa72cda'
+          base = '565c29f88522268f67efff18604ece52a2526ed0'
           paths = ('public/gift-panel/index.html',)
           token = os.environ.get('HF_TOKEN')
           if not token:
@@ -48,12 +48,12 @@ jobs:
                   local = Path(work) / path
                   local.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copyfile(hf_hub_download(repo, path, repo_type='space', revision=base, token=token), local)
-              subprocess.run(['git', 'apply', '--unidiff-zero', '--check', '--', str(patch)], cwd=work, check=True)
-              subprocess.run(['git', 'apply', '--unidiff-zero', '--', str(patch)], cwd=work, check=True)
+              subprocess.run(['git', 'apply', '--check', '--', str(patch)], cwd=work, check=True)
+              subprocess.run(['git', 'apply', '--', str(patch)], cwd=work, check=True)
               result = api.create_commit(
                   repo_id=repo, repo_type='space', revision='main', parent_commit=base,
                   operations=[CommitOperationAdd(path_in_repo=path, path_or_fileobj=Path(work) / path) for path in paths],
-                  commit_message='Update detective prize message',
+                  commit_message='Place detailed newcomer profiles directly below the game',
               )
               print('Published Hugging Face commit:', result.oid)
           PY
@@ -72,7 +72,7 @@ jobs:
                       control = response.read().decode()
                   with urlopen(base + '/api/studio?events=joins-gifts', timeout=8) as response:
                       state = response.read().decode()
-                  if 'او آدم، تو فقط دنبال جایزه هستی' in live and 'data-game-arrival' in live and 'card.gameArrival ? 5000' in live and 'function collectLikeThanks' in live and 'tab-ranking-display' in control and '"rankingSettings"' in state:
+                  if 'arrivalObserver.observe(board)' in live and 'data-game-arrival' in live and 'card.gameArrival ? 5000' in live and 'function collectLikeThanks' in live and 'tab-ranking-display' in control and '"rankingSettings"' in state:
                       print('LIVE and control panel verified:', base)
                       break
               except OSError:

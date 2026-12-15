@@ -1,5 +1,62 @@
 --- a/public/gift-panel/index.html
 +++ b/public/gift-panel/index.html
-@@ -1220 +1220 @@
--    moon:'بلیط ماه برنده شدی. موشک هنوز دنبال پارکینگ است!', socks:'یک جفت جوراب نامرئی؛ گم‌شدنی نیست!', penguin:'نصیحت‌های تیک‌تاکی را بشنو', crown:'تاج پادشاهیِ میز آشپزخانه', toast:'مدال طلای صبحانه برای نانی که نسوخت!', detective:'مدرک کارآگاهی برای پیدا کردن جایزه',
-+    moon:'بلیط ماه برنده شدی. موشک هنوز دنبال پارکینگ است!', socks:'یک جفت جوراب نامرئی؛ گم‌شدنی نیست!', penguin:'نصیحت‌های تیک‌تاکی را بشنو', crown:'تاج پادشاهیِ میز آشپزخانه', toast:'مدال طلای صبحانه برای نانی که نسوخت!', detective:'او آدم، تو فقط دنبال جایزه هستی',
+@@ -242,5 +242,9 @@
+ .arrival-toast>small{font-size:clamp(8px,2.4cqw,15px)}
+ .arrival-track:has(> :is([data-follow],[data-game-arrival])){z-index:9}
+-.arrival-toast[data-game-arrival]{bottom:8%;width:min(35cqw,180px);animation:none}
++.arrival-toast[data-game-arrival]{bottom:auto;width:min(55cqw,255px);animation:none}
++.arrival-toast[data-game-arrival] strong{max-width:100%;font-size:clamp(11px,3.3cqw,20px);overflow-wrap:anywhere}
++.arrival-toast[data-game-arrival] .profile-metrics{width:100%;margin:2px 0 0;gap:3px}
++.arrival-toast[data-game-arrival] .profile-metrics dt{font-size:clamp(8px,2.1cqw,13px)}
++.arrival-toast[data-game-arrival] .profile-metrics dd{font-size:clamp(10px,2.8cqw,17px)}
+ .arrival-toast[data-game-arrival] .avatar{width:min(13cqw,62px);height:min(13cqw,62px)}
+ .arrival-toast[data-follow]{width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
+@@ -2721,5 +2725,7 @@
+   sideArrivals.push(profile);
+   if (sideTimer) return;
++  let arrivalObserver;
+   function showNext() {
++    arrivalObserver?.disconnect();
+     const track = get('arrival-track');
+     track.replaceChildren();
+@@ -2742,8 +2748,39 @@
+     } else {
+       label.textContent = translate('خوش آمدید');
+-      if (card.gameArrival) toast.setAttribute('data-game-arrival', '');
+       toast.append(profileAvatar(card, card.gameArrival ? '♙' : ''), label);
++      if (card.gameArrival) {
++        toast.setAttribute('data-game-arrival', '');
++        const name = document.createElement('strong');
++        name.textContent = card.displayName || card.username;
++        const metrics = document.createElement('dl');
++        metrics.className = 'profile-metrics';
++        for (const [title, value] of [['فالور',card.profileFollowers],['لایک',card.profileLikes],['فالوینگ',card.profileFollowing]]) {
++          const metric = document.createElement('div');
++          const term = document.createElement('dt');
++          term.textContent = translate(title);
++          const amount = document.createElement('dd');
++          amount.textContent = Number.isSafeInteger(value) ? formatCount(value) : '—';
++          metric.append(term, amount);
++          metrics.append(metric);
++        }
++        toast.append(name, metrics);
++      }
+     }
+     track.append(toast);
++    if (card.gameArrival) {
++      const board = get('live-card-game');
++      const place = () => {
++        const area = track.getBoundingClientRect();
++        const game = board.getBoundingClientRect();
++        const top = board.hidden ? area.height * .58 : game.bottom - area.top + 6;
++        toast.style.top = Math.max(4, Math.min(top, area.height - toast.offsetHeight - 4)) + 'px';
++        toast.style.right = (board.hidden ? area.width * .04 : area.right - game.right) + 'px';
++      };
++      place();
++      arrivalObserver = new ResizeObserver(place);
++      arrivalObserver.observe(board);
++      arrivalObserver.observe(track);
++      arrivalObserver.observe(toast);
++    }
+     sideTimer = setTimeout(showNext, card.gameArrival ? 5000 : welcomeDuration);
+   }
