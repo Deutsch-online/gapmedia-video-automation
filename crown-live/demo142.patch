@@ -1,0 +1,360 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index e7dd993..b5d6469 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -87,15 +87,24 @@ Object.assign(labels.fa,{
+  arrivalTab:'نمایش تازه‌وارد',arrivalSeconds:'زمان نمایش (ثانیه)',arrivalAppearance:'طرح پروفایل',arrivalRing:'قاب حلقه‌ای',arrivalCard:'کارت پروفایل',arrivalY:'فاصلهٔ حرکت از پایین',
+  positionHelp:'پروفایل زیر جواب‌ها می‌ماند. جای افقی و فاصلهٔ حرکت آن از پایین را تنظیم کن.',
+ });
++Object.assign(labels.en,{
++ audienceDemoTitle:'Audience display demo',audienceDemoHelp:'Simulated events in this panel only.',
++ audienceDemoBelow:'Below the answers',demoArrival:'New viewer',demoGift:'Gift',demoLike:'Like',demoLike500:'500 likes',demoLike1000:'1,000 likes',
++});
++Object.assign(labels.fa,{
++ audienceDemoTitle:'دیموی نمایش بیننده‌ها',audienceDemoHelp:'رویداد آزمایشی فقط در این پنل نمایش داده می‌شود.',
++ audienceDemoBelow:'زیر جواب‌ها',demoArrival:'تازه‌وارد',demoGift:'گیفت',demoLike:'لایک',demoLike500:'۵۰۰ لایک',demoLike1000:'۱۰۰۰ لایک',
++});
+ function translate(){document.documentElement.lang=language();document.documentElement.dir=language()==='fa'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));$('host').placeholder=panelLang==='fa'?'نام کاربری تیک‌تاک':'TikTok username';$('testName').placeholder=panelLang==='fa'?'نام بازیکن':'Viewer name';$('testAnswer').placeholder=panelLang==='fa'?'پاسخ عددی':'Numeric answer'}
+-function row(name,score,person){const r=document.createElement('div'),n=document.createElement('span'),p=document.createElement('b');r.className='row';n.textContent=name;p.textContent=score;if(person){const a=document.createElement('i');a.className='player-avatar';a.textContent=Array.from(person.name||'?')[0];if(person.avatar){try{const u=new URL(person.avatar,location.origin);if(u.protocol==='https:'||u.origin===location.origin){const im=document.createElement('img');im.src=u.href;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();a.append(im)}}catch{}}if(person.countryCode){const flag=document.createElement('span');flag.className='country-flag';flag.textContent=profileFlag(person.countryCode);flag.title=person.countryName||person.countryCode;flag.setAttribute('aria-label',person.countryCode+' · '+flag.title);const im=document.createElement('img');im.src=profileFlagUrl(person.countryCode);im.alt='';im.onerror=()=>im.remove();flag.append(im);a.append(flag)}r.append(a)}r.append(n);if(person?.demo){const badge=document.createElement('em');badge.className='demo-badge';badge.textContent=language()==='fa'?'دمو':'Demo';r.append(badge)}r.append(p);return r}function send(d){if(!authed||socket?.readyState!==1){$('message').textContent=t('offline');return false}socket.send(JSON.stringify(d));return true}function control(action,value){send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action,value})}function disabled(){for(const b of $('controls').querySelectorAll('button,input,select'))b.disabled=(b.dataset.settings||['panelMonitor','monitorVolume','enableAudio','panelLanguage','copy'].includes(b.id))?false:!authed;updateLiveButtons();}
++function row(name,score,person){const r=document.createElement('div'),n=document.createElement('span'),p=document.createElement('b');r.className='row';n.textContent=name;p.textContent=score;if(person){const a=document.createElement('i');a.className='player-avatar';a.textContent=Array.from(person.name||'?')[0];if(person.avatar){try{const u=new URL(person.avatar,location.origin);if(u.protocol==='https:'||u.origin===location.origin){const im=document.createElement('img');im.src=u.href;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();a.append(im)}}catch{}}if(person.countryCode){const flag=document.createElement('span');flag.className='country-flag';flag.textContent=profileFlag(person.countryCode);flag.title=person.countryName||person.countryCode;flag.setAttribute('aria-label',person.countryCode+' · '+flag.title);const im=document.createElement('img');im.src=profileFlagUrl(person.countryCode);im.alt='';im.onerror=()=>im.remove();flag.append(im);a.append(flag)}r.append(a)}r.append(n);if(person?.demo){const badge=document.createElement('em');badge.className='demo-badge';badge.textContent=language()==='fa'?'دمو':'Demo';r.append(badge)}r.append(p);return r}function send(d){if(!authed||socket?.readyState!==1){$('message').textContent=t('offline');return false}socket.send(JSON.stringify(d));return true}function control(action,value){send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action,value})}function disabled(){for(const b of $('controls').querySelectorAll('button,input,select'))b.disabled=(b.dataset.settings||b.dataset.audienceDemo||['panelMonitor','monitorVolume','enableAudio','panelLanguage','copy','testJoin','testThanks','testLike'].includes(b.id))?false:!authed;updateLiveButtons();}
+ 
+ 
+-function renderSpotlight(event){
+- const card=$('spotlightCard');
++function renderSpotlight(event,card=$('spotlightCard')){
+  card.hidden=!event;
+- document.body.classList.toggle('showing-spotlight',!!event);
+- $('answerList').hidden=true;
++ if(card.id==='spotlightCard'){
++  document.body.classList.toggle('showing-spotlight',!!event);
++  $('answerList').hidden=true;
++ }
+  if(!event){
+   card.replaceChildren();
+   delete card.dataset.id;
+@@ -141,7 +150,7 @@ function renderSpotlight(event){
+ 
+ function renderCommunity(community,focus){if(!community)return;const root=$('communityBoard');root.replaceChildren();for(const[kind,list,label]of[['like',community.likers,'topLikers'],['support',community.supporters,'supporters']]){const h=document.createElement('h3');h.textContent=t(label);root.append(h);if(!list.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('liveEmpty');root.append(empty);}for(const p of list){const card=row(p.name,kind==='like'?fmt(p.likes):'',p);card.classList.add('community-row');card.dataset.community=kind;if(focus?.person.id===p.id)card.classList.add('featured-supporter');const info=document.createElement('small');info.className='community-info';info.textContent=kind==='like'?fmt(p.likePoints||0)+' PT · '+t('likeRule'):(p.lastGift?.name||'Gift')+' ×'+fmt(p.lastGift?.count||1)+' · '+fmt(p.lastGift?.coins||0)+' '+t('coins');if(kind==='support'&&p.lastGift?.image){const im=document.createElement('img');im.className='gift-thumb';try{const u=new URL(p.lastGift.image,location.origin);if(u.protocol==='https:'||u.origin===location.origin){im.src=u.href;im.alt=p.lastGift.name;card.append(im)}}catch{}}card.append(info);root.append(card);}}}
+ function renderWaiting(people){const root=$('waitingBoard');root.replaceChildren();if(!people.length)return;const h=document.createElement('h3');h.textContent=t('newViewers');root.append(h);for(const p of people.slice(-2))root.append(row(p.name,t('waitingHint'),p));}
+-function renderArrival(event){const root=$('arrivalBanner');if(!event){root.hidden=true;root.replaceChildren();delete root.dataset.id;return;}root.hidden=false;const key=event.id+'|'+JSON.stringify(event.person)+'|'+language();if(root.dataset.id!==key){root.dataset.id=key;root.classList.remove('arrival-fading');root.replaceChildren();const h=document.createElement('h2');h.textContent=t('welcome');const portrait=row('', '',event.person).querySelector('.player-avatar');const orb=profileOrb(portrait,'wave','arrival-portrait');const name=document.createElement('strong');name.textContent=event.person.name;name.className='arrival-name';const note=document.createElement('p');note.textContent=t('waitingHint')+' · '+t('countryHint');const timer=document.createElement('b');timer.className='arrival-time';root.append(h,orb,name,note,timer);root.style.animation='none';void root.offsetWidth;root.style.animation='';}if(screen)layoutArrival();root.classList.toggle('arrival-fading',event.fading);}
++function renderArrival(event,root=$('arrivalBanner')){if(!event){root.hidden=true;root.replaceChildren();delete root.dataset.id;return;}root.hidden=false;const key=event.id+'|'+JSON.stringify(event.person)+'|'+language();if(root.dataset.id!==key){root.dataset.id=key;root.classList.remove('arrival-fading');root.replaceChildren();const h=document.createElement('h2');h.textContent=t('welcome');const portrait=row('', '',event.person).querySelector('.player-avatar');const orb=profileOrb(portrait,'wave','arrival-portrait');const name=document.createElement('strong');name.textContent=event.person.name;name.className='arrival-name';const note=document.createElement('p');note.textContent=t('waitingHint')+' · '+t('countryHint');const timer=document.createElement('b');timer.className='arrival-time';root.append(h,orb,name,note,timer);root.style.animation='none';void root.offsetWidth;root.style.animation='';}if(screen)layoutArrival();root.classList.toggle('arrival-fading',event.fading);}
+ 
+ let answerFlightQuestion='',answerFlightSeen=new Set();
+ function animateAnswerArrivals(s){if(!screen)return;const firstSnapshot=!answerFlightQuestion;const key=s.round+':'+s.serial;if(key!==answerFlightQuestion){answerFlightQuestion=key;answerFlightSeen.clear();document.querySelectorAll('.answer-flight').forEach(e=>e.remove());}if(firstSnapshot){for(const p of s.choices||[])answerFlightSeen.add(p.id);return;}if(s.phase!=='playing')return;for(const person of s.choices||[]){if(!realLivePerson(person)||answerFlightSeen.has(person.id))continue;answerFlightSeen.add(person.id);const target=[...document.querySelectorAll('#options .voters .player-avatar')].find(e=>e.dataset.respondent===person.id);if(!target||performance.now()-received>2000)continue;const end=target.getBoundingClientRect(),canvas=$('broadcast').getBoundingClientRect(),scale=canvas.width/1080,flight=row('','',person).querySelector('.player-avatar');flight.classList.add('answer-flight');$('broadcast').append(flight);flight.style.left=((end.left-canvas.left)/scale)+'px';flight.style.top=((end.top-canvas.top)/scale)+'px';if(matchMedia('(prefers-reduced-motion: reduce)').matches){flight.remove();continue;}const animation=flight.animate([{transform:'translate('+((canvas.right-end.right)/scale-32)+'px,'+((canvas.bottom-end.bottom)/scale-220)+'px) scale(1.2)',opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.22,.8,.3,1)'});animation.onfinish=()=>flight.remove();animation.oncancel=()=>flight.remove();}}
+@@ -152,6 +161,48 @@ const positionClamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
+ function layoutArrival(scaleOverride){if(!latest)return;const pos=positionDraft||{x:latest.arrivalX??(latest.arrivalSide==='left'?0:100),y:latest.arrivalY??65},scale=scaleOverride??((latest.arrivalSize??100)/100);const width=220*scale,height=178*scale;const bubble=$('arrivalBanner');bubble.style.setProperty('--arrival-x',pos.x+'%');bubble.style.setProperty('--arrival-rise',String(pos.y/100));const stage=$('arrivalPositionPreview'),handle=$('arrivalDragHandle');if(stage.clientWidth){const sx=stage.clientWidth/1080,sy=stage.clientHeight/1920;handle.style.width=(width*sx)+'px';handle.style.height=(height*sy)+'px';handle.style.left=((28+(1080-56-width)*pos.x/100)*sx)+'px';handle.style.top=((28+(1920-56-height)*pos.y/100)*sy)+'px';}for(const key of['x','y']){$('arrival'+key.toUpperCase()).value=String(pos[key]);$('arrival'+key.toUpperCase()+'Value').textContent=String(pos[key])+'%';}}
+ function flushArrivalPosition(){clearTimeout(positionTimer);positionTimer=0;positionLastSent=performance.now();if(positionDraft&&!send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action:'arrivalPosition',value:{...positionDraft}}))positionDraft=null;}
+ function moveArrivalPosition(x,y,finish=false){positionDraft={x:positionClamp(x),y:positionClamp(y)};layoutArrival();if(finish)flushArrivalPosition();else if(!positionTimer)positionTimer=setTimeout(flushArrivalPosition,Math.max(0,120-(performance.now()-positionLastSent)));}
++let audienceDemoTimers=[];
++function playAudienceDemo(kind){
++ audienceDemoTimers.forEach(clearTimeout);
++ audienceDemoTimers=[];
++ const arrival=$('demoArrivalCard'),spotlight=$('demoSpotlightCard'),like=$('demoSmallLike');
++ renderArrival(null,arrival);
++ renderSpotlight(null,spotlight);
++ like.hidden=true;
++ like.replaceChildren();
++ const fa=language()==='fa',person={id:'audience-demo',name:fa?'بینندهٔ آزمایشی':'Demo viewer'};
++ const id=String(performance.now());
++ const finish=(delay,callback)=>audienceDemoTimers.push(setTimeout(callback,delay));
++ if(kind==='arrival'){
++  const seconds=Math.min(30,Math.max(2,Number($('arrivalSeconds').value)||10));
++  arrival.dataset.appearance=$('arrivalAppearance').value;
++  arrival.dataset.motion=$('arrivalMotion').value;
++  arrival.style.setProperty('--bubble-scale',String(Number($('arrivalSize').value)/100));
++  arrival.style.setProperty('--arrival-x',$('arrivalX').value+'%');
++  arrival.style.setProperty('--arrival-rise',String(Number($('arrivalY').value)/100));
++  renderArrival({id,person,fading:false},arrival);
++  finish(600+seconds*1000,()=>arrival.classList.add('arrival-fading'));
++  finish(1400+seconds*1000,()=>renderArrival(null,arrival));
++ }else if(kind==='like'){
++  const portrait=row('','',person).querySelector('.player-avatar');
++  const label=document.createElement('strong');
++  label.textContent='♥ '+fmt(125);
++  like.append(profileOrb(portrait,'wave','audience-portrait'),label);
++  like.hidden=false;
++  finish(4000,()=>{like.hidden=true;});
++ }else if(kind==='gift'){
++  const event={id,person,kind:'support',remainingMs:4000,gift:{name:fa?'گل سرخ':'Rose',image:'/gifts/rose.webp',count:1}};
++  renderSpotlight(event,spotlight);
++  finish(2000,()=>{spotlight.dataset.face='gift';});
++  finish(4000,()=>renderSpotlight(null,spotlight));
++ }else{
++  renderSpotlight({id,person,kind:'like',milestones:[Number(kind)],remainingMs:10000},spotlight);
++  finish(10000,()=>renderSpotlight(null,spotlight));
++ }
++}
++for(const button of document.querySelectorAll('[data-audience-demo]')){
++ button.addEventListener('click',()=>playAudienceDemo(button.dataset.audienceDemo));
++}
+ function installArrivalPositionControls(){for(const key of['X','Y']){$('arrival'+key).oninput=()=>moveArrivalPosition($('arrivalX').value,$('arrivalY').value);$('arrival'+key).onchange=()=>moveArrivalPosition($('arrivalX').value,$('arrivalY').value,true);}$('arrivalPositionReset').onclick=()=>moveArrivalPosition(latest?.arrivalSide==='left'?0:100,65,true);const handle=$('arrivalDragHandle');handle.onpointerdown=e=>{if(!authed)return;e.preventDefault();positionDragging=true;const r=handle.getBoundingClientRect();positionDragOffset={x:e.clientX-r.left,y:e.clientY-r.top};handle.setPointerCapture(e.pointerId);};handle.onpointermove=e=>{if(!positionDragging||!positionDragOffset)return;const stage=$('arrivalPositionPreview'),r=stage.getBoundingClientRect(),scale=(latest?.arrivalSize??100)/100,sx=stage.clientWidth/1080,sy=stage.clientHeight/1920;const left=(e.clientX-r.left-stage.clientLeft-positionDragOffset.x)/sx,top=(e.clientY-r.top-stage.clientTop-positionDragOffset.y)/sy;moveArrivalPosition((left-28)/(1080-56-220*scale)*100,(top-28)/(1920-56-178*scale)*100);};const finish=()=>{if(!positionDragging)return;positionDragging=false;positionDragOffset=null;flushArrivalPosition();};handle.onpointerup=finish;handle.onpointercancel=finish;handle.onlostpointercapture=finish;handle.onkeydown=e=>{const delta=e.shiftKey?10:1,move={ArrowLeft:[-delta,0],ArrowRight:[delta,0],ArrowUp:[0,-delta],ArrowDown:[0,delta]}[e.key];if(!move)return;e.preventDefault();const p=positionDraft||{x:latest?.arrivalX??100,y:latest?.arrivalY??65};moveArrivalPosition(p.x+move[0],p.y+move[1],true);};}
+ 
+ function realLivePerson(p){return !!p&&!p.demo&&!p.isTest&&!/^(?:demo:|manual:)/.test(String(p.id||''));}
+@@ -275,6 +326,14 @@ for(const key of displaySettings)$(key).onchange=()=>{
+  const input=$(key);
+  if(input.value!==''&&input.reportValidity())control(key,Number(input.value));
+ };
+-document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{if(b.dataset.action==='reset'&&!confirm(t('resetConfirm')))return;control(b.dataset.action)});$('saveQuestions').onclick=()=>{historySaveId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathControl',action:'saveQuestions',id:historySaveId})){$('saveQuestions').disabled=true;$('bankSaveStatus').textContent=t('bankSaving');}else historySaveId='';};$('saveDuration').onclick=()=>saveRoundDuration(true);$('duration').oninput=()=>{ $('duration').setCustomValidity('');clearTimeout(durationSaveTimer);durationSaveTimer=setTimeout(()=>saveRoundDuration(false),600);};$('duration').onchange=()=>saveRoundDuration(true);$('duration').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveRoundDuration(true);}};$('quizBot').onchange=()=>control('quizBot',$('quizBot').checked);$('hostControl').onchange=()=>control('hostControl',$('hostControl').checked);$('auto').onchange=()=>control('auto',$('auto').checked);$('demo').onchange=()=>control('demo',$('demo').checked);$('spotlightEnabled').onchange=()=>control('spotlight',$('spotlightEnabled').checked);$('voice').onchange=()=>control('voice',$('voice').checked);$('outputLanguage').onchange=()=>control('language',$('outputLanguage').value);$('panelLanguage').onchange=()=>{panelLang=$('panelLanguage').value;try{localStorage.setItem('crown-panel-language',panelLang)}catch{}translate();if(latest)render(latest)};$('arrivalSize').oninput=()=>{$('arrivalSizeValue').textContent=$('arrivalSize').value+'%';$('arrivalBanner').style.setProperty('--bubble-scale',String(Number($('arrivalSize').value)/100));layoutArrival(Number($('arrivalSize').value)/100);};$('arrivalSize').onchange=()=>control('arrivalSize',Number($('arrivalSize').value));$('arrivalAppearance').onchange=()=>control('arrivalAppearance',$('arrivalAppearance').value);$('arrivalMotion').onchange=()=>control('arrivalMotion',$('arrivalMotion').value);$('arrivalSide').onchange=()=>{positionDraft=null;clearTimeout(positionTimer);positionTimer=0;control('arrivalSide',$('arrivalSide').value);};$('liveForm').onsubmit=e=>{e.preventDefault();send({type:'connectTikTok',username:$('host').value})};$('disconnect').onclick=()=>send({type:'disconnectTikTok'});const testEvent=(type,more)=>send({type:'uiCommand',command:'mathTest',id:crypto.randomUUID(),event:{type,userId:'manual:'+$('testName').value,nickname:$('testName').value,...more}});$('countryForm').onsubmit=e=>{e.preventDefault();testEvent('comment',{comment:$('testCountry').value})};$('testForm').onsubmit=e=>{e.preventDefault();testEvent('comment',{comment:$('testAnswer').value})};$('testJoin').onclick=()=>testEvent('join',{});$('testThanks').onclick=()=>testEvent('gift',{giftType:1,repeatEnd:true,coins:1,giftName:'Rose',eventId:crypto.randomUUID()});$('testLike').onclick=()=>testEvent('like',{likeCount:100});$('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=()=>setMonitor($('panelMonitor').checked);$('screenAudioUnlock').onclick=()=>{$('screenAudioUnlock').hidden=true;blockedAudio=false;audioEnabled=!mutedPreview;if(latest?.voice)playVoice(latest.voice)};$('monitorVolume').oninput=()=>{monitorVolume=Number($('monitorVolume').value)/100;$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio&&!screen)audio.volume=monitorVolume;try{localStorage.setItem('crown-panel-volume',String(monitorVolume))}catch{}};$('outputVolume').oninput=()=>{$('outputVolumeValue').textContent=$('outputVolume').value+'%'};$('outputVolume').onchange=()=>control('outputVolume',Number($('outputVolume').value)/100);$('questionDuration').onchange=()=>control('questionDuration',Number($('questionDuration').value));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>control('questionMode',b.dataset.mode));document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>selectSettingsTab(b.dataset.settings));for(const list of document.querySelectorAll('[role=tablist]'))list.addEventListener('keydown',e=>{const tabs=[...list.querySelectorAll('[role=tab]')];const i=tabs.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()});$('refreshOutputs').onclick=()=>{refreshRequestId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathRefresh',id:refreshRequestId}))$('refreshOutputs').disabled=true;};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('screenUrl').value);$('message').textContent=t('saved')}catch{$('screenUrl').select()}};let initialTab='game';try{initialTab=localStorage.getItem('crown-settings-tab')||'game'}catch{}selectSettingsTab(initialTab);translate();if(!screen)$('voiceStatus').textContent=t(monitorOn?'panelListening':'panelMuted');disabled();fitOutput();addEventListener('resize',fitOutput);connect();setInterval(tick,150);
++document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{if(b.dataset.action==='reset'&&!confirm(t('resetConfirm')))return;control(b.dataset.action)});$('saveQuestions').onclick=()=>{historySaveId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathControl',action:'saveQuestions',id:historySaveId})){$('saveQuestions').disabled=true;$('bankSaveStatus').textContent=t('bankSaving');}else historySaveId='';};$('saveDuration').onclick=()=>saveRoundDuration(true);$('duration').oninput=()=>{ $('duration').setCustomValidity('');clearTimeout(durationSaveTimer);durationSaveTimer=setTimeout(()=>saveRoundDuration(false),600);};$('duration').onchange=()=>saveRoundDuration(true);$('duration').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveRoundDuration(true);}};$('quizBot').onchange=()=>control('quizBot',$('quizBot').checked);$('hostControl').onchange=()=>control('hostControl',$('hostControl').checked);$('auto').onchange=()=>control('auto',$('auto').checked);$('demo').onchange=()=>control('demo',$('demo').checked);$('spotlightEnabled').onchange=()=>control('spotlight',$('spotlightEnabled').checked);$('voice').onchange=()=>control('voice',$('voice').checked);$('outputLanguage').onchange=()=>control('language',$('outputLanguage').value);$('panelLanguage').onchange=()=>{panelLang=$('panelLanguage').value;try{localStorage.setItem('crown-panel-language',panelLang)}catch{}translate();if(latest)render(latest)};$('arrivalSize').oninput=()=>{$('arrivalSizeValue').textContent=$('arrivalSize').value+'%';$('arrivalBanner').style.setProperty('--bubble-scale',String(Number($('arrivalSize').value)/100));layoutArrival(Number($('arrivalSize').value)/100);};$('arrivalSize').onchange=()=>control('arrivalSize',Number($('arrivalSize').value));$('arrivalAppearance').onchange=()=>control('arrivalAppearance',$('arrivalAppearance').value);$('arrivalMotion').onchange=()=>control('arrivalMotion',$('arrivalMotion').value);$('arrivalSide').onchange=()=>{positionDraft=null;clearTimeout(positionTimer);positionTimer=0;control('arrivalSide',$('arrivalSide').value);};$('liveForm').onsubmit=e=>{e.preventDefault();send({type:'connectTikTok',username:$('host').value})};$('disconnect').onclick=()=>send({type:'disconnectTikTok'});const testEvent=(type,more)=>send({type:'uiCommand',command:'mathTest',id:crypto.randomUUID(),event:{type,userId:'manual:'+$('testName').value,nickname:$('testName').value,...more}});$('countryForm').onsubmit=e=>{e.preventDefault();testEvent('comment',{comment:$('testCountry').value})};$('testForm').onsubmit=e=>{e.preventDefault();testEvent('comment',{comment:$('testAnswer').value})};function openAudienceDemo(kind){
++ selectSettingsTab('arrival');
++ playAudienceDemo(kind);
++ $('demoActivityLane').closest('.audience-demo').scrollIntoView({block:'nearest'});
++}
++$('testJoin').onclick=()=>openAudienceDemo('arrival');
++$('testThanks').onclick=()=>openAudienceDemo('gift');
++$('testLike').onclick=()=>openAudienceDemo('500');
++$('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=()=>setMonitor($('panelMonitor').checked);$('screenAudioUnlock').onclick=()=>{$('screenAudioUnlock').hidden=true;blockedAudio=false;audioEnabled=!mutedPreview;if(latest?.voice)playVoice(latest.voice)};$('monitorVolume').oninput=()=>{monitorVolume=Number($('monitorVolume').value)/100;$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio&&!screen)audio.volume=monitorVolume;try{localStorage.setItem('crown-panel-volume',String(monitorVolume))}catch{}};$('outputVolume').oninput=()=>{$('outputVolumeValue').textContent=$('outputVolume').value+'%'};$('outputVolume').onchange=()=>control('outputVolume',Number($('outputVolume').value)/100);$('questionDuration').onchange=()=>control('questionDuration',Number($('questionDuration').value));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>control('questionMode',b.dataset.mode));document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>selectSettingsTab(b.dataset.settings));for(const list of document.querySelectorAll('[role=tablist]'))list.addEventListener('keydown',e=>{const tabs=[...list.querySelectorAll('[role=tab]')];const i=tabs.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()});$('refreshOutputs').onclick=()=>{refreshRequestId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathRefresh',id:refreshRequestId}))$('refreshOutputs').disabled=true;};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('screenUrl').value);$('message').textContent=t('saved')}catch{$('screenUrl').select()}};let initialTab='game';try{initialTab=localStorage.getItem('crown-settings-tab')||'game'}catch{}selectSettingsTab(initialTab);translate();if(!screen)$('voiceStatus').textContent=t(monitorOn?'panelListening':'panelMuted');disabled();fitOutput();addEventListener('resize',fitOutput);connect();setInterval(tick,150);
+ 
+ installArrivalPositionControls();addEventListener('resize',()=>layoutArrival());
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 5cf826c..2fb2016 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=141"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=142"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <div id="liveActivityLane"><section id="spotlightCard" hidden></section><div id="showArrivals"><div id="arrivalBanner" dir="auto" hidden role="status" aria-live="polite"></div></div></div><section id="showCommunity" aria-label="Live audience activity"><div class="community-group"><h3 id="showLikersTitle">TOP LIKERS</h3><div id="showLikers"></div></div><div class="community-group"><h3 id="showSupportersTitle">GIFTS</h3><div id="showSupporters"></div></div></section><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -39,6 +39,25 @@
+ <label class="setting-field"><span data-t="likePortraitSize">Like profile size (%)</span><input id="likePortraitSize" type="range" min="100" max="180" value="140"></label>
+ <label class="setting-field"><span data-t="giftPortraitSize">Gift profile size (%)</span><input id="giftPortraitSize" type="range" min="100" max="180" value="160"></label>
+ <p class="setting-note" data-t="providerHelp"></p><a href="https://huggingface.co/spaces/afgtakrun/live-crown-52/settings" target="_blank" rel="noopener" data-t="hostSettings">Hosting settings</a><p data-t="countryHelp"></p></section><section id="settings-arrival" role="tabpanel" aria-labelledby="tab-arrival" class="settings-page" hidden><h3 data-t="arrivalTab">New viewer display</h3>
++<div class="audience-demo">
++  <h4 data-t="audienceDemoTitle">Audience display demo</h4>
++  <div class="audience-demo-buttons" role="group" aria-labelledby="audienceDemoHint">
++    <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
++    <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
++    <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
++    <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
++    <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
++  </div>
++  <p id="audienceDemoHint" data-t="audienceDemoHelp">Simulated events in this panel only.</p>
++  <div class="audience-demo-stage">
++    <div class="audience-demo-answer" data-t="audienceDemoBelow">Below the answers</div>
++    <div id="demoActivityLane">
++      <section id="demoSpotlightCard" hidden aria-live="polite"></section>
++      <div id="demoArrivals"><div id="demoArrivalCard" dir="auto" hidden aria-live="polite"></div></div>
++    </div>
++    <div id="demoSmallLike" class="audience-card" data-kind="like" hidden></div>
++  </div>
++</div>
+ <label class="setting-field"><span data-t="arrivalSeconds">Display duration (seconds)</span><input id="arrivalSeconds" type="number" min="2" max="30" step="1" value="10"></label>
+ <label class="setting-field"><span data-t="arrivalAppearance">Profile appearance</span><select id="arrivalAppearance"><option value="ring" data-t="arrivalRing">Round frame</option><option value="card" data-t="arrivalCard">Profile card</option></select></label>
+ <div class="arrival-position-controls"><label><span data-t="arrivalX">Horizontal position · left / right</span><input id="arrivalX" type="range" min="0" max="100" step="1" value="100"><output id="arrivalXValue" for="arrivalX">100%</output></label><label><span data-t="arrivalY">Vertical position · top / bottom</span><input id="arrivalY" type="range" min="0" max="100" step="1" value="65"><output id="arrivalYValue" for="arrivalY">65%</output></label><p data-t="positionHelp"></p><div id="arrivalPositionPreview" class="arrival-position-preview"><button id="arrivalDragHandle" type="button" class="arrival-drag-handle" aria-label="Drag bubble to position"><span>👤</span><small data-t="positionPreview">Preview</small></button></div><button id="arrivalPositionReset" type="button" data-t="positionReset">Reset bubble position</button></div><label><span data-t="arrivalSize">New viewer bubble size</span><input id="arrivalSize" type="range" min="60" max="180" step="10" value="100"><output id="arrivalSizeValue" for="arrivalSize">100%</output></label><label><span data-t="arrivalMotion">Bubble movement</span><select id="arrivalMotion"><option value="up" data-t="motionUp">Upward</option><option value="left" data-t="motionLeft">Up toward the left</option><option value="right" data-t="motionRight">Up toward the right</option><option value="none" data-t="motionNone">No movement</option></select></label><label><span data-t="arrivalSide">New viewer bubble position</span><select id="arrivalSide"><option value="right" data-t="arrivalRight">Right side</option><option value="left" data-t="arrivalLeft">Left side</option></select></label></section><section id="settings-live" role="tabpanel" aria-labelledby="tab-live" class="settings-page" hidden><h3>TikTok LIVE</h3><form id="liveForm"><input id="host" placeholder="TikTok username" aria-label="TikTok username" required><button data-t="connect">Connect LIVE</button><button id="disconnect" type="button" data-t="disconnect">Disconnect</button></form><p id="liveStatus"></p><p class="setting-note" data-t="liveOnlyHelp"></p><p class="setting-note" data-t="hostLiveHelp"></p><p class="setting-note" data-t="liveRestrictionHelp"></p><p><a href="https://www.tiktok.com/community-guidelines/en/accounts-features/#tiktok-live" target="_blank" rel="noopener noreferrer" data-t="liveRules">TikTok LIVE guidelines</a></p><a href="https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines" target="_blank" rel="noopener noreferrer">TikTok LIVE Monetization Guidelines</a></section>
+@@ -46,4 +65,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=141"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=142"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index 0354537..cfd8dbf 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -38,7 +38,7 @@ function speak(s,text,kind,now,isTest=false,engagementReceipt=false){
+  if(!s.voice||s.voice.until<=now){s.voice=s.voiceQueue.shift();s.voice.until=now+Math.min(19000,Math.max(4500,s.voice.text.length*70));}
+ }
+ 
+-export function mathState(fun,now=Date.now()){const s=fun.math81??={enabled:true,phase:'ready',round:1,seconds:180,questionSeconds:30,remaining:180000,questionRemaining:30000,deadline:null,questionDeadline:null,serial:0,players:[],responses:[],seen:[],auto:true,lastAnswer:null,arrivalX:85};if(s.version!==105){const previousVersion=s.version||0;s.version=105;s.auto=true;s.nextRoundAt=s.phase==='finished'?now+30000:null;s.demoEnabled=false;if(s.celebration?.kind!=='correct'||!isRealQuizPerson(s.celebration?.person))s.celebration=null;s.celebrationQueue=(s.celebrationQueue||[]).filter(e=>e.kind==='correct'&&isRealQuizPerson(e.person));if(previousVersion<94&&(!s.questionDuration||s.questionDuration<30))s.questionDuration=30;s.arrivalSize??=100;s.arrivalMotion??='up';s.arrivalX??=s.arrivalSide==='left'?0:100;s.arrivalY??=65;s.arrivalSide??='right';for(const key of ['viewerProfiles','waiting','welcomed','supporterProfiles','engagementThanks','realActive'])if(s[key])delete s[key]['0'];s.players=(s.players||[]).filter(p=>p.id!=='0');s.language??='en';for(const p of s.players||[]){p.points=(Number(p.correct)||0)*10+(p.speedPoints||0);delete p.gifts;p.answerPoints=(Number(p.correct)||0)*10+(p.speedPoints||0);p.likePoints??=0;p.answeredCount??=p.correct||0;p.points=p.answerPoints+p.likePoints;}s.questionMode??='mixed';s.outputVolume??=.85;s.questionDuration??=0;s.spotlightEnabled??=true;s.demoEnabled??=true;s.demoHold??=false;s.demoReadyAt=now+2000;s.demoMode=null;s.used=[...new Set((s.used||[]).map(canonicalQuestionId))];s.voiceEnabled??=true;s.voice=null;s.voiceQueue=[];}return s;}
++export function mathState(fun,now=Date.now()){const s=fun.math81??={enabled:true,phase:'ready',round:1,seconds:180,questionSeconds:30,remaining:180000,questionRemaining:30000,deadline:null,questionDeadline:null,serial:0,players:[],responses:[],seen:[],auto:true,lastAnswer:null,arrivalX:100};if(s.version!==105){const previousVersion=s.version||0;s.version=105;s.auto=true;s.nextRoundAt=s.phase==='finished'?now+30000:null;s.demoEnabled=false;if(s.celebration?.kind!=='correct'||!isRealQuizPerson(s.celebration?.person))s.celebration=null;s.celebrationQueue=(s.celebrationQueue||[]).filter(e=>e.kind==='correct'&&isRealQuizPerson(e.person));if(previousVersion<94&&(!s.questionDuration||s.questionDuration<30))s.questionDuration=30;s.arrivalSize??=100;s.arrivalMotion??='up';s.arrivalX??=s.arrivalSide==='left'?0:100;s.arrivalY??=65;s.arrivalSide??='right';for(const key of ['viewerProfiles','waiting','welcomed','supporterProfiles','engagementThanks','realActive'])if(s[key])delete s[key]['0'];s.players=(s.players||[]).filter(p=>p.id!=='0');s.language??='en';for(const p of s.players||[]){p.points=(Number(p.correct)||0)*10+(p.speedPoints||0);delete p.gifts;p.answerPoints=(Number(p.correct)||0)*10+(p.speedPoints||0);p.likePoints??=0;p.answeredCount??=p.correct||0;p.points=p.answerPoints+p.likePoints;}s.questionMode??='mixed';s.outputVolume??=.85;s.questionDuration??=0;s.spotlightEnabled??=true;s.demoEnabled??=true;s.demoHold??=false;s.demoReadyAt=now+2000;s.demoMode=null;s.used=[...new Set((s.used||[]).map(canonicalQuestionId))];s.voiceEnabled??=true;s.voice=null;s.voiceQueue=[];}return s;}
+ const allQuestionIds=new Set([...allMathPool,...generalPool].map(q=>q.id));
+ export function questionInventory(){
+  return {
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index 1f546b5..d0dbea3 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1024,7 +1024,7 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   border-radius: 50%;
+   box-shadow: 0 0 8px #ffc56555;
+ }
+-#liveActivityLane {
++:is(#liveActivityLane,#demoActivityLane) {
+   position: relative;
+   display: grid;
+   flex: 0 0 auto;
+@@ -1032,11 +1032,11 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   gap: 8px;
+   overflow: clip;
+ }
+-#liveActivityLane:not(:has(#spotlightCard:not([hidden]), #arrivalBanner:not([hidden]))),
+-#showArrivals:not(:has(#arrivalBanner:not([hidden]))) {
++:is(#liveActivityLane,#demoActivityLane):not(:has(:is(#spotlightCard,#demoSpotlightCard):not([hidden]), :is(#arrivalBanner,#demoArrivalCard):not([hidden]))),
++:is(#showArrivals,#demoArrivals):not(:has(:is(#arrivalBanner,#demoArrivalCard):not([hidden]))) {
+   display: none;
+ }
+-#broadcast #liveActivityLane > #spotlightCard:not([hidden]) {
++#broadcast :is(#liveActivityLane,#demoActivityLane) > :is(#spotlightCard,#demoSpotlightCard):not([hidden]) {
+   position: relative;
+   inset: auto;
+   transform: none;
+@@ -1052,29 +1052,29 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   text-align: center;
+   box-shadow: 0 8px 38px #000b;
+ }
+-#broadcast #liveActivityLane > #spotlightCard[data-kind="support"]:not([hidden]) {
++#broadcast :is(#liveActivityLane,#demoActivityLane) > :is(#spotlightCard,#demoSpotlightCard)[data-kind="support"]:not([hidden]) {
+   border-color: #ffcd7b;
+   background: radial-gradient(ellipse at 50% 20%,#704222,#25152d 68%);
+ }
+-.screen #broadcast #liveActivityLane > #spotlightCard:not([hidden]) {
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) > :is(#spotlightCard,#demoSpotlightCard):not([hidden]) {
+   position: relative;
+   width: 440px;
+   padding: 24px;
+   gap: 16px;
+ }
+-#broadcast #liveActivityLane #spotlightCard h3 {
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) h3 {
+   font-size: 19px;
+   line-height: 1.15;
+   margin: 0;
+   color: #fff1b3;
+ }
+-#broadcast #liveActivityLane #spotlightCard .spotlight-name {
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) .spotlight-name {
+   font-size: 24px;
+   color: white;
+   margin: 0;
+ }
+-.screen #broadcast #liveActivityLane #spotlightCard h3 { font-size: 34px; }
+-.screen #broadcast #liveActivityLane #spotlightCard .spotlight-name { font-size: 42px; }
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) h3 { font-size: 34px; }
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) .spotlight-name { font-size: 42px; }
+ .spotlight-face {
+   display: grid;
+   place-items: center;
+@@ -1082,13 +1082,13 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   width: 100%;
+ }
+ .screen .spotlight-face { height: 245px; }
+-#broadcast #liveActivityLane #spotlightCard .spotlight-portrait {
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) .spotlight-portrait {
+   display: grid;
+   width: 122px;
+   height: 122px;
+   border-radius: 50%;
+ }
+-.screen #broadcast #liveActivityLane #spotlightCard .spotlight-portrait {
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#spotlightCard,#demoSpotlightCard) .spotlight-portrait {
+   width: 205px;
+   height: 205px;
+ }
+@@ -1099,16 +1099,16 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   color: #ffe4a3;
+   font-size: 20px;
+ }
+-#spotlightCard[data-face="gift"] .spotlight-portrait { display: none !important; }
+-#spotlightCard[data-face="gift"] .spotlight-gift { display: grid; }
+-#spotlightCard .spotlight-gift .live-gift-image {
++:is(#spotlightCard,#demoSpotlightCard)[data-face="gift"] .spotlight-portrait { display: none !important; }
++:is(#spotlightCard,#demoSpotlightCard)[data-face="gift"] .spotlight-gift { display: grid; }
++:is(#spotlightCard,#demoSpotlightCard) .spotlight-gift .live-gift-image {
+   width: 100px;
+   height: 100px;
+   object-fit: contain;
+ }
+ .spotlight-gift-symbol { font-size: 66px; line-height: 1; }
+ .screen .spotlight-gift { font-size: 32px; }
+-.screen #spotlightCard .spotlight-gift .live-gift-image { width: 170px; height: 170px; }
++.screen :is(#spotlightCard,#demoSpotlightCard) .spotlight-gift .live-gift-image { width: 170px; height: 170px; }
+ .screen .spotlight-gift-symbol { font-size: 140px; }
+ .showing-spotlight #broadcast :is(#showResponseBand,#showCommunity,#showLeaderboards,#showJoinTicker,#showCommunityTicker,#showStandingsRows,#showPodium,#legacyStats) {
+   visibility: hidden;
+@@ -1117,9 +1117,9 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ #broadcast #showCommunity .community-group h3 { font-size: clamp(11px,3vw,16px); }
+ .screen #broadcast #showCommunity .community-group h3 { font-size: 24px; }
+ 
+-#showArrivals { width: 100%; direction: ltr; }
+-#broadcast #liveActivityLane #arrivalBanner:not([hidden]),
+-.screen #broadcast #liveActivityLane #arrivalBanner:not([hidden]) {
++:is(#showArrivals,#demoArrivals) { width: 100%; direction: ltr; }
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard):not([hidden]),
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard):not([hidden]) {
+   position: relative;
+   inset: auto;
+   left: var(--arrival-x, 85%);
+@@ -1135,23 +1135,67 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   padding: 8px 10px;
+   animation: quiz-arrival-rise .6s cubic-bezier(.16,.8,.25,1) both;
+ }
+-.screen #broadcast #liveActivityLane #arrivalBanner:not([hidden]) {
++.screen #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard):not([hidden]) {
+   width: min(100%,calc(220px * var(--bubble-scale)));
+ }
+-#broadcast #liveActivityLane #arrivalBanner[data-appearance="card"]:not([hidden]) {
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard)[data-appearance="card"]:not([hidden]) {
+   border: 1px solid #8cebc9;
+   border-radius: 16px;
+   background: linear-gradient(145deg,#214b4c,#1b2037);
+ }
+-#broadcast #liveActivityLane #arrivalBanner .arrival-name { max-width: 100%; }
+-#broadcast #liveActivityLane #arrivalBanner .arrival-time { display: none; }
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard) .arrival-name { max-width: 100%; }
++#broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard) .arrival-time { display: none; }
+ @keyframes quiz-arrival-rise {
+   from { transform: translate(var(--arrival-from-x,0px),calc(100% + 50px * var(--arrival-rise,.65))); opacity: 0; }
+   to { transform: translate(0,0); opacity: 1; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+-  #broadcast #liveActivityLane #arrivalBanner:not([hidden]) { animation: none; }
++  #broadcast :is(#liveActivityLane,#demoActivityLane) :is(#arrivalBanner,#demoArrivalCard):not([hidden]) { animation: none; }
+ }
+ .screen.showing-spotlight #broadcast :is(#showCommunity,#showLeaderboards) {
+   display: none !important;
+ }
++
++.audience-demo {
++  margin-block: 12px;
++}
++.audience-demo-buttons {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++}
++.audience-demo-stage {
++  min-height: 100px;
++  margin-block-start: 10px;
++  padding: 8px;
++  border: 1px solid #6f7fae;
++  border-radius: 12px;
++  background: #101629;
++}
++.audience-demo-answer {
++  padding: 7px 10px;
++  border-bottom: 1px solid #6f7fae;
++  color: #e6ecff;
++  font-weight: 700;
++}
++#broadcast #demoActivityLane #demoArrivalCard:not([hidden]) {
++  direction: ltr;
++  text-align: center;
++}
++#demoArrivalCard[data-motion="left"] { --arrival-from-x: 100px; }
++#demoArrivalCard[data-motion="right"] { --arrival-from-x: -100px; }
++#broadcast #demoActivityLane #demoArrivalCard[data-motion="none"] { animation: none; }
++#demoSmallLike:not([hidden]) { display: grid; width: min(108px,100%); margin-top: 8px; }
++#demoSmallLike[hidden] { display: none; }
++#demoArrivalCard h2 { margin: 0; color: #b7ffe8; font-size: 15px; }
++#demoArrivalCard .arrival-portrait {
++  width: calc(72px * var(--bubble-scale));
++  height: calc(72px * var(--bubble-scale));
++  margin: 4px auto;
++  border-radius: 50%;
++  border: 3px solid #74f5d2;
++  font-size: 29px;
++}
++#demoArrivalCard .arrival-name { color: #c3ffed; font-size: 16px; }
++#demoArrivalCard p { display: none; }
++#demoSmallLike { margin-inline: 0 auto; direction: ltr; }
+diff --git a/tests/position97.mjs b/tests/position97.mjs
+index 3e3e011..005ab2d 100644
+--- a/tests/position97.mjs
++++ b/tests/position97.mjs
+@@ -1,2 +1,2 @@
+ import test from'node:test';import assert from'node:assert/strict';import{mathState,mathControl,mathView}from'../public/math-duel.mjs';
+-test('position migrates from chosen edge, saves independent coordinates, and does not alter size, animation or question',()=>{const fun={},s=mathState(fun,0);s.demoEnabled=false;mathControl(s,'start',null,1000);const serial=s.serial,deadline=s.questionDeadline;assert.equal(s.arrivalX,85);assert.equal(s.arrivalY,65);mathControl(s,'arrivalSize',110,1100);mathControl(s,'arrivalMotion','left',1100);mathControl(s,'arrivalPosition',{x:25,y:70},1200);const view=mathView(mathState(fun,1300),1300);assert.equal(view.arrivalX,25);assert.equal(view.arrivalY,70);assert.equal(view.arrivalSize,110);assert.equal(view.arrivalMotion,'left');assert.equal(s.serial,serial);assert.equal(s.questionDeadline,deadline);mathControl(s,'arrivalSide','left',1400);assert.equal(s.arrivalX,0);assert.equal(s.arrivalY,70);mathControl(s,'arrivalSide','right',1500);assert.equal(s.arrivalX,100);for(const value of[{x:-1,y:0},{x:101,y:0},{x:0,y:101},{x:1.5,y:50},{}])assert.throws(()=>mathControl(s,'arrivalPosition',value));const old=mathState({math81:{version:96,arrivalSide:'left',questionDuration:45,players:[]}},0);assert.equal(old.arrivalX,0);assert.equal(old.arrivalY,65);assert.equal(old.questionDuration,45);});
++test('position migrates from chosen edge, saves independent coordinates, and does not alter size, animation or question',()=>{const fun={},s=mathState(fun,0);s.demoEnabled=false;mathControl(s,'start',null,1000);const serial=s.serial,deadline=s.questionDeadline;assert.equal(s.arrivalX,100);assert.equal(s.arrivalY,65);mathControl(s,'arrivalSize',110,1100);mathControl(s,'arrivalMotion','left',1100);mathControl(s,'arrivalPosition',{x:25,y:70},1200);const view=mathView(mathState(fun,1300),1300);assert.equal(view.arrivalX,25);assert.equal(view.arrivalY,70);assert.equal(view.arrivalSize,110);assert.equal(view.arrivalMotion,'left');assert.equal(s.serial,serial);assert.equal(s.questionDeadline,deadline);mathControl(s,'arrivalSide','left',1400);assert.equal(s.arrivalX,0);assert.equal(s.arrivalY,70);mathControl(s,'arrivalSide','right',1500);assert.equal(s.arrivalX,100);for(const value of[{x:-1,y:0},{x:101,y:0},{x:0,y:101},{x:1.5,y:50},{}])assert.throws(()=>mathControl(s,'arrivalPosition',value));const old=mathState({math81:{version:96,arrivalSide:'left',questionDuration:45,players:[]}},0);assert.equal(old.arrivalX,0);assert.equal(old.arrivalY,65);assert.equal(old.questionDuration,45);});
