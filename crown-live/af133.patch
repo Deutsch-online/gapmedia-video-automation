@@ -1,0 +1,189 @@
+diff --git a/public/expanded-general.mjs b/public/expanded-general.mjs
+index f8d97a7..e5c7fce 100644
+--- a/public/expanded-general.mjs
++++ b/public/expanded-general.mjs
+@@ -74,3 +74,45 @@ export const GENERATED_GENERAL=EXPANDED_GENERAL.flatMap(q=>{
+   enOptions:wrong,faOptions:wrong,answer:answer+1,
+  }];
+ });
++
++const afghanistanFacts=[
++ ['Which province contains Band-e Amir National Park?','پارک ملی بند امیر در کدام ولایت است؟','Bamyan|Ghazni|Ghor|Panjshir','بامیان|غزنی|غور|پنجشیر'],
++ ['Which province is home to the Minaret of Jam?','منار جام در کدام ولایت است؟','Ghor|Herat|Balkh|Kunar','غور|هرات|بلخ|کنر'],
++ ['In which city is the Blue Mosque, also known as Rawza-e Sharif?','روضهٔ شریف یا مسجد آبی در کدام شهر است؟','Mazar-i-Sharif|Herat|Kabul|Kandahar','مزار شریف|هرات|کابل|قندهار'],
++ ['Which province is the city of Mazar-i-Sharif the capital of?','مزار شریف مرکز کدام ولایت است؟','Balkh|Samangan|Jawzjan|Faryab','بلخ|سمنگان|جوزجان|فاریاب'],
++ ['Which province contains the historic archaeological site of Ai-Khanoum?','محوطهٔ باستانی آی‌خانم در کدام ولایت است؟','Takhar|Kunduz|Baghlan|Kapisa','تخار|کندز|بغلان|کاپیسا'],
++ ['Which historical city is known for the Citadel of Alexander, or Qala Ikhtyaruddin?','قلعهٔ اختیارالدین در کدام شهر تاریخی افغانستان است؟','Herat|Ghazni|Kabul|Farah','هرات|غزنی|کابل|فراه'],
++ ['Which province contains the Wakhan Corridor?','دهلیز واخان در کدام ولایت است؟','Badakhshan|Takhar|Nuristan|Kunar','بدخشان|تخار|نورستان|کنر'],
++ ['Which country borders the eastern tip of the Wakhan Corridor?','انتهای شرقی دهلیز واخان با کدام کشور هم‌مرز است؟','China|Uzbekistan|India|Iran','چین|ازبکستان|هند|ایران'],
++ ['Which mountain range contains Noshaq, Afghanistan’s highest peak?','نوشاخ، بلندترین قلهٔ افغانستان، در کدام رشته‌کوه است؟','Hindu Kush|Alps|Zagros|Caucasus','هندوکش|آلپ|زاگرس|قفقاز'],
++ ['Which tunnel connects Parwan and Baghlan across the Hindu Kush?','کدام تونل از میان هندوکش، پروان و بغلان را وصل می‌کند؟','Salang Tunnel|Channel Tunnel|Gotthard Tunnel|Eisenhower Tunnel','تونل سالنگ|تونل مانش|تونل گوتارد|تونل آیزنهاور'],
++ ['Which river is impounded by the Kajaki Dam?','بند کجکی روی کدام دریا ساخته شده است؟','Helmand River|Kabul River|Panjshir River|Hari River','دریای هلمند|دریای کابل|دریای پنجشیر|هریرود'],
++ ['What is the provincial capital of Nangarhar?','مرکز ولایت ننگرهار کدام شهر است؟','Jalalabad|Asadabad|Mehtarlam|Gardez','جلال‌آباد|اسعدآباد|مهترلام|گردیز'],
++ ['What is the provincial capital of Badakhshan?','مرکز ولایت بدخشان کدام شهر است؟','Fayzabad|Taloqan|Pul-e Khumri|Aybak','فیض‌آباد|تالقان|پلخمری|ایبک'],
++ ['What is the provincial capital of Baghlan?','مرکز ولایت بغلان کدام شهر است؟','Pul-e Khumri|Kunduz|Charikar|Maymana','پلخمری|کندز|چاریکار|میمنه'],
++ ['What is the provincial capital of Faryab?','مرکز ولایت فاریاب کدام شهر است؟','Maymana|Sheberghan|Qala-e Naw|Aybak','میمنه|شبرغان|قلعهٔ نو|ایبک'],
++ ['What is the provincial capital of Nimruz?','مرکز ولایت نیمروز کدام شهر است؟','Zaranj|Farah|Lashkar Gah|Tarin Kot','زرنج|فراه|لشکرگاه|ترینکوت'],
++ ['What is the provincial capital of Helmand?','مرکز ولایت هلمند کدام شهر است؟','Lashkar Gah|Kandahar|Qalat|Zaranj','لشکرگاه|قندهار|قلات|زرنج'],
++ ['What is the provincial capital of Kunar?','مرکز ولایت کنر کدام شهر است؟','Asadabad|Jalalabad|Parun|Mehtarlam','اسعدآباد|جلال‌آباد|پارون|مهترلام'],
++ ['What is the provincial capital of Paktia?','مرکز ولایت پکتیا کدام شهر است؟','Gardez|Khost|Sharana|Ghazni','گردیز|خوست|شرنه|غزنی'],
++ ['What is the provincial capital of Samangan?','مرکز ولایت سمنگان کدام شهر است؟','Aybak|Sheberghan|Maymana|Taloqan','ایبک|شبرغان|میمنه|تالقان'],
++ ['Which sport is played by riders competing for a carcass or a substitute?','در کدام ورزش سنتی، سوارکاران برای گرفتن لاشه یا جایگزین آن رقابت می‌کنند؟','Buzkashi|Volleyball|Cricket|Bowling','بزکشی|والیبال|کریکت|بولینگ'],
++ ['Which traditional dance is often performed in a circle to a drumbeat in Afghanistan?','کدام رقص سنتی افغانستان غالباً به شکل دایره و با ضرب دهل اجرا می‌شود؟','Attan|Tango|Waltz|Flamenco','اتن|تانگو|والس|فلامنکو'],
++ ['What kind of food is the Afghan dish bolani?','بولانی در آشپزی افغانستان چه نوع خوراک است؟','Stuffed flatbread|Rice pudding|Lentil soup|Grilled fish','نان نازک پُرشده|شیر برنج|شوربای عدس|ماهی کبابی'],
++ ['What kind of dish is mantu in Afghan cuisine?','منتو در آشپزی افغانستان چه نوع خوراک است؟','Steamed dumplings|Fried rice|Grilled bread|Fruit soup','خمیر پُرشده و بخارپز|برنج سرخ‌شده|نان کبابی|شوربای میوه'],
++ ['Which two ingredients traditionally garnish Qabili palaw?','قبلی پلو معمولاً با کدام دو ماده تزیین می‌شود؟','Carrots and raisins|Potatoes and peas|Tomatoes and mint|Cucumber and apples','زردک و کشمش|کچالو و نخود سبز|بادنجان رومی و نعناع|بادرنگ و سیب'],
++ ['What is the principal ingredient of haft mewa prepared for Nowruz in Afghanistan?','مادهٔ اصلی هفت‌میوهٔ نوروزی در افغانستان چیست؟','Dried fruits and nuts|Fresh vegetables|Rice and lentils|Milk and eggs','میوهٔ خشک و مغزیات|سبزی تازه|برنج و عدس|شیر و تخم‌مرغ'],
++ ['What is the currency of Afghanistan called?','واحد پول افغانستان چه نام دارد؟','Afghani|Rupee|Dinar|Taka','افغانی|روپیه|دینار|تاکا'],
++ ['Which Afghan cricketer is known as a leg-spin bowler?','کدام کریکت‌باز افغانستان به توپ‌اندازی لگ‌اسپین معروف است؟','Rashid Khan|Lionel Messi|Roger Federer|Usain Bolt','راشد خان|لیونل مسی|راجر فدرر|یوسین بولت'],
++ ['In which sport did Rohullah Nikpai win Olympic medals for Afghanistan?','روح‌الله نیکپا در کدام ورزش برای افغانستان مدال المپیک گرفت؟','Taekwondo|Boxing|Wrestling|Judo','تکواندو|بوکس|کشتی|جودو'],
++ ['Which Afghan musician is often called the Elvis of Afghanistan?','به کدام هنرمند افغانستان لقب الویس افغانستان داده‌اند؟','Ahmad Zahir|Ustad Sarahang|Ahmad Wali|Farhad Darya','احمد ظاهر|استاد سرآهنگ|احمد ولی|فرهاد دریا'],
++];
++export const AFGHANISTAN_QUESTIONS=afghanistanFacts.map(([en,fa,enChoices,faChoices],index)=>{
++ const answer=index%4;
++ const options=choices=>{
++  const [correct,...wrong]=choices.split('|');
++  wrong.splice(answer,0,correct);
++  return wrong;
++ };
++ return{id:'afghanistan-133-'+(index+1),category:'afghanistan',en,fa,enOptions:options(enChoices),faOptions:options(faChoices),answer:answer+1};
++});
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index 057fdfd..f6b5548 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,4 +1,4 @@
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb} from './quiz-show-view.mjs?v=129';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb} from './quiz-show-view.mjs?v=133';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+diff --git a/public/math-duel.html b/public/math-duel.html
+index f3231bc..bdf706b 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -44,4 +44,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=132"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=133"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index 2c33c17..838ba86 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -1,5 +1,5 @@
+ import {enlargeMathPools,canonicalQuestionId} from './large-math-bank.mjs';
+-import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS,GENERATED_GENERAL} from './expanded-general.mjs';
++import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS,GENERATED_GENERAL,AFGHANISTAN_QUESTIONS} from './expanded-general.mjs';
+ import {challengePools,chooseChallengePool} from './challenge-plan.mjs';
+ import {SHOW_QUESTIONS,categoryFor,rankViews,recordQuizScore,beginQuizScoreSession} from './quiz-show-data.mjs';
+ import {normalizeLiveEvent} from './supporters.mjs';
+@@ -7,10 +7,11 @@ import {profileCountryFromComment,profileCountry} from './fun-styles.mjs';
+ import {QUIZ_BANK} from './question-bank.mjs';
+ export const MATH_VERSION=105;
+ const baseGeneral=[...new Map([...QUIZ_BANK,...SHOW_QUESTIONS].filter(q=>!/^What is \d|^Which number follows/.test(q.en)).map(q=>[q.en.toLowerCase().replace(/[^a-z0-9]/g,''),q])).values()];
+-const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL].filter(q=>!baseTexts.has(questionTextKey(q)))];
++const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL,...AFGHANISTAN_QUESTIONS].filter(q=>!baseTexts.has(questionTextKey(q)))];
+ const pool=[];for(let a=2;a<=20;a++)for(let b=a;b<=20;b++)for(const op of ['×','+'])pool.push({id:`math:${a}:${op}:${b}`,en:`${a} ${op} ${b} = ?`,fa:`${a} ${op} ${b} = ?`,answer:op==='×'?a*b:a+b,spoken:`What is ${a} ${op==='×'?'times':'plus'} ${b}?`,kind:'math',enOptions:[],faOptions:[]});
+ const challenge=enlargeMathPools(challengePools(pool)),allMathPool=[...challenge.easy,...challenge.medium,...challenge.hard];
+ const generalPool=general.map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
++const afghanistanPool=generalPool.filter(q=>q.category==='afghanistan');
+ const sayings={welcome:['Welcome aboard, {name}.','Great to see you, {name}.','A warm hello to {name}.','Glad you could join us, {name}.','Our quiz table has room for you, {name}.','Hello {name}, and welcome to the challenge.','A new challenger has arrived: {name}.','Good to have you with us, {name}.','The next answer could be yours, {name}.','Come on in, {name}.','Nice to meet you, {name}.','Make yourself at home, {name}.'],thanks:['Thanks for joining in, {name}.','That was kind of you, {name}.','Much appreciated, {name}.','A big thank you to {name}.','Thanks for spending time with us, {name}.','Cheers for that, {name}.','Thanks for being part of the game, {name}.','We appreciate you, {name}.','A little applause for {name}.','You made us smile, {name}.','That is lovely, {name}.','Grateful to have you here, {name}.'],invite:['Type your answer in the live chat.','What do you think? Put your answer in the chat.','Your turn: send the answer as a number.','Who can solve this one? Answer in the chat.','Take a moment, then type your answer.','Ready for a challenge? Share your answer.','Can you work it out? Let us know in the chat.','Think it through and type your answer.']};
+ const faSayings={welcome:['خوش آمدی {name}.','از دیدنت خوشحالیم {name}.','سلام {name}، به مسابقه خوش آمدی.','چه خوب که آمدی {name}.'],thanks:['از همراهی‌ات ممنونیم {name}.','خیلی لطف کردی {name}.','سپاسگزاریم {name}.','از حضورت خوشحالیم {name}.'],invite:['جوابت را در چت بنویس.','چه کسی جواب را می‌داند؟','نوبت توست؛ پاسخ عددی بفرست.','کمی فکر کن و جواب بده.']};
+ export function spokenName(value){const text=String(value||'').normalize('NFKC'),letters=(text.match(/\p{L}/gu)||[]).length,numbers=(text.match(/\p{N}/gu)||[]).length;if(!letters||numbers>letters)return '';const clean=text.replace(/[\uFE00-\uFE0F\u200B-\u200D]/g,'').replace(/[^\p{L}\p{M}\s]/gu,'').replace(/\s+/g,' ').trim().slice(0,48);return /^(?:user|guest|viewer|tiktok\s*user)$/i.test(clean)?'':clean;}
+@@ -36,9 +37,9 @@ function speak(s,text,kind,now,isTest=false,engagementReceipt=false){
+ 
+ export function mathState(fun,now=Date.now()){const s=fun.math81??={enabled:true,phase:'ready',round:1,seconds:180,questionSeconds:30,remaining:180000,questionRemaining:30000,deadline:null,questionDeadline:null,serial:0,players:[],responses:[],seen:[],auto:true,lastAnswer:null,arrivalX:85};if(s.version!==105){const previousVersion=s.version||0;s.version=105;s.auto=true;s.nextRoundAt=s.phase==='finished'?now+30000:null;s.demoEnabled=false;if(s.celebration?.kind!=='correct'||!isRealQuizPerson(s.celebration?.person))s.celebration=null;s.celebrationQueue=(s.celebrationQueue||[]).filter(e=>e.kind==='correct'&&isRealQuizPerson(e.person));if(previousVersion<94&&(!s.questionDuration||s.questionDuration<30))s.questionDuration=30;s.arrivalSize??=100;s.arrivalMotion??='up';s.arrivalX??=s.arrivalSide==='left'?0:100;s.arrivalY??=65;s.arrivalSide??='right';for(const key of ['viewerProfiles','waiting','welcomed','supporterProfiles','engagementThanks','realActive'])if(s[key])delete s[key]['0'];s.players=(s.players||[]).filter(p=>p.id!=='0');s.language??='en';for(const p of s.players||[]){p.points=(Number(p.correct)||0)*10+(p.speedPoints||0);delete p.gifts;p.answerPoints=(Number(p.correct)||0)*10+(p.speedPoints||0);p.likePoints??=0;p.answeredCount??=p.correct||0;p.points=p.answerPoints+p.likePoints;}s.questionMode??='mixed';s.outputVolume??=.85;s.questionDuration??=0;s.spotlightEnabled??=true;s.demoEnabled??=true;s.demoHold??=false;s.demoReadyAt=now+2000;s.demoMode=null;s.used=[...new Set((s.used||[]).map(canonicalQuestionId))];s.voiceEnabled??=true;s.voice=null;s.voiceQueue=[];}return s;}
+ const allQuestionIds=new Set([...allMathPool,...generalPool].map(q=>q.id));
+-export function questionInventory(){return{easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),general:generalPool.map(q=>q.id)};}
++export function questionInventory(){return{easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),general:generalPool.filter(q=>q.category!=='afghanistan').map(q=>q.id),afghanistan:afghanistanPool.map(q=>q.id)};}
+ 
+-function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=plan.pool;let list=preferred.filter(eligible);
++function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=s.language==='fa'&&s.questionMode!=='numbers'&&((s.serial||0)%4!==3)&&afghanistanPool.some(q=>!used.has(q.id))?afghanistanPool:plan.pool;let list=preferred.filter(eligible);
+  if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
+   s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
+  }
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+index d4237b6..94d17c4 100644
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -1,6 +1,6 @@
+ import {addTopFireFrame} from './top-fire-frame.mjs?v=115';
+ const $=id=>document.getElementById(id);
+-const copy={en:{title:'QUIZ SHOW',nextRound:'NEXT ROUND IN',seconds:'seconds',question:'QUESTION',answers:'answers',correct:'correct',hint:'Type A–D, 1–4, or the answer in chat!',standings:'🏆 LEADERBOARD 🏆',match:'SHOW',daily:'TODAY',monthly:'MONTH',empty:'Be the first to score',joined:'joined the quiz',ready:'Ready for the next question',reveal:'ANSWER REVEAL',paused:'Paused',fastest:'Fastest answers',categories:{math:'NUMBERS & MATH',world:'WORLD & GEOGRAPHY',science:'SCIENCE & NATURE',sport:'SPORT',gaming:'GAMING & INTERNET',film:'FILM & TV',general:'GENERAL KNOWLEDGE'}},fa:{title:'QUIZ SHOW',nextRound:'دور بعد تا',seconds:'ثانیه',question:'سؤال',answers:'پاسخ',correct:'درست',hint:'در چت یک، دو، سه، چهار یا خود پاسخ را بنویس. حروف A تا D و شمارهٔ گزینه هم پذیرفته می‌شوند.',standings:'🏆 جدول امتیازها 🏆',match:'مسابقه',daily:'امروز',monthly:'ماه',empty:'اولین امتیاز را بگیر',joined:'به مسابقه پیوست',ready:'آمادهٔ سؤال بعد',reveal:'اعلام پاسخ',paused:'متوقف',fastest:'سریع‌ترین پاسخ‌ها',categories:{math:'اعداد و ریاضی',world:'جهان و جغرافیا',science:'علم و طبیعت',sport:'ورزش',gaming:'بازی و اینترنت',film:'فیلم و تلویزیون',general:'دانستنی‌ها'}}};
++const copy={en:{title:'QUIZ SHOW',nextRound:'NEXT ROUND IN',seconds:'seconds',question:'QUESTION',answers:'answers',correct:'correct',hint:'Type A–D, 1–4, or the answer in chat!',standings:'🏆 LEADERBOARD 🏆',match:'SHOW',daily:'TODAY',monthly:'MONTH',empty:'Be the first to score',joined:'joined the quiz',ready:'Ready for the next question',reveal:'ANSWER REVEAL',paused:'Paused',fastest:'Fastest answers',categories:{afghanistan:'AFGHANISTAN',math:'NUMBERS & MATH',world:'WORLD & GEOGRAPHY',science:'SCIENCE & NATURE',sport:'SPORT',gaming:'GAMING & INTERNET',film:'FILM & TV',general:'GENERAL KNOWLEDGE'}},fa:{title:'QUIZ SHOW',nextRound:'دور بعد تا',seconds:'ثانیه',question:'سؤال',answers:'پاسخ',correct:'درست',hint:'در چت یک، دو، سه، چهار یا خود پاسخ را بنویس. حروف A تا D و شمارهٔ گزینه هم پذیرفته می‌شوند.',standings:'🏆 جدول امتیازها 🏆',match:'مسابقه',daily:'امروز',monthly:'ماه',empty:'اولین امتیاز را بگیر',joined:'به مسابقه پیوست',ready:'آمادهٔ سؤال بعد',reveal:'اعلام پاسخ',paused:'متوقف',fastest:'سریع‌ترین پاسخ‌ها',categories:{afghanistan:'افغانستان',math:'اعداد و ریاضی',world:'جهان و جغرافیا',science:'علم و طبیعت',sport:'ورزش',gaming:'بازی و اینترنت',film:'فیلم و تلویزیون',general:'دانستنی‌ها'}}};
+ function pic(p,row){const avatar=row('','',p).querySelector('.player-avatar');if(avatar)avatar.title=p.name;return avatar;}
+ // Crown orb layers adapted from the Atash Wave studio.
+ function decorateProfileOrb(orb,tone){
+diff --git a/question-history.mjs b/question-history.mjs
+index f6a2840..efce2d9 100644
+--- a/question-history.mjs
++++ b/question-history.mjs
+@@ -2,7 +2,7 @@ import {canonicalQuestionId, QUESTION_ALIASES} from './public/large-math-bank.mj
+ import{spawn}from'node:child_process';
+ export function reserveRemote(payload){return new Promise((resolve,reject)=>{const child=spawn('python3',['history-store.py'],{env:process.env,stdio:['pipe','pipe','pipe']}),chunks=[];let size=0;const timer=setTimeout(()=>{child.kill();reject(Error('History storage timed out'));},140000);child.stdout.on('data',b=>{size+=b.length;if(size>15000000){child.kill();reject(Error('History response too large'));}else chunks.push(b);});child.stderr.resume();child.on('error',e=>{clearTimeout(timer);reject(e)});child.on('close',code=>{clearTimeout(timer);if(code!==0)return reject(Error('Question history storage unavailable'));try{resolve(JSON.parse(Buffer.concat(chunks).toString()))}catch{reject(Error('Invalid history response'));}});child.stdin.end(JSON.stringify(payload));});}
+ export function createQuestionHistory({state,candidates,start,persist,store=reserveRemote,enabled=Boolean(process.env.CROWN_HISTORY_REPO&&process.env.CROWN_HISTORY_TOKEN),now=Date.now}){
+- const counts={easy:8,medium:24,hard:8,general:16},minimum={easy:2,medium:6,hard:2,general:4};
++ const counts={easy:8,medium:24,hard:8,general:16,afghanistan:12},minimum={easy:2,medium:6,hard:2,general:4,afghanistan:3};
+  let inflight=null,active=[],initialized=false,nextAttempt=0;
+  if(enabled){
+   state.used=[...new Set((state.used||[]).map(canonicalQuestionId))];
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+index 5aa8fd4..d78695b 100644
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@ test('failed durable storage never starts a new question and a later successful
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23283);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23313);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,15 +18,15 @@ test('two old identities of the same Persian question consume one bank entry',()
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23282);
++ assert.equal(mathView(state,0).bankRemaining,23312);
+ });
+ 
+ test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
+  const s=mathState({},0);
+- const {general,medium}=questionInventory();
++ const {general,medium,afghanistan}=questionInventory();
+  const fresh=general.find(id=>id.startsWith('general:inverse-'));
+  s.demoEnabled=false;
+- s.used=[...general.filter(id=>id!==fresh),...medium.slice(0,2001)];
++ s.used=[...general.filter(id=>id!==fresh),...afghanistan,...medium.slice(0,2001)];
+  s.historyReservations=[fresh];
+  mathControl(s,'start',null,1000);
+  assert.equal(s.current.id,fresh);
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+index aac7f02..65ca903 100644
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -32,3 +32,19 @@ test('mixed rounds start with general knowledge and alternate topics with maths'
+  assert.notEqual(categories[0],categories[1]);
+  assert.notEqual(categories[1],categories[2]);
+ });
++
++test('Persian mixed mode prioritizes Afghanistan without changing numeric mode',()=>{
++ for(const mode of ['mixed','numbers']){
++  const s=mathState({},0);
++  mathControl(s,'language','fa',0);
++  mathControl(s,'questionMode',mode,0);
++  mathControl(s,'duration',3600,0);
++  mathControl(s,'start',null,1000);
++  const categories=[];
++  for(let i=0;i<4;i++){
++   categories.push(s.category);
++   advance(s,2000+i*20000);
++  }
++  assert.deepEqual(categories,mode==='mixed'?['afghanistan','afghanistan','afghanistan','math']:['math','math','math','math']);
++ }
++});
