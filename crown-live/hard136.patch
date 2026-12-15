@@ -1,0 +1,192 @@
+diff --git a/public/expanded-general.mjs b/public/expanded-general.mjs
+index 571f004..fa923ab 100644
+--- a/public/expanded-general.mjs
++++ b/public/expanded-general.mjs
+@@ -186,3 +186,48 @@ export const AFGHANISTAN_QUESTIONS=afghanistanFacts.map(([en,fa,enChoices,faChoi
+  };
+  return{id:'afghanistan-133-'+(index+1),category:'afghanistan',en,fa,enOptions:options(enChoices),faOptions:options(faChoices),answer:answer+1};
+ });
++
++const expertFacts=[
++ ['afghanistan','Which Ghurid ruler is named in the inscriptions on the Minaret of Jam?','نام کدام فرمانروای غوری در کتیبه‌های منار جام دیده می‌شود؟','Ghiyath al-Din Muhammad|Muizz al-Din Muhammad|Ala al-Din Husayn|Qutb al-Din Aibak','غیاث‌الدین محمد|معزالدین محمد|علاءالدین حسین|قطب‌الدین ایبک'],
++ ['afghanistan','Which half-brother of the Mughal emperor Akbar governed Kabul until his death in 1585?','کدام برادر ناتنی اکبر، شاه گورکانی، تا هنگام مرگش در ۱۵۸۵ میلادی بر کابل فرمان می‌راند؟','Mirza Muhammad Hakim|Mirza Kamran|Daniyal Mirza|Mirza Hindal','میرزا محمد حکیم|کامران میرزا|دانیال میرزا|هندال میرزا'],
++ ['afghanistan','Which Durrani ruler transferred the capital from Kandahar to Kabul?','کدام فرمانروای درانی پایتخت را از قندهار به کابل انتقال داد؟','Timur Shah Durrani|Ahmad Shah Durrani|Zaman Shah Durrani|Shah Shuja Durrani','تیمورشاه درانی|احمدشاه درانی|زمان‌شاه درانی|شاه شجاع درانی'],
++ ['afghanistan','Which Afghan ruler signed the Treaty of Gandamak in 1879?','پیمان گندمک در سال ۱۸۷۹ میلادی را کدام فرمانروای افغانستان امضا کرد؟','Mohammad Yaqub Khan|Sher Ali Khan|Abdur Rahman Khan|Habibullah Khan','محمد یعقوب خان|شیرعلی خان|عبدالرحمان خان|حبیب‌الله خان'],
++ ['afghanistan','Who commanded Afghan forces at the Battle of Maiwand in 1880?','چه کسی در نبرد میوند در سال ۱۸۸۰ میلادی فرمانده نیروهای افغانستان بود؟','Ayub Khan|Sher Ali Khan|Wazir Akbar Khan|Mohammad Yaqub Khan','ایوب خان|شیرعلی خان|وزیر اکبر خان|محمد یعقوب خان'],
++ ['afghanistan','Which Anglo-Afghan war preceded the 1919 Treaty of Rawalpindi?','پیمان راولپندی سال ۱۹۱۹ پس از کدام جنگ افغانستان و بریتانیا امضا شد؟','Third Anglo-Afghan War|Second Anglo-Afghan War|First Anglo-Afghan War|No Anglo-Afghan War','جنگ سوم افغانستان و بریتانیا|جنگ دوم افغانستان و بریتانیا|جنگ اول افغانستان و بریتانیا|هیچ‌یک از جنگ‌های افغانستان و بریتانیا'],
++ ['afghanistan','In which year did Afghanistan join the United Nations?','افغانستان در کدام سال میلادی عضو سازمان ملل متحد شد؟','1946|1945|1948|1955','۱۹۴۶|۱۹۴۵|۱۹۴۸|۱۹۵۵'],
++ ['afghanistan','Which king was in power when the 1964 Afghan Constitution was promulgated?','قانون اساسی سال ۱۹۶۴ میلادی افغانستان در زمان کدام پادشاه نافذ شد؟','Mohammad Zahir Shah|Mohammad Nadir Shah|Amanullah Khan|Habibullah Khan','محمد ظاهرشاه|محمد نادرشاه|امان‌الله خان|حبیب‌الله خان'],
++ ['afghanistan','What script was used to write the Bactrian language in the Surkh Kotal inscription?','زبان باختری در کتیبهٔ سرخ‌کوتل به کدام خط نوشته شده است؟','Greek script|Brahmi script|Arabic script|Latin script','خط یونانی|خط برهمی|خط عربی|خط لاتین'],
++ ['afghanistan','Which archaeologist led the excavation that uncovered the Tillya Tepe gold in 1978?','کاوشی که در سال ۱۹۷۸ میلادی گنجینهٔ طلاتپه را یافت، به رهبری چه کسی بود؟','Viktor Sarianidi|Paul Bernard|Louis Dupree|Alfred Foucher','ویکتور ساریانیدی|پل برنار|لوئیس دوپری|آلفرد فوشه'],
++ ['afghanistan','Which Buddhist pilgrim described the Bamyan Buddha statues in the seventh century?','کدام زایر بودایی در سدهٔ هفتم میلادی از تندیس‌های بودای بامیان یاد کرد؟','Xuanzang|Faxian|Yijing|Ennin','شوان‌زانگ|فاشیان|یی‌جینگ|انین'],
++ ['afghanistan','Which river joins the Kokcha near Ai-Khanoum?','دریای کوکچه در نزدیکی آی‌خانم به کدام دریا می‌پیوندد؟','Panj River|Kabul River|Helmand River|Hari River','دریای پنج|دریای کابل|دریای هلمند|هریرود'],
++ ['afghanistan','The Band-e Sultan Dam in Ghazni is built on which river?','بند سلطان در غزنی بر کدام دریا ساخته شده است؟','Ghazni River|Kabul River|Kunar River|Kokcha River','دریای غزنی|دریای کابل|دریای کنر|دریای کوکچه'],
++ ['afghanistan','At which city does the Kunar River join the Kabul River?','دریای کنر در نزدیکی کدام شهر به دریای کابل می‌پیوندد؟','Jalalabad|Asadabad|Mehtarlam|Kabul','جلال‌آباد|اسعدآباد|مهترلام|کابل'],
++ ['afghanistan','Which river flows past the Minaret of Jam?','منار جام در کنار کدام دریا قرار دارد؟','Hari River|Helmand River|Kabul River|Kokcha River','هریرود|دریای هلمند|دریای کابل|دریای کوکچه'],
++ ['afghanistan','Which basin receives the lower Helmand River near the Iranian border?','پایین‌دست دریای هلمند در نزدیکی مرز ایران به کدام حوضه می‌ریزد؟','Sistan Basin|Indus Basin|Caspian Basin|Tarim Basin','حوضهٔ سیستان|حوضهٔ سند|حوضهٔ خزر|حوضهٔ تاریم'],
++ ['afghanistan','Which river crosses Herat and later forms part of the border between Iran and Turkmenistan?','کدام دریا از هرات می‌گذرد و سپس بخشی از مرز ایران و ترکمنستان را تشکیل می‌دهد؟','Hari River|Murghab River|Kokcha River|Kunduz River','هریرود|دریای مرغاب|دریای کوکچه|دریای کندز'],
++ ['afghanistan','Which province borders both Iran and Turkmenistan?','کدام ولایت افغانستان هم با ایران و هم با ترکمنستان مرز دارد؟','Herat|Farah|Nimruz|Faryab','هرات|فراه|نیمروز|فاریاب'],
++ ['afghanistan','Which Afghan province borders Uzbekistan at the Hairatan crossing?','گذرگاه حیرتان در مرز ازبکستان در کدام ولایت افغانستان است؟','Balkh|Kunduz|Jawzjan|Takhar','بلخ|کندز|جوزجان|تخار'],
++ ['afghanistan','Which province is reached by crossing the Sabzak Pass from Herat toward Qala-e Naw?','کوتل سبزک در مسیر هرات به قلعهٔ نو به کدام ولایت راه می‌دهد؟','Badghis|Farah|Ghor|Faryab','بادغیس|فراه|غور|فاریاب'],
++ ['science','Which metal occupies the central site in the chlorophyll molecule?','در مرکز مولکول کلروفیل کدام فلز قرار دارد؟','Magnesium|Iron|Zinc|Calcium','مگنیزیم|آهن|جست|کلسیم'],
++ ['science','Which cell structure contains the enzyme ATP synthase in human mitochondria?','در میتوکندری انسان آنزیم سازندهٔ اِی‌تی‌پی در کدام بخش قرار دارد؟','Inner mitochondrial membrane|Outer mitochondrial membrane|Nuclear envelope|Cell wall','غشای داخلی میتوکندری|غشای خارجی میتوکندری|پوشش هسته|دیوارهٔ سلولی'],
++ ['science','Which discontinuity separates Earth’s crust from its mantle?','کدام مرز لرزه‌شناسی پوستهٔ زمین را از گوشته جدا می‌کند؟','Mohorovičić discontinuity|Gutenberg discontinuity|Lehmann discontinuity|Curie point','ناپیوستگی موهوروویچیچ|ناپیوستگی گوتنبرگ|ناپیوستگی لمان|نقطهٔ کوری'],
++ ['science','Which quantity is measured in becquerels?','بکرل واحد اندازه‌گیری کدام کمیت است؟','Radioactive activity|Absorbed dose|Equivalent dose|Electric charge','فعالیت پرتوزا|دوز جذب‌شده|دوز معادل|بار برقی'],
++ ['science','Which planet has the shortest day by rotation period?','کدام سیاره کوتاه‌ترین دورهٔ چرخش به دور محور خود را دارد؟','Jupiter|Saturn|Neptune|Mars','مشتری|زحل|نپتون|مریخ'],
++ ['world','Which strait separates mainland South America from Tierra del Fuego?','کدام تنگه سرزمین اصلی امریکای جنوبی را از تیرا دل فوئگو جدا می‌کند؟','Strait of Magellan|Drake Passage|Bering Strait|Bass Strait','تنگهٔ ماژلان|گذرگاه دریک|تنگهٔ برینگ|تنگهٔ باس'],
++ ['world','Which river flows through both Vienna and Budapest?','کدام رود از هر دو شهر ویانا و بوداپست می‌گذرد؟','Danube|Rhine|Elbe|Vistula','دانوب|راین|اِلب|ویستولا'],
++ ['general','Which mathematician proved the incompleteness theorems published in 1931?','کدام ریاضی‌دان قضیه‌های ناتمامیت را که در سال ۱۹۳۱ نشر شدند، اثبات کرد؟','Kurt Gödel|Alan Turing|David Hilbert|Bertrand Russell','کورت گودل|آلن تورینگ|داوید هیلبرت|برتراند راسل'],
++ ['general','Which 1648 peace settlement ended the Thirty Years’ War?','کدام پیمان صلح در سال ۱۶۴۸ میلادی به جنگ سی‌ساله پایان داد؟','Peace of Westphalia|Treaty of Utrecht|Treaty of Tordesillas|Peace of Augsburg','صلح وستفالی|پیمان اوترخت|پیمان توردسییاس|صلح آگسبورگ'],
++ ['general','Which musical interval spans six semitones?','کدام فاصلهٔ موسیقی از شش نیم‌پرده ساخته می‌شود؟','Tritone|Perfect fourth|Perfect fifth|Minor sixth','تریتون|چهارم درست|پنجم درست|ششم کوچک'],
++ ['general','Who completed the first circumnavigation after Ferdinand Magellan died?','پس از مرگ فردیناند ماژلان، چه کسی نخستین سفر دریایی دور جهان را کامل کرد؟','Juan Sebastián Elcano|Vasco da Gama|Francis Drake|Bartolomeu Dias','خوان سباستیان الکانو|واسکو دا گاما|فرانسیس دریک|بارتولومئو دیاس'],
++ ['general','Which writing system was deciphered by Michael Ventris as a form of Greek?','مایکل ونتریس کدام خط باستانی را به‌عنوان شکلی از زبان یونانی رمزگشایی کرد؟','Linear B|Linear A|Cuneiform|Phoenician script','خط ب خطی|خط الف خطی|خط میخی|خط فنیقی'],
++];
++
++export const EXPERT_QUESTIONS=expertFacts.map(([category,en,fa,enChoices,faChoices],index)=>{
++ const answer=index%4;
++ function options(choices){
++  const [correct,...wrong]=choices.split('|');
++  wrong.splice(answer,0,correct);
++  return wrong;
++ }
++ return{id:'expert-136-'+(index+1),category,difficulty:'very-hard',en,fa,enOptions:options(enChoices),faOptions:options(faChoices),answer:answer+1};
++});
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 7530ed8..898406f 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -44,4 +44,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=135"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=136"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index 1114bca..19b4608 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -1,5 +1,5 @@
+ import {enlargeMathPools,canonicalQuestionId} from './large-math-bank.mjs';
+-import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS,GENERATED_GENERAL,AFGHANISTAN_QUESTIONS} from './expanded-general.mjs';
++import {EXPANDED_GENERAL,LIVE_GENERAL_QUESTIONS,GENERATED_GENERAL,AFGHANISTAN_QUESTIONS,EXPERT_QUESTIONS} from './expanded-general.mjs';
+ import {challengePools,chooseChallengePool} from './challenge-plan.mjs';
+ import {SHOW_QUESTIONS,categoryFor,rankViews,recordQuizScore,beginQuizScoreSession} from './quiz-show-data.mjs';
+ import {normalizeLiveEvent} from './supporters.mjs';
+@@ -7,11 +7,14 @@ import {profileCountryFromComment,profileCountry} from './fun-styles.mjs';
+ import {QUIZ_BANK} from './question-bank.mjs';
+ export const MATH_VERSION=105;
+ const baseGeneral=[...new Map([...QUIZ_BANK,...SHOW_QUESTIONS].filter(q=>!/^What is \d|^Which number follows/.test(q.en)).map(q=>[q.en.toLowerCase().replace(/[^a-z0-9]/g,''),q])).values()];
+-const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL,...AFGHANISTAN_QUESTIONS].filter(q=>!baseTexts.has(questionTextKey(q)))];
++const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL,...AFGHANISTAN_QUESTIONS,...EXPERT_QUESTIONS].filter(q=>!baseTexts.has(questionTextKey(q)))];
+ const pool=[];for(let a=2;a<=20;a++)for(let b=a;b<=20;b++)for(const op of ['×','+'])pool.push({id:`math:${a}:${op}:${b}`,en:`${a} ${op} ${b} = ?`,fa:`${a} ${op} ${b} = ?`,answer:op==='×'?a*b:a+b,spoken:`What is ${a} ${op==='×'?'times':'plus'} ${b}?`,kind:'math',enOptions:[],faOptions:[]});
+ const challenge=enlargeMathPools(challengePools(pool)),allMathPool=[...challenge.easy,...challenge.medium,...challenge.hard];
+ const generalPool=general.map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
+ const afghanistanPool=generalPool.filter(q=>q.category==='afghanistan');
++const expertAfghanistan=afghanistanPool.filter(q=>q.difficulty==='very-hard');
++const expertGeneral=generalPool.filter(q=>q.category!=='afghanistan'&&q.difficulty==='very-hard');
++
+ const sayings={welcome:['Welcome aboard, {name}.','Great to see you, {name}.','A warm hello to {name}.','Glad you could join us, {name}.','Our quiz table has room for you, {name}.','Hello {name}, and welcome to the challenge.','A new challenger has arrived: {name}.','Good to have you with us, {name}.','The next answer could be yours, {name}.','Come on in, {name}.','Nice to meet you, {name}.','Make yourself at home, {name}.'],thanks:['Thanks for joining in, {name}.','That was kind of you, {name}.','Much appreciated, {name}.','A big thank you to {name}.','Thanks for spending time with us, {name}.','Cheers for that, {name}.','Thanks for being part of the game, {name}.','We appreciate you, {name}.','A little applause for {name}.','You made us smile, {name}.','That is lovely, {name}.','Grateful to have you here, {name}.'],invite:['Type your answer in the live chat.','What do you think? Put your answer in the chat.','Your turn: send the answer as a number.','Who can solve this one? Answer in the chat.','Take a moment, then type your answer.','Ready for a challenge? Share your answer.','Can you work it out? Let us know in the chat.','Think it through and type your answer.']};
+ const faSayings={welcome:['خوش آمدی {name}.','از دیدنت خوشحالیم {name}.','سلام {name}، به مسابقه خوش آمدی.','چه خوب که آمدی {name}.'],thanks:['از همراهی‌ات ممنونیم {name}.','خیلی لطف کردی {name}.','سپاسگزاریم {name}.','از حضورت خوشحالیم {name}.'],invite:['جوابت را در چت بنویس.','چه کسی جواب را می‌داند؟','نوبت توست؛ پاسخ عددی بفرست.','کمی فکر کن و جواب بده.']};
+ export function spokenName(value){const text=String(value||'').normalize('NFKC'),letters=(text.match(/\p{L}/gu)||[]).length,numbers=(text.match(/\p{N}/gu)||[]).length;if(!letters||numbers>letters)return '';const clean=text.replace(/[\uFE00-\uFE0F\u200B-\u200D]/g,'').replace(/[^\p{L}\p{M}\s]/gu,'').replace(/\s+/g,' ').trim().slice(0,48);return /^(?:user|guest|viewer|tiktok\s*user)$/i.test(clean)?'':clean;}
+@@ -37,9 +40,25 @@ function speak(s,text,kind,now,isTest=false,engagementReceipt=false){
+ 
+ export function mathState(fun,now=Date.now()){const s=fun.math81??={enabled:true,phase:'ready',round:1,seconds:180,questionSeconds:30,remaining:180000,questionRemaining:30000,deadline:null,questionDeadline:null,serial:0,players:[],responses:[],seen:[],auto:true,lastAnswer:null,arrivalX:85};if(s.version!==105){const previousVersion=s.version||0;s.version=105;s.auto=true;s.nextRoundAt=s.phase==='finished'?now+30000:null;s.demoEnabled=false;if(s.celebration?.kind!=='correct'||!isRealQuizPerson(s.celebration?.person))s.celebration=null;s.celebrationQueue=(s.celebrationQueue||[]).filter(e=>e.kind==='correct'&&isRealQuizPerson(e.person));if(previousVersion<94&&(!s.questionDuration||s.questionDuration<30))s.questionDuration=30;s.arrivalSize??=100;s.arrivalMotion??='up';s.arrivalX??=s.arrivalSide==='left'?0:100;s.arrivalY??=65;s.arrivalSide??='right';for(const key of ['viewerProfiles','waiting','welcomed','supporterProfiles','engagementThanks','realActive'])if(s[key])delete s[key]['0'];s.players=(s.players||[]).filter(p=>p.id!=='0');s.language??='en';for(const p of s.players||[]){p.points=(Number(p.correct)||0)*10+(p.speedPoints||0);delete p.gifts;p.answerPoints=(Number(p.correct)||0)*10+(p.speedPoints||0);p.likePoints??=0;p.answeredCount??=p.correct||0;p.points=p.answerPoints+p.likePoints;}s.questionMode??='mixed';s.outputVolume??=.85;s.questionDuration??=0;s.spotlightEnabled??=true;s.demoEnabled??=true;s.demoHold??=false;s.demoReadyAt=now+2000;s.demoMode=null;s.used=[...new Set((s.used||[]).map(canonicalQuestionId))];s.voiceEnabled??=true;s.voice=null;s.voiceQueue=[];}return s;}
+ const allQuestionIds=new Set([...allMathPool,...generalPool].map(q=>q.id));
+-export function questionInventory(){return{easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),general:generalPool.filter(q=>q.category!=='afghanistan').map(q=>q.id),afghanistan:afghanistanPool.map(q=>q.id)};}
++export function questionInventory(){
++ return {
++  easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),
++  general:generalPool.filter(q=>q.category!=='afghanistan'&&!q.difficulty).map(q=>q.id),
++  afghanistan:afghanistanPool.filter(q=>!q.difficulty).map(q=>q.id),
++  expertAfghanistan:expertAfghanistan.map(q=>q.id),
++  expertGeneral:expertGeneral.map(q=>q.id),
++ };
++}
++
++function preferredQuestionPool(s,plan,used){
++ if(s.language!=='fa'||s.questionMode==='numbers')return plan.pool;
++ const available=pool=>pool.some(q=>!used.has(q.id));
++ if((s.serial||0)%4===3)return available(expertGeneral)?expertGeneral:plan.pool;
++ if(available(expertAfghanistan))return expertAfghanistan;
++ return available(afghanistanPool)?afghanistanPool:plan.pool;
++}
+ 
+-function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=s.language==='fa'&&s.questionMode!=='numbers'&&((s.serial||0)%4!==3)&&afghanistanPool.some(q=>!used.has(q.id))?afghanistanPool:plan.pool;let list=preferred.filter(eligible);
++function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=preferredQuestionPool(s,plan,used);let list=preferred.filter(eligible);
+  if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
+   s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
+  }
+@@ -62,7 +81,7 @@ function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId
+  if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];if(!used.has(q.id))s.used.push(q.id);
+  else if(q.kind==='general')(s.generalCycleUsed??=[]).push(q.id);
+  if(q.kind==='general')s.lastGeneralId=q.id;
+- s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
++ s.roundQuestionIndex=plan.slot;s.difficulty=q.difficulty||plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
+ function announceQuestion(s,now){if(!s.current)return;const lang=s.language==='fa'?'fa':'en',q=s.current,options=q[lang+'Options']||[],letters=lang==='fa'?['یک','دو','سه','چهار']:['A','B','C','D'],text=(lang==='en'?'Question '+s.serial+'. ':'سؤال '+s.serial+'. ')+(lang==='en'?(q.spoken||q.en):q.fa)+(options.length?' '+options.map((v,i)=>lang==='fa'?'گزینهٔ '+letters[i]+'، '+v:letters[i]+'. '+v).join('. ')+'. '+(lang==='en'?'Choose A, B, C or D, or type the answer.':'شمارهٔ گزینه یا خود پاسخ را بنویس.'):' '+phrase(s,'invite','',now));speak(s,text,'question',now);}
+ function closeQuestion(s,now,endRound=false){if(s.phase!=='playing')return false;const choices=(s.choices||[]).filter(isRealQuizPerson),correct=choices.filter(p=>p.answer===s.answer),counts=[1,2,3,4].map(n=>choices.filter(p=>p.answer===n).length);s.lastAnswer=s.current?.enOptions?.[s.answer-1]||s.answer;s.reveal={serial:s.serial,correctOption:s.current?.enOptions?.length?s.answer:null,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),counts,total:choices.length,correct:correct.length,fastest:[...correct].sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity)).slice(0,3)};revealCorrect(s,now);s.roundRemaining=Math.max(0,s.deadline-now);s.remaining=s.roundRemaining;s.endRoundAfterReveal=endRound||s.roundRemaining<=0;s.phase='reveal';s.deadline=null;s.questionDeadline=null;s.questionRemaining=0;const awards=Math.max(now,s.celebration?.endsAt||now)+(s.celebrationQueue||[]).reduce((n,p)=>n+p.duration,0);s.revealBreakMs=(s.questionBreak||2)*1000;s.revealBreakAnnounced=false;s.revealUntil=Math.max(now+6500,awards)+s.revealBreakMs;if(s.voice?.kind==='question')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>v.kind!=='question');const lang=s.language==='fa'?'fa':'en',letter=s.reveal.correctOption?(lang==='fa'?'گزینهٔ '+['یک','دو','سه','چهار'][s.reveal.correctOption-1]+'، ':'ABCD'[s.reveal.correctOption-1]+', '):'',answer=lang==='fa'?s.reveal.answerFa:s.reveal.answerEn,first=s.reveal.fastest[0];const text=lang==='en'?'The correct answer is '+letter+answer+'. '+s.reveal.correct+' of '+s.reveal.total+' got it right.'+(first?(spokenName(first.name)?' Fastest was '+spokenName(first.name)+'.':' The fastest answer took '+((first.elapsed||0)/1000).toFixed(1)+' seconds.'):''):'پاسخ درست '+letter+answer+' است. '+s.reveal.correct+' نفر از '+s.reveal.total+' نفر درست پاسخ دادند.'+(first?(spokenName(first.name)?' سریع‌ترین پاسخ از '+spokenName(first.name)+' بود.':' سریع‌ترین پاسخ در '+((first.elapsed||0)/1000).toFixed(1)+' ثانیه ثبت شد.'):'');speak(s,text,'reveal',now);return true;}
+ function finishShowRound(s,now){if(s.voice?.kind==='reveal')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>!['question','reveal'].includes(v.kind));revealWinners(s,now);s.phase='finished';s.finishedAt=now;s.winnerFrameMs=(s.winnerFrameSeconds??15)*1000;s.nextRoundAt=now+30000;s.remaining=0;s.deadline=null;s.questionDeadline=null;const leaders=rankViews(s,now).match.filter(p=>p.score>0).slice(0,3);
+diff --git a/question-history.mjs b/question-history.mjs
+index efce2d9..c05c4d4 100644
+--- a/question-history.mjs
++++ b/question-history.mjs
+@@ -2,7 +2,7 @@ import {canonicalQuestionId, QUESTION_ALIASES} from './public/large-math-bank.mj
+ import{spawn}from'node:child_process';
+ export function reserveRemote(payload){return new Promise((resolve,reject)=>{const child=spawn('python3',['history-store.py'],{env:process.env,stdio:['pipe','pipe','pipe']}),chunks=[];let size=0;const timer=setTimeout(()=>{child.kill();reject(Error('History storage timed out'));},140000);child.stdout.on('data',b=>{size+=b.length;if(size>15000000){child.kill();reject(Error('History response too large'));}else chunks.push(b);});child.stderr.resume();child.on('error',e=>{clearTimeout(timer);reject(e)});child.on('close',code=>{clearTimeout(timer);if(code!==0)return reject(Error('Question history storage unavailable'));try{resolve(JSON.parse(Buffer.concat(chunks).toString()))}catch{reject(Error('Invalid history response'));}});child.stdin.end(JSON.stringify(payload));});}
+ export function createQuestionHistory({state,candidates,start,persist,store=reserveRemote,enabled=Boolean(process.env.CROWN_HISTORY_REPO&&process.env.CROWN_HISTORY_TOKEN),now=Date.now}){
+- const counts={easy:8,medium:24,hard:8,general:16,afghanistan:12},minimum={easy:2,medium:6,hard:2,general:4,afghanistan:3};
++ const counts={easy:8,medium:24,hard:8,general:16,afghanistan:12,expertAfghanistan:12,expertGeneral:6},minimum={easy:2,medium:6,hard:2,general:4,afghanistan:3,expertAfghanistan:3,expertGeneral:2};
+  let inflight=null,active=[],initialized=false,nextAttempt=0;
+  if(enabled){
+   state.used=[...new Set((state.used||[]).map(canonicalQuestionId))];
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+index 51d0e6c..d8e5d9d 100644
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@ test('failed durable storage never starts a new question and a later successful
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23383);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23415);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,15 +18,15 @@ test('two old identities of the same Persian question consume one bank entry',()
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23382);
++ assert.equal(mathView(state,0).bankRemaining,23414);
+ });
+ 
+ test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
+  const s=mathState({},0);
+- const {general,medium,afghanistan}=questionInventory();
++ const {general,medium,afghanistan,expertAfghanistan,expertGeneral}=questionInventory();
+  const fresh=general.find(id=>id.startsWith('general:inverse-'));
+  s.demoEnabled=false;
+- s.used=[...general.filter(id=>id!==fresh),...afghanistan,...medium.slice(0,2001)];
++ s.used=[...general.filter(id=>id!==fresh),...afghanistan,...expertAfghanistan,...expertGeneral,...medium.slice(0,2001)];
+  s.historyReservations=[fresh];
+  mathControl(s,'start',null,1000);
+  assert.equal(s.current.id,fresh);
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+index 65ca903..07c131e 100644
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -43,8 +43,12 @@ test('Persian mixed mode prioritizes Afghanistan without changing numeric mode',
+   const categories=[];
+   for(let i=0;i<4;i++){
+    categories.push(s.category);
++   if(mode==='mixed')assert.equal(s.difficulty,'very-hard');
+    advance(s,2000+i*20000);
+   }
+-  assert.deepEqual(categories,mode==='mixed'?['afghanistan','afghanistan','afghanistan','math']:['math','math','math','math']);
++  if(mode==='mixed'){
++  assert.deepEqual(categories.slice(0,3),['afghanistan','afghanistan','afghanistan']);
++  assert.ok(['general','world','science'].includes(categories[3]));
++ }else assert.deepEqual(categories,['math','math','math','math']);
+  }
+ });
