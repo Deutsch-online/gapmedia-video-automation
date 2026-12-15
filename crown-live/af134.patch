@@ -1,0 +1,85 @@
+diff --git a/public/expanded-general.mjs b/public/expanded-general.mjs
+index e5c7fce..8a0ce04 100644
+--- a/public/expanded-general.mjs
++++ b/public/expanded-general.mjs
+@@ -106,6 +106,46 @@ const afghanistanFacts=[
+  ['Which Afghan cricketer is known as a leg-spin bowler?','کدام کریکت‌باز افغانستان به توپ‌اندازی لگ‌اسپین معروف است؟','Rashid Khan|Lionel Messi|Roger Federer|Usain Bolt','راشد خان|لیونل مسی|راجر فدرر|یوسین بولت'],
+  ['In which sport did Rohullah Nikpai win Olympic medals for Afghanistan?','روح‌الله نیکپا در کدام ورزش برای افغانستان مدال المپیک گرفت؟','Taekwondo|Boxing|Wrestling|Judo','تکواندو|بوکس|کشتی|جودو'],
+  ['Which Afghan musician is often called the Elvis of Afghanistan?','به کدام هنرمند افغانستان لقب الویس افغانستان داده‌اند؟','Ahmad Zahir|Ustad Sarahang|Ahmad Wali|Farhad Darya','احمد ظاهر|استاد سرآهنگ|احمد ولی|فرهاد دریا'],
++ ['What is the provincial capital of Parwan?','مرکز ولایت پروان کدام شهر است؟','Charikar|Mahmud-e Raqi|Bazarak|Maydan Shahr','چاریکار|محمود راقی|بازارک|میدان شهر'],
++ ['What is the provincial capital of Kapisa?','مرکز ولایت کاپیسا کدام شهر است؟','Mahmud-e Raqi|Charikar|Bazarak|Pul-e Alam','محمود راقی|چاریکار|بازارک|پل علم'],
++ ['What is the provincial capital of Logar?','مرکز ولایت لوگر کدام شهر است؟','Pul-e Alam|Gardez|Sharana|Maydan Shahr','پل علم|گردیز|شرنه|میدان شهر'],
++ ['What is the provincial capital of Laghman?','مرکز ولایت لغمان کدام شهر است؟','Mehtarlam|Asadabad|Parun|Jalalabad','مهترلام|اسعدآباد|پارون|جلال‌آباد'],
++ ['What is the provincial capital of Paktika?','مرکز ولایت پکتیکا کدام شهر است؟','Sharana|Gardez|Qalat|Nili','شرنه|گردیز|قلات|نیلی'],
++ ['What is the provincial capital of Zabul?','مرکز ولایت زابل کدام شهر است؟','Qalat|Sharana|Tarin Kot|Lashkar Gah','قلات|شرنه|ترینکوت|لشکرگاه'],
++ ['What is the provincial capital of Uruzgan?','مرکز ولایت ارزگان کدام شهر است؟','Tarin Kot|Qalat|Nili|Zaranj','ترینکوت|قلات|نیلی|زرنج'],
++ ['What is the provincial capital of Daykundi?','مرکز ولایت دایکندی کدام شهر است؟','Nili|Tarin Kot|Bamyan|Maydan Shahr','نیلی|ترینکوت|بامیان|میدان شهر'],
++ ['What is the provincial capital of Badghis?','مرکز ولایت بادغیس کدام شهر است؟','Qala-e Naw|Maymana|Herat|Farah','قلعهٔ نو|میمنه|هرات|فراه'],
++ ['What is the provincial capital of Jawzjan?','مرکز ولایت جوزجان کدام شهر است؟','Sheberghan|Maymana|Aybak|Charikar','شبرغان|میمنه|ایبک|چاریکار'],
++ ['What is the provincial capital of Panjshir?','مرکز ولایت پنجشیر کدام شهر است؟','Bazarak|Charikar|Mahmud-e Raqi|Taloqan','بازارک|چاریکار|محمود راقی|تالقان'],
++ ['What is the provincial capital of Takhar?','مرکز ولایت تخار کدام شهر است؟','Taloqan|Fayzabad|Aybak|Kunduz','تالقان|فیض‌آباد|ایبک|کندز'],
++ ['What is the provincial capital of Nuristan?','مرکز ولایت نورستان کدام شهر است؟','Parun|Mehtarlam|Asadabad|Fayzabad','پارون|مهترلام|اسعدآباد|فیض‌آباد'],
++ ['Which province contains the historic Buddhist site of Mes Aynak?','محوطهٔ باستانی بودایی مس عینک در کدام ولایت است؟','Logar|Kapisa|Wardak|Ghazni','لوگر|کاپیسا|میدان وردک|غزنی'],
++ ['Which Kabul garden contains the tomb of Babur?','آرامگاه بابر در کدام باغ کابل است؟','Bagh-e Babur|Bagh-e Bala|Paghman Gardens|Bagh-e Chehel Sotun','باغ بابر|باغ بالا|باغ پغمان|باغ چهل‌ستون'],
++ ['Which Afghan king commissioned Darul Aman Palace in the 1920s?','قصر دارالامان در دههٔ ۱۹۲۰ به دستور کدام پادشاه افغانستان ساخته شد؟','Amanullah Khan|Habibullah Khan|Zahir Shah|Abdur Rahman Khan','امان‌الله خان|حبیب‌الله خان|ظاهرشاه|عبدالرحمان خان'],
++ ['In which year did Afghanistan celebrate the return of its independence in foreign affairs?','افغانستان استقلال امور خارجی خود را در کدام سال میلادی به‌دست آورد؟','1919|1901|1933|1945','۱۹۱۹|۱۹۰۱|۱۹۳۳|۱۹۴۵'],
++ ['Which monarch founded the Durrani Empire in 1747?','کدام پادشاه امپراتوری درانی را در سال ۱۷۴۷ میلادی بنیان گذاشت؟','Ahmad Shah Durrani|Mirwais Hotak|Timur Shah Durrani|Dost Mohammad Khan','احمدشاه درانی|میرویس هوتک|تیمورشاه درانی|دوست‌محمد خان'],
++ ['Which city was the first capital of the Durrani Empire under Ahmad Shah?','نخستین پایتخت امپراتوری درانی در زمان احمدشاه کدام شهر بود؟','Kandahar|Kabul|Herat|Ghazni','قندهار|کابل|هرات|غزنی'],
++ ['Which historic city was the capital of the Ghaznavid dynasty under Mahmud?','در زمان سلطان محمود، پایتخت غزنویان کدام شهر بود؟','Ghazni|Balkh|Kabul|Kunduz','غزنی|بلخ|کابل|کندز'],
++ ['Which country is connected to Herat province by the Islam Qala crossing?','گذرگاه اسلام‌قلعه ولایت هرات را با کدام کشور وصل می‌کند؟','Iran|Pakistan|China|Uzbekistan','ایران|پاکستان|چین|ازبکستان'],
++ ['Which country is connected to Afghanistan by the Hairatan Friendship Bridge over the Amu Darya?','پل دوستی حیرتان روی آمو دریا، افغانستان را با کدام کشور وصل می‌کند؟','Uzbekistan|Turkmenistan|Iran|Pakistan','ازبکستان|ترکمنستان|ایران|پاکستان'],
++ ['Which province contains the Afghan side of the Torkham crossing?','سمت افغانستانِ گذرگاه تورخم در کدام ولایت است؟','Nangarhar|Kunar|Paktia|Khost','ننگرهار|کنر|پکتیا|خوست'],
++ ['Which river flows through the city of Kabul?','کدام دریا از شهر کابل می‌گذرد؟','Kabul River|Helmand River|Hari River|Amu Darya','دریای کابل|دریای هلمند|هریرود|آمو دریا'],
++ ['Which reservoir is a popular recreation spot west of Kabul?','کدام جهیل مصنوعی تفریحگاه شناخته‌شده‌ای در غرب کابل است؟','Qargha Lake|Lake Victoria|Lake Titicaca|Lake Baikal','جهیل قرغه|جهیل ویکتوریا|جهیل تیتیکاکا|جهیل بایکال'],
++ ['Which railway border town in Balkh lies on the Amu Darya?','کدام شهر مرزیِ دارای خط آهن در بلخ، کنار آمو دریا است؟','Hairatan|Torkham|Islam Qala|Spin Boldak','حیرتان|تورخم|اسلام‌قلعه|سپین‌بولدک'],
++ ['Which blue gemstone is famously mined in Sar-e Sang, Badakhshan?','سَرِ سنگ بدخشان به کدام سنگ قیمتی آبی مشهور است؟','Lapis lazuli|Emerald|Ruby|Amber','لاجورد|زمرد|یاقوت سرخ|کهربا'],
++ ['Which green gemstone is Panjshir especially known for?','پنجشیر به کدام سنگ قیمتی سبز شهرت دارد؟','Emerald|Lapis lazuli|Ruby|Onyx','زمرد|لاجورد|یاقوت سرخ|عقیق سیاه'],
++ ['What type of instrument is the Afghan rubab?','رباب افغانستان از کدام نوع ساز است؟','Plucked string instrument|Wind instrument|Keyboard instrument|Drum','ساز زهی زخمه‌ای|ساز بادی|ساز شستی‌دار|طبل'],
++ ['Which instrument traditionally accompanies attan with a strong drumbeat?','در اتن، ضرب‌آهنگ قوی معمولاً با کدام ساز نواخته می‌شود؟','Dhol|Rubab|Sitar|Flute','دهل|رباب|سیتار|نی'],
++ ['What kind of food is shorwa in Afghanistan?','شوربا در آشپزی افغانستان چه نوع خوراک است؟','Soup or stew|Sweet pastry|Flatbread|Rice dessert','سوپ یا خورش|شیرینی|نان نازک|دسر برنج'],
++ ['What kind of food is sheer berenj?','شیر برنج چه نوع خوراک است؟','Rice cooked in milk|Grilled lamb|Lentil soup|Stuffed bread','برنج پخته‌شده در شیر|گوشت گوسفند کبابی|شوربای عدس|نان پُرشده'],
++ ['Which spice is harvested from the stigmas of a crocus and grown in Herat?','کدام ادویه از کلالهٔ گل کروکوس به‌دست می‌آید و در هرات کشت می‌شود؟','Saffron|Cumin|Turmeric|Cardamom','زعفران|زیره|زردچوبه|هیل'],
++ ['Which red fruit is Kandahar famous for producing?','قندهار به تولید کدام میوهٔ سرخ شهرت دارد؟','Pomegranate|Strawberry|Raspberry|Cherry','انار|توت‌زمینی|تمشک|گیلاس'],
++ ['What is the common Dari name for dried grapes?','در دری به انگور خشک معمولاً چه می‌گویند؟','Keshmesh|Tokhm|Sir|Nar','کشمش|تخم|سیر|نار'],
++ ['What is the first month of Afghanistan’s Solar Hijri calendar called?','ماه نخست تقویم هجری خورشیدی افغانستان چه نام دارد؟','Hamal|Sawr|Jawza|Saratan','حمل|ثور|جوزا|سرطان'],
++ ['What is the final month of Afghanistan’s Solar Hijri calendar called?','ماه آخر تقویم هجری خورشیدی افغانستان چه نام دارد؟','Hut|Dalw|Jadi|Qaws','حوت|دلو|جدی|قوس'],
++ ['What season begins with Nowruz in Afghanistan?','با نوروز در افغانستان کدام فصل آغاز می‌شود؟','Spring|Summer|Autumn|Winter','بهار|تابستان|خزان|زمستان'],
++ ['In Afghanistan, which sport is played by the national team known as the Lions of Khorasan?','تیم ملی افغانستان با لقب شیران خراسان در کدام ورزش بازی می‌کند؟','Football|Cricket|Basketball|Volleyball','فوتبال|کریکت|بسکتبال|والیبال'],
++ ['In which sport did Afghanistan defeat Bangladesh to reach its first men’s T20 World Cup semifinal in 2024?','افغانستان در سال ۲۰۲۴ با پیروزی بر بنگلادش در کدام ورزش برای نخستین بار به نیمه‌نهایی جام جهانی بیست‌آورهٔ مردان رسید؟','Cricket|Football|Hockey|Volleyball','کریکت|فوتبال|هاکی|والیبال'],
+ ];
+ export const AFGHANISTAN_QUESTIONS=afghanistanFacts.map(([en,fa,enChoices,faChoices],index)=>{
+  const answer=index%4;
+diff --git a/public/math-duel.html b/public/math-duel.html
+index bdf706b..d38176d 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -44,4 +44,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=133"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=134"></script></body></html>
+\ No newline at end of file
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+index d78695b..0faf532 100644
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@ test('failed durable storage never starts a new question and a later successful
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23313);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23353);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,7 +18,7 @@ test('two old identities of the same Persian question consume one bank entry',()
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23312);
++ assert.equal(mathView(state,0).bankRemaining,23352);
+ });
+ 
+ test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
