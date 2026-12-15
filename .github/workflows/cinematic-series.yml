@@ -9,6 +9,7 @@ on:
     branches: [main, codex/cinematic-series-daily]
     paths:
       - .cinematic-series-request.json
+      - .trigger-daily-dispatch
       - .cinematic-series.json
       - .github/workflows/cinematic-series.yml
       - ai-cast/cinematic-series.py
@@ -183,14 +184,26 @@ jobs:
           set -euo pipefail
           force=false
           if [[ "${INPUT_FORCE:-false}" == true ]]; then force=true; fi
-          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD~1 HEAD | grep -Fxq .cinematic-series-request.json; then
-            force=true
+          changed=""
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            # The checkout intentionally uses current main for state; use the event commit for trigger paths.
+            if ! git cat-file -e "${GITHUB_SHA}^"; then
+              git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+            fi
+            changed=$(git diff --name-only "${GITHUB_SHA}^" "$GITHUB_SHA")
+            if grep -Fxq .cinematic-series-request.json <<<"$changed"; then
+              force=true
+            fi
           fi
           echo "force=$force" >> "$GITHUB_OUTPUT"
-          # Code/config pushes validate only; an explicit production request may start a run.
+          # Ordinary code pushes only validate. The existing external daily heartbeat
+          # can make up a missed schedule, but must go through the normal Berlin-day gate.
           if [[ "$GITHUB_EVENT_NAME" == push && "$force" == false ]]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            if ! grep -Fxq .trigger-daily-dispatch <<<"$changed" ||
+               ! git show "${GITHUB_SHA}:.trigger-daily-dispatch" | python -c 'import datetime,json,sys; from zoneinfo import ZoneInfo; p=json.load(sys.stdin); sys.exit(not (p.get("source")=="cloudflare-scheduled" and p.get("date")==datetime.datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat() and p.get("batch") in {"morning","evening"}))'; then
+              echo "go=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           if [[ "$force" == true ]]; then
             python ai-cast/cinematic-series.py gate --force
