@@ -1,170 +1,26 @@
 --- a/public/gift-panel/index.html
 +++ b/public/gift-panel/index.html
-@@ -242,8 +242,7 @@
+@@ -242,3 +242,5 @@
  .arrival-toast>small{font-size:clamp(8px,2.4cqw,15px)}
--.arrival-track:has(> :is([data-follow],[data-like])){z-index:9}
--.arrival-toast:is([data-follow],[data-like]){width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
--.arrival-toast:is([data-follow],[data-like]) .avatar{width:min(14cqw,66px);height:min(14cqw,66px)}
--.arrival-toast:is([data-follow],[data-like]) strong{max-width:100%;font-size:clamp(12px,3.8cqw,21px);overflow-wrap:anywhere}
--.arrival-toast[data-like]{animation-duration:3.5s}
--.arrival-toast:is([data-follow],[data-like])>small{font-size:clamp(10px,3.1cqw,19px);font-weight:750;color:#c1fff1}
-+.arrival-track:has(> [data-follow]){z-index:9}
-+.arrival-toast[data-follow]{width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
-+.arrival-toast[data-follow] .avatar{width:min(14cqw,66px);height:min(14cqw,66px)}
-+.arrival-toast[data-follow] strong{max-width:100%;font-size:clamp(12px,3.8cqw,21px);overflow-wrap:anywhere}
-+.arrival-toast[data-follow]>small{font-size:clamp(10px,3.1cqw,19px);font-weight:750;color:#c1fff1}
- @keyframes arrival-track{0%{bottom:2%;opacity:0}27%,87%{bottom:46%;opacity:1}100%{bottom:48%;opacity:0}}
-@@ -510,2 +509,3 @@
- <button id="tab-rewards" role="tab" aria-controls="pane-rewards" aria-selected="false" tabindex="-1">پاداش گیفت</button>
-+<button id="tab-ranking-display" role="tab" aria-controls="pane-ranking-display" aria-selected="false" tabindex="-1">لایکرها و گیفترها</button>
- <button id="tab-output-settings" role="tab" aria-controls="pane-output-settings" aria-selected="false" tabindex="-1">تنظیمات خروجی لایو</button>
-@@ -676,2 +676,13 @@
- </section>
-+<section id="pane-ranking-display" class="panel tabpane" role="tabpanel" aria-labelledby="tab-ranking-display" hidden>
-+<h2>لایکرها و گیفترها</h2>
-+<form id="ranking-display-form">
-+<label><input id="ranking-like-visible" type="checkbox" checked>نمایش لایکرها</label>
-+<label>تعداد لایکرها<input id="ranking-like-count" type="number" dir="ltr" min="1" max="10" value="10" required></label>
-+<label><input id="ranking-gift-visible" type="checkbox" checked>نمایش گیفترها</label>
-+<label>تعداد گیفترها<input id="ranking-gift-count" type="number" dir="ltr" min="1" max="10" value="10" required></label>
-+<button type="submit">ذخیره تنظیمات فهرست‌ها</button>
-+</form>
-+<p id="ranking-display-status" role="status"></p>
-+</section>
- <section id="pane-output-settings" class="panel tabpane" role="tabpanel" aria-labelledby="tab-output-settings" hidden>
-@@ -816,2 +827,10 @@
-   "نمایش بازی":"Show game",
-+  "لایکرها و گیفترها":"Likers and gifters",
-+  "نمایش لایکرها":"Show likers",
-+  "تعداد لایکرها":"Number of likers",
-+  "نمایش گیفترها":"Show gifters",
-+  "تعداد گیفترها":"Number of gifters",
-+  "ذخیره تنظیمات فهرست‌ها":"Save list settings",
-+  "تنظیمات فهرست‌ها ذخیره شد.":"List settings saved.",
-+  "ذخیره تنظیمات فهرست‌ها انجام نشد.":"List settings could not be saved.",
-   "نمایش فهرست در لایو":"Show winners on LIVE",
-@@ -1123,3 +1142,3 @@
-   selectTabInGroup(tab, tabs);
--  effectFrame.hidden = !['tab-demo','tab-output','tab-output-settings','tab-card-game'].includes(tab.id);
-+  effectFrame.hidden = !['tab-demo','tab-output','tab-output-settings','tab-card-game','tab-ranking-display'].includes(tab.id);
-   if (!effectFrame.hidden) {
-@@ -1859,3 +1878,36 @@
- 
-+let rankingDisplay;
-+let rankingFormEdited = false;
-+
-+function applyRankingDisplay(settings) {
-+  rankingDisplay = settings;
-+  if (overlay || rankingFormEdited) return;
-+  for (const type of ['like', 'gift']) {
-+    get('ranking-' + type + '-visible').checked = settings[type].visible;
-+    get('ranking-' + type + '-count').value = settings[type].count;
-+  }
-+}
-+
- if (!overlay) {
-+  const rankingForm = get('ranking-display-form');
-+  rankingForm.addEventListener('input', () => { rankingFormEdited = true; });
-+  rankingForm.addEventListener('submit', async event => {
-+    event.preventDefault();
-+    const button = rankingForm.querySelector('button');
-+    const status = get('ranking-display-status');
-+    button.disabled = true;
-+    try {
-+      const rankingsDisplay = Object.fromEntries(['like', 'gift'].map(type => [type, {
-+        visible:get('ranking-' + type + '-visible').checked,
-+        count:get('ranking-' + type + '-count').valueAsNumber
-+      }]));
-+      const response = await submitPanelCommand({action:'set-ranking-display', rankingsDisplay});
-+      if (!response.ok) throw Error('Ranking settings rejected');
-+      rankingFormEdited = false;
-+      applyRankingDisplay((await response.json()).rankingSettings);
-+      setPanelText(status, 'تنظیمات فهرست‌ها ذخیره شد.');
-+    } catch {
-+      setPanelText(status, 'ذخیره تنظیمات فهرست‌ها انجام نشد.');
-+    } finally { button.disabled = false; }
-+  });
-   positionSelect.addEventListener('change', () => {
-@@ -2184,19 +2236,2 @@
- 
--const seenGameLikes = new Set();
--
--function showGameLikes(pulses) {
--  if (!overlay || get('live-card-game').hidden) return;
--  for (const pulse of pulses) {
--    if (!pulse.profile || pulse.spotlight) continue;
--    const key = pulse.at + ':' + pulse.id + ':' + pulse.profile.userId;
--    if (seenGameLikes.has(key)) continue;
--    seenGameLikes.add(key);
--    if (seenGameLikes.size > 2000) seenGameLikes.delete(seenGameLikes.values().next().value);
--    const card = { ...eventProfile({ ...pulse.profile, type:'like' }), likes:pulse.profile.total, userId:pulse.profile.userId };
--    const pending = sideArrivals.findIndex(item => item.type === 'like' && item.userId === card.userId);
--    if (pending >= 0) sideArrivals[pending] = card;
--    else showSideArrival(card);
--  }
--}
--
- function renderRankings(boards) {
-@@ -2206,5 +2241,6 @@
-   collectLikeThanks(boards.like.announcements ?? []);
--  showGameLikes(boards.like.announcements ?? []);
-   for (const type of ['like', 'gift']) {
--    const { rows, spotlightUntil, revision } = boards[type];
-+    const { rows:ranked, spotlightUntil, revision } = boards[type];
-+    const setting = rankingDisplay?.[type];
-+    const rows = setting?.visible === false ? [] : ranked.slice(0, setting?.count ?? 10);
-     const key = JSON.stringify([language, revision, ...rows.map(row => row.userId)]);
-@@ -2695,4 +2731,4 @@
-     const label = document.createElement('small');
--    if (card.type === 'follow' || card.type === 'like') {
--      toast.setAttribute('data-' + card.type, '');
-+    if (card.type === 'follow') {
-+      toast.setAttribute('data-follow', '');
-       const name = document.createElement('strong');
-@@ -2701,3 +2737,3 @@
-       label.dir = 'ltr';
--      label.textContent = card.type === 'like' ? '♥ ' + formatCount(card.likes) : 'Thanks for the follow!';
-+      label.textContent = 'Thanks for the follow!';
-       toast.append(profileAvatar(card, '♙'), name, label);
-@@ -2708,3 +2744,3 @@
+-.arrival-track:has(> [data-follow]){z-index:9}
++.arrival-track:has(> :is([data-follow],[data-game-arrival])){z-index:9}
++.arrival-toast[data-game-arrival]{bottom:8%;width:min(35cqw,180px);animation:none}
++.arrival-toast[data-game-arrival] .avatar{width:min(13cqw,62px);height:min(13cqw,62px)}
+ .arrival-toast[data-follow]{width:min(43cqw,260px);padding:clamp(8px,2.7cqw,17px);border-color:#9ef9e3;background:#152b3bf5;box-shadow:0 0 16px #75ebd187}
+@@ -2741,6 +2743,7 @@
+       label.textContent = translate('خوش آمدید');
+-      toast.append(profileAvatar(card), label);
++      if (card.gameArrival) toast.setAttribute('data-game-arrival', '');
++      toast.append(profileAvatar(card, card.gameArrival ? '♙' : ''), label);
+     }
      track.append(toast);
--    sideTimer = setTimeout(showNext, card.type === 'like' ? 3500 : welcomeDuration);
-+    sideTimer = setTimeout(showNext, welcomeDuration);
+-    sideTimer = setTimeout(showNext, welcomeDuration);
++    sideTimer = setTimeout(showNext, card.gameArrival ? 5000 : welcomeDuration);
    }
-@@ -3399,2 +3435,3 @@
-         initialPosition = payload.likePosition;
-+        if (payload.rankingSettings) applyRankingDisplay(payload.rankingSettings);
-         if (typeof payload.liveVoice === 'boolean' &&
---- a/server.mjs
-+++ b/server.mjs
-@@ -27,2 +27,6 @@
- let likePosition;
-+let rankingSettings = {
-+  like: { visible:true, count:10 },
-+  gift: { visible:true, count:10 }
-+};
- let liveVoice = true;
-@@ -392,2 +396,3 @@
-         likePosition,
-+        rankingSettings,
-         liveVoice,
-@@ -403,3 +408,3 @@
-       if (!admin && !fromPanel(request)) return json(response, 403, { reason: 'panel_origin_required' });
--      const { action, username, position, eventId, enabled, voiceLanguage, restore, previousBoot, gameAction, gamePlayerId, gameUsername, gameLanguage, gameCardCount } = await readJson(request);
-+      const { action, username, position, eventId, enabled, voiceLanguage, restore, previousBoot, gameAction, gamePlayerId, gameUsername, gameLanguage, gameCardCount, rankingsDisplay } = await readJson(request);
-       if (action === 'winner-reports') {
-@@ -437,2 +442,14 @@
-         return json(response, 200, { liveVoice });
-+      }
-+      if (action === 'set-ranking-display') {
-+        const { like, gift } = rankingsDisplay ?? {};
-+        if (![like, gift].every(item => typeof item?.visible === 'boolean' &&
-+            Number.isInteger(item.count) && item.count >= 1 && item.count <= 10)) {
-+          return json(response, 400, { reason:'invalid_ranking_display' });
-+        }
-+        rankingSettings = {
-+          like:{ visible:like.visible, count:like.count },
-+          gift:{ visible:gift.visible, count:gift.count }
-+        };
-+        return json(response, 200, { rankingSettings });
-       }
+@@ -2808,2 +2811,6 @@
+   announce('join', event);
++  if (!get('live-card-game').hidden) {
++    showSideArrival({ ...card, gameArrival:true });
++    return;
++  }
+   const now = Date.now();

@@ -34,8 +34,8 @@ jobs:
           from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
 
           repo = 'afgtakrun/fire-wave-gift-panel'
-          base = 'cb31fcc26744e3763b9927a14d01a3511abd3e49'
-          paths = ('public/gift-panel/index.html', 'server.mjs')
+          base = 'f0056f986950fe147b3dd2b17d02bc00dbedb520'
+          paths = ('public/gift-panel/index.html',)
           token = os.environ.get('HF_TOKEN')
           if not token:
               raise SystemExit('HF_TOKEN is not configured in this repository.')
@@ -53,7 +53,7 @@ jobs:
               result = api.create_commit(
                   repo_id=repo, repo_type='space', revision='main', parent_commit=base,
                   operations=[CommitOperationAdd(path_in_repo=path, path_or_fileobj=Path(work) / path) for path in paths],
-                  commit_message='Add separate LIVE ranking controls and remove ordinary like pop-ups',
+                  commit_message='Show new arrivals in the lower right during the game',
               )
               print('Published Hugging Face commit:', result.oid)
           PY
@@ -72,7 +72,7 @@ jobs:
                       control = response.read().decode()
                   with urlopen(base + '/api/studio?events=joins-gifts', timeout=8) as response:
                       state = response.read().decode()
-                  if 'function showGameLikes' not in live and 'function collectLikeThanks' in live and 'tab-ranking-display' in control and '"rankingSettings"' in state:
+                  if 'data-game-arrival' in live and 'card.gameArrival ? 5000' in live and 'function collectLikeThanks' in live and 'tab-ranking-display' in control and '"rankingSettings"' in state:
                       print('LIVE and control panel verified:', base)
                       break
               except OSError:
