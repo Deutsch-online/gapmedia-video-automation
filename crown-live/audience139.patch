@@ -1,0 +1,261 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index fbf6664..9958f00 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,4 +1,4 @@
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb,giftArtwork} from './quiz-show-view.mjs?v=138';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb,giftArtwork} from './quiz-show-view.mjs?v=139';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+@@ -212,7 +212,7 @@ function updateLiveButtons(){
+   document.querySelector('[data-action='+action+']').disabled=!authed||latest?.liveEnded||(action==='next'&&latest?.phase!=='playing'&&!latest?.awaitingHost);
+  }
+ }
+-function render(s){if(screen)s=liveOnlySnapshot(s);latest=s;updateLiveButtons();if(!screen)renderHostScript(s);$('liveOutro').hidden=!s.liveEnded;document.body.classList.toggle('live-ended',s.liveEnded);for(const key of displaySettings){if(document.activeElement!==$(key))$(key).value=s[key];}document.body.style.setProperty('--like-avatar-size',s.likePortraitSize/100);document.body.style.setProperty('--gift-avatar-size',s.giftPortraitSize/100);renderRoundSummary(s);if(positionDraft&&!positionDragging&&positionDraft.x===(s.arrivalX??100)&&positionDraft.y===(s.arrivalY??65))positionDraft=null;layoutArrival();document.body.dataset.arrivalMotion=s.arrivalMotion||'up';$('arrivalBanner').style.setProperty('--bubble-scale',String((s.arrivalSize??100)/100));if(document.activeElement!==$('arrivalSize'))$('arrivalSize').value=String(s.arrivalSize??100);$('arrivalSizeValue').textContent=String(s.arrivalSize??100)+'%';$('arrivalMotion').value=s.arrivalMotion||'up';document.body.dataset.arrivalSide=s.arrivalSide||'right';$('arrivalSide').value=s.arrivalSide||'right';received=performance.now();translate();document.querySelector('h1').textContent=t(s.questionMode==='numbers'?'titleNumbers':'titleMixed');for(const b of document.querySelectorAll('[data-mode]')){const selected=b.dataset.mode===s.questionMode;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;}$('questionDuration').value=String(s.questionDuration||0);if(document.activeElement!==$('outputVolume'))$('outputVolume').value=Math.round((s.outputVolume??.85)*100);$('outputVolumeValue').textContent=Math.round((s.outputVolume??.85)*100)+'%';$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio)audio.volume=screen?(s.outputVolume??.85):monitorVolume;$('question').textContent=s.question;$('question').classList.toggle('general-question',s.kind==='general');$('options').replaceChildren(...s.options.map((v,i)=>optionRow(v,i,s)));$('selectionFeed').replaceChildren(...(s.options.length?[]:(s.choices||[]).slice(-6).map(p=>row(p.name,fmt(p.answer),p))));$('serial').textContent=t('question')+' '+fmt(s.serial)+' · '+t('round')+' '+fmt(s.round);$('last').textContent=s.lastAnswer===null?'':t('previous')+s.lastAnswer;const top=s.players[0];const total=s.totalPoints||0;$('boss').value=total%1000;$('bossPoints').textContent=fmt(total%1000)+' / '+fmt(1000)+' XP';$('level').textContent=t('level')+' '+fmt(1+Math.floor(total/1000));$('leader').textContent=top?top.name+' · '+fmt(top.points):t('waiting');$('ranking').replaceChildren(...s.players.slice(0,screen?((s.waiting||[]).length?4:6):10).map((p,i)=>leaderRow(p,i)));$('responses').replaceChildren(...s.responses.filter(p=>p.correct!==false&&p.points>0).slice(screen?-6:-10).reverse().map(p=>row(p.name,((p.answerLabel&&/^\d{1,4}$/.test(p.answerLabel))?p.answerLabel:fmt(p.answer))+' · +10',p)));for(const id of ['ranking','responses'])if(!$(id).children.length){const p=document.createElement('p');p.className='empty';p.textContent=t('waiting');$(id).append(p)}if(document.activeElement!==$('duration')&&!durationSaveId)$('duration').value=s.seconds;renderSpotlight(s.phase==='finished'||s.celebration?null:s.spotlight,s.community?.supporters?.find(p=>p.id===s.spotlight?.person.id)?.lastGift);renderCommunity(s.community,s.spotlight);renderWaiting(s.waiting||[]);renderArrival(s.arrival);renderCelebration(s.celebration);$('spotlightEnabled').checked=s.spotlightEnabled;$('hostControl').checked=s.hostControl;$('auto').disabled=s.hostControl||s.quizBot;$('demo').disabled=s.hostControl||s.quizBot;$('auto').checked=s.auto&&!s.hostControl;$('demo').checked=s.demoEnabled;$('demoStatus').textContent=t('rankRule');$('demoStatus').hidden=false;$('voice').checked=s.voiceEnabled;$('outputLanguage').value=s.language;$('answerHint').textContent=t(s.options.length?'option':'number');$('history').textContent=t('history')+': '+fmt(s.usedCount)+' / '+fmt(s.questionCount);if(s.liveEnded||!s.voiceEnabled||s.phase==='paused'){clearPlayback()}else{if(currentVoice&&!voiceIsCurrent(currentVoice))stopVoice();playVoice(s.voice);drainVoice();}$('bankTotal').textContent=fmt(s.bankTotal??s.questionCount);$('bankRemaining').textContent=fmt(s.bankRemaining??Math.max(0,s.questionCount-s.usedCount));$('bankStorage').textContent=t(s.historyConfigured?'bankDurable':'bankLocal');$('bankSaveStatus').textContent=historySaveId?t('bankSaving'):t(s.historyStatus==='error'?'bankError':s.historyStatus==='loading'?'bankSyncing':'bankSaved');$('bankLastSaved').textContent=s.historySavedAt?new Date(s.historySavedAt).toLocaleString(language()==='fa'?'fa-IR':'en-US'):'—';renderQuizShow(s,{row,fmt,language,t});animateAnswerArrivals(s);tick()}
++function render(s){if(screen)s=liveOnlySnapshot(s);latest=s;updateLiveButtons();if(!screen)renderHostScript(s);$('liveOutro').hidden=!s.liveEnded;document.body.classList.toggle('live-ended',s.liveEnded);for(const key of displaySettings){if(document.activeElement!==$(key))$(key).value=s[key];}document.body.style.setProperty('--like-avatar-size',s.likePortraitSize/100);document.body.style.setProperty('--gift-avatar-size',s.giftPortraitSize/100);renderRoundSummary(s);if(positionDraft&&!positionDragging&&positionDraft.x===(s.arrivalX??100)&&positionDraft.y===(s.arrivalY??65))positionDraft=null;layoutArrival();document.body.dataset.arrivalMotion=s.arrivalMotion||'up';$('arrivalBanner').style.setProperty('--bubble-scale',String((s.arrivalSize??100)/100));if(document.activeElement!==$('arrivalSize'))$('arrivalSize').value=String(s.arrivalSize??100);$('arrivalSizeValue').textContent=String(s.arrivalSize??100)+'%';$('arrivalMotion').value=s.arrivalMotion||'up';document.body.dataset.arrivalSide=s.arrivalSide||'right';$('arrivalSide').value=s.arrivalSide||'right';received=performance.now();translate();document.querySelector('h1').textContent=t(s.questionMode==='numbers'?'titleNumbers':'titleMixed');for(const b of document.querySelectorAll('[data-mode]')){const selected=b.dataset.mode===s.questionMode;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;}$('questionDuration').value=String(s.questionDuration||0);if(document.activeElement!==$('outputVolume'))$('outputVolume').value=Math.round((s.outputVolume??.85)*100);$('outputVolumeValue').textContent=Math.round((s.outputVolume??.85)*100)+'%';$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio)audio.volume=screen?(s.outputVolume??.85):monitorVolume;$('question').textContent=s.question;$('question').classList.toggle('general-question',s.kind==='general');$('options').replaceChildren(...s.options.map((v,i)=>optionRow(v,i,s)));$('selectionFeed').replaceChildren(...(s.options.length?[]:(s.choices||[]).slice(-6).map(p=>row(p.name,fmt(p.answer),p))));$('serial').textContent=t('question')+' '+fmt(s.serial)+' · '+t('round')+' '+fmt(s.round);$('last').textContent=s.lastAnswer===null?'':t('previous')+s.lastAnswer;const top=s.players[0];const total=s.totalPoints||0;$('boss').value=total%1000;$('bossPoints').textContent=fmt(total%1000)+' / '+fmt(1000)+' XP';$('level').textContent=t('level')+' '+fmt(1+Math.floor(total/1000));$('leader').textContent=top?top.name+' · '+fmt(top.points):t('waiting');$('ranking').replaceChildren(...s.players.slice(0,screen?((s.waiting||[]).length?4:6):10).map((p,i)=>leaderRow(p,i)));$('responses').replaceChildren(...s.responses.filter(p=>p.correct!==false&&p.points>0).slice(screen?-6:-10).reverse().map(p=>row(p.name,((p.answerLabel&&/^\d{1,4}$/.test(p.answerLabel))?p.answerLabel:fmt(p.answer))+' · +10',p)));for(const id of ['ranking','responses'])if(!$(id).children.length){const p=document.createElement('p');p.className='empty';p.textContent=t('waiting');$(id).append(p)}if(document.activeElement!==$('duration')&&!durationSaveId)$('duration').value=s.seconds;renderSpotlight(s.phase==='finished'||s.celebration?null:s.spotlight,s.community?.supporters?.find(p=>p.id===s.spotlight?.person.id)?.lastGift);renderCommunity(s.community,s.spotlight);renderWaiting(s.waiting||[]);renderArrival(screen?null:s.arrival);renderCelebration(s.celebration);$('spotlightEnabled').checked=s.spotlightEnabled;$('hostControl').checked=s.hostControl;$('auto').disabled=s.hostControl||s.quizBot;$('demo').disabled=s.hostControl||s.quizBot;$('auto').checked=s.auto&&!s.hostControl;$('demo').checked=s.demoEnabled;$('demoStatus').textContent=t('rankRule');$('demoStatus').hidden=false;$('voice').checked=s.voiceEnabled;$('outputLanguage').value=s.language;$('answerHint').textContent=t(s.options.length?'option':'number');$('history').textContent=t('history')+': '+fmt(s.usedCount)+' / '+fmt(s.questionCount);if(s.liveEnded||!s.voiceEnabled||s.phase==='paused'){clearPlayback()}else{if(currentVoice&&!voiceIsCurrent(currentVoice))stopVoice();playVoice(s.voice);drainVoice();}$('bankTotal').textContent=fmt(s.bankTotal??s.questionCount);$('bankRemaining').textContent=fmt(s.bankRemaining??Math.max(0,s.questionCount-s.usedCount));$('bankStorage').textContent=t(s.historyConfigured?'bankDurable':'bankLocal');$('bankSaveStatus').textContent=historySaveId?t('bankSaving'):t(s.historyStatus==='error'?'bankError':s.historyStatus==='loading'?'bankSyncing':'bankSaved');$('bankLastSaved').textContent=s.historySavedAt?new Date(s.historySavedAt).toLocaleString(language()==='fa'?'fa-IR':'en-US'):'—';renderQuizShow(s,{row,fmt,language,t});animateAnswerArrivals(s);tick()}
+ let profilePageKey='',profilePageStarted=0;
+ function tick(){if(!latest)return;if(latest.liveEnded){$('nextQuestionStatus').textContent='';return;}
+  $('showPodium').classList.toggle('frames-expired',latest.winnerFrameRemaining<=performance.now()-received);const next=$('nextQuestionStatus');
+diff --git a/public/math-duel.html b/public/math-duel.html
+index cae93d3..6a6fa20 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,7 +1,7 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=138"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=139"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+-<div id="liveActivityLane"><section id="spotlightCard" hidden></section></div><section id="showCommunity" aria-label="Live audience activity"><div class="community-group"><h3 id="showLikersTitle">TOP LIKERS</h3><div id="showLikers"></div></div><div class="community-group"><h3 id="showSupportersTitle">GIFTS</h3><div id="showSupporters"></div></div></section><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
++<div id="liveActivityLane"><section id="spotlightCard" hidden></section></div><section id="showCommunity" aria-label="Live audience activity"><div class="community-group"><h3 id="showLikersTitle">TOP LIKERS</h3><div id="showLikers"></div></div><div class="community-group"><h3 id="showSupportersTitle">GIFTS</h3><div id="showSupporters"></div></div><div class="community-group"><h3 id="showArrivalsTitle">NEW ARRIVALS</h3><div id="showArrivals"></div></div></section><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+ <section id="liveOutro" aria-live="polite" hidden><h2 data-t="liveThanks">Thank you for watching!</h2><p data-t="liveGoodbye">This live has ended. See you next time!</p></section><section id="celebrationCard" hidden role="status" aria-live="polite"></section><div id="arrivalBanner" hidden role="status" aria-live="polite"></div>
+ <section id="legacyStats" hidden><div id="level"></div><progress id="boss" max="1000"></progress><div id="bossPoints"></div><div id="leader"></div><div id="roundSummary" hidden></div><div id="demoStatus" hidden></div><div id="answersColumn"><div id="answerList" hidden><div id="responses"></div></div><div id="communityBoard"></div></div><div id="ranking"></div><div id="waitingBoard"></div></section><div id="connection" role="status"></div><div class="soundbar"><span id="voiceStatus"></span></div><button id="screenAudioUnlock" hidden data-t="enableAudio">Enable live voice</button>
+ <aside id="panel"><h2 data-t="panel">Control panel</h2><p id="liveEventHealth" class="live-health" role="status"></p><p class="setting-note" data-t="autosaved">Changes are saved automatically.</p>
+@@ -44,4 +44,4 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=138"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=139"></script></body></html>
+\ No newline at end of file
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+index b18de75..b9d3183 100644
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -52,36 +52,7 @@ export function profileFollow(person, lang){
+  link.setAttribute('aria-label',link.textContent+' '+person.name);
+  return link;
+ }
+-export function buildShowOption(value,index,s,ctx){
+- const card=document.createElement('div');
+- card.className='row show-option option-'+index;
+- const label=document.createElement('span');
+- label.className='option-letter';
+- label.textContent=ctx.language()==='fa'?ctx.fmt(index+1):'ABCD'[index];
+- const text=document.createElement('b');
+- text.className='option-text';
+- text.textContent=value;
+- const votes=document.createElement('div');
+- votes.className='voters';
+- for(const person of(s.choices||[]).filter(p=>p.answer===index+1).slice(-3)){
+-  const avatar=pic(person,ctx.row);
+-  avatar.dataset.respondent=person.id;
+-  if(person.firstCorrect&&s.reveal)avatar.classList.add('fastest-ring');
+-  votes.append(avatar);
+- }
+- card.append(label,text,votes);
+- if(s.reveal){
+-  const correct=s.reveal.correctOption===index+1;
+-  card.classList.add(correct?'is-correct':'is-wrong');
+-  const percent=document.createElement('strong');
+-  percent.className='option-percent';
+-  const total=s.reveal.total||0;
+-  percent.textContent=(correct?'✓ ':'')+ctx.fmt(total?Math.round((s.reveal.counts?.[index]||0)*100/total):0)+'%';
+-  card.append(percent);
+- }
+- return card;
+-}
+-
++export function buildShowOption(value,index,s,ctx){const r=document.createElement('div');r.className='row show-option option-'+index;const letter=document.createElement('span');letter.className='option-letter';letter.textContent='ABCD'[index];const text=document.createElement('b');text.className='option-text';text.textContent=value;const votes=document.createElement('div');votes.className='voters';for(const p of(s.choices||[]).filter(p=>p.answer===index+1).slice(-3)){const avatar=pic(p,ctx.row);avatar.dataset.respondent=p.id;if(p.firstCorrect&&s.reveal)avatar.classList.add('fastest-ring');votes.append(avatar);}r.append(letter,text,votes);if(s.reveal){const correct=s.reveal.correctOption===index+1;r.classList.add(correct?'is-correct':'is-wrong');const pct=document.createElement('strong');pct.className='option-percent';const total=s.reveal.total||0;pct.textContent=(correct?'✓ ':'')+(total?Math.round((s.reveal.counts?.[index]||0)*100/total):0)+'%';r.append(pct);}return r;}
+ function scoreRow(p,i,ctx){const r=ctx.row(p.name,ctx.fmt(p.score??p.answerPoints??p.correct*10??0),p),number=document.createElement('small');number.className='show-rank-number';number.textContent=String(i+1);r.prepend(number);if(i===0){r.classList.add('show-leader');r.querySelector('.player-avatar')?.classList.add('round-leader-ring');}return r;}
+ function fillBoard(id,people,ctx,words){const root=$(id);root.replaceChildren();for(const[p,i]of people.slice(0, document.body.classList.contains('screen') ? 3 : 20).map((p,i)=>[p,i]))root.append(scoreRow(p,i,ctx));if(!people.length){const empty=document.createElement('p');empty.className='show-empty';empty.textContent=words.empty;root.append(empty);}}
+ export function giftArtwork(gift){
+@@ -103,20 +74,27 @@ function renderLiveCommunity(s,ctx,lang){
+  const fa=lang==='fa';
+  $('showLikersTitle').textContent=fa?'لایکرهای برتر':'TOP LIKERS';
+  $('showSupportersTitle').textContent=fa?'هدیه‌دهنده‌ها':'GIFTS';
+- for(const [kind,id] of [['likers','showLikers'],['supporters','showSupporters']]){
++ $('showArrivalsTitle').textContent=fa?'تازه‌واردها':'NEW ARRIVALS';
++ const groups=[
++  ['like','showLikers',s.community?.likers],
++  ['gift','showSupporters',s.community?.supporters],
++  ['arrival','showArrivals',s.arrival?.person?[s.arrival.person]:[]],
++ ];
++ for(const [kind,id,entries] of groups){
+   const root=$(id);
+-  const people=(s.community?.[kind]||[]).filter(p=>!p.demo&&!p.isTest&&!/^(demo:|manual:)/.test(p.id)).slice(0,2);
++  const people=(entries||[]).filter(p=>!p.demo&&!p.isTest&&!/^(demo:|manual:)/.test(p.id)).slice(0,2);
+   const focus=s.spotlight?.person?.id;
+-  const key=JSON.stringify([lang,focus,people]);
++  const key=JSON.stringify([lang,focus,people,kind==='arrival'&&s.arrival?.id,kind==='arrival'&&s.arrival?.fading]);
+   if(root.dataset.renderKey===key)continue;
+   root.dataset.renderKey=key;
+   root.replaceChildren();
+-  const isLike=kind==='likers';
++  const isLike=kind==='like',isArrival=kind==='arrival';
+   for(const person of people){
+    const gift=person.lastGift;
+    const card=document.createElement('article');
+    card.className='audience-card';
+-   card.dataset.kind=isLike?'like':'gift';
++   card.dataset.kind=kind;
++   card.classList.toggle('arrival-fading',isArrival&&s.arrival?.fading===true);
+    card.classList.toggle('is-featured',focus===person.id);
+    const name=document.createElement('strong');
+    name.className='audience-name';
+@@ -124,17 +102,19 @@ function renderLiveCommunity(s,ctx,lang){
+    name.title=person.name;
+    const amount=document.createElement('span');
+    amount.className='audience-count';
+-   amount.textContent=isLike?'♥ '+ctx.fmt(person.likes):'×'+ctx.fmt(gift?.count||1);
++   amount.textContent=isArrival?'':isLike?'♥ '+ctx.fmt(person.likes):'×'+ctx.fmt(gift?.count||1);
+    const detail=document.createElement('span');
+    detail.className='audience-detail';
+-   detail.textContent=isLike?ctx.fmt(person.likePoints||0)+(fa?' امتیاز':' points'):(gift?.name||(fa?'هدیه':'Gift'));
++   detail.textContent=isArrival?(fa?'خوش آمدی':'Welcome'):isLike?ctx.fmt(person.likePoints||0)+(fa?' امتیاز':' points'):(gift?.name||(fa?'هدیه':'Gift'));
+    detail.title=detail.textContent;
+    const portrait=document.createElement('div');
+    portrait.className='audience-portrait';
+    portrait.append(pic(person,ctx.row));
+-   const art=isLike?null:giftArtwork(gift);
++   const art=kind==='gift'?giftArtwork(gift):null;
+    if(art)portrait.append(art);
+-   card.append(portrait,name,amount,detail);
++   card.append(portrait,name);
++   if(!isArrival)card.append(amount);
++   card.append(detail);
+    root.append(card);
+   }
+   if(!people.length){
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index 025dffe..50f4e33 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1033,75 +1033,6 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   filter: hue-rotate(var(--repeat-hue));
+ }
+ 
+-/* Comment game cards inspired by the Crown follower-card stage. */
+-#broadcast #showMain #options,
+-.screen #broadcast #showMain #options {
+-  display: grid;
+-  grid-template-columns: repeat(2, minmax(0, 1fr));
+-  gap: 10px;
+-}
+-#broadcast #showMain #options .show-option,
+-.screen #broadcast #showMain #options .show-option {
+-  --card-accent: #e6a3d8;
+-  position: relative;
+-  box-sizing: border-box;
+-  display: grid;
+-  grid-template-columns: minmax(0, 1fr) auto;
+-  grid-template-areas: "label result" "answer answer" "voters voters";
+-  align-items: center;
+-  align-content: space-between;
+-  flex: none;
+-  min-width: 0;
+-  min-height: 120px;
+-  height: auto;
+-  max-height: none;
+-  gap: 4px 8px;
+-  padding: 9px 11px;
+-  border: 1px solid var(--card-accent);
+-  border-radius: 12px;
+-  background: repeating-linear-gradient(45deg,#c1a8ff18 0 1px,transparent 1px 6px),linear-gradient(145deg,#272158,#191331);
+-  box-shadow: inset 0 0 0 3px #ffffff12, 0 3px 8px #0005;
+-  margin: 0;
+-}
+-#broadcast #showMain #options .option-1 { --card-accent: #9acbff; }
+-#broadcast #showMain #options .option-2 { --card-accent: #ffd787; }
+-#broadcast #showMain #options .option-3 { --card-accent: #8de8d1; }
+-#broadcast #showMain #options .option-letter {
+-  grid-area: label;
+-  background: var(--card-accent);
+-  color: #14122a;
+-  border-radius: 7px;
+-  width: 30px;
+-  height: 30px;
+-}
+-#broadcast #showMain #options .option-text { grid-area: answer; }
+-#broadcast #showMain #options .voters { grid-area: voters; }
+-#broadcast #showMain #options .option-percent { grid-area: result; }
+-#broadcast #showMain #options .show-option.is-wrong { opacity: .8; }
+-#broadcast #showMain #options .show-option.is-correct {
+-  --card-accent: #a0ffcf;
+-  background: linear-gradient(145deg,#117753,#103e35);
+-}
+-.screen #broadcast #showMain #options .show-option {
+-  height: 178px;
+-  min-height: 178px;
+-  padding: 12px 18px;
+-  gap: 4px 12px;
+-  border-width: 2px;
+-  border-radius: 18px;
+-}
+-.screen #broadcast #showMain #options .option-letter {
+-  width: 44px;
+-  height: 44px;
+-  font-size: 30px;
+-}
+-.screen #broadcast #showMain #options .voters .player-avatar {
+-  width: 40px;
+-  height: 40px;
+-  font-size: 22px;
+-}
+-.screen #broadcast #showMain #options .option-percent { font-size: 28px; }
+-
+ #showLikers, #showSupporters {
+   display: grid;
+   grid-template-columns: repeat(2,minmax(0,1fr));
+@@ -1163,13 +1094,6 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   height: 30px;
+ }
+ .screen.celebrating #broadcast #showCommunity .audience-detail { display: none; }
+-.screen #broadcast #showMain #options .show-option.is-correct {
+-  border-color: #a0ffcf;
+-  background: linear-gradient(145deg,#117753,#103e35);
+-}
+-#broadcast #showMain #question {
+-  box-shadow: inset 0 0 0 5px #ffe5ad66;
+-}
+ .screen #broadcast #showCommunity .audience-card[data-kind="like"] .player-avatar {
+   width: clamp(36px,calc(34px * var(--like-avatar-size,1.4)),62px);
+   height: clamp(36px,calc(34px * var(--like-avatar-size,1.4)),62px);
+@@ -1178,3 +1102,26 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   width: clamp(36px,calc(34px * var(--gift-avatar-size,1.6)),62px);
+   height: clamp(36px,calc(34px * var(--gift-avatar-size,1.6)),62px);
+ }
++
++#showCommunity,
++.screen #broadcast #showCommunity {
++  grid-template-columns: repeat(3,minmax(0,1fr));
++}
++#showArrivals {
++  display: grid;
++  grid-template-columns: minmax(0,1fr);
++}
++.audience-card[data-kind="arrival"] {
++  --audience-accent: #bbf2de;
++  background: radial-gradient(ellipse at 50% 0%, #27856b80, transparent 70%), linear-gradient(150deg,#153c3a,#151d32);
++}
++.audience-card[data-kind="arrival"] .audience-detail { display: block; }
++.audience-card[data-kind="arrival"].arrival-fading { opacity: .7; }
++.screen #broadcast #showCommunity .community-group h3 {
++  font-size: 25px;
++  overflow-wrap: anywhere;
++}
++.screen #broadcast #showCommunity .audience-card[data-kind="arrival"] .player-avatar {
++  width: 58px;
++  height: 58px;
++}
