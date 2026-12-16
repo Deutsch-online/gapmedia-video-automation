@@ -1,0 +1,196 @@
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -723,4 +723,4 @@
+  const remaining=s.revealUntil-now;
+  return remaining<=(s.revealBreakMs??((s.questionBreak||2)*1000))?Math.max(0,remaining):null;
+ }
+-export function mathView(s,now=Date.now()){const lang=s.language==='fa'?'fa':'en',used=new Set((s.used||[]).map(canonicalQuestionId).filter(id=>allQuestionIds.has(id)));return {version:105,quizBot:s.quizBot===true,botPaused:s.botPaused===true,hostControl:s.hostControl===true,awaitingHost:s.hostControl===true&&s.phase==='reveal'&&!s.endRoundAfterReveal&&s.hostWaitSerial===s.serial,liveEnded:s.liveEnded===true,bankTotal:allQuestionIds.size,bankRemaining:allQuestionIds.size-new Set((s.used||[]).map(canonicalQuestionId).filter(id=>allQuestionIds.has(id))).size,historyConfigured:s.historyConfigured===true,historyStatus:s.historyStatus||'local',historySavedAt:s.historySavedAt||null,historyError:s.historyError||null,generalRemaining:generalPool.filter(q=>!(s.used||[]).includes(q.id)).length,bankCounts:{easy:challenge.easy.length,medium:challenge.medium.length,hard:challenge.hard.length,general:generalPool.length},difficulty:s.difficulty||null,roundQuestionIndex:s.roundQuestionIndex||0,nextRoundRemaining:!s.hostControl&&s.phase==='finished'&&s.auto?Math.max(0,(s.nextRoundAt??s.finishedAt+30000)-now):null,roundSummary:s.roundSummary||null,winnerLook:s.winnerPresentation?.round===s.round?s.winnerPresentation.look:null,questionBreak:s.questionBreak||2,questionBreakRemaining:breakRemaining(s,now),answerFrameSeconds:s.answerFrameSeconds??7,winnerFrameSeconds:s.winnerFrameSeconds??15,resultDisplay:resultDisplay(s),rankResultRemainingMs:s.phase==='paused'?s.rankResultPauseRemaining||0:Math.max(0,(s.rankResultUntil||0)-now),winnerFrameRemaining:s.phase==='finished'?Math.max(0,s.finishedAt+(s.winnerFrameMs??15000)-now):0,likePortraitSize:s.likePortraitSize??140,giftPortraitSize:s.giftPortraitSize??160,giftArtworkSeconds:s.giftArtworkSeconds??20,giftProfileSeconds:s.giftProfileSeconds??2,arrivalX:s.arrivalX??(s.arrivalSide==='left'?0:100),arrivalY:s.arrivalY??65,arrivalSeconds:s.arrivalSeconds??10,arrivalAppearance:s.arrivalAppearance||'card',arrivalSize:s.arrivalSize??100,arrivalMotion:s.arrivalMotion||'up',arrivalSide:s.arrivalSide||'right',celebration:s.celebration?{...s.celebration,remainingMs:s.phase==='paused'?(s.celebration.pauseRemaining||0):Math.max(0,s.celebration.endsAt-now)}:null,enabled:s.enabled,questionMode:s.questionMode||'mixed',questionDuration:s.questionDuration||0,outputVolume:s.outputVolume??.85,phase:s.phase,round:s.round,seconds:s.seconds,questionSeconds:s.questionSeconds,serial:s.serial,question:s.current?.[lang]||s.question||'Ready to start',options:s.current?.[lang+'Options']||[],kind:s.current?.kind||'math',category:s.category||categoryFor(s.current),leaderboards:rankViews(s,now,{fullMatch:s.phase==='finished'}),reveal:(s.phase==='reveal'||(s.phase==='paused'&&s.pausedPhase==='reveal'))?s.reveal:null,endRoundAfterReveal:s.endRoundAfterReveal===true,revealRemaining:s.phase==='reveal'?Math.max(0,s.revealUntil-now):s.revealRemaining||0,remaining:s.phase==='playing'?Math.max(0,s.deadline-now):s.phase==='reveal'?s.roundRemaining:s.remaining,questionRemaining:s.phase==='playing'?Math.max(0,s.questionDeadline-now):s.phase==='reveal'?0:s.questionRemaining,players:[...s.players].filter(p=>p.demo||p.answeredCount>0||p.correct>0).sort((a,b)=>(b.answerPoints??b.correct*10)-(a.answerPoints??a.correct*10)||(a.firstAnsweredAt??a.lastAt)-(b.firstAnsweredAt??b.lastAt)).slice(0,20),responses:s.responses.map(p=>({...p,answerLabel:(lang==='fa'?p.labelFa:p.labelEn)||String(p.answer)})),lastAnswer:s.lastAnswer,auto:s.auto,language:lang,voiceEnabled:s.voiceEnabled,voice:s.voice?{...s.voice}:null,choices:(s.choices||[]).slice(-200),choiceCounts:[1,2,3,4].map(n=>(s.choices||[]).filter(p=>p.answer===n).length),totalPoints:s.players.reduce((n,p)=>n+p.points,0),usedCount:(s.used||[]).filter(id=>s.questionMode!=='numbers'||id.startsWith('math:')).length,questionCount:s.questionMode==='numbers'?allMathPool.length:allMathPool.length+generalPool.length,spotlightEnabled:s.spotlightEnabled,spotlight:s.spotlight?{id:s.spotlight.id,kind:s.spotlight.kind,milestones:s.spotlight.milestones,gift:s.spotlight.gift,profileMs:s.spotlight.profileMs,person:s.spotlight.person,remainingMs:Math.max(0,s.spotlight.endsAt-now)}:null,community:communityView(s,now),audienceColumns:audienceColumns(s,now),arrival:s.arrival?{id:s.arrival.id,person:s.arrival.person,remainingMs:Math.max(0,s.arrival.holdUntil-Math.max(now,s.arrival.showAt)),fadeRemainingMs:Math.max(0,s.arrival.endsAt-now),fading:now>=s.arrival.holdUntil}:null,waiting:Object.values(s.waiting||{}).filter(p=>now<p.expiresAt).slice(-4).map(p=>p.person),demoEnabled:s.demoEnabled,demoMode:s.demoMode||'none',realPlayers:Object.values(s.realActive||{}).filter(at=>now-at<90000).length};}
++export function mathView(s,now=Date.now()){const lang=s.language==='fa'?'fa':'en',used=new Set((s.used||[]).map(canonicalQuestionId).filter(id=>allQuestionIds.has(id)));return {version:105,quizBot:s.quizBot===true,botPaused:s.botPaused===true,hostControl:s.hostControl===true,awaitingHost:s.hostControl===true&&s.phase==='reveal'&&!s.endRoundAfterReveal&&s.hostWaitSerial===s.serial,liveEnded:s.liveEnded===true,bankTotal:allQuestionIds.size,bankRemaining:allQuestionIds.size-new Set((s.used||[]).map(canonicalQuestionId).filter(id=>allQuestionIds.has(id))).size,historyConfigured:s.historyConfigured===true,historyStatus:s.historyStatus||'local',historySavedAt:s.historySavedAt||null,historyError:s.historyError||null,generalRemaining:generalPool.filter(q=>!(s.used||[]).includes(q.id)).length,bankCounts:{easy:challenge.easy.length,medium:challenge.medium.length,hard:challenge.hard.length,general:generalPool.length},difficulty:s.difficulty||null,roundQuestionIndex:s.roundQuestionIndex||0,nextRoundRemaining:!s.hostControl&&s.phase==='finished'&&s.auto?Math.max(0,(s.nextRoundAt??s.finishedAt+30000)-now):null,roundSummary:s.roundSummary||null,winnerLook:s.winnerPresentation?.round===s.round?s.winnerPresentation.look:null,questionBreak:s.questionBreak||2,questionBreakRemaining:breakRemaining(s,now),answerFrameSeconds:s.answerFrameSeconds??7,winnerFrameSeconds:s.winnerFrameSeconds??15,resultDisplay:resultDisplay(s),rankResultRemainingMs:s.phase==='paused'?s.rankResultPauseRemaining||0:Math.max(0,(s.rankResultUntil||0)-now),winnerFrameRemaining:s.phase==='finished'?Math.max(0,s.finishedAt+(s.winnerFrameMs??15000)-now):0,likePortraitSize:s.likePortraitSize??140,giftPortraitSize:s.giftPortraitSize??160,giftArtworkSeconds:s.giftArtworkSeconds??20,giftProfileSeconds:s.giftProfileSeconds??2,arrivalX:s.arrivalX??(s.arrivalSide==='left'?0:100),arrivalY:s.arrivalY??65,arrivalSeconds:s.arrivalSeconds??10,arrivalAppearance:s.arrivalAppearance||'card',arrivalSize:s.arrivalSize??100,arrivalMotion:s.arrivalMotion||'up',arrivalSide:s.arrivalSide||'right',celebration:s.celebration?{...s.celebration,remainingMs:s.phase==='paused'?(s.celebration.pauseRemaining||0):Math.max(0,s.celebration.endsAt-now)}:null,enabled:s.enabled,questionMode:s.questionMode||'mixed',questionDuration:s.questionDuration||0,outputVolume:s.outputVolume??.85,phase:s.phase,round:s.round,seconds:s.seconds,questionSeconds:s.questionSeconds,serial:s.serial,question:s.current?.[lang]||s.question||'Ready to start',options:s.current?.[lang+'Options']||[],kind:s.current?.kind||'math',category:s.category||categoryFor(s.current),leaderboards:rankViews(s,now,{fullMatch:s.phase==='finished'}),reveal:(s.phase==='reveal'||(s.phase==='paused'&&s.pausedPhase==='reveal'))?s.reveal:null,endRoundAfterReveal:s.endRoundAfterReveal===true,revealRemaining:s.phase==='reveal'?Math.max(0,s.revealUntil-now):s.revealRemaining||0,remaining:s.phase==='playing'?Math.max(0,s.deadline-now):s.phase==='reveal'?s.roundRemaining:s.remaining,questionRemaining:s.phase==='playing'?Math.max(0,s.questionDeadline-now):s.phase==='reveal'?0:s.questionRemaining,players:[...s.players].filter(p=>p.demo||p.answeredCount>0||p.correct>0).sort((a,b)=>(b.answerPoints??b.correct*10)-(a.answerPoints??a.correct*10)||(a.firstAnsweredAt??a.lastAt)-(b.firstAnsweredAt??b.lastAt)).slice(0,20),responses:s.responses.map(p=>({...p,answerLabel:(lang==='fa'?p.labelFa:p.labelEn)||String(p.answer)})),lastAnswer:s.lastAnswer,auto:s.auto,language:lang,voiceEnabled:s.voiceEnabled,voice:s.voice?{...s.voice}:null,choices:(s.choices||[]).slice(-200),choiceTotal:(s.choices||[]).filter(isRealQuizPerson).length,choiceCounts:[1,2,3,4].map(n=>(s.choices||[]).filter(p=>p.answer===n).length),totalPoints:s.players.reduce((n,p)=>n+p.points,0),usedCount:(s.used||[]).filter(id=>s.questionMode!=='numbers'||id.startsWith('math:')).length,questionCount:s.questionMode==='numbers'?allMathPool.length:allMathPool.length+generalPool.length,spotlightEnabled:s.spotlightEnabled,spotlight:s.spotlight?{id:s.spotlight.id,kind:s.spotlight.kind,milestones:s.spotlight.milestones,gift:s.spotlight.gift,profileMs:s.spotlight.profileMs,person:s.spotlight.person,remainingMs:Math.max(0,s.spotlight.endsAt-now)}:null,community:communityView(s,now),audienceColumns:audienceColumns(s,now),arrival:s.arrival?{id:s.arrival.id,person:s.arrival.person,remainingMs:Math.max(0,s.arrival.holdUntil-Math.max(now,s.arrival.showAt)),fadeRemainingMs:Math.max(0,s.arrival.endsAt-now),fading:now>=s.arrival.holdUntil}:null,waiting:Object.values(s.waiting||{}).filter(p=>now<p.expiresAt).slice(-4).map(p=>p.person),demoEnabled:s.demoEnabled,demoMode:s.demoMode||'none',realPlayers:Object.values(s.realActive||{}).filter(at=>now-at<90000).length};}
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,5 +1,5 @@
+ import {audienceFor} from './reference-audience.mjs?v=148';
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=164';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=165';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+@@ -170,7 +170,7 @@
+  if(referenceDemoReady){
+   const doc=referenceDemoFrame.contentDocument;
+   applyQuizAudienceLayout(doc,layout);
+-  doc.body.style.setProperty('--quiz-like-ring-width',((s.likePortraitSize??140)*.093)+'cqw');
++  doc.body.style.setProperty('--quiz-like-ring-width',((s.likePortraitSize??140)*(s.choices?.length ? .082:.093))+'cqw');
+   doc.body.style.setProperty('--quiz-gift-ring-width',((s.giftPortraitSize??160)*.085)+'cqw');
+  }
+  if(!screen||outputDemo||!referenceViewport)return;
+@@ -202,10 +202,11 @@
+  }));
+  const sample=Number(new URLSearchParams(location.search).get('correctCount'));
+  players[0].roundCorrect=Number.isSafeInteger(sample)&&sample>0?sample:1;
+- const reveal={correctOption:1,counts:[players.length,0,0,0],correct:players.length,total:players.length,rankedCorrect:players};
++ const answerers=Array.from({length:21},(_,index)=>({...players[index%players.length],id:'rank-preview-'+index,name:players[index]?.name||(fa?'بینندهٔ '+(index+1):'Viewer '+(index+1)),answer:1}));
++ const reveal={correctOption:1,counts:[answerers.length,0,0,0],correct:answerers.length,total:answerers.length,rankedCorrect:answerers};
+  const resultDisplay={...resultDisplayDefaults,...outputDemoSnapshot.resultDisplay};
+  const rankResultRemainingMs=(kind==='correct'?resultDisplay.correctSeconds:resultDisplay.winnerSeconds)*1000;
+- render(kind==='correct'?{...outputDemoSnapshot,resultDisplay,rankResultRemainingMs,phase:'reveal',serial:latest?.reveal?latest.serial+1:outputDemoSnapshot.serial,reveal}
++ render(kind==='correct'?{...outputDemoSnapshot,resultDisplay,rankResultRemainingMs,phase:'reveal',serial:latest?.reveal?latest.serial+1:outputDemoSnapshot.serial,reveal,choices:answerers,choiceTotal:answerers.length}
+   :{...outputDemoSnapshot,resultDisplay,rankResultRemainingMs,phase:'finished',leaderboards:{match:players,daily:[],monthly:[]}});
+ }
+ const referenceDemoEvents={arrival:'join:1',gift:'design:gift:1200',like:'like:100','500':'like:500','1000':'like:1000'};
+@@ -327,7 +328,8 @@
+ function positionReferenceViewport(){
+  if(!referenceViewport)return;
+  const rect=$('referenceLiveOutput').getBoundingClientRect();
+- referenceViewport.hidden=!rect.width||!rect.height||!$('showResultRanks').hidden;
++ const ranks=$('showResultRanks');
++ referenceViewport.hidden=!rect.width||!rect.height||(!ranks.hidden&&ranks.parentElement===$('referenceLiveOutput'));
+  if(referenceViewport.hidden)return;
+  Object.assign(referenceViewport.style,{
+   left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'
+@@ -441,7 +443,7 @@
+   question:fa?'در نسخهٔ نمایشی، بند امیر در کدام ولایت است؟':'Demo question: Which province is Band-e Amir in?',
+   options:fa?['بامیان','غور','بلخ','کاپیسا']:['Bamyan','Ghor','Balkh','Kapisa'],
+   reveal:null,lastAnswer:null,celebration:null,spotlight:null,arrival:null,voice:null,voiceEnabled:false,
+-  waiting:[],responses:[],choices:[],players:[],community:{likers:[],supporters:[]},
++  waiting:[],responses:[],choices:Array.from({length:14},(_,index)=>({id:'answer-preview-'+index,name:fa?'بینندهٔ '+(index+1):'Viewer '+(index+1),avatar:'/arena-portraits/0'+(index%6+1)+'.jpg'})),choiceTotal:14,players:[],community:{likers:[],supporters:[]},
+   leaderboards:{match:[],daily:[],monthly:[]},questionDuration:30,questionSeconds:30,questionRemaining:30000,
+   arrivalX:state.arrivalX??50,arrivalY:state.arrivalY??65,arrivalSide:state.arrivalSide||'right',
+   arrivalSize:state.arrivalSize??100,arrivalSeconds:state.arrivalSeconds??10,
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -89,6 +89,29 @@
+  return correctCardLooks[index];
+ }
+ 
++function renderAnswerProfiles(root,people,total,ctx){
++ if(!root)return;
++ const valid=people.filter(ctx.realLivePerson);
++ const shown=valid.slice(0,10);
++ const extra=Math.max(0,Math.max(total??0,valid.length)-shown.length);
++ const key=JSON.stringify([shown.map(p=>[p.id,p.name,p.avatar]),extra]);
++ root.hidden=!shown.length&&!extra;
++ if(root.dataset.renderKey===key)return;
++ root.dataset.renderKey=key;
++ root.replaceChildren(...shown.map(p=>{
++  const portrait=pic(p,ctx.row);
++  portrait.setAttribute('aria-label',p.name||'');
++  return portrait;
++ }));
++ if(extra){
++  const count=document.createElement('span');
++  count.className='answer-profile-extra';
++  count.dir='ltr';
++  count.textContent='+'+ctx.fmt(extra);
++  root.append(count);
++ }
++}
++
+ function showResultRanks(s,ctx,lang,roundPlayers){
+  const root=$('showResultRanks');
+  if(!root)return false;
+@@ -103,6 +126,12 @@
+  root.dataset.placement=finished?'below':s.resultDisplay?.correctPlace||'above';
+  const enabled=finished?s.resultDisplay?.showWinners:s.resultDisplay?.showCorrect;
+  root.hidden=s.liveEnded||!entries.length||enabled===false||s.rankResultRemainingMs<=0;
++ const stage=$('referenceLiveOutput');
++ const above=!root.hidden&&root.dataset.placement==='above';
++ if(above&&root.parentElement===stage)$('showMain').before(root);
++ if(!above&&root.parentElement!==stage)stage.append(root);
++ const remaining=!finished&&!root.hidden?eligible.slice(1):[];
++ renderAnswerProfiles($('otherCorrectProfiles'),remaining,!finished&&!root.hidden?Math.max(0,(s.reveal?.correct??eligible.length)-1):0,ctx);
+  if(root.hidden){
+   delete root.dataset.renderKey;
+   return false;
+@@ -167,7 +196,7 @@
+  return true;
+ }
+ 
+-export function renderQuizShow(s,ctx){const lang=ctx.language()==='fa'?'fa':'en',w=copy[lang];if(!document.body.classList.contains('screen'))audienceFor($('liveActivityLane')).columns(s.audienceColumns,lang);document.body.dataset.showPhase=s.phase;document.querySelector('h1').textContent=w.title;$('showCategory').textContent=w.categories[s.category]||w.categories.general;$('serial').textContent=w.question+' '+ctx.fmt(s.serial)+(s.difficulty?(lang==='fa'?' · '+({'easy':'ساده','very-hard':'بسیار سخت','medium':'متوسط'}[s.difficulty]):' · '+s.difficulty.toUpperCase().replace('-',' ')):'');const showingBoard=['finished','ready','exhausted','syncing'].includes(s.phase);$('showStandings').hidden=!showingBoard;document.querySelector('.quiz').hidden=showingBoard;$('showStandingsTitle').textContent=w.standings;$('nextRoundCountdown').hidden=s.phase!=='finished'||!s.auto;$('nextRoundLabel').textContent=w.nextRound;$('nextRoundUnit').textContent=w.seconds;$('nextRoundSeconds').textContent=String(Math.ceil((s.nextRoundRemaining||0)/1000));const boards=s.leaderboards||{match:s.players||[],daily:[],monthly:[]};showResultRanks(s,ctx,lang,boards.match||[]);if($('showResultRanks')&&s.phase==='finished'&&(boards.match||[]).some(p=>p.score>0))$('showStandings').hidden=true;for(const key of['match','daily','monthly']){$('show'+key+'Title').textContent=w[key];fillBoard('show'+key+'Rows',boards[key]||[],ctx,w);}const podium=$('showPodium');const leaders=(boards.match||[]).filter(p=>p.score>0).slice(0,3);const celebrating=s.phase==='finished'&&leaders.length>0;
++export function renderQuizShow(s,ctx){const lang=ctx.language()==='fa'?'fa':'en',w=copy[lang];if(!document.body.classList.contains('screen'))audienceFor($('liveActivityLane')).columns(s.audienceColumns,lang);document.body.dataset.showPhase=s.phase;document.querySelector('h1').textContent=w.title;$('showCategory').textContent=w.categories[s.category]||w.categories.general;$('serial').textContent=w.question+' '+ctx.fmt(s.serial)+(s.difficulty?(lang==='fa'?' · '+({'easy':'ساده','very-hard':'بسیار سخت','medium':'متوسط'}[s.difficulty]):' · '+s.difficulty.toUpperCase().replace('-',' ')):'');const showingBoard=['finished','ready','exhausted','syncing'].includes(s.phase);$('showStandings').hidden=!showingBoard;document.querySelector('.quiz').hidden=showingBoard;$('showStandingsTitle').textContent=w.standings;$('nextRoundCountdown').hidden=s.phase!=='finished'||!s.auto;$('nextRoundLabel').textContent=w.nextRound;$('nextRoundUnit').textContent=w.seconds;$('nextRoundSeconds').textContent=String(Math.ceil((s.nextRoundRemaining||0)/1000));const boards=s.leaderboards||{match:s.players||[],daily:[],monthly:[]};if(ctx.realLivePerson)renderAnswerProfiles($('answerParticipants'),s.liveEnded?[]:s.choices||[],s.liveEnded?0:s.choiceTotal,ctx);showResultRanks(s,ctx,lang,boards.match||[]);if($('showResultRanks')&&s.phase==='finished'&&(boards.match||[]).some(p=>p.score>0))$('showStandings').hidden=true;for(const key of['match','daily','monthly']){$('show'+key+'Title').textContent=w[key];fillBoard('show'+key+'Rows',boards[key]||[],ctx,w);}const podium=$('showPodium');const leaders=(boards.match||[]).filter(p=>p.score>0).slice(0,3);const celebrating=s.phase==='finished'&&leaders.length>0;
+ podium.classList.toggle('winner-celebration',celebrating);podium.classList.toggle('frames-expired',!s.winnerFrameRemaining);
+ podium.dataset.winnerLook=celebrating?s.winnerLook||'gold':'gold';
+ const podiumKey=JSON.stringify([lang,s.round,celebrating,s.winnerLook,leaders]);
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1522,11 +1522,6 @@
+   font-size:.75em;
+ }
+ 
+-.screen:is([data-show-phase="reveal"],[data-show-phase="paused"]):has(#showResultRanks[data-placement="above"]:not([hidden])) #broadcast > .show-header { order:-2; }
+-.screen:is([data-show-phase="reveal"],[data-show-phase="paused"]):has(#showResultRanks[data-placement="above"]:not([hidden])) #broadcast > #referenceLiveOutput {
+-  order:-1;
+-  flex:0 0 540px;
+-}
+ 
+ #showResultRanks[data-result-kind="correct"] .result-rank-card {
+   flex-basis:45%;
+@@ -1605,3 +1600,42 @@
+ .result-rank-card[data-grade="plain"] .result-rank-badge::before,
+ .result-rank-card[data-grade="plain"] .result-rank-badge::after { content:none; }
+ .result-correct-tally { color:#bcd1f2;font-size:21px; }
++
++.screen #broadcast > #showResultRanks:not([hidden]) {
++  flex:0 0 auto;
++  height:auto;
++  padding-bottom:10px;
++}
++.screen #broadcast > #showResultRanks .result-rank-cards { padding-top:0; }
++.screen #broadcast > #showResultRanks .result-rank-card .player-avatar {
++  width:96px;
++  height:96px;
++}
++.answer-profile-strip:not([hidden]) {
++  display:flex;
++  flex:0 0 auto;
++  align-items:center;
++  justify-content:center;
++  gap:9px;
++  min-width:0;
++  padding:4px 8px;
++  overflow:hidden;
++}
++.answer-profile-strip .player-avatar {
++  width:min(7.4%,69px);
++  aspect-ratio:1;
++  height:auto;
++  flex:0 0 auto;
++  border:3px solid #badef6;
++  border-radius:50%;
++  font-size:26px;
++}
++.answer-profile-extra {
++  flex:0 0 auto;
++  padding:4px 9px;
++  border-radius:999px;
++  color:#e7f2ff;
++  background:#263b61;
++  font-size:25px;
++  font-weight:800;
++}
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,7 +1,7 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=164"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+-<div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=165"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><div id="answerParticipants" class="answer-profile-strip" hidden aria-label="Participants"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+-<template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
++<template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><div id="otherCorrectProfiles" class="answer-profile-strip" hidden aria-label="Other correct answers"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+ <section id="liveOutro" aria-live="polite" hidden><h2 data-t="liveThanks">Thank you for watching!</h2><p data-t="liveGoodbye">This live has ended. See you next time!</p></section><section id="celebrationCard" hidden role="status" aria-live="polite"></section>
+ <section id="legacyStats" hidden><div id="level"></div><progress id="boss" max="1000"></progress><div id="bossPoints"></div><div id="leader"></div><div id="roundSummary" hidden></div><div id="demoStatus" hidden></div><div id="answersColumn"><div id="answerList" hidden><div id="responses"></div></div><div id="communityBoard"></div></div><div id="ranking"></div><div id="waitingBoard"></div></section><div id="connection" role="status"></div><div class="soundbar"><span id="voiceStatus"></span></div><button id="screenAudioUnlock" hidden data-t="enableAudio">Enable live voice</button>
+ <aside id="panel"><h2 data-t="panel">Control panel</h2><p id="liveEventHealth" class="live-health" role="status"></p><p class="setting-note" data-t="autosaved">Changes are saved automatically.</p>
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=164"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=165"></script></body></html>
+\ No newline at end of file
