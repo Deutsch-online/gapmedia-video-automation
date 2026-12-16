@@ -1,0 +1,49 @@
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,2 +1,2 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=157"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=158"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1492,1 +1492,38 @@
+ .result-rank-card .celebration-follow { font-size:22px;padding:4px 19px; }
++
++/* Quiz result cards use the metallic frames and ornaments of the gift overlay. */
++.result-rank-cards { padding-top:29px; }
++.result-rank-card {
++  isolation:isolate;
++  border-radius:27px;
++  box-shadow:inset 0 0 26px var(--rank-shade),0 0 18px var(--rank-shade);
++}
++.result-rank-card::before {
++  content:"";
++  position:absolute;
++  inset:0;
++  pointer-events:none;
++  z-index:-1;
++  background:var(--rank-art);
++}
++.result-rank-card[data-grade="platinum"] {
++  transform:translateY(-24px);
++  --rank-art:radial-gradient(circle at 18% 24%,#f2ffffbe 0 1px,transparent 3px),linear-gradient(126deg,#79eaff33,transparent 38%,#e78dff52 75%,transparent);
++}
++.result-rank-card[data-grade="gold"] {
++  --rank-art:repeating-conic-gradient(from 6deg at 50% 25%,#ffcd5c35 0deg 5deg,transparent 5deg 21deg);
++}
++.result-rank-card[data-grade="silver"] {
++  --rank-art:linear-gradient(142deg,#c7f5ff54 0 23%,transparent 23% 60%,#7ed8ff48 60% 63%,transparent 63% 82%,#e0f9ff40 82%);
++}
++.result-rank-badge::before,.result-rank-badge::after {
++  content:"✦";
++  color:var(--rank-metal);
++  font-size:.75em;
++}
++
++.screen:is([data-show-phase="reveal"],[data-show-phase="paused"]):has(#showResultRanks:not([hidden])) #broadcast > .show-header { order:-2; }
++.screen:is([data-show-phase="reveal"],[data-show-phase="paused"]):has(#showResultRanks:not([hidden])) #broadcast > #referenceLiveOutput {
++  order:-1;
++  flex:0 0 505px;
++}
