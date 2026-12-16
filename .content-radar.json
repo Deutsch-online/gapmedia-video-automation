@@ -1,6 +1,15 @@
 {
-  "at": "2026-12-14T15:34:53.067Z",
+  "at": "2026-12-16T17:56:45.931Z",
   "rows": [
+    {
+      "cat": "tiktok",
+      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
+      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html",
+      "date": "2026-12-16",
+      "sources": 7,
+      "clear": true,
+      "score": 29
+    },
     {
       "cat": "instagram",
       "title": "Meta Launches Edits Plus Subscription, Free Cloud Tier For Creators",
@@ -8,16 +17,43 @@
       "date": "2026-12-14",
       "sources": 8,
       "clear": true,
-      "score": 30
+      "score": 28
+    },
+    {
+      "cat": "tiktok",
+      "title": "Disney+ will soon include TikTok videos from fans and creators | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/",
+      "date": "2026-12-14",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tiktok",
+      "title": "You’ll start seeing TikTok videos on Disney Plus this week. | The Verge",
+      "url": "https://www.theverge.com/tech/1055762/youll-start-seeing-tiktok-videos-on-disney-plus-this-week",
+      "date": "2026-12-14",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Kling is Back! Is it the Best New Video Model?  Kling 4.5 - Full Test",
+      "url": "https://www.youtube.com/watch?v=IlZbxT5Iuso",
+      "date": "2026-12-14",
+      "sources": 7,
+      "clear": true,
+      "score": 28
     },
     {
       "cat": "tools",
       "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here | WIRED",
       "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
       "date": "2026-12-13",
-      "sources": 8,
+      "sources": 7,
       "clear": true,
-      "score": 29
+      "score": 27
     },
     {
       "cat": "tools",
@@ -26,7 +62,25 @@
       "date": "2026-12-14",
       "sources": 7,
       "clear": true,
-      "score": 29
+      "score": 27
+    },
+    {
+      "cat": "tools",
+      "title": "Kling 4.5 Preview Released – 45-Second Generations, 480p Draft Mode, and 18 New Dialogue Languages | CineD",
+      "url": "https://www.cined.com/kling-4-5-preview-released-45-second-generations-480p-draft-mode-18-new-dialogue-languages/",
+      "date": "2026-12-16",
+      "sources": 8,
+      "clear": false,
+      "score": 27
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Rolls Out Story Editing Feature, Letting Users Fix Posts After Publishing - NewsLantern",
+      "url": "https://newslantern.com/news/17675/2026-12-12/instagram-rolls-out-story-editing-feature-letting-users-fix-posts",
+      "date": "2026-12-12",
+      "sources": 8,
+      "clear": true,
+      "score": 26
     },
     {
       "cat": "tools",
@@ -35,69 +89,42 @@
       "date": "2026-12-12",
       "sources": 6,
       "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Likeness Detection and AI content checker",
-      "url": "https://wearethemusicmakers.co/news/2026/12/tiktok-likeness-detection-tools",
-      "date": "2026-12-11",
-      "sources": 8,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tools",
-      "title": "We Tested Nano Banana 3. It Fixed The Worst Thing About AI Images.",
-      "url": "https://www.youtube.com/watch?v=DeUr_uC4fEo",
-      "date": "2026-12-11",
-      "sources": 7,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Shop targets Canadian launch in... | Resilience Intel",
-      "url": "https://news.resiliencesecurities.com/story/tiktok-shop-targets-canadian-launch-in-first-half-of-2027-f24ebdc204",
-      "date": "2026-12-09",
-      "sources": 8,
-      "clear": true,
-      "score": 25
+      "score": 26
     },
     {
       "cat": "instagram",
-      "title": "Instagram makes it easier for creators to save video projects, offers 10GB free cloud storage - Storyboard18",
-      "url": "https://www.storyboard18.com/digital/instagram-launches-edits-cloud-with-free-storage-for-creators-ws-l-116577.htm",
+      "title": "Instagram Long-Form Video 2027: 90-Minute Features Guide",
+      "url": "https://cutpromedia.com/instagram-long-form-video-2027-features-creators-editors/",
       "date": "2026-12-11",
+      "sources": 8,
+      "clear": true,
+      "score": 24
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram lanza Edits Plus: 200 GB en la nube por $4.99 al mes - Infobae",
+      "url": "https://www.infobae.com/tecno/2026/12/11/instagram-empieza-a-cobrar-por-su-editor-de-videos-casi-5-dolares-por-mes/",
+      "date": "2026-12-11",
+      "sources": 8,
+      "clear": true,
+      "score": 24
+    },
+    {
+      "cat": "tiktok",
+      "title": "(December 14) 2026 TikTok updates, news, and features - SocialBee",
+      "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
+      "date": "2026-12-14",
+      "sources": 4,
+      "clear": true,
+      "score": 24
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok on Disney+ Launches With Creator Content Inspired by Marvel Studios' Avengers: Doomsday - Newsroom | TikTok",
+      "url": "https://newsroom.tiktok.com/tiktok-on-disney-launches-with-creator-content-inspired-by-marvel-studios-avengers-doomsday?lang=en",
+      "date": "2026-12-14",
       "sources": 8,
       "clear": false,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "What is Instagram's new feature \"Features\"? 90-minute landscape videos and availability in Japan｜KAI",
-      "url": "https://note.com/infosharing/n/n324667bc6dac?hl=en",
-      "date": "2026-12-08",
-      "sources": 6,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "Instagram and TikTok Just Dropped 10 New Features",
-      "url": "https://marketingsolution.services/articles/instagram-and-tiktok-just-dropped-10-new-features",
-      "date": "2026-12-08",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tools",
-      "title": "Google's Nano Banana 3 image model launches with more precise editing tools - SiliconANGLE",
-      "url": "https://siliconangle.com/2026/12/08/googles-nano-banana-3-launches-with-more-precise-editing-tools/",
-      "date": "2026-12-08",
-      "sources": 6,
-      "clear": true,
       "score": 24
     },
     {
@@ -107,81 +134,63 @@
       "date": "2026-12-10",
       "sources": 8,
       "clear": false,
-      "score": 23
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok tests comment search feature | Social Media Today",
-      "url": "https://www.socialmediatoday.com/news/tiktok-tests-comment-search-feature/876631/",
-      "date": "2026-12-07",
-      "sources": 8,
-      "clear": true,
-      "score": 23
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Wish for Matches: Plan LIVE Fest Matches | THUNDRR",
-      "url": "https://www.thundrr.co/blog/live-fest-wish-for-matches/",
-      "date": "2026-12-09",
-      "sources": 2,
-      "clear": true,
-      "score": 13
+      "score": 21
     }
   ],
   "shown": [
     {
       "n": 1,
+      "cat": "tiktok",
+      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
+      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html"
+    },
+    {
+      "n": 2,
+      "cat": "tiktok",
+      "title": "Disney+ will soon include TikTok videos from fans and creators | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/"
+    },
+    {
+      "n": 3,
+      "cat": "tiktok",
+      "title": "You’ll start seeing TikTok videos on Disney Plus this week. | The Verge",
+      "url": "https://www.theverge.com/tech/1055762/youll-start-seeing-tiktok-videos-on-disney-plus-this-week"
+    },
+    {
+      "n": 4,
       "cat": "instagram",
       "title": "Meta Launches Edits Plus Subscription, Free Cloud Tier For Creators",
       "url": "https://www.netinfluencer.com/meta-launches-edits-plus-subscription-free-cloud-tier-for-creators/"
     },
     {
-      "n": 2,
+      "n": 5,
       "cat": "instagram",
-      "title": "Instagram makes it easier for creators to save video projects, offers 10GB free cloud storage - Storyboard18",
-      "url": "https://www.storyboard18.com/digital/instagram-launches-edits-cloud-with-free-storage-for-creators-ws-l-116577.htm"
+      "title": "Instagram Rolls Out Story Editing Feature, Letting Users Fix Posts After Publishing - NewsLantern",
+      "url": "https://newslantern.com/news/17675/2026-12-12/instagram-rolls-out-story-editing-feature-letting-users-fix-posts"
     },
     {
-      "n": 3,
+      "n": 6,
       "cat": "instagram",
-      "title": "What is Instagram's new feature \"Features\"? 90-minute landscape videos and availability in Japan｜KAI",
-      "url": "https://note.com/infosharing/n/n324667bc6dac?hl=en"
+      "title": "Instagram Long-Form Video 2027: 90-Minute Features Guide",
+      "url": "https://cutpromedia.com/instagram-long-form-video-2027-features-creators-editors/"
     },
     {
-      "n": 4,
+      "n": 7,
+      "cat": "tools",
+      "title": "Kling is Back! Is it the Best New Video Model?  Kling 4.5 - Full Test",
+      "url": "https://www.youtube.com/watch?v=IlZbxT5Iuso"
+    },
+    {
+      "n": 8,
       "cat": "tools",
       "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here | WIRED",
       "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
     },
     {
-      "n": 5,
+      "n": 9,
       "cat": "tools",
       "title": "FLUX 3.1 Video in Recraft: What's New and How to Use It",
       "url": "https://www.recraft.ai/blog/flux-3-1-video"
-    },
-    {
-      "n": 6,
-      "cat": "tools",
-      "title": "We Relit Flat Photos With Google's New Nano Banana 3, Then S — VP Land",
-      "url": "https://www.vp-land.com/stories/we-relit-flat-photos-with-googles-new-nano-banana-3-then-sized-up-happywans-45-second-vide"
-    },
-    {
-      "n": 7,
-      "cat": "tiktok",
-      "title": "TikTok Likeness Detection and AI content checker",
-      "url": "https://wearethemusicmakers.co/news/2026/12/tiktok-likeness-detection-tools"
-    },
-    {
-      "n": 8,
-      "cat": "tiktok",
-      "title": "TikTok Shop targets Canadian launch in... | Resilience Intel",
-      "url": "https://news.resiliencesecurities.com/story/tiktok-shop-targets-canadian-launch-in-first-half-of-2027-f24ebdc204"
-    },
-    {
-      "n": 9,
-      "cat": "tiktok",
-      "title": "Instagram and TikTok Just Dropped 10 New Features",
-      "url": "https://marketingsolution.services/articles/instagram-and-tiktok-just-dropped-10-new-features"
     }
   ]
 }
