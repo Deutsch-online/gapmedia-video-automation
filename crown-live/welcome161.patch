@@ -1,0 +1,128 @@
+diff --git a/public/gift-panel/index.html b/public/gift-panel/index.html
+--- a/public/gift-panel/index.html
++++ b/public/gift-panel/index.html
+@@ -497,6 +497,32 @@
+   77%{transform:translate(calc(var(--shuffle-x) * -.08),calc(var(--shuffle-y) * -.14)) rotate(calc(var(--shuffle-tilt) * -.27))}
+ }
+ @media(prefers-reduced-motion:reduce){.game-board .game-card{animation:none}}
++
++.overlay #live-stage > .center-stage[data-quiz-center-welcome] {
++  position:relative;inset:auto;justify-self:center;align-self:start;
++  margin-top:clamp(4px,1.5cqh,8px);transform:none;
++  animation:quiz-center-welcome 5s ease both;
++}
++#live-stage:has(.center-stage[data-quiz-center-welcome]) #live-like-thanks {visibility:hidden}
++.quiz-small-arrival {
++  position:absolute;z-index:11;right:4%;top:46%;pointer-events:none;
++  display:grid;place-items:center;width:clamp(38px,12cqw,76px);aspect-ratio:1;
++  border:2px solid #d5faff;border-radius:50%;overflow:hidden;
++  box-shadow:0 0 15px #8bdffcaa;background:#252442;color:white;
++  animation:quiz-small-arrival 5s ease both;
++}
++.quiz-small-arrival .avatar {position:relative;width:100%;height:100%;border-radius:50%}
++.overlay[data-quiz-hide-arrival] .quiz-small-arrival {display:none!important}
++@keyframes quiz-center-welcome {0%,100%{opacity:0}7%,90%{opacity:1}}
++@keyframes quiz-small-arrival {
++  0%{transform:translateY(45cqh);opacity:0}
++  17%,88%{transform:translateY(0);opacity:1}
++  100%{transform:translateY(0);opacity:0}
++}
++@media(prefers-reduced-motion:reduce) {
++  .quiz-small-arrival {animation-name:quiz-center-welcome}
++}
++
+ </style>
+ </head>
+ <body>
+@@ -2720,6 +2746,31 @@
+   }
+ }
+ 
++let quizSmallArrivalTimer;
++function showQuizSmallArrival(profile){
++  clearTimeout(quizSmallArrivalTimer);
++  const stage=get('live-stage');
++  stage.querySelector('.quiz-small-arrival')?.remove();
++  const bubble=document.createElement('span');
++  bubble.className='quiz-small-arrival';
++  bubble.setAttribute('aria-label',profile.displayName||profile.username);
++  bubble.append(profileAvatar(profile,'♙'));
++  stage.append(bubble);
++  quizSmallArrivalTimer=setTimeout(()=>bubble.remove(),5000);
++}
++function showQuizWelcome(profile){
++  const now=Date.now();
++  if(activeGiftCard?.until>now||gameGiftTimer){
++    showQuizSmallArrival(profile);
++    return;
++  }
++  const center=get('center-stage');
++  center.removeAttribute('data-quiz-center-welcome');
++  void center.offsetWidth;
++  sceneActivity={...profile,quizWelcome:true};
++  sceneDeadline=now+5000;
++  updateCenter();
++}
+ function showSideArrival(profile) {
+   if (sideArrivals.length >= 20) return;
+   sideArrivals.push(profile);
+@@ -2794,7 +2845,8 @@
+   const welcomeEnded = sceneDeadline <= now;
+   if (welcomeEnded) sceneActivity = undefined;
+   if (showingGift) {
+-    if (sceneActivity) showSideArrival(sceneActivity);
++    if(sceneActivity?.quizWelcome)showQuizSmallArrival(sceneActivity);
++    else if (sceneActivity) showSideArrival(sceneActivity);
+     for (const arrival of sceneQueue.splice(0)) showSideArrival(arrival);
+     sceneActivity = undefined;
+   } else if (!sceneActivity) {
+@@ -3115,6 +3167,7 @@
+   const center = get('center-stage');
+   const face = get('center-gift-face');
+   center.toggleAttribute('data-idle', !latest);
++  center.toggleAttribute('data-quiz-center-welcome',!!sceneActivity?.quizWelcome&&!priority);
+   const tier = kind === 'gift' ? giftTier(priority.coins) : kind === 'like' ? likeTier(priority.total) : 0;
+   if (tier) center.dataset.grade = cardGrades[tier - 1];
+   else center.removeAttribute('data-grade');
+@@ -3325,6 +3378,8 @@
+ let runningDemo;
+ 
+ function clearDemoScene() {
++  clearTimeout(quizSmallArrivalTimer);
++  get('live-stage').querySelector('.quiz-small-arrival')?.remove();
+   clearTimeout(likeThanksTimer);
+   likeThanksTimer = undefined;
+   likeThanksActive = undefined;
+@@ -3429,7 +3484,8 @@
+     const profile = demoEvent(type, person, count, name, count === 100 ? 100 : 1, crypto.randomUUID());
+     demoRankings.add(profile);
+     renderRankings(demoRankings.snapshot());
+-    if (type !== 'like') receiveTikTokEvent(profile);
++    if(type==='join')showQuizWelcome(eventProfile(profile));
++    else if (type !== 'like') receiveTikTokEvent(profile);
+   });
+   window.parent.postMessage({channel:'gift-panel-demo-ready'},location.origin);
+ } else {
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -206,7 +206,7 @@
+ function sendReferenceDemo(){
+  if(!referenceDemoReady||!referenceDemoPending)return;
+  const target=referenceDemoFrame.contentWindow;
+- target.postMessage({channel:'gift-panel-demo',data:'clear'},location.origin);
++ if(referenceDemoPending!=='join:1')target.postMessage({channel:'gift-panel-demo',data:'clear'},location.origin);
+  target.postMessage({channel:'gift-panel-demo',data:referenceDemoPending},location.origin);
+  referenceDemoPending=null;
+ }
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=160"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=161"></script></body></html>
+\ No newline at end of file
