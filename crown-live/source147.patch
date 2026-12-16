@@ -1,0 +1,201 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index 7e4ec53..68822e6 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,4 +1,4 @@
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb,giftArtwork} from './quiz-show-view.mjs?v=146';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait,profileOrb,giftGrade,paintGiftArtwork} from './quiz-show-view.mjs?v=147';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+@@ -128,7 +128,7 @@ function renderSpotlight(event,card=$('spotlightCard')){
+  card.dataset.id=key;
+  const fa=language()==='fa';
+  const coins=event.gift?.coins??0;
+- const tier=coins>1500?'platinum':coins>=1000?'gold':coins>500?'silver':coins>=100?'bronze':'normal';
++ const tier=giftGrade(coins);
+  card.dataset.grade=event.kind==='support'?tier:'like';
+  const count=event.milestones?.map(fmt).join(fa?' و ':' & ');
+  const heading=document.createElement('h3');
+@@ -146,22 +146,13 @@ function renderSpotlight(event,card=$('spotlightCard')){
+  if(event.kind==='support'){
+   const gift=document.createElement('div');
+   gift.className='spotlight-gift';
+-  const fallback=document.createElement('span');
+-  fallback.className='spotlight-gift-symbol';
+-  fallback.textContent='🎁';
+-  const art=giftArtwork(event.gift);
+-  if(art){
+-   art.addEventListener('load',()=>{fallback.hidden=true;},{once:true});
+-   art.addEventListener('error',()=>{fallback.hidden=false;},{once:true});
+-   gift.append(art);
+-  }
++  gift.append(paintGiftArtwork(event.gift));
+   const caption=document.createElement('strong');
+   caption.textContent=(event.gift?.name||(fa?'هدیه':'Gift'))+(event.gift?.count>1?' ×'+fmt(event.gift.count):'');
+   const value=document.createElement('small');
+   value.className='spotlight-value';
+   value.textContent=coins>0?'◈ '+fmt(coins)+' '+t('coins'):'';
+-  gift.append(fallback);
+-  face.append(gift);
++  face.prepend(gift);
+   face.append(caption,value);
+   caption.className='spotlight-gift-name';
+  }
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 5acaaae..0892e80 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=146"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=147"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <div id="liveActivityLane"><section id="spotlightCard" hidden></section><div id="showArrivals"><div id="arrivalBanner" dir="auto" hidden role="status" aria-live="polite"></div></div></div><section id="showCommunity" aria-label="Live audience activity"><div class="community-group"><div id="showLikers"></div></div><div class="community-group"><div id="showSupporters"></div></div></section><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -41,7 +41,7 @@
+ <label class="setting-field"><span data-t="giftProfileSeconds">Gifter profile duration (seconds)</span><input id="giftProfileSeconds" type="number" min="2" max="60" step="1" value="2"></label><label class="setting-field"><span data-t="giftPortraitSize">Gift profile size (%)</span><input id="giftPortraitSize" type="range" min="100" max="180" value="160"></label>
+ <p class="setting-note" data-t="providerHelp"></p><a href="https://huggingface.co/spaces/afgtakrun/live-crown-52/settings" target="_blank" rel="noopener" data-t="hostSettings">Hosting settings</a><p data-t="countryHelp"></p></section><section id="settings-arrival" role="tabpanel" aria-labelledby="tab-arrival" class="settings-page" hidden><h3 data-t="arrivalTab">New viewer display</h3>
+ <div class="audience-demo">
+-  <h4 data-t="audienceDemoTitle">Audience display demo</h4><a class="button" href="/fun/screen?v=146&amp;demo=1&amp;event=arrival" target="_blank" rel="noopener" data-t="openOutputDemo">Open demo on the LIVE output</a>
++  <h4 data-t="audienceDemoTitle">Audience display demo</h4><a class="button" href="/fun/screen?v=147&amp;demo=1&amp;event=arrival" target="_blank" rel="noopener" data-t="openOutputDemo">Open demo on the LIVE output</a>
+   <div class="audience-demo-buttons" role="group" aria-labelledby="audienceDemoHint">
+     <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
+     <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=146"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=147"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+index 7478fa6..8bf9442 100644
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -279,7 +279,7 @@ function advanceArrival(s,now){let changed=false;for(const[id,p]of Object.entrie
+ function audienceColumns(s,now){
+  const profiles=Object.values(s.supporterProfiles||{}).filter(isRealQuizPerson);
+  const recent=field=>profiles.filter(p=>Number.isFinite(p[field])&&p[field]+62000>now)
+-  .sort((a,b)=>b[field]-a[field]).slice(0,3)
++  .sort((a,b)=>(field==='likeColumnAt'?b.likes-a.likes:0)||b[field]-a[field]).slice(0,3)
+   .map(({id,name,avatar,countryCode,countryName,likes,coins,lastGift,...timestamps})=>{
+    const activeAt=timestamps[field];
+    return {id,name,avatar,countryCode,countryName,likes,coins,lastGift,activeAt,remainingMs:activeAt+62000-now};
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+index f5d1c1c..3ffdfcd 100644
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -70,6 +70,27 @@ export function giftArtwork(gift){
+  }catch{return null;}
+ }
+ 
++// Tier boundaries used by the gift-panel reference overlay.
++export function giftGrade(coins){
++ return coins>1500?'platinum':coins>=1000?'gold':coins>500?'silver':coins>=100?'bronze':'normal';
++}
++
++export function paintGiftArtwork(gift){
++ const art=document.createElement('span');
++ art.className='reference-gift-art';
++ art.setAttribute('aria-hidden','true');
++ const icon=document.createElement('span');
++ icon.textContent=/^(rose|گل رز|رز|گل سرخ)$/i.test(gift?.name||'')?'🌹':'🎁';
++ art.append(icon);
++ const image=giftArtwork(gift);
++ if(image){
++  image.addEventListener('load',()=>{icon.hidden=true;},{once:true});
++  image.addEventListener('error',()=>image.remove(),{once:true});
++  art.append(image);
++ }
++ return art;
++}
++
+ function renderLiveCommunity(s,ctx,lang){
+  const groups=[
+   ['like','showLikers',s.audienceColumns?.likers],
+@@ -92,6 +113,12 @@ function renderLiveCommunity(s,ctx,lang){
+    const ring=document.createElement('div');
+    ring.className='audience-ring';
+    ring.append(portrait);
++   if(kind==='gift'&&person.lastGift){
++    ring.dataset.grade=giftGrade(person.lastGift.coins);
++    ring.dataset.flipping='';
++    ring.style.setProperty('--gift-delay',(-Math.max(0,62000-person.remainingMs)%8000)+'ms');
++    ring.append(paintGiftArtwork(person.lastGift));
++   }
+    const count=document.createElement('strong');
+    const total=kind==='like'?person.likes:person.coins??person.lastGift?.coins;
+    count.textContent=(kind==='like'?'♥ ':'◈ ')+ctx.fmt(total||0);
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index c573d4d..5a6f694 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1450,3 +1450,67 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+   #showCommunity [data-featured][data-kind="like"] .audience-ring::after,
+   :is(#spotlightCard,#demoSpotlightCard):has(.spotlight-grade)::before { animation: none; }
+ }
++
++/* The gift panel's side ring alternates the same portrait and gift artwork. */
++.reference-gift-art {
++  position: relative;
++  display: grid;
++  place-items: center;
++  aspect-ratio: 1;
++  overflow: hidden;
++}
++.reference-gift-art img {
++  position: absolute;
++  inset: 0;
++  width: 100%;
++  height: 100%;
++  object-fit: contain;
++}
++.audience-ring[data-flipping] > .reference-gift-art {
++  position: absolute;
++  inset: 0;
++  border-radius: 50%;
++  background: #29163f;
++  box-shadow: 0 0 12px #f192ffb0;
++  font-size: 1.45em;
++  animation: side-gift 8s linear infinite both;
++  animation-delay: var(--gift-delay,0s);
++}
++.audience-ring[data-flipping] > .player-avatar {
++  animation: side-portrait 8s linear infinite both;
++  animation-delay: var(--gift-delay,0s);
++}
++.audience-ring[data-flipping]::after {
++  content: "";
++  position: absolute;
++  inset: -2px;
++  border-radius: 50%;
++  border: 2px solid var(--ring-light,#fca8ff);
++  border-right-color: var(--ring-dark,#805fff);
++  box-shadow: 0 0 7px var(--ring-dark,#805fff);
++  pointer-events: none;
++}
++.audience-ring[data-grade="bronze"] { --ring-light:#ffc194; --ring-dark:#ad643d; }
++.audience-ring[data-grade="silver"] { --ring-light:#e2efff; --ring-dark:#6b91bf; }
++.audience-ring[data-grade="gold"] { --ring-light:#ffe15e; --ring-dark:#a67428; }
++.audience-ring[data-grade="platinum"] { --ring-light:#c9fcff; --ring-dark:#9b7aef; }
++@keyframes side-portrait { 0%,26%,94%,100% { opacity:1 } 35%,85% { opacity:0 } }
++@keyframes side-gift { 0%,26%,94%,100% { opacity:0 } 35%,85% { opacity:1 } }
++
++#broadcast :is(#spotlightCard,#demoSpotlightCard)[data-face="gift"] .spotlight-face {
++  grid-template-columns: minmax(0,1fr);
++}
++#broadcast :is(#spotlightCard,#demoSpotlightCard)[data-face="gift"] .spotlight-portrait {
++  width: min(72px,calc(56px * var(--gift-avatar-size)));
++  height: min(72px,calc(56px * var(--gift-avatar-size)));
++}
++.screen #broadcast :is(#spotlightCard,#demoSpotlightCard)[data-face="gift"] .spotlight-portrait {
++  width: min(115px,calc(84px * var(--gift-avatar-size)));
++  height: min(115px,calc(84px * var(--gift-avatar-size)));
++}
++.spotlight-gift .reference-gift-art { width: 54px; }
++.screen .spotlight-gift .reference-gift-art { width: 104px; }
++@media (prefers-reduced-motion: reduce) {
++  .audience-ring[data-flipping] > .player-avatar { animation: none; }
++  .audience-ring[data-flipping] > .reference-gift-art { display: none; }
++}
