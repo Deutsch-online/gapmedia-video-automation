@@ -1,0 +1,588 @@
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -10,7 +10,357 @@
+ const questionTextKey=q=>q.en.toLowerCase().replace(/[^a-z0-9]/g,''),baseTexts=new Set(baseGeneral.map(questionTextKey)),general=[...baseGeneral,...[...EXPANDED_GENERAL,...LIVE_GENERAL_QUESTIONS,...GENERATED_GENERAL,...AFGHANISTAN_QUESTIONS,...EXPERT_QUESTIONS].filter(q=>!baseTexts.has(questionTextKey(q)))];
+ const pool=[];for(let a=2;a<=20;a++)for(let b=a;b<=20;b++)for(const op of ['×','+'])pool.push({id:`math:${a}:${op}:${b}`,en:`${a} ${op} ${b} = ?`,fa:`${a} ${op} ${b} = ?`,answer:op==='×'?a*b:a+b,spoken:`What is ${a} ${op==='×'?'times':'plus'} ${b}?`,kind:'math',enOptions:[],faOptions:[]});
+ const challenge=enlargeMathPools(challengePools(pool)),allMathPool=[...challenge.easy,...challenge.medium,...challenge.hard];
+-const generalPool=general.map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
++const featuredQuestions=[
++ {
++  "id": "studio-variety-1",
++  "category": "history",
++  "en": "In a museum, you see a clay seal showing a king receiving laws from Shamash. Which ruler is named in that law code?",
++  "fa": "در موزیم، سنگ‌نوشته‌ای می‌بینی که پادشاهی در برابر شمش ایستاده است. قانون‌نامه به نام کدام پادشاه است؟",
++  "enOptions": [
++   "Sargon",
++   "Hammurabi",
++   "Cyrus",
++   "Ashoka"
++  ],
++  "faOptions": [
++   "سارگون",
++   "حمورابی",
++   "کوروش",
++   "آشوکا"
++  ],
++  "answer": 2
++ },
++ {
++  "id": "studio-variety-2",
++  "category": "afghanistan",
++  "en": "A caravan enters Bamyan and sees two giant niches in a cliff. What once stood inside them?",
++  "fa": "کاروانی وارد بامیان می‌شود و دو طاق بزرگ را در دل صخره می‌بیند. قبلاً چه چیزی در آن‌ها بود؟",
++  "enOptions": [
++   "Buddha statues",
++   "Palace gates",
++   "Bells",
++   "Waterwheels"
++  ],
++  "faOptions": [
++   "تندیس‌های بودا",
++   "دروازه‌های قصر",
++   "زنگ‌ها",
++   "چرخ‌های آبی"
++  ],
++  "answer": 1
++ },
++ {
++  "id": "studio-variety-3",
++  "category": "physics",
++  "en": "On the Moon, an astronaut drops a hammer and a feather together. Which lands first?",
++  "fa": "فضانوردی روی ماه چکش و پَر را هم‌زمان رها می‌کند. کدام زودتر به زمین می‌رسد؟",
++  "enOptions": [
++   "The hammer",
++   "The feather",
++   "Neither lands",
++   "They land together"
++  ],
++  "faOptions": [
++   "چکش",
++   "پَر",
++   "هیچ‌کدام",
++   "هر دو هم‌زمان"
++  ],
++  "answer": 4
++ },
++ {
++  "id": "studio-variety-4",
++  "category": "nature",
++  "en": "A tree drops its leaves in autumn. What does this mainly help it save through winter?",
++  "fa": "درختی در خزان برگ‌هایش را می‌ریزد. این کار عمدتاً به حفظ چه چیزی در زمستان کمک می‌کند؟",
++  "enOptions": [
++   "Pollen",
++   "Rain",
++   "Water",
++   "Sunlight"
++  ],
++  "faOptions": [
++   "گرده",
++   "باران",
++   "آب",
++   "نور آفتاب"
++  ],
++  "answer": 3
++ },
++ {
++  "id": "studio-variety-5",
++  "category": "world",
++  "en": "A ship sails from the Mediterranean into the Red Sea through a canal. Which canal is it?",
++  "fa": "کشتی‌ای از دریای مدیترانه از راه یک کانال به دریای سرخ می‌رسد. نام کانال چیست؟",
++  "enOptions": [
++   "Corinth Canal",
++   "Suez Canal",
++   "Panama Canal",
++   "Kiel Canal"
++  ],
++  "faOptions": [
++   "کانال کورینت",
++   "کانال سوئز",
++   "کانال پاناما",
++   "کانال کیل"
++  ],
++  "answer": 2
++ },
++ {
++  "id": "studio-variety-6",
++  "category": "story",
++  "en": "A traveler faces two doors. One guard always lies and the other always tells the truth. Asking either guard which door the other would call safe points to which door?",
++  "fa": "دو در و دو نگهبان داریم. یکی همیشه دروغ می‌گوید و دیگری راست. اگر از هرکدام بپرسی نگهبان دیگر کدام در را امن می‌داند، به کدام در اشاره می‌کند؟",
++  "enOptions": [
++   "The unsafe door",
++   "The safe door",
++   "Both doors",
++   "Neither door"
++  ],
++  "faOptions": [
++   "درِ ناامن",
++   "درِ امن",
++   "هر دو در",
++   "هیچ‌کدام"
++  ],
++  "answer": 1
++ },
++ {
++  "id": "studio-variety-7",
++  "category": "humor",
++  "en": "A rooster sits on the peak of a roof. Which way does its egg roll?",
++  "fa": "خروسی روی بلندترین قسمت بام نشسته است. تخم‌مرغش به کدام طرف می‌غلتد؟",
++  "enOptions": [
++   "Left",
++   "Right",
++   "It stays still",
++   "Roosters do not lay eggs"
++  ],
++  "faOptions": [
++   "چپ",
++   "راست",
++   "سر جایش می‌ماند",
++   "خروس تخم نمی‌گذارد"
++  ],
++  "answer": 4
++ },
++ {
++  "id": "studio-variety-8",
++  "category": "general",
++  "en": "You hear SOS in Morse code. Which pattern did you hear?",
++  "fa": "علامت SOS را با کُد مورس می‌شنوی. ترتیب آن چگونه است؟",
++  "enOptions": [
++   "Two dots, three dashes, two dots",
++   "Three dots only",
++   "Three dots, three dashes, three dots",
++   "Three dashes, three dots, three dashes"
++  ],
++  "faOptions": [
++   "دو نقطه، سه خط، دو نقطه",
++   "فقط سه نقطه",
++   "سه نقطه، سه خط، سه نقطه",
++   "سه خط، سه نقطه، سه خط"
++  ],
++  "answer": 3
++ },
++ {
++  "id": "studio-variety-9",
++  "category": "history",
++  "en": "A printing workshop in Mainz becomes famous in the 1450s. With whom is it associated?",
++  "fa": "چاپخانه‌ای در شهر ماینتس در دههٔ ۱۴۵۰ مشهور می‌شود. نام چه کسی با آن پیوند دارد؟",
++  "enOptions": [
++   "Isaac Newton",
++   "Johannes Gutenberg",
++   "Galileo Galilei",
++   "Leonardo da Vinci"
++  ],
++  "faOptions": [
++   "اسحاق نیوتن",
++   "یوهانس گوتنبرگ",
++   "گالیله",
++   "لئوناردو داوینچی"
++  ],
++  "answer": 2
++ },
++ {
++  "id": "studio-variety-10",
++  "category": "physics",
++  "en": "An ambulance drives toward you with its siren on. How does its pitch sound compared with when it is standing still?",
++  "fa": "آمبولانسی با آژیر روشن به‌سوی تو می‌آید. زیر و بمی صدایش نسبت به حالت ایستاده چگونه است؟",
++  "enOptions": [
++   "Higher",
++   "Lower",
++   "The same",
++   "It becomes silent"
++  ],
++  "faOptions": [
++   "زیرتر",
++   "بم‌تر",
++   "بدون تغییر",
++   "بی‌صدا می‌شود"
++  ],
++  "answer": 1
++ },
++ {
++  "id": "studio-variety-11",
++  "category": "nature",
++  "en": "A river otter can stay underwater briefly, but it must return to the surface. Why?",
++  "fa": "شنگ می‌تواند مدتی زیر آب بماند، اما باید به سطح برگردد. چرا؟",
++  "enOptions": [
++   "It has gills",
++   "It needs sunlight to swim",
++   "Its fur stops working",
++   "It breathes air with lungs"
++  ],
++  "faOptions": [
++   "آبشش دارد",
++   "برای شنا به نور آفتاب نیاز دارد",
++   "موی بدنش از کار می‌افتد",
++   "با شُش هوا تنفس می‌کند"
++  ],
++  "answer": 4
++ },
++ {
++  "id": "studio-variety-12",
++  "category": "world",
++  "en": "A hiker at the source of the Amu Darya region crosses the narrow Wakhan Corridor. In which country is that corridor?",
++  "fa": "کوهنوردی از دهلیز باریک واخان می‌گذرد. این دهلیز در کدام کشور است؟",
++  "enOptions": [
++   "Uzbekistan",
++   "Iran",
++   "Afghanistan",
++   "Kyrgyzstan"
++  ],
++  "faOptions": [
++   "ازبکستان",
++   "ایران",
++   "افغانستان",
++   "قرغیزستان"
++  ],
++  "answer": 3
++ },
++ {
++  "id": "studio-variety-13",
++  "category": "story",
++  "en": "A guide says a cave has two exits. One opens at sunrise and the other at sunset. At dawn, which exit is open?",
++  "fa": "راهنما می‌گوید غار دو خروجی دارد. یکی هنگام طلوع و یکی هنگام غروب باز می‌شود. در سپیده‌دم کدام باز است؟",
++  "enOptions": [
++   "Neither exit",
++   "The sunrise exit",
++   "The sunset exit",
++   "Both exits"
++  ],
++  "faOptions": [
++   "هیچ‌کدام",
++   "خروجی طلوع",
++   "خروجی غروب",
++   "هر دو خروجی"
++  ],
++  "answer": 2
++ },
++ {
++  "id": "studio-variety-14",
++  "category": "humor",
++  "en": "A waiter brings an empty plate and says the meal is invisible. Which sense could still detect it if it had a strong aroma?",
++  "fa": "پیشخدمت بشقاب خالی می‌آورد و می‌گوید غذا نامرئی است! اگر غذا بوی تند داشته باشد، کدام حس آن را تشخیص می‌دهد؟",
++  "enOptions": [
++   "Smell",
++   "Sight",
++   "Hearing",
++   "Balance"
++  ],
++  "faOptions": [
++   "بویایی",
++   "بینایی",
++   "شنوایی",
++   "تعادل"
++  ],
++  "answer": 1
++ },
++ {
++  "id": "studio-variety-15",
++  "category": "history",
++  "en": "Which inscription, written in Old Persian, Elamite, and Babylonian, helped scholars decipher cuneiform?",
++  "fa": "کدام کتیبه به زبان‌های پارسی باستان، ایلامی و بابلی به رمزگشایی خط میخی کمک کرد؟",
++  "enOptions": [
++   "Rosetta Stone",
++   "Cyrus Cylinder",
++   "Moabite Stone",
++   "Behistun Inscription"
++  ],
++  "faOptions": [
++   "سنگ روزتا",
++   "استوانهٔ کوروش",
++   "سنگ موآب",
++   "کتیبهٔ بیستون"
++  ],
++  "answer": 4,
++  "difficulty": "very-hard"
++ },
++ {
++  "id": "studio-variety-16",
++  "category": "physics",
++  "en": "A satellite stays in a circular orbit when a tiny forward thrust is applied. Immediately after the thrust, what kind of orbit does it enter?",
++  "fa": "ماهواره‌ای در مدار دایره‌ای یک رانش کوچک رو به جلو می‌گیرد. بلافاصله پس از رانش وارد چه مداری می‌شود؟",
++  "enOptions": [
++   "A larger circular orbit",
++   "A smaller circular orbit",
++   "An ellipse with the burn point at perigee",
++   "An ellipse with the burn point at apogee"
++  ],
++  "faOptions": [
++   "دایره‌ای بزرگ‌تر",
++   "دایره‌ای کوچک‌تر",
++   "بیضی با نقطهٔ رانش در حضیض",
++   "بیضی با نقطهٔ رانش در اوج"
++  ],
++  "answer": 3,
++  "difficulty": "very-hard"
++ },
++ {
++  "id": "studio-variety-17",
++  "category": "afghanistan",
++  "en": "Which ruler made Ghazni the capital of a dynasty whose court was associated with the poet Unsuri?",
++  "fa": "کدام فرمانروا غزنی را مرکز دودمانی ساخت که عنصری، شاعر دربار آن، بود؟",
++  "enOptions": [
++   "Babur",
++   "Mahmud of Ghazni",
++   "Ahmad Shah Durrani",
++   "Ala al-Din Husayn"
++  ],
++  "faOptions": [
++   "بابر",
++   "محمود غزنوی",
++   "احمدشاه درانی",
++   "علاءالدین حسین"
++  ],
++  "answer": 2,
++  "difficulty": "very-hard"
++ },
++ {
++  "id": "studio-variety-18",
++  "category": "nature",
++  "en": "An island population has only one copy of a rare allele left. What process can remove it by chance even if it is harmless?",
++  "fa": "در جمعیت یک جزیره تنها یک نسخه از یک گونهٔ ژنی نادر باقی مانده است. کدام فرایند ممکن است آن را به‌طور تصادفی حذف کند؟",
++  "enOptions": [
++   "Genetic drift",
++   "Natural selection",
++   "Gene flow",
++   "Artificial selection"
++  ],
++  "faOptions": [
++   "رانش ژنتیکی",
++   "انتخاب طبیعی",
++   "جریان ژنی",
++   "انتخاب مصنوعی"
++  ],
++  "answer": 1,
++  "difficulty": "very-hard"
++ }
++];
++const generalPool=[...featuredQuestions,...general].map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
++const featuredGeneral=generalPool.filter(q=>q.id.startsWith('general:studio-variety-')&&!q.difficulty);
++const regularGeneral=generalPool.filter(q=>q.difficulty!=='very-hard');
+ const afghanistanPool=generalPool.filter(q=>q.category==='afghanistan');
+ const expertAfghanistan=afghanistanPool.filter(q=>q.difficulty==='very-hard');
+ const expertGeneral=generalPool.filter(q=>q.category!=='afghanistan'&&q.difficulty==='very-hard');
+@@ -43,36 +393,42 @@
+ export function questionInventory(){
+  return {
+   easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),
+-  general:generalPool.filter(q=>q.category!=='afghanistan'&&!q.difficulty).map(q=>q.id),
++  featured:featuredGeneral.map(q=>q.id),
++  general:regularGeneral.filter(q=>q.category!=='afghanistan'&&!featuredGeneral.includes(q)).map(q=>q.id),
+   afghanistan:afghanistanPool.filter(q=>!q.difficulty).map(q=>q.id),
+   expertAfghanistan:expertAfghanistan.map(q=>q.id),
+   expertGeneral:expertGeneral.map(q=>q.id),
+  };
+ }
+ 
+-function preferredQuestionPool(s,plan,used){
+- if(s.language!=='fa'||s.questionMode==='numbers')return plan.pool;
+- const available=pool=>pool.some(q=>!used.has(q.id));
+- if((s.serial||0)%4===3)return available(expertGeneral)?expertGeneral:plan.pool;
+- if(available(expertAfghanistan))return expertAfghanistan;
+- return available(afghanistanPool)?afghanistanPool:plan.pool;
++function preferredQuestionPool(s,plan,eligible){
++ if(s.questionMode==='numbers')return plan.pool;
++ if(plan.difficulty==='very-hard'){
++  const first=(s.language==='fa')===(plan.slot===2)?expertAfghanistan:expertGeneral;
++  const second=first===expertAfghanistan?expertGeneral:expertAfghanistan;
++  return first.some(eligible)?first:second.some(eligible)?second:plan.pool;
++ }
++ const reserved=featuredGeneral.filter(eligible);
++ if(reserved.some(q=>categoryFor(q)!==s.lastGeneralCategory))return reserved;
++ const local=s.language==='fa'&&plan.slot%3===1?afghanistanPool.filter(q=>!q.difficulty):[];
++ return local.some(eligible)?local:regularGeneral.some(eligible)?regularGeneral:plan.pool;
+ }
+ 
+-function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,generalPool),preferred=preferredQuestionPool(s,plan,used);let list=preferred.filter(eligible);
++function question(s,now){const used=new Set((s.used||[]).map(canonicalQuestionId)),allowed=s.historyReservations?new Set(s.historyReservations):null,eligible=q=>!used.has(q.id)&&(!allowed||allowed.has(q.id)),plan=chooseChallengePool(s,challenge,regularGeneral),preferred=preferredQuestionPool(s,plan,eligible);let list=preferred.filter(eligible);
+  if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
+   s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
+  }
+- const generalExhausted=preferred===generalPool&&!list.length&&generalPool.every(q=>used.has(q.id));
++ const generalExhausted=preferred===regularGeneral&&!list.length&&regularGeneral.every(q=>used.has(q.id));
+  if(generalExhausted&&used.size>2000){
+   const reviewed=new Set(s.generalCycleUsed||[]);
+-  list=generalPool.filter(q=>!reviewed.has(q.id));
++  list=regularGeneral.filter(q=>!reviewed.has(q.id));
+   if(!list.length){
+    s.generalCycleUsed=[];
+-   list=generalPool.filter(q=>q.id!==s.lastGeneralId);
++   list=regularGeneral.filter(q=>q.id!==s.lastGeneralId);
+   }
+  }
+  if(!list.length&&s.questionMode!=='numbers'){
+-  list=(preferred===generalPool?[...challenge.medium,...challenge.easy,...challenge.hard]:generalPool).filter(eligible);
++  list=(plan.difficulty==='very-hard'?[...expertAfghanistan,...expertGeneral,...challenge.hard]:[...regularGeneral,...challenge.medium,...challenge.easy]).filter(eligible);
+  }
+  if(list[0]?.kind==='general'&&s.lastGeneralCategory){
+   const differentCategory=list.filter(q=>categoryFor(q)!==s.lastGeneralCategory);
+@@ -81,9 +437,9 @@
+  if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];if(!used.has(q.id))s.used.push(q.id);
+  else if(q.kind==='general')(s.generalCycleUsed??=[]).push(q.id);
+  if(q.kind==='general')s.lastGeneralId=q.id;
+- s.roundQuestionIndex=plan.slot;s.difficulty=q.difficulty||plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot===1?now+Math.max(1000,(s.deadline-now)/2):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
++ s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot<3?now+Math.max(1000,Math.floor((s.deadline-now)/(4-plan.slot))):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
+ function announceQuestion(s,now){if(!s.current)return;const lang=s.language==='fa'?'fa':'en',q=s.current,options=q[lang+'Options']||[],letters=lang==='fa'?['یک','دو','سه','چهار']:['A','B','C','D'],text=(lang==='en'?'Question '+s.serial+'. ':'سؤال '+s.serial+'. ')+(lang==='en'?(q.spoken||q.en):q.fa)+(options.length?' '+options.map((v,i)=>lang==='fa'?'گزینهٔ '+letters[i]+'، '+v:letters[i]+'. '+v).join('. ')+'. '+(lang==='en'?'Choose A, B, C or D, or type the answer.':'شمارهٔ گزینه یا خود پاسخ را بنویس.'):' '+phrase(s,'invite','',now));speak(s,text,'question',now);}
+-function closeQuestion(s,now,endRound=false){if(s.phase!=='playing')return false;const choices=(s.choices||[]).filter(isRealQuizPerson),correct=choices.filter(p=>p.answer===s.answer),counts=[1,2,3,4].map(n=>choices.filter(p=>p.answer===n).length),rankedCorrect=correct.sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity));s.lastAnswer=s.current?.enOptions?.[s.answer-1]||s.answer;s.reveal={serial:s.serial,correctOption:s.current?.enOptions?.length?s.answer:null,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),counts,total:choices.length,correct:correct.length,fastest:rankedCorrect.slice(0,3),rankedCorrect};revealCorrect(s,now);s.roundRemaining=Math.max(0,s.deadline-now);s.remaining=s.roundRemaining;s.endRoundAfterReveal=endRound||s.roundRemaining<=0;s.phase='reveal';s.deadline=null;s.questionDeadline=null;s.questionRemaining=0;const awards=Math.max(now,s.celebration?.endsAt||now)+(s.celebrationQueue||[]).reduce((n,p)=>n+p.duration,0);s.revealBreakMs=(s.questionBreak||2)*1000;s.revealBreakAnnounced=false;const display=resultDisplay(s);s.rankResultUntil=display.showCorrect&&correct.length?now+display.correctSeconds*1000:now;s.revealUntil=Math.max(now+6500,awards,s.rankResultUntil)+s.revealBreakMs;if(s.voice?.kind==='question')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>v.kind!=='question');const lang=s.language==='fa'?'fa':'en',letter=s.reveal.correctOption?(lang==='fa'?'گزینهٔ '+['یک','دو','سه','چهار'][s.reveal.correctOption-1]+'، ':'ABCD'[s.reveal.correctOption-1]+', '):'',answer=lang==='fa'?s.reveal.answerFa:s.reveal.answerEn,first=s.reveal.fastest[0];const text=lang==='en'?'The correct answer is '+letter+answer+'. '+s.reveal.correct+' of '+s.reveal.total+' got it right.'+(first?(spokenName(first.name)?' Fastest was '+spokenName(first.name)+'.':' The fastest answer took '+((first.elapsed||0)/1000).toFixed(1)+' seconds.'):''):'پاسخ درست '+letter+answer+' است. '+s.reveal.correct+' نفر از '+s.reveal.total+' نفر درست پاسخ دادند.'+(first?(spokenName(first.name)?' سریع‌ترین پاسخ از '+spokenName(first.name)+' بود.':' سریع‌ترین پاسخ در '+((first.elapsed||0)/1000).toFixed(1)+' ثانیه ثبت شد.'):'');speak(s,text,'reveal',now);return true;}
++function closeQuestion(s,now,endRound=false){if(s.phase!=='playing')return false;const choices=(s.choices||[]).filter(isRealQuizPerson),correct=choices.filter(p=>p.answer===s.answer),counts=[1,2,3,4].map(n=>choices.filter(p=>p.answer===n).length),rankedCorrect=correct.sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity)).map(person=>({...person,roundCorrect:person.roundCorrect??s.players.find(p=>p.id===person.id)?.correct??1}));s.lastAnswer=s.current?.enOptions?.[s.answer-1]||s.answer;s.reveal={serial:s.serial,correctOption:s.current?.enOptions?.length?s.answer:null,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),counts,total:choices.length,correct:correct.length,fastest:rankedCorrect.slice(0,3),rankedCorrect};revealCorrect(s,now);s.roundRemaining=Math.max(0,s.deadline-now);s.remaining=s.roundRemaining;s.endRoundAfterReveal=endRound||s.roundRemaining<=0;s.phase='reveal';s.deadline=null;s.questionDeadline=null;s.questionRemaining=0;const awards=Math.max(now,s.celebration?.endsAt||now)+(s.celebrationQueue||[]).reduce((n,p)=>n+p.duration,0);s.revealBreakMs=(s.questionBreak||2)*1000;s.revealBreakAnnounced=false;const display=resultDisplay(s);s.rankResultUntil=display.showCorrect&&correct.length?now+display.correctSeconds*1000:now;s.revealUntil=Math.max(now+6500,awards,s.rankResultUntil)+s.revealBreakMs;if(s.voice?.kind==='question')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>v.kind!=='question');const lang=s.language==='fa'?'fa':'en',letter=s.reveal.correctOption?(lang==='fa'?'گزینهٔ '+['یک','دو','سه','چهار'][s.reveal.correctOption-1]+'، ':'ABCD'[s.reveal.correctOption-1]+', '):'',answer=lang==='fa'?s.reveal.answerFa:s.reveal.answerEn,first=s.reveal.fastest[0];const text=lang==='en'?'The correct answer is '+letter+answer+'. '+s.reveal.correct+' of '+s.reveal.total+' got it right.'+(first?(spokenName(first.name)?' Fastest was '+spokenName(first.name)+'.':' The fastest answer took '+((first.elapsed||0)/1000).toFixed(1)+' seconds.'):''):'پاسخ درست '+letter+answer+' است. '+s.reveal.correct+' نفر از '+s.reveal.total+' نفر درست پاسخ دادند.'+(first?(spokenName(first.name)?' سریع‌ترین پاسخ از '+spokenName(first.name)+' بود.':' سریع‌ترین پاسخ در '+((first.elapsed||0)/1000).toFixed(1)+' ثانیه ثبت شد.'):'');speak(s,text,'reveal',now);return true;}
+ function finishShowRound(s,now){if(s.voice?.kind==='reveal')s.voice=null;s.voiceQueue=(s.voiceQueue||[]).filter(v=>!['question','reveal'].includes(v.kind));revealWinners(s,now);s.phase='finished';s.finishedAt=now;s.winnerFrameMs=(s.winnerFrameSeconds??15)*1000;const display=resultDisplay(s);s.rankResultUntil=now+display.winnerSeconds*1000;s.nextRoundAt=now+Math.max(30000,display.showWinners?display.winnerSeconds*1000:0);s.remaining=0;s.deadline=null;s.questionDeadline=null;const leaders=rankViews(s,now).match.filter(p=>p.score>0).slice(0,3);
+  const winner=leaders[0];
+  const previous=s.winnerPresentation;
+@@ -248,7 +604,7 @@
+  const key=d.eventId&&d.eventId!=='0'?'answer:'+d.eventId:'';if(key&&s.seen.includes(key))return arrivalChanged;
+  let p=s.players.find(p=>p.id===id&&!p.demo);if(!p){if(s.players.length>=2000)return arrivalChanged;p={...person,points:0,correct:0,answeredCount:0,firstAnsweredAt:now};s.players.push(p);}Object.assign(p,{name,avatar,isTest:person.isTest,uniqueId:person.uniqueId,countryCode:person.countryCode,countryName:person.countryName,followers:person.followers,profileLikes:person.profileLikes,following:person.following});person.hasAnswered=true;if(s.waiting)delete s.waiting[id];s.realActive??={};s.realActive[id]=now;
+  if(key){s.seen.push(key);s.seen=s.seen.slice(-2000);}s.answered??=[];s.answered.push(id);const correct=answer===s.answer,firstCorrect=correct&&isRealQuizPerson(person)&&!(s.choices||[]).some(x=>isRealQuizPerson(x)&&x.answer===s.answer),points=correct?10+(firstCorrect?1:0):0;p.answeredCount=(p.answeredCount||0)+1;if(correct)p.correct++;if(firstCorrect)p.speedPoints=(p.speedPoints||0)+1;p.answerPoints=p.correct*10+(p.speedPoints||0);if(correct&&isRealQuizPerson(p))recordQuizScore(s,p,now,points);p.likePoints=Math.max(0,Math.floor((s.engagementThanks?.[id]?.likes||0)/10)-(s.likeBaselines?.[id]||0));p.points=p.answerPoints+p.likePoints;p.lastAt=now;
+- s.choices??=[];s.choices.push({...person,answer,demo:false,gained:points,firstCorrect,at:now,elapsed:Math.max(0,now-(s.questionStartedAt||now))});s.responses.push({...person,answer,labelEn:s.current?.enOptions?.[answer-1]||String(answer),labelFa:s.current?.faOptions?.[answer-1]||String(answer),correct,points,serial:s.serial});s.responses=s.responses.slice(-100);syncDemos(s,now);return true;
++ s.choices??=[];s.choices.push({...person,answer,demo:false,gained:points,roundCorrect:p.correct,firstCorrect,at:now,elapsed:Math.max(0,now-(s.questionStartedAt||now))});s.responses.push({...person,answer,labelEn:s.current?.enOptions?.[answer-1]||String(answer),labelFa:s.current?.faOptions?.[answer-1]||String(answer),correct,points,serial:s.serial});s.responses=s.responses.slice(-100);syncDemos(s,now);return true;
+ }
+ function advanceCelebration(s,now){if(s.phase==='paused')return false;let changed=false;if(s.celebration&&now>=s.celebration.endsAt){s.celebration=null;changed=true;}s.celebrationQueue??=[];if(!s.celebration&&s.celebrationQueue.length){const next=s.celebrationQueue.shift();s.celebration={...next,startedAt:now,endsAt:now+next.duration};changed=true;}return changed;}
+ function revealCorrect(s,now){if(!s.serial)return;const key=s.round+':'+s.serial;s.revealedQuestions??=[];if(s.revealedQuestions.includes(key))return;s.revealedQuestions.push(key);s.revealedQuestions=s.revealedQuestions.slice(-200);const people=[...new Map((s.choices||[]).filter(p=>isRealQuizPerson(p)&&p.answer===s.answer).sort((a,b)=>a.elapsed-b.elapsed).map(p=>[p.id,p])).values()];s.celebrationQueue=[];if(!people.length)return;const first=people[0];s.celebrationQueue.push({id:'correct:'+key,kind:'correct',person:{...first},others:people.slice(1).map(p=>({...p})),round:s.round,serial:s.serial,gained:first.gained||11,questionEn:s.current?.en||s.question,questionFa:s.current?.fa||s.question,answerEn:s.current?.enOptions?.[s.answer-1]||String(s.answer),answerFa:s.current?.faOptions?.[s.answer-1]||String(s.answer),points:s.players.find(x=>x.id===first.id)?.points||11,ordinal:1,total:people.length,duration:Math.max((s.answerFrameSeconds??7)*1000,Math.ceil(Math.max(0,people.length-1)/8)*2400+2400)});advanceCelebration(s,now);}
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,5 +1,5 @@
+ import {audienceFor} from './reference-audience.mjs?v=148';
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=163';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=164';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+@@ -200,6 +200,8 @@
+   id:'rank-preview-'+index,name,avatar:'/arena-portraits/0'+(index+1)+'.jpg',
+   score:100-index*10,gained:index===0?13:10,elapsed:1100+index*510,followers:1200-index*115,profileLikes:4600-index*320,following:205+index*11
+  }));
++ const sample=Number(new URLSearchParams(location.search).get('correctCount'));
++ players[0].roundCorrect=Number.isSafeInteger(sample)&&sample>0?sample:1;
+  const reveal={correctOption:1,counts:[players.length,0,0,0],correct:players.length,total:players.length,rankedCorrect:players};
+  const resultDisplay={...resultDisplayDefaults,...outputDemoSnapshot.resultDisplay};
+  const rankResultRemainingMs=(kind==='correct'?resultDisplay.correctSeconds:resultDisplay.winnerSeconds)*1000;
+@@ -480,6 +482,7 @@
+  $('outputDemoTools').hidden=false;
+  fitOutput();
+  loadOutputDemo();
++ setInterval(tick,150);
+ }else{
+  connect();
+  setInterval(tick,150);
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -1,7 +1,7 @@
+ import {audienceFor} from './reference-audience.mjs?v=148';
+ import {addTopFireFrame} from './top-fire-frame.mjs?v=115';
+ const $=id=>document.getElementById(id);
+-const copy={en:{title:'QUIZ SHOW',nextRound:'NEXT ROUND IN',seconds:'seconds',question:'QUESTION',answers:'answers',correct:'correct',hint:'Type A–D, 1–4, or the answer in chat!',standings:'🏆 LEADERBOARD 🏆',match:'SHOW',daily:'TODAY',monthly:'MONTH',empty:'Be the first to score',joined:'joined the quiz',ready:'Ready for the next question',reveal:'ANSWER REVEAL',paused:'Paused',fastest:'Fastest answers',categories:{afghanistan:'AFGHANISTAN',math:'NUMBERS & MATH',world:'WORLD & GEOGRAPHY',science:'SCIENCE & NATURE',sport:'SPORT',gaming:'GAMING & INTERNET',film:'FILM & TV',general:'GENERAL KNOWLEDGE'}},fa:{title:'QUIZ SHOW',nextRound:'دور بعد تا',seconds:'ثانیه',question:'سؤال',answers:'پاسخ',correct:'درست',hint:'در چت یک، دو، سه، چهار یا خود پاسخ را بنویس. حروف A تا D و شمارهٔ گزینه هم پذیرفته می‌شوند.',standings:'🏆 جدول امتیازها 🏆',match:'مسابقه',daily:'امروز',monthly:'ماه',empty:'اولین امتیاز را بگیر',joined:'به مسابقه پیوست',ready:'آمادهٔ سؤال بعد',reveal:'اعلام پاسخ',paused:'متوقف',fastest:'سریع‌ترین پاسخ‌ها',categories:{afghanistan:'افغانستان',math:'اعداد و ریاضی',world:'جهان و جغرافیا',science:'علم و طبیعت',sport:'ورزش',gaming:'بازی و اینترنت',film:'فیلم و تلویزیون',general:'دانستنی‌ها'}}};
++const copy={en:{title:'QUIZ SHOW',nextRound:'NEXT ROUND IN',seconds:'seconds',question:'QUESTION',answers:'answers',correct:'correct',hint:'Type A–D, 1–4, or the answer in chat!',standings:'🏆 LEADERBOARD 🏆',match:'SHOW',daily:'TODAY',monthly:'MONTH',empty:'Be the first to score',joined:'joined the quiz',ready:'Ready for the next question',reveal:'ANSWER REVEAL',paused:'Paused',fastest:'Fastest answers',categories:{afghanistan:'AFGHANISTAN',math:'NUMBERS & MATH',world:'WORLD & GEOGRAPHY',science:'SCIENCE & NATURE',sport:'SPORT',gaming:'GAMING & INTERNET',film:'FILM & TV',general:'GENERAL KNOWLEDGE',history:'HISTORY',physics:'PHYSICS',nature:'NATURE',story:'STORY & LOGIC',humor:'TRICK QUESTIONS'}},fa:{title:'QUIZ SHOW',nextRound:'دور بعد تا',seconds:'ثانیه',question:'سؤال',answers:'پاسخ',correct:'درست',hint:'در چت یک، دو، سه، چهار یا خود پاسخ را بنویس. حروف A تا D و شمارهٔ گزینه هم پذیرفته می‌شوند.',standings:'🏆 جدول امتیازها 🏆',match:'مسابقه',daily:'امروز',monthly:'ماه',empty:'اولین امتیاز را بگیر',joined:'به مسابقه پیوست',ready:'آمادهٔ سؤال بعد',reveal:'اعلام پاسخ',paused:'متوقف',fastest:'سریع‌ترین پاسخ‌ها',categories:{afghanistan:'افغانستان',math:'اعداد و ریاضی',world:'جهان و جغرافیا',science:'علم و طبیعت',sport:'ورزش',gaming:'بازی و اینترنت',film:'فیلم و تلویزیون',general:'دانستنی‌ها',history:'تاریخ',physics:'فزیک',nature:'طبیعت',story:'داستان و منطق',humor:'سؤال طنزی'}}};
+ function pic(p,row){const avatar=row('','',p).querySelector('.player-avatar');if(avatar)avatar.title=p.name;return avatar;}
+ // Crown orb layers adapted from the Atash Wave studio.
+ function decorateProfileOrb(orb,tone){
+@@ -142,12 +142,21 @@
+    metrics.append(pair);
+   }
+   if(featured){
+-   item.dataset.grade=['platinum','gold','silver'][index];
++   const count=person.roundCorrect??1;
++   item.dataset.grade=finished?['platinum','gold','silver'][index]:count<=2?'plain':count<=5?'silver':count<=10?'gold':'platinum';
++   const tier=finished?titles[index]:{plain:'Correct',silver:'Silver',gold:'Gold',platinum:'Diamond'}[item.dataset.grade];
+    const badge=document.createElement('span');
+    badge.className='result-rank-badge';
+-   badge.append(rank,titles[index]);
++   badge.append(rank,tier);
+    item.append(badge,portrait,name,points,metrics);
+-   if(!finished)item.dataset.look=correctCardLook(person,s.round,s.serial);
++   if(!finished){
++    const tally=document.createElement('small');
++    tally.className='result-correct-tally';
++    tally.textContent=ctx.fmt(count)+(count===1?' correct answer':' correct answers');
++    tally.dir='ltr';
++    item.append(tally);
++   }
++   if(!finished&&item.dataset.grade==='platinum')item.dataset.look=correctCardLook(person,s.round,s.serial);
+    item.append(profileFollow(person,lang,{showUnavailable:true}));
+    cards.append(item);
+   }else{
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -530,7 +530,7 @@
+ }
+ 
+ /* The broadcast keeps the question and results visible without running timers. */
+-.screen #broadcast :is(.show-timer, .clock, #nextRoundCountdown, #nextQuestionStatus, .arrival-time, .spotlight-time) {
++.screen #broadcast :is(.clock, #nextRoundCountdown, #nextQuestionStatus, .arrival-time, .spotlight-time) {
+   display: none !important;
+ }
+ 
+@@ -1595,3 +1595,13 @@
+ #showResultRanks .result-rank-card { overflow:visible; align-self:start; }
+ #showResultRanks .result-rank-card::before { border-radius:inherit; }
+ #showResultRanks .result-profile-metrics { direction:ltr; }
++
++.screen #broadcast .show-timer { display:block; }
++.screen #broadcast .show-timer #seconds { display:none; }
++.screen:not([data-show-phase="playing"]):not([data-show-phase="paused"]) #broadcast .show-timer { visibility:hidden; }
++.result-rank-card[data-grade="plain"] {
++  --rank-metal:#9eb8de;--rank-glow:#273854;--rank-shade:#a6cfff22;--rank-art:none;
++}
++.result-rank-card[data-grade="plain"] .result-rank-badge::before,
++.result-rank-card[data-grade="plain"] .result-rank-badge::after { content:none; }
++.result-correct-tally { color:#bcd1f2;font-size:21px; }
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=163"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=164"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=163"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=164"></script></body></html>
+\ No newline at end of file
+diff --git a/public/challenge-plan.mjs b/public/challenge-plan.mjs
+--- a/public/challenge-plan.mjs
++++ b/public/challenge-plan.mjs
+@@ -1,9 +1,8 @@
+ export function challengePools(pool){const easy=pool.filter(q=>q.en.includes('+')&&Number(q.id.split(':')[1])<=10&&Number(q.id.split(':')[1])+Number(q.id.split(':')[3])<=20),medium=pool.filter(q=>q.en.includes('×')&&Number(q.id.split(':')[1])>=8);const hard=[];for(let a=23;a<=47;a+=2)for(let b=17;b<=35;b+=2){const c=11+(a+b)%19;hard.push({id:`math:hard:${a}:${b}:${c}`,en:`(${a} × ${b}) − ${c} = ?`,fa:`(${a} × ${b}) − ${c} = ?`,spoken:`What is ${a} times ${b}, minus ${c}?`,answer:a*b-c,kind:'math',enOptions:[],faOptions:[]});}return{easy,medium,hard};}
+ export function chooseChallengePool(s,pools,general){
+  const slot=(s.roundQuestionIndex||0)+1;
+- const difficulty=slot===1?'easy':slot===2?'very-hard':'medium';
+- if(s.questionMode!=='numbers'&&slot%2===1){
+-  return{slot,difficulty:slot===1?'easy':'medium',pool:general};
+- }
+- return{slot,difficulty,pool:slot===1?pools.easy:slot===2?pools.hard:pools.medium};
++ const difficulty=slot===1?'easy':slot<=3?'very-hard':'medium';
++ if(difficulty==='very-hard')return{slot,difficulty,pool:pools.hard};
++ if(s.questionMode!=='numbers')return{slot,difficulty,pool:general};
++ return{slot,difficulty,pool:slot===1?pools.easy:pools.medium};
+ }
+diff --git a/question-history.mjs b/question-history.mjs
+--- a/question-history.mjs
++++ b/question-history.mjs
+@@ -2,7 +2,7 @@
+ import{spawn}from'node:child_process';
+ export function reserveRemote(payload){return new Promise((resolve,reject)=>{const child=spawn('python3',['history-store.py'],{env:process.env,stdio:['pipe','pipe','pipe']}),chunks=[];let size=0;const timer=setTimeout(()=>{child.kill();reject(Error('History storage timed out'));},140000);child.stdout.on('data',b=>{size+=b.length;if(size>15000000){child.kill();reject(Error('History response too large'));}else chunks.push(b);});child.stderr.resume();child.on('error',e=>{clearTimeout(timer);reject(e)});child.on('close',code=>{clearTimeout(timer);if(code!==0)return reject(Error('Question history storage unavailable'));try{resolve(JSON.parse(Buffer.concat(chunks).toString()))}catch{reject(Error('Invalid history response'));}});child.stdin.end(JSON.stringify(payload));});}
+ export function createQuestionHistory({state,candidates,start,persist,store=reserveRemote,enabled=Boolean(process.env.CROWN_HISTORY_REPO&&process.env.CROWN_HISTORY_TOKEN),now=Date.now}){
+- const counts={easy:8,medium:24,hard:8,general:16,afghanistan:12,expertAfghanistan:12,expertGeneral:6},minimum={easy:2,medium:6,hard:2,general:4,afghanistan:3,expertAfghanistan:3,expertGeneral:2};
++ const counts={featured:14,easy:8,medium:24,hard:8,general:16,afghanistan:12,expertAfghanistan:12,expertGeneral:6},minimum={featured:4,easy:2,medium:6,hard:2,general:4,afghanistan:3,expertAfghanistan:3,expertGeneral:2};
+  let inflight=null,active=[],initialized=false,nextAttempt=0;
+  if(enabled){
+   state.used=[...new Set((state.used||[]).map(canonicalQuestionId))];
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -1,8 +1,8 @@
+ import test from'node:test';import assert from'node:assert/strict';import{mathState,mathControl,mathEvent,mathTick,mathView}from'../public/math-duel.mjs';import{normalizeLiveEvent}from'../public/supporters.mjs';
+ const answer=(s,id,at,correct=true)=>mathEvent(s,{type:'comment',userId:id,nickname:'Person '+id,comment:correct?'ABCD'[s.answer-1]:'ABCD'[s.answer%4]},at);
+ const advance=(s,at)=>{mathControl(s,'next',null,at);mathTick(s,s.revealUntil);};
+-test('one easy and one very hard question per round, all later numeric questions medium, with similar unique distractors',()=>{const s=mathState({},0);s.seconds=3600;s.remaining=3600000;mathControl(s,'questionMode','numbers',0);mathControl(s,'start',null,1000);const difficulties=[],used=new Set();for(let i=0;i<8;i++){difficulties.push(s.difficulty);assert.ok(!used.has(s.current.id));used.add(s.current.id);const options=s.current.enOptions.map(Number);assert.equal(new Set(options).size,4);assert.ok(Math.max(...options)-Math.min(...options)<=3);advance(s,2000+i*20000);}assert.deepEqual(difficulties.slice(0,2),['easy','very-hard']);assert.ok(difficulties.slice(2).every(x=>x==='medium'));});
+-test('short automatic rounds reserve time for easy and hard without overrunning the configured answering duration',()=>{const s=mathState({},0);mathControl(s,'duration',30,0);mathControl(s,'questionDuration',60,0);mathControl(s,'start',null,1000);assert.equal(s.difficulty,'easy');assert.equal(s.questionDeadline,16000);mathTick(s,16000);mathTick(s,s.revealUntil);assert.equal(s.difficulty,'very-hard');assert.equal(s.roundRemaining,15000);mathTick(s,s.questionDeadline);mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');});
++test('one easy and two very hard questions per round, all later numeric questions medium, with similar unique distractors',()=>{const s=mathState({},0);s.seconds=3600;s.remaining=3600000;mathControl(s,'questionMode','numbers',0);mathControl(s,'start',null,1000);const difficulties=[],used=new Set();for(let i=0;i<8;i++){difficulties.push(s.difficulty);assert.ok(!used.has(s.current.id));used.add(s.current.id);const options=s.current.enOptions.map(Number);assert.equal(new Set(options).size,4);assert.ok(Math.max(...options)-Math.min(...options)<=3);advance(s,2000+i*20000);}assert.deepEqual(difficulties.slice(0,3),['easy','very-hard','very-hard']);assert.ok(difficulties.slice(3).every(x=>x==='medium'));});
++test('short automatic rounds reserve time for easy and hard without overrunning the configured answering duration',()=>{const s=mathState({},0);mathControl(s,'duration',30,0);mathControl(s,'questionDuration',60,0);mathControl(s,'start',null,1000);assert.equal(s.difficulty,'easy');assert.equal(s.questionDeadline,11000);mathTick(s,11000);mathTick(s,s.revealUntil);assert.equal(s.difficulty,'very-hard');assert.equal(s.roundRemaining,20000);mathTick(s,s.questionDeadline);mathTick(s,s.revealUntil);assert.equal(s.difficulty,'very-hard');assert.equal(s.roundRemaining,10000);mathTick(s,s.questionDeadline);mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');});
+ test('first correct gains eleven, other correct answers ten, wrong and duplicate answers gain no bonus, and stored leaderboards agree',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);answer(s,'wrong',1100,false);answer(s,'first',1200);answer(s,'second',1300);answer(s,'first',1400);const points=Object.fromEntries(s.players.map(p=>[p.id,p.answerPoints]));assert.deepEqual(points,{wrong:0,first:11,second:10});const v=mathView(s,1500);for(const board of Object.values(v.leaderboards).filter(Array.isArray))assert.deepEqual(board.filter(p=>p.score).map(p=>p.score),[11,10]);const saved=mathState({math81:JSON.parse(JSON.stringify(s))},1600);assert.equal(saved.players.find(p=>p.id==='first').speedPoints,1);});
+ test('first correct is the large portrait, later correct respondents are below it, and no next question starts while a portrait is showing',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);answer(s,'a',1100);answer(s,'b',1200);answer(s,'wrong',1300,false);mathControl(s,'next',null,2000);assert.equal(s.celebration.person.id,'a');assert.equal(s.celebration.gained,11);assert.deepEqual(s.celebration.others.map(p=>p.id),['b']);const serial=s.serial;assert.equal(mathControl(s,'next',null,2100),false);assert.throws(()=>mathControl(s,'questionMode','numbers',2200),/showcase/);mathTick(s,s.celebration.endsAt-1);assert.equal(s.serial,serial);mathTick(s,s.revealUntil);assert.equal(s.serial,serial+1);});
+ test('pause freezes the entire portrait showcase and the question stays blocked until resume and completion',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);answer(s,'a',1100);mathControl(s,'next',null,2000);mathControl(s,'pause',null,2500);const left=mathView(s,2500).celebration.remainingMs;mathTick(s,30000);assert.equal(s.phase,'paused');assert.equal(mathView(s,30000).celebration.remainingMs,left);mathControl(s,'start',null,31000);assert.equal(s.phase,'reveal');mathTick(s,s.revealUntil);assert.equal(s.phase,'playing');});
