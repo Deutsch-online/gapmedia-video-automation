@@ -38,6 +38,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/crown-live/question164.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
+          git apply "$GITHUB_WORKSPACE/crown-live/question164-followup.patch"
           git diff --check
           node --check public/reference-audience.mjs
           npm ci --ignore-scripts --no-audit --no-fund

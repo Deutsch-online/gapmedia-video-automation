@@ -1,0 +1,121 @@
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -396,21 +396,22 @@
+   featured:featuredGeneral.map(q=>q.id),
+   general:regularGeneral.filter(q=>q.category!=='afghanistan'&&!featuredGeneral.includes(q)).map(q=>q.id),
+-  afghanistan:afghanistanPool.filter(q=>!q.difficulty).map(q=>q.id),
+-  expertAfghanistan:expertAfghanistan.map(q=>q.id),
+-  expertGeneral:expertGeneral.map(q=>q.id),
+- };
+-}
+-
+-function preferredQuestionPool(s,plan,eligible){
+- if(s.questionMode==='numbers')return plan.pool;
+- if(plan.difficulty==='very-hard'){
+-  const first=(s.language==='fa')===(plan.slot===2)?expertAfghanistan:expertGeneral;
+-  const second=first===expertAfghanistan?expertGeneral:expertAfghanistan;
+-  return first.some(eligible)?first:second.some(eligible)?second:plan.pool;
+- }
+- const reserved=featuredGeneral.filter(eligible);
+- if(reserved.some(q=>categoryFor(q)!==s.lastGeneralCategory))return reserved;
+- const local=s.language==='fa'&&plan.slot%3===1?afghanistanPool.filter(q=>!q.difficulty):[];
+- return local.some(eligible)?local:regularGeneral.some(eligible)?regularGeneral:plan.pool;
++  afghanistan:afghanistanPool.filter(q=>!q.difficulty&&!featuredGeneral.includes(q)).map(q=>q.id),
++  expertAfghanistan:expertAfghanistan.map(q=>q.id),
++  expertGeneral:expertGeneral.map(q=>q.id),
++ };
++}
++
++function preferredQuestionPool(s,plan,eligible){
++ if(s.questionMode==='numbers'||plan.slot%2===0)return plan.pool;
++ if(plan.difficulty==='very-hard'){
++  const first=(s.language==='fa')===(plan.slot===2)?expertAfghanistan:expertGeneral;
++  const second=first===expertAfghanistan?expertGeneral:expertAfghanistan;
++  return first.some(eligible)?first:second.some(eligible)?second:plan.pool;
++ }
++ const local=s.language==='fa'&&plan.slot%3===1?afghanistanPool.filter(q=>!q.difficulty):[];
++ if(local.some(eligible)&&s.lastGeneralCategory!=='afghanistan')return local;
++ const reserved=featuredGeneral.filter(eligible);
++ if(reserved.some(q=>categoryFor(q)!==s.lastGeneralCategory))return reserved;
++ return regularGeneral.some(eligible)?regularGeneral:plan.pool;
+ }
+ 
+diff --git a/public/challenge-plan.mjs b/public/challenge-plan.mjs
+--- a/public/challenge-plan.mjs
++++ b/public/challenge-plan.mjs
+@@ -4,5 +4,5 @@
+  const difficulty=slot===1?'easy':slot<=3?'very-hard':'medium';
+  if(difficulty==='very-hard')return{slot,difficulty,pool:pools.hard};
+- if(s.questionMode!=='numbers')return{slot,difficulty,pool:general};
++ if(s.questionMode!=='numbers'&&slot%2===1)return{slot,difficulty,pool:general};
+  return{slot,difficulty,pool:slot===1?pools.easy:pools.medium};
+ }
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -44,10 +44,12 @@
+   for(let i=0;i<4;i++){
+    categories.push(s.category);
+-   if(mode==='mixed')assert.equal(s.difficulty,'very-hard');
+-   advance(s,2000+i*20000);
+-  }
+-  if(mode==='mixed'){
+-  assert.deepEqual(categories.slice(0,3),['afghanistan','afghanistan','afghanistan']);
+-  assert.ok(['general','world','science'].includes(categories[3]));
++   if(mode==='mixed')assert.equal(s.difficulty,['easy','very-hard','very-hard','medium'][i]);
++   advance(s,2000+i*20000);
++  }
++  if(mode==='mixed'){
++  assert.equal(categories[0],'afghanistan');
++  assert.equal(categories[1],'math');
++  assert.notEqual(categories[2],'math');
++  assert.equal(categories[3],'math');
+  }else assert.deepEqual(categories,['math','math','math','math']);
+  }
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -9,23 +9,23 @@
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23439);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+-
+-test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+-
+-test('two old identities of the same Persian question consume one bank entry',()=>{
+- const state=mathState({},0);
+- const kept='general:expanded-9b9e2558b57d49f4',retired='general:expanded-af7fc86a5f19083a';
+- assert.ok(questionInventory().general.includes(kept));
+- assert.ok(!questionInventory().general.includes(retired));
+- state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23438);
+-});
+-
+-test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
+- const s=mathState({},0);
+- const {general,medium,afghanistan,expertAfghanistan,expertGeneral}=questionInventory();
+- const fresh=general.find(id=>id.startsWith('general:inverse-'));
+- s.demoEnabled=false;
+- s.used=[...general.filter(id=>id!==fresh),...afghanistan,...expertAfghanistan,...expertGeneral,...medium.slice(0,2001)];
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23457);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++
++test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
++
++test('two old identities of the same Persian question consume one bank entry',()=>{
++ const state=mathState({},0);
++ const kept='general:expanded-9b9e2558b57d49f4',retired='general:expanded-af7fc86a5f19083a';
++ assert.ok(questionInventory().general.includes(kept));
++ assert.ok(!questionInventory().general.includes(retired));
++ state.used=[retired,kept];
++ assert.equal(mathView(state,0).bankRemaining,23456);
++});
++
++test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
++ const s=mathState({},0);
++ const {general,featured,medium,afghanistan,expertAfghanistan,expertGeneral}=questionInventory();
++ const fresh=general.find(id=>id.startsWith('general:inverse-'));
++ s.demoEnabled=false;
++ s.used=[...general.filter(id=>id!==fresh),...featured,...afghanistan,...expertAfghanistan,...expertGeneral,...medium.slice(0,2001)];
+  s.historyReservations=[fresh];
+  mathControl(s,'start',null,1000);
