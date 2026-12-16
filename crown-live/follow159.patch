@@ -1,0 +1,690 @@
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,78 +1,78 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=158"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+-<div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+-<section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+-<template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+-<section id="liveOutro" aria-live="polite" hidden><h2 data-t="liveThanks">Thank you for watching!</h2><p data-t="liveGoodbye">This live has ended. See you next time!</p></section><section id="celebrationCard" hidden role="status" aria-live="polite"></section>
+-<section id="legacyStats" hidden><div id="level"></div><progress id="boss" max="1000"></progress><div id="bossPoints"></div><div id="leader"></div><div id="roundSummary" hidden></div><div id="demoStatus" hidden></div><div id="answersColumn"><div id="answerList" hidden><div id="responses"></div></div><div id="communityBoard"></div></div><div id="ranking"></div><div id="waitingBoard"></div></section><div id="connection" role="status"></div><div class="soundbar"><span id="voiceStatus"></span></div><button id="screenAudioUnlock" hidden data-t="enableAudio">Enable live voice</button>
+-<aside id="panel"><h2 data-t="panel">Control panel</h2><p id="liveEventHealth" class="live-health" role="status"></p><p class="setting-note" data-t="autosaved">Changes are saved automatically.</p>
+-<div id="controls">
+-<div id="questionModes" class="question-modes" role="tablist" aria-label="Question modes"><button id="modeNumbers" role="tab" aria-selected="false" data-mode="numbers" data-t="numbers">Numbers only</button><button id="modeMixed" role="tab" aria-selected="true" data-mode="mixed" data-t="mixed">Mixed quiz</button></div>
+-<nav id="settingsTabs" class="settings-tabs" role="tablist" aria-label="Settings">
+-<button role="tab" id="tab-profiles" aria-controls="settings-profiles" aria-selected="false" data-settings="profiles" data-t="profilesTab">Profiles</button><button role="tab" id="tab-game" aria-controls="settings-game" aria-selected="true" data-settings="game" data-t="gameTab">Game</button>
+-<button role="tab" id="tab-arrival" aria-controls="settings-arrival" aria-selected="false" data-settings="arrival" data-t="arrivalTab">New viewers</button><button role="tab" id="tab-live" aria-controls="settings-live" aria-selected="false" data-settings="live" data-t="liveTab">TikTok LIVE</button>
+-<button role="tab" id="tab-audio" aria-controls="settings-audio" aria-selected="false" data-settings="audio" data-t="audioTab">Audio</button>
+-<button role="tab" id="tab-studio" aria-controls="settings-studio" aria-selected="false" data-settings="studio" data-t="studioTab">LIVE Studio</button>
+-<button role="tab" id="tab-language" aria-controls="settings-language" aria-selected="false" data-settings="language" data-t="languageTab">Languages</button>
+-<button role="tab" id="tab-bank" aria-controls="settings-bank" aria-selected="false" data-settings="bank" data-t="bankTab">Question bank</button><button role="tab" id="tab-test" aria-controls="settings-test" aria-selected="false" data-settings="test" data-t="testTab">Tests</button></nav>
+-<section id="settings-game" role="tabpanel" aria-labelledby="tab-game" class="settings-page"><h3 data-t="gameTab">Game</h3><div class="host-script" aria-labelledby="quizBotTitle">
+-<h4 id="quizBotTitle" data-t="quizBotTitle">Quiz bot</h4>
+-<label><input id="quizBot" type="checkbox"> <span data-t="quizBot">Run the quiz automatically while connected</span></label>
+-<p data-t="quizBotHelp"></p>
+-<p id="quizBotStatus" role="status"></p>
+-</div><div class="host-script" aria-labelledby="hostLivePresetTitle">
+-<h4 id="hostLivePresetTitle" data-t="hostLivePresetTitle">Live host setup</h4>
+-<p data-t="hostLivePresetHelp"></p>
+-<button type="button" data-action="hostLivePreset" data-t="hostLivePreset">Enable live host setup</button>
+-<p id="hostLivePresetStatus" role="status"></p>
+-</div><div class="actions"><button data-action="start" data-t="start">Start / resume</button><button data-action="pause" data-t="pause">Pause</button><button data-action="next" data-t="next">Next question</button><button data-action="finish" data-t="finishRound">End round / standings</button><button data-action="endLive" data-t="endLive">End live and show thanks</button><button data-action="reset" data-t="reset">New match</button></div><div class="actions"><label><span data-t="duration">Round duration (seconds)</span><input id="duration" type="number" min="30" max="3600" value="180"></label><button id="saveDuration" data-t="save">Save duration</button></div><p id="durationSaveStatus" role="status"></p><p class="setting-note" data-t="durationHelp"></p><label class="setting-field"><span data-t="questionDuration">Time per question</span><select id="questionDuration"><option value="0" data-t="automaticTime">Automatic (30 seconds)</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label><label class="setting-field"><span data-t="questionBreak">Pause before next question (seconds)</span><input id="questionBreak" type="number" min="1" max="60" step="1" value="2"></label><p id="nextQuestionStatus" role="timer"></p><p><label><input id="hostControl" type="checkbox"> <span data-t="hostControl">Manual host control</span></label></p><p class="setting-note" data-t="hostControlHelp"></p>
+-<div id="hostScript" class="host-script" aria-labelledby="hostScriptTitle">
+-  <h4 id="hostScriptTitle" data-t="hostScriptTitle">Host speaking notes</h4>
+-  <p data-t="hostScriptHelp">Use these prompts in your own words on the live microphone.</p>
+-  <p id="hostScriptCue"></p>
+-  <h5 data-t="hostReactionsTitle">Live reactions</h5>
+-  <ul id="hostReactions"></ul>
+-</div><p><label><input id="auto" type="checkbox"> <span data-t="auto"></span></label></p><p><label><input id="demo" type="checkbox" checked> <span data-t="demo"></span></label></p><p id="history"></p></section>
+-<section id="settings-profiles" role="tabpanel" aria-labelledby="tab-profiles" class="settings-page" hidden>
+-<h3 data-t="profilesTab">Profiles</h3>
+-<label class="setting-field"><span data-t="answerFrameSeconds">Correct-answer frame duration (seconds)</span><input id="answerFrameSeconds" type="number" min="3" max="60" step="1" value="7"></label>
+-<label class="setting-field"><span data-t="winnerFrameSeconds">Winner crown celebration duration (seconds)</span><input id="winnerFrameSeconds" type="number" min="3" max="30" step="1" value="15"></label>
+-<label class="setting-field"><span data-t="likePortraitSize">Like profile size (%)</span><input id="likePortraitSize" type="range" min="100" max="180" value="140"></label>
+-<label class="setting-field"><span data-t="giftArtworkSeconds">Gift artwork duration (seconds)</span><input id="giftArtworkSeconds" type="number" min="20" max="60" step="1" value="20"></label>
+-<label class="setting-field"><span data-t="giftProfileSeconds">Gifter profile duration (seconds)</span><input id="giftProfileSeconds" type="number" min="2" max="60" step="1" value="2"></label><label class="setting-field"><span data-t="giftPortraitSize">Gift profile size (%)</span><input id="giftPortraitSize" type="range" min="100" max="180" value="160"></label>
+-<p class="setting-note" data-t="providerHelp"></p><a href="https://huggingface.co/spaces/afgtakrun/live-crown-52/settings" target="_blank" rel="noopener" data-t="hostSettings">Hosting settings</a><p data-t="countryHelp"></p></section><section id="settings-arrival" role="tabpanel" aria-labelledby="tab-arrival" class="settings-page" hidden><h3 data-t="arrivalTab">New viewer display</h3>
+-<div class="audience-demo">
+-  <h4 data-t="audienceDemoTitle">Audience display demo</h4><a class="button" href="/fun/screen?v=148&amp;demo=1&amp;event=arrival" target="_blank" rel="noopener" data-t="openOutputDemo">Open demo on the LIVE output</a>
+-  <div class="audience-demo-buttons" role="group" aria-labelledby="audienceDemoHint">
+-    <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
+-    <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
+-    <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
+-    <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
+-    <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+-  </div>
+-  <p id="audienceDemoHint" data-t="audienceDemoHelp">Simulated events in this panel only.</p>
+-  <div class="audience-demo-stage">
+-    <div class="audience-demo-answer" data-t="audienceDemoBelow">Below the answers</div>
+-    <div id="demoActivityLane"></div>
+-  </div>
+-</div>
+-<label class="setting-field"><span data-t="arrivalSeconds">Display duration (seconds)</span><input id="arrivalSeconds" type="number" min="2" max="30" step="1" value="10"></label>
+-
+-<div class="arrival-position-controls"><label><span data-t="arrivalX">Horizontal position · left / right</span><input id="arrivalX" type="range" min="0" max="100" step="1" value="100"><output id="arrivalXValue" for="arrivalX">100%</output></label><label><span data-t="arrivalY">Vertical position · top / bottom</span><input id="arrivalY" type="range" min="0" max="100" step="1" value="65"><output id="arrivalYValue" for="arrivalY">65%</output></label><p data-t="positionHelp"></p><div id="arrivalPositionPreview" class="arrival-position-preview"><button id="arrivalDragHandle" type="button" class="arrival-drag-handle" aria-label="Drag bubble to position"><span>👤</span><small data-t="positionPreview">Preview</small></button></div><button id="arrivalPositionReset" type="button" data-t="positionReset">Reset bubble position</button></div><label><span data-t="arrivalSize">New viewer bubble size</span><input id="arrivalSize" type="range" min="60" max="180" step="10" value="100"><output id="arrivalSizeValue" for="arrivalSize">100%</output></label><label><span data-t="arrivalMotion">Bubble movement</span><select id="arrivalMotion"><option value="up" data-t="motionUp">Upward</option><option value="left" data-t="motionLeft">Up toward the left</option><option value="right" data-t="motionRight">Up toward the right</option><option value="none" data-t="motionNone">No movement</option></select></label><label><span data-t="arrivalSide">New viewer bubble position</span><select id="arrivalSide"><option value="right" data-t="arrivalRight">Right side</option><option value="left" data-t="arrivalLeft">Left side</option></select></label></section><section id="settings-live" role="tabpanel" aria-labelledby="tab-live" class="settings-page" hidden><h3>TikTok LIVE</h3><form id="liveForm"><input id="host" placeholder="TikTok username" aria-label="TikTok username" required><button data-t="connect">Connect LIVE</button><button id="disconnect" type="button" data-t="disconnect">Disconnect</button></form><p id="liveStatus"></p><p class="setting-note" data-t="liveOnlyHelp"></p><p class="setting-note" data-t="hostLiveHelp"></p><p class="setting-note" data-t="liveRestrictionHelp"></p><p><a href="https://www.tiktok.com/community-guidelines/en/accounts-features/#tiktok-live" target="_blank" rel="noopener noreferrer" data-t="liveRules">TikTok LIVE guidelines</a></p><a href="https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines" target="_blank" rel="noopener noreferrer">TikTok LIVE Monetization Guidelines</a></section>
+-<section id="settings-audio" role="tabpanel" aria-labelledby="tab-audio" class="settings-page" hidden><h3 data-t="broadcastAudio">Live output audio</h3><p><label><input id="voice" type="checkbox" checked> <span data-t="voice">Enable broadcast narration</span></label></p><label class="setting-field"><span data-t="outputVolume">Live output volume</span><input id="outputVolume" type="range" min="0" max="100" value="85"><output id="outputVolumeValue">85%</output></label><p><label><input id="spotlightEnabled" type="checkbox" checked> <span data-t="spotlightSetting">One-minute community portrait spotlight</span></label></p><p class="setting-note" data-t="voiceBackupHelp"></p><hr><h3 data-t="panelAudio">Panel monitoring (this device only)</h3><p data-t="noEcho">Panel sound is muted by default. The LIVE Studio output keeps playing.</p><p><label><input id="panelMonitor" type="checkbox"> <span data-t="monitor">Listen to narration on this panel</span></label></p><button id="enableAudio" data-t="panelListen">Enable panel sound</button><label class="setting-field"><span data-t="monitorVolume">Panel monitoring volume</span><input id="monitorVolume" type="range" min="0" max="100" value="50"><output id="monitorVolumeValue">50%</output></label></section>
+-<section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+-<section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+-<section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main>
+-<nav id="outputDemoTools" hidden aria-labelledby="outputDemoTitle">
+- <strong id="outputDemoTitle" data-t="outputDemoTitle">LIVE output demo · 9:16</strong>
+- <div class="audience-demo-buttons">
+-  <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
+-  <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
+-  <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
+-  <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
+-  <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+-  <button type="button" data-audience-demo="correct" data-t="demoCorrectRanks">Correct answers</button>
+-  <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+- </div>
+-</nav>
+-<script type="module" src="/math-duel-ui.mjs?v=157"></script></body></html>
+\ No newline at end of file
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=159"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
++<section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
++<template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
++<section id="liveOutro" aria-live="polite" hidden><h2 data-t="liveThanks">Thank you for watching!</h2><p data-t="liveGoodbye">This live has ended. See you next time!</p></section><section id="celebrationCard" hidden role="status" aria-live="polite"></section>
++<section id="legacyStats" hidden><div id="level"></div><progress id="boss" max="1000"></progress><div id="bossPoints"></div><div id="leader"></div><div id="roundSummary" hidden></div><div id="demoStatus" hidden></div><div id="answersColumn"><div id="answerList" hidden><div id="responses"></div></div><div id="communityBoard"></div></div><div id="ranking"></div><div id="waitingBoard"></div></section><div id="connection" role="status"></div><div class="soundbar"><span id="voiceStatus"></span></div><button id="screenAudioUnlock" hidden data-t="enableAudio">Enable live voice</button>
++<aside id="panel"><h2 data-t="panel">Control panel</h2><p id="liveEventHealth" class="live-health" role="status"></p><p class="setting-note" data-t="autosaved">Changes are saved automatically.</p>
++<div id="controls">
++<div id="questionModes" class="question-modes" role="tablist" aria-label="Question modes"><button id="modeNumbers" role="tab" aria-selected="false" data-mode="numbers" data-t="numbers">Numbers only</button><button id="modeMixed" role="tab" aria-selected="true" data-mode="mixed" data-t="mixed">Mixed quiz</button></div>
++<nav id="settingsTabs" class="settings-tabs" role="tablist" aria-label="Settings">
++<button role="tab" id="tab-profiles" aria-controls="settings-profiles" aria-selected="false" data-settings="profiles" data-t="profilesTab">Profiles</button><button role="tab" id="tab-game" aria-controls="settings-game" aria-selected="true" data-settings="game" data-t="gameTab">Game</button>
++<button role="tab" id="tab-arrival" aria-controls="settings-arrival" aria-selected="false" data-settings="arrival" data-t="arrivalTab">New viewers</button><button role="tab" id="tab-live" aria-controls="settings-live" aria-selected="false" data-settings="live" data-t="liveTab">TikTok LIVE</button>
++<button role="tab" id="tab-audio" aria-controls="settings-audio" aria-selected="false" data-settings="audio" data-t="audioTab">Audio</button>
++<button role="tab" id="tab-studio" aria-controls="settings-studio" aria-selected="false" data-settings="studio" data-t="studioTab">LIVE Studio</button>
++<button role="tab" id="tab-language" aria-controls="settings-language" aria-selected="false" data-settings="language" data-t="languageTab">Languages</button>
++<button role="tab" id="tab-bank" aria-controls="settings-bank" aria-selected="false" data-settings="bank" data-t="bankTab">Question bank</button><button role="tab" id="tab-test" aria-controls="settings-test" aria-selected="false" data-settings="test" data-t="testTab">Tests</button></nav>
++<section id="settings-game" role="tabpanel" aria-labelledby="tab-game" class="settings-page"><h3 data-t="gameTab">Game</h3><div class="host-script" aria-labelledby="quizBotTitle">
++<h4 id="quizBotTitle" data-t="quizBotTitle">Quiz bot</h4>
++<label><input id="quizBot" type="checkbox"> <span data-t="quizBot">Run the quiz automatically while connected</span></label>
++<p data-t="quizBotHelp"></p>
++<p id="quizBotStatus" role="status"></p>
++</div><div class="host-script" aria-labelledby="hostLivePresetTitle">
++<h4 id="hostLivePresetTitle" data-t="hostLivePresetTitle">Live host setup</h4>
++<p data-t="hostLivePresetHelp"></p>
++<button type="button" data-action="hostLivePreset" data-t="hostLivePreset">Enable live host setup</button>
++<p id="hostLivePresetStatus" role="status"></p>
++</div><div class="actions"><button data-action="start" data-t="start">Start / resume</button><button data-action="pause" data-t="pause">Pause</button><button data-action="next" data-t="next">Next question</button><button data-action="finish" data-t="finishRound">End round / standings</button><button data-action="endLive" data-t="endLive">End live and show thanks</button><button data-action="reset" data-t="reset">New match</button></div><div class="actions"><label><span data-t="duration">Round duration (seconds)</span><input id="duration" type="number" min="30" max="3600" value="180"></label><button id="saveDuration" data-t="save">Save duration</button></div><p id="durationSaveStatus" role="status"></p><p class="setting-note" data-t="durationHelp"></p><label class="setting-field"><span data-t="questionDuration">Time per question</span><select id="questionDuration"><option value="0" data-t="automaticTime">Automatic (30 seconds)</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label><label class="setting-field"><span data-t="questionBreak">Pause before next question (seconds)</span><input id="questionBreak" type="number" min="1" max="60" step="1" value="2"></label><p id="nextQuestionStatus" role="timer"></p><p><label><input id="hostControl" type="checkbox"> <span data-t="hostControl">Manual host control</span></label></p><p class="setting-note" data-t="hostControlHelp"></p>
++<div id="hostScript" class="host-script" aria-labelledby="hostScriptTitle">
++  <h4 id="hostScriptTitle" data-t="hostScriptTitle">Host speaking notes</h4>
++  <p data-t="hostScriptHelp">Use these prompts in your own words on the live microphone.</p>
++  <p id="hostScriptCue"></p>
++  <h5 data-t="hostReactionsTitle">Live reactions</h5>
++  <ul id="hostReactions"></ul>
++</div><p><label><input id="auto" type="checkbox"> <span data-t="auto"></span></label></p><p><label><input id="demo" type="checkbox" checked> <span data-t="demo"></span></label></p><p id="history"></p></section>
++<section id="settings-profiles" role="tabpanel" aria-labelledby="tab-profiles" class="settings-page" hidden>
++<h3 data-t="profilesTab">Profiles</h3>
++<label class="setting-field"><span data-t="answerFrameSeconds">Correct-answer frame duration (seconds)</span><input id="answerFrameSeconds" type="number" min="3" max="60" step="1" value="7"></label>
++<label class="setting-field"><span data-t="winnerFrameSeconds">Winner crown celebration duration (seconds)</span><input id="winnerFrameSeconds" type="number" min="3" max="30" step="1" value="15"></label>
++<label class="setting-field"><span data-t="likePortraitSize">Like profile size (%)</span><input id="likePortraitSize" type="range" min="100" max="180" value="140"></label>
++<label class="setting-field"><span data-t="giftArtworkSeconds">Gift artwork duration (seconds)</span><input id="giftArtworkSeconds" type="number" min="20" max="60" step="1" value="20"></label>
++<label class="setting-field"><span data-t="giftProfileSeconds">Gifter profile duration (seconds)</span><input id="giftProfileSeconds" type="number" min="2" max="60" step="1" value="2"></label><label class="setting-field"><span data-t="giftPortraitSize">Gift profile size (%)</span><input id="giftPortraitSize" type="range" min="100" max="180" value="160"></label>
++<p class="setting-note" data-t="providerHelp"></p><a href="https://huggingface.co/spaces/afgtakrun/live-crown-52/settings" target="_blank" rel="noopener" data-t="hostSettings">Hosting settings</a><p data-t="countryHelp"></p></section><section id="settings-arrival" role="tabpanel" aria-labelledby="tab-arrival" class="settings-page" hidden><h3 data-t="arrivalTab">New viewer display</h3>
++<div class="audience-demo">
++  <h4 data-t="audienceDemoTitle">Audience display demo</h4><a class="button" href="/fun/screen?v=148&amp;demo=1&amp;event=arrival" target="_blank" rel="noopener" data-t="openOutputDemo">Open demo on the LIVE output</a>
++  <div class="audience-demo-buttons" role="group" aria-labelledby="audienceDemoHint">
++    <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
++    <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
++    <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
++    <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
++    <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
++  </div>
++  <p id="audienceDemoHint" data-t="audienceDemoHelp">Simulated events in this panel only.</p>
++  <div class="audience-demo-stage">
++    <div class="audience-demo-answer" data-t="audienceDemoBelow">Below the answers</div>
++    <div id="demoActivityLane"></div>
++  </div>
++</div>
++<label class="setting-field"><span data-t="arrivalSeconds">Display duration (seconds)</span><input id="arrivalSeconds" type="number" min="2" max="30" step="1" value="10"></label>
++
++<div class="arrival-position-controls"><label><span data-t="arrivalX">Horizontal position · left / right</span><input id="arrivalX" type="range" min="0" max="100" step="1" value="100"><output id="arrivalXValue" for="arrivalX">100%</output></label><label><span data-t="arrivalY">Vertical position · top / bottom</span><input id="arrivalY" type="range" min="0" max="100" step="1" value="65"><output id="arrivalYValue" for="arrivalY">65%</output></label><p data-t="positionHelp"></p><div id="arrivalPositionPreview" class="arrival-position-preview"><button id="arrivalDragHandle" type="button" class="arrival-drag-handle" aria-label="Drag bubble to position"><span>👤</span><small data-t="positionPreview">Preview</small></button></div><button id="arrivalPositionReset" type="button" data-t="positionReset">Reset bubble position</button></div><label><span data-t="arrivalSize">New viewer bubble size</span><input id="arrivalSize" type="range" min="60" max="180" step="10" value="100"><output id="arrivalSizeValue" for="arrivalSize">100%</output></label><label><span data-t="arrivalMotion">Bubble movement</span><select id="arrivalMotion"><option value="up" data-t="motionUp">Upward</option><option value="left" data-t="motionLeft">Up toward the left</option><option value="right" data-t="motionRight">Up toward the right</option><option value="none" data-t="motionNone">No movement</option></select></label><label><span data-t="arrivalSide">New viewer bubble position</span><select id="arrivalSide"><option value="right" data-t="arrivalRight">Right side</option><option value="left" data-t="arrivalLeft">Left side</option></select></label></section><section id="settings-live" role="tabpanel" aria-labelledby="tab-live" class="settings-page" hidden><h3>TikTok LIVE</h3><form id="liveForm"><input id="host" placeholder="TikTok username" aria-label="TikTok username" required><button data-t="connect">Connect LIVE</button><button id="disconnect" type="button" data-t="disconnect">Disconnect</button></form><p id="liveStatus"></p><p class="setting-note" data-t="liveOnlyHelp"></p><p class="setting-note" data-t="hostLiveHelp"></p><p class="setting-note" data-t="liveRestrictionHelp"></p><p><a href="https://www.tiktok.com/community-guidelines/en/accounts-features/#tiktok-live" target="_blank" rel="noopener noreferrer" data-t="liveRules">TikTok LIVE guidelines</a></p><a href="https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines" target="_blank" rel="noopener noreferrer">TikTok LIVE Monetization Guidelines</a></section>
++<section id="settings-audio" role="tabpanel" aria-labelledby="tab-audio" class="settings-page" hidden><h3 data-t="broadcastAudio">Live output audio</h3><p><label><input id="voice" type="checkbox" checked> <span data-t="voice">Enable broadcast narration</span></label></p><label class="setting-field"><span data-t="outputVolume">Live output volume</span><input id="outputVolume" type="range" min="0" max="100" value="85"><output id="outputVolumeValue">85%</output></label><p><label><input id="spotlightEnabled" type="checkbox" checked> <span data-t="spotlightSetting">One-minute community portrait spotlight</span></label></p><p class="setting-note" data-t="voiceBackupHelp"></p><hr><h3 data-t="panelAudio">Panel monitoring (this device only)</h3><p data-t="noEcho">Panel sound is muted by default. The LIVE Studio output keeps playing.</p><p><label><input id="panelMonitor" type="checkbox"> <span data-t="monitor">Listen to narration on this panel</span></label></p><button id="enableAudio" data-t="panelListen">Enable panel sound</button><label class="setting-field"><span data-t="monitorVolume">Panel monitoring volume</span><input id="monitorVolume" type="range" min="0" max="100" value="50"><output id="monitorVolumeValue">50%</output></label></section>
++<section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
++<section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
++<section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
++</div><p id="message" role="alert"></p></aside></main>
++<nav id="outputDemoTools" hidden aria-labelledby="outputDemoTitle">
++ <strong id="outputDemoTitle" data-t="outputDemoTitle">LIVE output demo · 9:16</strong>
++ <div class="audience-demo-buttons">
++  <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
++  <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
++  <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
++  <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
++  <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
++  <button type="button" data-audience-demo="correct" data-t="demoCorrectRanks">Correct answers</button>
++  <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
++ </div>
++</nav>
++<script type="module" src="/math-duel-ui.mjs?v=159"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,149 +1,149 @@
+ import {audienceFor} from './reference-audience.mjs?v=148';
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=157';
+-import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+-const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+-
+-Object.assign(labels.en,{bankTab:'Question bank',saveQuestions:'Save question history now',bankSaving:'Saving question history…',bankSaved:'Question history saved',bankTotal:'Unique questions in this bank',bankRemaining:'Unused questions available',bankStorage:'History storage',bankDurable:'Private cloud history · reserves questions before use',bankLocal:'Local server history',bankSyncing:'Synchronizing history; new questions wait safely',bankError:'Cloud storage unavailable; retrying automatically',bankNote:'The bank is stored with the application. Used questions are excluded across rounds and resets. Cloud history also protects against a replaced server; unused reservations may be skipped after a restart. Exhausted questions are never recycled.',bankLastSaved:'Last saved',syncing:'Saving question history',durationSaved:'Round duration saved',durationSaving:'Saving…',durationInvalid:'Enter a whole number from 30 to 3600 seconds.',durationHelp:'Changes save automatically. Elapsed time and scores are kept; a shorter duration can end the current round.',finishRound:'End round / standings',next:'Reveal / next',reveal:'Answer reveal',liveOnlyHelp:'Live output shows real audience activity only. Practice samples stay in the control panel.',hostLiveHelp:'Be present and interact with viewers in real time. An automated overlay alone does not guarantee LIVE visibility or monetization.',roundResults:'Round results',noLiveAnswers:'No real answers in this round',liveEmpty:'Waiting for live audience activity',arrivalX:'Horizontal position · left / right',arrivalY:'Vertical position · top / bottom',positionHelp:'Move the sliders, or drag the bubble in the preview. Position saves automatically.',positionPreview:'Preview',positionReset:'Reset bubble position',arrivalSize:'New viewer bubble size',arrivalMotion:'Bubble entrance animation',motionUp:'Upward',motionLeft:'Up toward the left',motionRight:'Up toward the right',motionNone:'No movement',arrivalSide:'Quick edge preset',arrivalLeft:'Left side',arrivalRight:'Right side',voiceBackupHelp:'Natural voice uses the existing allowance. A local female neural voice continues when that service is unavailable.',providerHelp:'If the event provider rejects access, configure SIGN_API_KEY in Space secrets with an authorized EulerStream key. Do not post keys in chat.',hostSettings:'Hosting settings',providerError:'TikTok events blocked: provider key or permissions rejected.',topLikers:'Top likers',supporters:'Supporters',likes:'likes',coins:'coins',welcome:'WELCOME',newViewers:'New viewers',waitingHint:'Answer to join the quiz',rankRule:'Rank: answers · likes add points',likeRule:'10 likes = 1 point',spotlightSetting:'One-minute community portrait spotlight',thankYou:'THANK YOU',spotlightTimer:'Portrait spotlight',panelListen:'Listen / mute this panel only',refreshOutputs:'Refresh live output',refreshSent:'Refresh sent to live outputs. Match state preserved.',numbers:'Numbers only',mixed:'Mixed quiz',titleNumbers:'Math Duel LIVE',titleMixed:'Quiz & Math LIVE',gameTab:'Comment game',liveTab:'TikTok LIVE',audioTab:'Audio',studioTab:'LIVE Studio',languageTab:'Languages',testTab:'Tests',autosaved:'Changes are saved automatically.',questionDuration:'Time per question (applies to the next question)',automaticTime:'Automatic (30 seconds)',broadcastAudio:'Live output audio',voice:'Enable narration on the live output',outputVolume:'Live output volume',panelAudio:'Panel monitoring · this device only',noEcho:'This panel is muted by default. The live output keeps playing.',monitor:'Listen to narration on this panel',monitorVolume:'Panel monitoring volume',panelMuted:'Panel muted · live output unchanged',panelListening:'Panel monitoring enabled',studioIntro:'Add a Link / Browser source using this display URL.',openOutput:'Open live output',sourceSize:'Source size',sourcePosition:'Position X / Y',crop:'Crop (all sides)',fit:'Scale mode',fitContain:'Fit to screen · keep aspect ratio',studioReset:'Source: 1080 × 1920, crop 0, Fit to screen. Stream in portrait 1080p at 30 FPS; use High quality and 4,500–6,000 kbps if supported by your connection. Avoid capturing a zoomed browser window or resizing a low-resolution source.',studioAudio:'Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.',studioPreview:'Muted output preview'});
+-Object.assign(labels.fa,{bankTab:'بانک سؤال‌ها',saveQuestions:'ذخیرهٔ سابقهٔ سؤال‌ها',bankSaving:'در حال ذخیرهٔ سابقه…',bankSaved:'سابقهٔ سؤال‌ها ذخیره شد',bankTotal:'تعداد سؤال‌های یکتای بانک',bankRemaining:'سؤال‌های استفاده‌نشدهٔ باقی‌مانده',bankStorage:'محل ذخیرهٔ سابقه',bankDurable:'سابقهٔ خصوصی ابری · ثبت سؤال‌ها پیش از استفاده',bankLocal:'فایل سرور',bankSyncing:'در حال هماهنگی سابقه؛ سؤال تازه منتظر می‌ماند',bankError:'ذخیرهٔ ابری موقتاً در دسترس نیست؛ تلاش دوباره خودکار است',bankNote:'بانک همراه برنامه ذخیره می‌شود. سؤال‌های مصرف‌شده بعد از دور جدید و بازنشانی تکرار نمی‌شوند. سابقهٔ ابری در صورت تعویض سرور هم محافظت می‌کند؛ برخی سؤال‌های رزروشده ممکن است پس از راه‌اندازی مجدد کنار گذاشته شوند. بانک تمام‌شده از اول پخش نمی‌شود.',bankLastSaved:'آخرین ذخیره',syncing:'در حال ذخیرهٔ سابقهٔ سؤال‌ها',durationSaved:'زمان دور ذخیره شد',durationSaving:'در حال ذخیره…',durationInvalid:'یک عدد صحیح از ۳۰ تا ۳۶۰۰ ثانیه وارد کنید.',durationHelp:'تغییر زمان خودکار ذخیره می‌شود. زمان سپری‌شده و امتیازها حفظ می‌شوند؛ زمان کوتاه‌تر می‌تواند دور جاری را تمام کند.',finishRound:'پایان دور / جدول امتیازها',next:'اعلام پاسخ / سؤال بعد',reveal:'اعلام پاسخ',liveOnlyHelp:'خروجی لایو فقط فعالیت کاربران واقعی را نشان می‌دهد؛ نمونه‌های تمرینی فقط در پنل هستند.',hostLiveHelp:'در لایو حضور داشته باشید و زنده با کاربران صحبت کنید؛ خروجی خودکار به‌تنهایی تضمین نمایش یا درآمدزایی نیست.',roundResults:'نتیجهٔ دور',noLiveAnswers:'در این دور پاسخ واقعی ثبت نشد',liveEmpty:'منتظر فعالیت واقعی کاربران',arrivalX:'موقعیت افقی · چپ / راست',arrivalY:'موقعیت عمودی · بالا / پایین',positionHelp:'اسلایدرها را حرکت دهید یا حباب پیش‌نمایش را بکشید؛ موقعیت خودکار ذخیره می‌شود.',positionPreview:'پیش‌نمایش',positionReset:'بازنشانی موقعیت حباب',arrivalSize:'اندازهٔ حباب تازه‌وارد',arrivalMotion:'جهت ورود حباب',motionUp:'رو به بالا',motionLeft:'رو به بالا و چپ',motionRight:'رو به بالا و راست',motionNone:'بدون حرکت',arrivalSide:'جایگذاری سریع در کنار صفحه',arrivalLeft:'سمت چپ',arrivalRight:'سمت راست',voiceBackupHelp:'صدای اصلی از سهمیهٔ موجود استفاده می‌کند. هنگام خطا یا پایان سهمیه، صدای پشتیبان داخلی ادامه می‌دهد؛ جنس صدای پشتیبان متفاوت است.',providerHelp:'اگر سرویس رویدادها دسترسی را رد کرد، کلید مجاز EulerStream را در Secrets هاست با نام SIGN_API_KEY ثبت کنید؛ کلید را در چت نفرستید.',hostSettings:'تنظیمات هاست',providerError:'رویدادهای تیک‌تاک مسدودند: کلید یا مجوز سرویس پذیرفته نشده است.',topLikers:'لایکرهای برتر',supporters:'حامی‌ها',likes:'لایک',coins:'کوین',welcome:'خوش آمدی',newViewers:'تازه‌واردها',waitingHint:'برای ورود به جدول، جواب بده',rankRule:'رتبه: جواب‌ها · لایک امتیاز دارد',likeRule:'هر ۱۰ لایک = ۱ پوینت',spotlightSetting:'نمایش برجستهٔ عکس برای یک دقیقه',thankYou:'سپاسگزاریم',spotlightTimer:'نمایش ویژهٔ عکس',panelListen:'شنیدن / میوت فقط همین پنل',refreshOutputs:'رفرش خروجی لایو',refreshSent:'فرمان رفرش به نمایشگرها ارسال شد؛ مسابقه حفظ می‌شود.',numbers:'فقط اعداد',mixed:'میکس',titleNumbers:'دوئل ریاضی لایو',titleMixed:'ریاضی و دانستنی‌ها',gameTab:'بازی با کامنت‌ها',liveTab:'اتصال لایو',audioTab:'صدا',studioTab:'LIVE Studio',languageTab:'زبان‌ها',testTab:'آزمایش',autosaved:'تغییرات به‌صورت خودکار ذخیره می‌شوند.',questionDuration:'زمان هر سؤال (از سؤال بعد)',automaticTime:'خودکار (۳۰ ثانیه)',broadcastAudio:'صدای خروجی لایو',voice:'پخش گوینده در خروجی لایو',outputVolume:'بلندی صدای خروجی لایو',panelAudio:'شنیدن در پنل · فقط همین دستگاه',noEcho:'صدای این پنل پیش‌فرض میوت است؛ صدای خروجی لایو ادامه دارد.',monitor:'صدای گوینده را در این پنل هم بشنوم',monitorVolume:'بلندی صدای مانیتور پنل',panelMuted:'پنل میوت است · صدای خروجی تغییر نکرد',panelListening:'صدای مانیتور پنل فعال است',studioIntro:'این لینک را به منبع Link / Browser اضافه کنید.',openOutput:'بازکردن خروجی لایو',sourceSize:'اندازهٔ منبع',sourcePosition:'موقعیت X / Y',crop:'برش از همهٔ طرف‌ها',fit:'حالت اندازه‌گذاری',fitContain:'Fit to screen · حفظ نسبت تصویر',studioReset:'منبع: ۱۰۸۰ × ۱۹۲۰، برش صفر، Fit to screen. پخش عمودی 1080p و ۳۰ فریم؛ کیفیت High و بیت‌ریت ۴۵۰۰ تا ۶۰۰۰ در صورت پشتیبانی اتصال. صفحهٔ مرورگر زوم‌شده یا منبع کم‌وضوح را بزرگ نکنید.',studioAudio:'صدای منبع مرورگر را دریافت کنید؛ مانیتور پنل میوت باشد تا صدا دوبار پخش نشود.',studioPreview:'پیش‌نمایش بی‌صدای خروجی'});
+-const outputDemo=screen&&new URLSearchParams(location.search).get('demo')==='1';
+-const mutedPreview=outputDemo||(screen&&new URLSearchParams(location.search).get('mute')==='1');let monitorOn=false,monitorVolume=.5;try{monitorOn=localStorage.getItem('crown-panel-monitor')==='true';monitorVolume=Number(localStorage.getItem('crown-panel-volume')||'.5')}catch{}
+-let blockedAudio=false,refreshRequestId='';
+-let socket,authed=false,latest=null,received=0,retry,savedHost=false,audioEnabled=screen?!mutedPreview:monitorOn,audio=null,activeVoiceId='',seenVoice=new Set();const language=()=>screen?(latest?.language||'en'):panelLang,t=k=>labels[language()][k]||k,fmt=n=>Math.max(0,Math.ceil(n)).toLocaleString(language()==='fa'?'fa-IR':'en-US'),clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return fmt(Math.floor(n/60))+':'+String(n%60).padStart(2,'0')};$('screenUrl').value=location.origin+'/fun/screen?v=118';$('panelLanguage').value=panelLang;$('panelMonitor').checked=monitorOn;$('monitorVolume').value=Math.round(monitorVolume*100);$('openOutput').href=$('screenUrl').value;
+-const displaySettings=['questionBreak','likePortraitSize','giftPortraitSize','answerFrameSeconds','winnerFrameSeconds','arrivalSeconds','giftArtworkSeconds','giftProfileSeconds'];
+-Object.assign(labels.en,{answerFrameSeconds:'Correct-answer frame duration (seconds)',winnerFrameSeconds:'Winner crown celebration duration (seconds)'});
+-Object.assign(labels.fa,{answerFrameSeconds:'زمان نمایش قاب پاسخ درست (ثانیه)',winnerFrameSeconds:'زمان جشن تاج برنده (ثانیه)'});
+-Object.assign(labels.en,{profilesTab:'Profiles',questionBreak:'Pause before next question (seconds)',likePortraitSize:'Like profile size (%)',giftPortraitSize:'Gift profile size (%)',nextQuestion:'Next question in'});
+-Object.assign(labels.fa,{profilesTab:'پروفایل‌ها',questionBreak:'وقفه تا سؤال بعد (ثانیه)',likePortraitSize:'اندازهٔ پروفایل لایک (%)',giftPortraitSize:'اندازهٔ پروفایل گیفت (%)',nextQuestion:'سؤال بعد تا'});
+-
+-Object.assign(labels.en,{endLive:'End live and show thanks',liveThanks:'Thank you for watching!',liveGoodbye:'This live has ended. See you next time!'});
+-Object.assign(labels.fa,{endLive:'ختم لایو و نمایش پیام تشکر',liveThanks:'از همراهی شما سپاسگزاریم!',liveGoodbye:'پخش زنده به پایان رسید. تا دیدار بعدی!'});
+-Object.assign(labels.en,{
+- hostControl:'Manual host control',
+- hostControlHelp:'After the answer showcase, explain the answer live, then select Next question. Start each round yourself. Test players are disabled in this mode.',
+- awaitingHost:'Waiting for the host to start the next question.',
+- liveRestrictionHelp:'Use your own live content and respond to chat in real time. Avoid replay loops and keep gifts optional. Check TikTok LIVE Center and your system notifications for account restrictions and appeals.',
+- liveRules:'TikTok LIVE guidelines',
+-});
+-Object.assign(labels.fa,{
+- hostControl:'کنترل دستی میزبان',
+- hostControlHelp:'بعد از نمایش پاسخ، جواب را زنده توضیح بده و سپس «سؤال بعدی» را بزن. هر دور را خودت آغاز کن. بازیکنان آزمایشی در این حالت غیرفعال‌اند.',
+- awaitingHost:'منتظر شروع سؤال بعدی توسط میزبان',
+- liveRestrictionHelp:'محتوای خودت را زنده اجرا کن و همان لحظه به چت واکنش نشان بده. ویدیو را حلقه‌ای پخش نکن و گیفت را اختیاری بگذار. محدودیت حساب و امکان اعتراض را در مرکز LIVE و اعلان‌های تیک‌تاک بررسی کن.',
+- liveRules:'راهنمای TikTok LIVE',
+-});
+-Object.assign(labels.en,{
+- hostScriptTitle:'Host speaking notes',
+- hostScriptHelp:'Use these prompts in your own words on the live microphone.',
+- hostReactionsTitle:'Live reactions',
+- hostOpening:'Welcome, everyone! We’re doing a live quiz. Type the option number or your answer in the chat. Ready for the first one?',
+- hostQuestion:'What made you pick that answer? Tell me how you worked it out.',
+- hostPause:'Let’s take a moment. Tell me which option looked the most convincing and why.',
+- hostResults:'That’s the round! Let’s look at the standings. Which question surprised you?',
+- hostClosing:'Thanks for playing with me today! Tell me which topic you’d like for the next LIVE. See you next time!',
+- hostNoReactions:'Waiting for real audience activity.',
+-});
+-Object.assign(labels.fa,{
+- hostScriptTitle:'متن پیشنهادی برای مجری',
+- hostScriptHelp:'این جمله‌ها را با زبان خودت و با میکروفون زنده بگو.',
+- hostReactionsTitle:'واکنش به بیننده‌ها',
+- hostOpening:'سلام به همه! خوش آمدید. امروز با هم مسابقه می‌دهیم. شمارهٔ گزینه یا خود جواب را در چت بنویسید. آماده‌اید؟',
+- hostQuestion:'چی باعث شد این گزینه را انتخاب کنید؟ در چت بگویید چطور به جواب رسیدید.',
+- hostPause:'یک لحظه مکث کنیم. کدام گزینه از همه قانع‌کننده‌تر بود و چرا؟',
+- hostResults:'این دور تمام شد! بیایید جدول را ببینیم. کدام سؤال غافلگیرتان کرد؟',
+- hostClosing:'ممنون که امروز با من بازی کردید! برای لایو بعدی چه موضوعی دوست دارید؟ تا دیدار بعدی!',
+- hostNoReactions:'منتظر فعالیت واقعی بیننده‌ها',
+-});
+-labels.en.mixed='Mixed · general knowledge and maths';
+-labels.fa.mixed='مختلط · معلومات عمومی و ریاضی';
+-Object.assign(labels.en,{
+- hostLivePresetTitle:'Live host setup',
+- hostLivePreset:'Enable live host setup',
+- hostLivePresetHelp:'Add your live microphone and, if available, your camera in TikTok LIVE Studio. Speak directly to viewers and explain their answers. This setup turns off automated narration and waits for you to advance the quiz.',
+- hostLivePresetActive:'Manual quiz control is on. Automated narration is off.',
+-});
+-Object.assign(labels.fa,{
+- hostLivePresetTitle:'اجرای زنده با میزبان',
+- hostLivePreset:'فعال‌کردن اجرای زنده با میزبان',
+- hostLivePresetHelp:'در TikTok LIVE Studio میکروفون زنده و در صورت امکان دوربین خودت را اضافه کن. مستقیم با بیننده‌ها حرف بزن و جواب‌ها را توضیح بده. این تنظیم گویندگی خودکار را خاموش می‌کند و پیشروی مسابقه را به تو می‌سپارد.',
+- hostLivePresetActive:'کنترل دستی مسابقه فعال و گویندگی خودکار خاموش است.',
+-});
+-Object.assign(labels.en,{
+- quizBotTitle:'Quiz bot',
+- quizBot:'Run the quiz automatically while connected',
+- quizBotHelp:'Save your TikTok username in the TikTok LIVE tab. The bot runs the quiz using real audience events, pauses if the connection drops and resumes when it returns. Use End live to stop the quiz.',
+- quizBotActive:'Quiz bot enabled.',
+- quizBotWaiting:'Quiz bot enabled. Waiting for the LIVE connection.',
+-});
+-Object.assign(labels.fa,{
+- quizBotTitle:'بات مسابقه',
+- quizBot:'اجرای خودکار مسابقه هنگام اتصال',
+- quizBotHelp:'نام کاربری را در تب TikTok LIVE ثبت کن. بات با رویدادهای واقعی مسابقه را اجرا می‌کند، با قطع اتصال مکث می‌کند و پس از اتصال دوباره ادامه می‌دهد. برای توقف از دکمهٔ ختم لایو استفاده کن.',
+- quizBotActive:'بات مسابقه فعال است.',
+- quizBotWaiting:'بات فعال است و منتظر اتصال لایو است.',
+-});
+-Object.assign(labels.en,{
+- arrivalTab:'New viewers',arrivalSeconds:'Display duration (seconds)',arrivalAppearance:'Profile appearance',arrivalRing:'Round frame',arrivalCard:'Profile card',arrivalY:'Rise distance',
+- positionHelp:'The profile stays below the answers. Adjust its horizontal position or the distance it rises from the bottom.',
+-});
+-Object.assign(labels.fa,{
+- arrivalTab:'نمایش تازه‌وارد',arrivalSeconds:'زمان نمایش (ثانیه)',arrivalAppearance:'طرح پروفایل',arrivalRing:'قاب حلقه‌ای',arrivalCard:'کارت پروفایل',arrivalY:'فاصلهٔ حرکت از پایین',
+- positionHelp:'پروفایل زیر جواب‌ها می‌ماند. جای افقی و فاصلهٔ حرکت آن از پایین را تنظیم کن.',
+-});
+-Object.assign(labels.en,{
+- openOutputDemo:'Open demo on the LIVE output',outputDemoTitle:'LIVE output demo · 9:16',
+- audienceDemoTitle:'Audience display demo',audienceDemoHelp:'Simulated events in this panel only.',
+- audienceDemoBelow:'Below the answers',demoArrival:'New viewer',demoGift:'Gift',demoLike:'Like',demoLike500:'500 likes',demoLike1000:'1,000 likes',
+-});
+-Object.assign(labels.fa,{
+- openOutputDemo:'باز کردن دیمو روی خروجی لایو',outputDemoTitle:'دیموی خروجی لایو · ۹:۱۶',
+- audienceDemoTitle:'دیموی نمایش بیننده‌ها',audienceDemoHelp:'رویداد آزمایشی فقط در این پنل نمایش داده می‌شود.',
+- audienceDemoBelow:'زیر جواب‌ها',demoArrival:'تازه‌وارد',demoGift:'گیفت',demoLike:'لایک',demoLike500:'۵۰۰ لایک',demoLike1000:'۱۰۰۰ لایک',
+-});
+-Object.assign(labels.en,{
+- giftArtworkSeconds:'Gift artwork duration (seconds)',giftProfileSeconds:'Gifter profile duration (seconds)',
+- arrivalFollowers:'Followers',arrivalFollowing:'Following',arrivalProfileLikes:'Profile likes',
+-});
+-Object.assign(labels.fa,{
+- giftArtworkSeconds:'زمان نمایش هدیه (ثانیه)',giftProfileSeconds:'زمان نمایش عکس گیفتر (ثانیه)',
+- arrivalFollowers:'فالورها',arrivalFollowing:'فالویینگ',arrivalProfileLikes:'لایک پروفایل',
+-});
+-function translate(){document.documentElement.lang=language();document.documentElement.dir=language()==='fa'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));$('host').placeholder=panelLang==='fa'?'نام کاربری تیک‌تاک':'TikTok username';$('testName').placeholder=panelLang==='fa'?'نام بازیکن':'Viewer name';$('testAnswer').placeholder=panelLang==='fa'?'پاسخ عددی':'Numeric answer'}
+-function row(name,score,person){const r=document.createElement('div'),n=document.createElement('span'),p=document.createElement('b');r.className='row';n.textContent=name;p.textContent=score;if(person){const a=document.createElement('i');a.className='player-avatar';a.textContent=Array.from(person.name||'?')[0];if(person.avatar){try{const u=new URL(person.avatar,location.origin);if(u.protocol==='https:'||u.origin===location.origin){const im=document.createElement('img');im.src=u.href;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();a.append(im)}}catch{}}if(person.countryCode){const flag=document.createElement('span');flag.className='country-flag';flag.textContent=profileFlag(person.countryCode);flag.title=person.countryName||person.countryCode;flag.setAttribute('aria-label',person.countryCode+' · '+flag.title);const im=document.createElement('img');im.src=profileFlagUrl(person.countryCode);im.alt='';im.onerror=()=>im.remove();flag.append(im);a.append(flag)}r.append(a)}r.append(n);if(person?.demo){const badge=document.createElement('em');badge.className='demo-badge';badge.textContent=language()==='fa'?'دمو':'Demo';r.append(badge)}r.append(p);return r}function send(d){if(!authed||socket?.readyState!==1){$('message').textContent=t('offline');return false}socket.send(JSON.stringify(d));return true}function control(action,value){send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action,value})}function disabled(){for(const b of $('controls').querySelectorAll('button,input,select'))b.disabled=(b.dataset.settings||b.dataset.audienceDemo||['panelMonitor','monitorVolume','enableAudio','panelLanguage','copy','testJoin','testThanks','testLike'].includes(b.id))?false:!authed;updateLiveButtons();}
+-
+-
+-function renderSpotlight(event){
+- if(screen)return;
+- audienceFor($('liveActivityLane')).spotlight(event,language());
+-}
+-
+-function renderCommunity(community,focus){if(!community)return;const root=$('communityBoard');root.replaceChildren();for(const[kind,list,label]of[['like',community.likers,'topLikers'],['support',community.supporters,'supporters']]){const h=document.createElement('h3');h.textContent=t(label);root.append(h);if(!list.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('liveEmpty');root.append(empty);}for(const p of list){const card=row(p.name,kind==='like'?fmt(p.likes):'',p);card.classList.add('community-row');card.dataset.community=kind;if(focus?.person.id===p.id)card.classList.add('featured-supporter');const info=document.createElement('small');info.className='community-info';info.textContent=kind==='like'?fmt(p.likePoints||0)+' PT · '+t('likeRule'):(p.lastGift?.name||'Gift')+' ×'+fmt(p.lastGift?.count||1)+' · '+fmt(p.lastGift?.coins||0)+' '+t('coins');if(kind==='support'&&p.lastGift?.image){const im=document.createElement('img');im.className='gift-thumb';try{const u=new URL(p.lastGift.image,location.origin);if(u.protocol==='https:'||u.origin===location.origin){im.src=u.href;im.alt=p.lastGift.name;card.append(im)}}catch{}}card.append(info);root.append(card);}}}
+-function renderWaiting(people){const root=$('waitingBoard');root.replaceChildren();if(!people.length)return;const h=document.createElement('h3');h.textContent=t('newViewers');root.append(h);for(const p of people.slice(-2))root.append(row(p.name,t('waitingHint'),p));}
+-function renderArrival(event){
+- if(screen)return;
+- audienceFor($('liveActivityLane')).arrival(event,language());
+-}
+-
+-let answerFlightQuestion='',answerFlightSeen=new Set();
+-function animateAnswerArrivals(s){if(!screen)return;const firstSnapshot=!answerFlightQuestion;const key=s.round+':'+s.serial;if(key!==answerFlightQuestion){answerFlightQuestion=key;answerFlightSeen.clear();document.querySelectorAll('.answer-flight').forEach(e=>e.remove());}if(firstSnapshot){for(const p of s.choices||[])answerFlightSeen.add(p.id);return;}if(s.phase!=='playing')return;for(const person of s.choices||[]){if(!realLivePerson(person)||answerFlightSeen.has(person.id))continue;answerFlightSeen.add(person.id);const target=[...document.querySelectorAll('#options .voters .player-avatar')].find(e=>e.dataset.respondent===person.id);if(!target||performance.now()-received>2000)continue;const end=target.getBoundingClientRect(),canvas=$('broadcast').getBoundingClientRect(),scale=canvas.width/1080,flight=row('','',person).querySelector('.player-avatar');flight.classList.add('answer-flight');$('broadcast').append(flight);flight.style.left=((end.left-canvas.left)/scale)+'px';flight.style.top=((end.top-canvas.top)/scale)+'px';if(matchMedia('(prefers-reduced-motion: reduce)').matches){flight.remove();continue;}const animation=flight.animate([{transform:'translate('+((canvas.right-end.right)/scale-32)+'px,'+((canvas.bottom-end.bottom)/scale-220)+'px) scale(1.2)',opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.22,.8,.3,1)'});animation.onfinish=()=>flight.remove();animation.oncancel=()=>flight.remove();}}
+-function renderCelebration(event){if(event?.kind!=='correct'||!realLivePerson(event?.person))event=null;const root=$('celebrationCard');document.body.classList.toggle('celebrating',!!event);if(!event){root.hidden=true;root.replaceChildren();delete root.dataset.key;return;}root.hidden=false;if(screen){const q=document.querySelector('.quiz');root.style.setProperty('--arrival-top',(q.offsetTop+q.offsetHeight+10)+'px');}const key=event.id+'|'+language();if(root.dataset.key===key)return;root.dataset.key=key;root.dataset.kind=event.kind;root.replaceChildren();const fa=language()==='fa',heading=document.createElement('h2');heading.textContent=event.kind==='winner'?(fa?'🏆 برندهٔ دور':'🏆 ROUND WINNER'):(fa?'⚡ اولین پاسخ صحیح':'⚡ FIRST CORRECT ANSWER');const portrait=row('','',event.person).querySelector('.player-avatar');portrait.classList.add('celebration-portrait');const name=document.createElement('strong');name.className='celebration-name';name.textContent=event.person.name;const points=document.createElement('b');points.className='celebration-points';points.textContent=event.kind==='correct'?'+'+String(event.gained||10):fmt(event.points)+' '+(fa?'پوینت':'POINTS');const order=document.createElement('small');order.textContent=event.total>1?(event.kind==='winner'?(fa?'برندهٔ مشترک · ':'Shared win · '):'')+fmt(event.ordinal)+' / '+fmt(event.total):'';const context=document.createElement('p');context.className='celebration-context';context.textContent=(fa?'سؤال ':'Question ')+fmt(event.serial)+' · '+(fa?event.answerFa:event.answerEn);root.append(heading,context,framePortrait(portrait,'fire'),name,points,order);portrait.classList.add('fastest-ring');if(event.others?.length){const others=document.createElement('div');others.className='other-correct-respondents';others.style.setProperty('--profile-columns',String(Math.min(event.others.length,4)));others.classList.toggle('few-respondents',event.others.length<=4);for(const person of event.others){const item=row(person.name,'+'+String(person.gained||10),person);const avatar=item.querySelector('.player-avatar');const before=avatar.nextSibling;item.insertBefore(framePortrait(avatar),before);others.append(item);}root.append(others);}const follow=profileFollow(event.person,language());if(follow)root.append(follow);}
+-
+-let positionDraft=null,positionTimer=0,positionLastSent=0,positionDragging=false,positionDragOffset=null;
+-const positionClamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
+-function layoutArrival(scaleOverride){if(!latest)return;const pos=positionDraft||{x:latest.arrivalX??(latest.arrivalSide==='left'?0:100),y:latest.arrivalY??65},scale=scaleOverride??((latest.arrivalSize??100)/100);const width=82*scale,height=width;const stage=$('arrivalPositionPreview'),handle=$('arrivalDragHandle');if(stage.clientWidth){const sx=stage.clientWidth/1080,sy=stage.clientHeight/1920;handle.style.width=(width*sx)+'px';handle.style.height=(height*sy)+'px';handle.style.left=((28+(1080-56-width)*pos.x/100)*sx)+'px';handle.style.top=((28+(1920-56-height)*pos.y/100)*sy)+'px';}for(const key of['x','y']){$('arrival'+key.toUpperCase()).value=String(pos[key]);$('arrival'+key.toUpperCase()+'Value').textContent=String(pos[key])+'%';}}
+-function flushArrivalPosition(){clearTimeout(positionTimer);positionTimer=0;positionLastSent=performance.now();if(positionDraft&&!send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action:'arrivalPosition',value:{...positionDraft}}))positionDraft=null;}
+-function moveArrivalPosition(x,y,finish=false){positionDraft={x:positionClamp(x),y:positionClamp(y)};layoutArrival();if(finish)flushArrivalPosition();else if(!positionTimer)positionTimer=setTimeout(flushArrivalPosition,Math.max(0,120-(performance.now()-positionLastSent)));}
+-labels.en.demoCorrectRanks='Correct answers';
+-labels.en.demoWinnerRanks='Round winners';
+-labels.fa.demoCorrectRanks='پاسخ‌های درست';
+-labels.fa.demoWinnerRanks='برنده‌های دور';
+-let outputDemoSnapshot;
+-function playRankDemo(kind){
+- const fa=language()==='fa';
+- const players=(fa?['احمد','سارا','عمر','مریم','بلال','فاطمه']:['Ahmad','Sara','Omar','Maryam','Bilal','Fatima']).map((name,index)=>({
+-  id:'rank-preview-'+index,name,avatar:'/arena-portraits/0'+(index+1)+'.jpg',
+-  score:100-index*10,gained:index===0?13:10,elapsed:1100+index*510
+- }));
+- const reveal={correctOption:1,counts:[players.length,0,0,0],correct:players.length,total:players.length,rankedCorrect:players};
+- render(kind==='correct'?{...outputDemoSnapshot,phase:'reveal',reveal}
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=159';
++import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
++const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
++
++Object.assign(labels.en,{bankTab:'Question bank',saveQuestions:'Save question history now',bankSaving:'Saving question history…',bankSaved:'Question history saved',bankTotal:'Unique questions in this bank',bankRemaining:'Unused questions available',bankStorage:'History storage',bankDurable:'Private cloud history · reserves questions before use',bankLocal:'Local server history',bankSyncing:'Synchronizing history; new questions wait safely',bankError:'Cloud storage unavailable; retrying automatically',bankNote:'The bank is stored with the application. Used questions are excluded across rounds and resets. Cloud history also protects against a replaced server; unused reservations may be skipped after a restart. Exhausted questions are never recycled.',bankLastSaved:'Last saved',syncing:'Saving question history',durationSaved:'Round duration saved',durationSaving:'Saving…',durationInvalid:'Enter a whole number from 30 to 3600 seconds.',durationHelp:'Changes save automatically. Elapsed time and scores are kept; a shorter duration can end the current round.',finishRound:'End round / standings',next:'Reveal / next',reveal:'Answer reveal',liveOnlyHelp:'Live output shows real audience activity only. Practice samples stay in the control panel.',hostLiveHelp:'Be present and interact with viewers in real time. An automated overlay alone does not guarantee LIVE visibility or monetization.',roundResults:'Round results',noLiveAnswers:'No real answers in this round',liveEmpty:'Waiting for live audience activity',arrivalX:'Horizontal position · left / right',arrivalY:'Vertical position · top / bottom',positionHelp:'Move the sliders, or drag the bubble in the preview. Position saves automatically.',positionPreview:'Preview',positionReset:'Reset bubble position',arrivalSize:'New viewer bubble size',arrivalMotion:'Bubble entrance animation',motionUp:'Upward',motionLeft:'Up toward the left',motionRight:'Up toward the right',motionNone:'No movement',arrivalSide:'Quick edge preset',arrivalLeft:'Left side',arrivalRight:'Right side',voiceBackupHelp:'Natural voice uses the existing allowance. A local female neural voice continues when that service is unavailable.',providerHelp:'If the event provider rejects access, configure SIGN_API_KEY in Space secrets with an authorized EulerStream key. Do not post keys in chat.',hostSettings:'Hosting settings',providerError:'TikTok events blocked: provider key or permissions rejected.',topLikers:'Top likers',supporters:'Supporters',likes:'likes',coins:'coins',welcome:'WELCOME',newViewers:'New viewers',waitingHint:'Answer to join the quiz',rankRule:'Rank: answers · likes add points',likeRule:'10 likes = 1 point',spotlightSetting:'One-minute community portrait spotlight',thankYou:'THANK YOU',spotlightTimer:'Portrait spotlight',panelListen:'Listen / mute this panel only',refreshOutputs:'Refresh live output',refreshSent:'Refresh sent to live outputs. Match state preserved.',numbers:'Numbers only',mixed:'Mixed quiz',titleNumbers:'Math Duel LIVE',titleMixed:'Quiz & Math LIVE',gameTab:'Comment game',liveTab:'TikTok LIVE',audioTab:'Audio',studioTab:'LIVE Studio',languageTab:'Languages',testTab:'Tests',autosaved:'Changes are saved automatically.',questionDuration:'Time per question (applies to the next question)',automaticTime:'Automatic (30 seconds)',broadcastAudio:'Live output audio',voice:'Enable narration on the live output',outputVolume:'Live output volume',panelAudio:'Panel monitoring · this device only',noEcho:'This panel is muted by default. The live output keeps playing.',monitor:'Listen to narration on this panel',monitorVolume:'Panel monitoring volume',panelMuted:'Panel muted · live output unchanged',panelListening:'Panel monitoring enabled',studioIntro:'Add a Link / Browser source using this display URL.',openOutput:'Open live output',sourceSize:'Source size',sourcePosition:'Position X / Y',crop:'Crop (all sides)',fit:'Scale mode',fitContain:'Fit to screen · keep aspect ratio',studioReset:'Source: 1080 × 1920, crop 0, Fit to screen. Stream in portrait 1080p at 30 FPS; use High quality and 4,500–6,000 kbps if supported by your connection. Avoid capturing a zoomed browser window or resizing a low-resolution source.',studioAudio:'Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.',studioPreview:'Muted output preview'});
++Object.assign(labels.fa,{bankTab:'بانک سؤال‌ها',saveQuestions:'ذخیرهٔ سابقهٔ سؤال‌ها',bankSaving:'در حال ذخیرهٔ سابقه…',bankSaved:'سابقهٔ سؤال‌ها ذخیره شد',bankTotal:'تعداد سؤال‌های یکتای بانک',bankRemaining:'سؤال‌های استفاده‌نشدهٔ باقی‌مانده',bankStorage:'محل ذخیرهٔ سابقه',bankDurable:'سابقهٔ خصوصی ابری · ثبت سؤال‌ها پیش از استفاده',bankLocal:'فایل سرور',bankSyncing:'در حال هماهنگی سابقه؛ سؤال تازه منتظر می‌ماند',bankError:'ذخیرهٔ ابری موقتاً در دسترس نیست؛ تلاش دوباره خودکار است',bankNote:'بانک همراه برنامه ذخیره می‌شود. سؤال‌های مصرف‌شده بعد از دور جدید و بازنشانی تکرار نمی‌شوند. سابقهٔ ابری در صورت تعویض سرور هم محافظت می‌کند؛ برخی سؤال‌های رزروشده ممکن است پس از راه‌اندازی مجدد کنار گذاشته شوند. بانک تمام‌شده از اول پخش نمی‌شود.',bankLastSaved:'آخرین ذخیره',syncing:'در حال ذخیرهٔ سابقهٔ سؤال‌ها',durationSaved:'زمان دور ذخیره شد',durationSaving:'در حال ذخیره…',durationInvalid:'یک عدد صحیح از ۳۰ تا ۳۶۰۰ ثانیه وارد کنید.',durationHelp:'تغییر زمان خودکار ذخیره می‌شود. زمان سپری‌شده و امتیازها حفظ می‌شوند؛ زمان کوتاه‌تر می‌تواند دور جاری را تمام کند.',finishRound:'پایان دور / جدول امتیازها',next:'اعلام پاسخ / سؤال بعد',reveal:'اعلام پاسخ',liveOnlyHelp:'خروجی لایو فقط فعالیت کاربران واقعی را نشان می‌دهد؛ نمونه‌های تمرینی فقط در پنل هستند.',hostLiveHelp:'در لایو حضور داشته باشید و زنده با کاربران صحبت کنید؛ خروجی خودکار به‌تنهایی تضمین نمایش یا درآمدزایی نیست.',roundResults:'نتیجهٔ دور',noLiveAnswers:'در این دور پاسخ واقعی ثبت نشد',liveEmpty:'منتظر فعالیت واقعی کاربران',arrivalX:'موقعیت افقی · چپ / راست',arrivalY:'موقعیت عمودی · بالا / پایین',positionHelp:'اسلایدرها را حرکت دهید یا حباب پیش‌نمایش را بکشید؛ موقعیت خودکار ذخیره می‌شود.',positionPreview:'پیش‌نمایش',positionReset:'بازنشانی موقعیت حباب',arrivalSize:'اندازهٔ حباب تازه‌وارد',arrivalMotion:'جهت ورود حباب',motionUp:'رو به بالا',motionLeft:'رو به بالا و چپ',motionRight:'رو به بالا و راست',motionNone:'بدون حرکت',arrivalSide:'جایگذاری سریع در کنار صفحه',arrivalLeft:'سمت چپ',arrivalRight:'سمت راست',voiceBackupHelp:'صدای اصلی از سهمیهٔ موجود استفاده می‌کند. هنگام خطا یا پایان سهمیه، صدای پشتیبان داخلی ادامه می‌دهد؛ جنس صدای پشتیبان متفاوت است.',providerHelp:'اگر سرویس رویدادها دسترسی را رد کرد، کلید مجاز EulerStream را در Secrets هاست با نام SIGN_API_KEY ثبت کنید؛ کلید را در چت نفرستید.',hostSettings:'تنظیمات هاست',providerError:'رویدادهای تیک‌تاک مسدودند: کلید یا مجوز سرویس پذیرفته نشده است.',topLikers:'لایکرهای برتر',supporters:'حامی‌ها',likes:'لایک',coins:'کوین',welcome:'خوش آمدی',newViewers:'تازه‌واردها',waitingHint:'برای ورود به جدول، جواب بده',rankRule:'رتبه: جواب‌ها · لایک امتیاز دارد',likeRule:'هر ۱۰ لایک = ۱ پوینت',spotlightSetting:'نمایش برجستهٔ عکس برای یک دقیقه',thankYou:'سپاسگزاریم',spotlightTimer:'نمایش ویژهٔ عکس',panelListen:'شنیدن / میوت فقط همین پنل',refreshOutputs:'رفرش خروجی لایو',refreshSent:'فرمان رفرش به نمایشگرها ارسال شد؛ مسابقه حفظ می‌شود.',numbers:'فقط اعداد',mixed:'میکس',titleNumbers:'دوئل ریاضی لایو',titleMixed:'ریاضی و دانستنی‌ها',gameTab:'بازی با کامنت‌ها',liveTab:'اتصال لایو',audioTab:'صدا',studioTab:'LIVE Studio',languageTab:'زبان‌ها',testTab:'آزمایش',autosaved:'تغییرات به‌صورت خودکار ذخیره می‌شوند.',questionDuration:'زمان هر سؤال (از سؤال بعد)',automaticTime:'خودکار (۳۰ ثانیه)',broadcastAudio:'صدای خروجی لایو',voice:'پخش گوینده در خروجی لایو',outputVolume:'بلندی صدای خروجی لایو',panelAudio:'شنیدن در پنل · فقط همین دستگاه',noEcho:'صدای این پنل پیش‌فرض میوت است؛ صدای خروجی لایو ادامه دارد.',monitor:'صدای گوینده را در این پنل هم بشنوم',monitorVolume:'بلندی صدای مانیتور پنل',panelMuted:'پنل میوت است · صدای خروجی تغییر نکرد',panelListening:'صدای مانیتور پنل فعال است',studioIntro:'این لینک را به منبع Link / Browser اضافه کنید.',openOutput:'بازکردن خروجی لایو',sourceSize:'اندازهٔ منبع',sourcePosition:'موقعیت X / Y',crop:'برش از همهٔ طرف‌ها',fit:'حالت اندازه‌گذاری',fitContain:'Fit to screen · حفظ نسبت تصویر',studioReset:'منبع: ۱۰۸۰ × ۱۹۲۰، برش صفر، Fit to screen. پخش عمودی 1080p و ۳۰ فریم؛ کیفیت High و بیت‌ریت ۴۵۰۰ تا ۶۰۰۰ در صورت پشتیبانی اتصال. صفحهٔ مرورگر زوم‌شده یا منبع کم‌وضوح را بزرگ نکنید.',studioAudio:'صدای منبع مرورگر را دریافت کنید؛ مانیتور پنل میوت باشد تا صدا دوبار پخش نشود.',studioPreview:'پیش‌نمایش بی‌صدای خروجی'});
++const outputDemo=screen&&new URLSearchParams(location.search).get('demo')==='1';
++const mutedPreview=outputDemo||(screen&&new URLSearchParams(location.search).get('mute')==='1');let monitorOn=false,monitorVolume=.5;try{monitorOn=localStorage.getItem('crown-panel-monitor')==='true';monitorVolume=Number(localStorage.getItem('crown-panel-volume')||'.5')}catch{}
++let blockedAudio=false,refreshRequestId='';
++let socket,authed=false,latest=null,received=0,retry,savedHost=false,audioEnabled=screen?!mutedPreview:monitorOn,audio=null,activeVoiceId='',seenVoice=new Set();const language=()=>screen?(latest?.language||'en'):panelLang,t=k=>labels[language()][k]||k,fmt=n=>Math.max(0,Math.ceil(n)).toLocaleString(language()==='fa'?'fa-IR':'en-US'),clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return fmt(Math.floor(n/60))+':'+String(n%60).padStart(2,'0')};$('screenUrl').value=location.origin+'/fun/screen?v=118';$('panelLanguage').value=panelLang;$('panelMonitor').checked=monitorOn;$('monitorVolume').value=Math.round(monitorVolume*100);$('openOutput').href=$('screenUrl').value;
++const displaySettings=['questionBreak','likePortraitSize','giftPortraitSize','answerFrameSeconds','winnerFrameSeconds','arrivalSeconds','giftArtworkSeconds','giftProfileSeconds'];
++Object.assign(labels.en,{answerFrameSeconds:'Correct-answer frame duration (seconds)',winnerFrameSeconds:'Winner crown celebration duration (seconds)'});
++Object.assign(labels.fa,{answerFrameSeconds:'زمان نمایش قاب پاسخ درست (ثانیه)',winnerFrameSeconds:'زمان جشن تاج برنده (ثانیه)'});
++Object.assign(labels.en,{profilesTab:'Profiles',questionBreak:'Pause before next question (seconds)',likePortraitSize:'Like profile size (%)',giftPortraitSize:'Gift profile size (%)',nextQuestion:'Next question in'});
++Object.assign(labels.fa,{profilesTab:'پروفایل‌ها',questionBreak:'وقفه تا سؤال بعد (ثانیه)',likePortraitSize:'اندازهٔ پروفایل لایک (%)',giftPortraitSize:'اندازهٔ پروفایل گیفت (%)',nextQuestion:'سؤال بعد تا'});
++
++Object.assign(labels.en,{endLive:'End live and show thanks',liveThanks:'Thank you for watching!',liveGoodbye:'This live has ended. See you next time!'});
++Object.assign(labels.fa,{endLive:'ختم لایو و نمایش پیام تشکر',liveThanks:'از همراهی شما سپاسگزاریم!',liveGoodbye:'پخش زنده به پایان رسید. تا دیدار بعدی!'});
++Object.assign(labels.en,{
++ hostControl:'Manual host control',
++ hostControlHelp:'After the answer showcase, explain the answer live, then select Next question. Start each round yourself. Test players are disabled in this mode.',
++ awaitingHost:'Waiting for the host to start the next question.',
++ liveRestrictionHelp:'Use your own live content and respond to chat in real time. Avoid replay loops and keep gifts optional. Check TikTok LIVE Center and your system notifications for account restrictions and appeals.',
++ liveRules:'TikTok LIVE guidelines',
++});
++Object.assign(labels.fa,{
++ hostControl:'کنترل دستی میزبان',
++ hostControlHelp:'بعد از نمایش پاسخ، جواب را زنده توضیح بده و سپس «سؤال بعدی» را بزن. هر دور را خودت آغاز کن. بازیکنان آزمایشی در این حالت غیرفعال‌اند.',
++ awaitingHost:'منتظر شروع سؤال بعدی توسط میزبان',
++ liveRestrictionHelp:'محتوای خودت را زنده اجرا کن و همان لحظه به چت واکنش نشان بده. ویدیو را حلقه‌ای پخش نکن و گیفت را اختیاری بگذار. محدودیت حساب و امکان اعتراض را در مرکز LIVE و اعلان‌های تیک‌تاک بررسی کن.',
++ liveRules:'راهنمای TikTok LIVE',
++});
++Object.assign(labels.en,{
++ hostScriptTitle:'Host speaking notes',
++ hostScriptHelp:'Use these prompts in your own words on the live microphone.',
++ hostReactionsTitle:'Live reactions',
++ hostOpening:'Welcome, everyone! We’re doing a live quiz. Type the option number or your answer in the chat. Ready for the first one?',
++ hostQuestion:'What made you pick that answer? Tell me how you worked it out.',
++ hostPause:'Let’s take a moment. Tell me which option looked the most convincing and why.',
++ hostResults:'That’s the round! Let’s look at the standings. Which question surprised you?',
++ hostClosing:'Thanks for playing with me today! Tell me which topic you’d like for the next LIVE. See you next time!',
++ hostNoReactions:'Waiting for real audience activity.',
++});
++Object.assign(labels.fa,{
++ hostScriptTitle:'متن پیشنهادی برای مجری',
++ hostScriptHelp:'این جمله‌ها را با زبان خودت و با میکروفون زنده بگو.',
++ hostReactionsTitle:'واکنش به بیننده‌ها',
++ hostOpening:'سلام به همه! خوش آمدید. امروز با هم مسابقه می‌دهیم. شمارهٔ گزینه یا خود جواب را در چت بنویسید. آماده‌اید؟',
++ hostQuestion:'چی باعث شد این گزینه را انتخاب کنید؟ در چت بگویید چطور به جواب رسیدید.',
++ hostPause:'یک لحظه مکث کنیم. کدام گزینه از همه قانع‌کننده‌تر بود و چرا؟',
++ hostResults:'این دور تمام شد! بیایید جدول را ببینیم. کدام سؤال غافلگیرتان کرد؟',
++ hostClosing:'ممنون که امروز با من بازی کردید! برای لایو بعدی چه موضوعی دوست دارید؟ تا دیدار بعدی!',
++ hostNoReactions:'منتظر فعالیت واقعی بیننده‌ها',
++});
++labels.en.mixed='Mixed · general knowledge and maths';
++labels.fa.mixed='مختلط · معلومات عمومی و ریاضی';
++Object.assign(labels.en,{
++ hostLivePresetTitle:'Live host setup',
++ hostLivePreset:'Enable live host setup',
++ hostLivePresetHelp:'Add your live microphone and, if available, your camera in TikTok LIVE Studio. Speak directly to viewers and explain their answers. This setup turns off automated narration and waits for you to advance the quiz.',
++ hostLivePresetActive:'Manual quiz control is on. Automated narration is off.',
++});
++Object.assign(labels.fa,{
++ hostLivePresetTitle:'اجرای زنده با میزبان',
++ hostLivePreset:'فعال‌کردن اجرای زنده با میزبان',
++ hostLivePresetHelp:'در TikTok LIVE Studio میکروفون زنده و در صورت امکان دوربین خودت را اضافه کن. مستقیم با بیننده‌ها حرف بزن و جواب‌ها را توضیح بده. این تنظیم گویندگی خودکار را خاموش می‌کند و پیشروی مسابقه را به تو می‌سپارد.',
++ hostLivePresetActive:'کنترل دستی مسابقه فعال و گویندگی خودکار خاموش است.',
++});
++Object.assign(labels.en,{
++ quizBotTitle:'Quiz bot',
++ quizBot:'Run the quiz automatically while connected',
++ quizBotHelp:'Save your TikTok username in the TikTok LIVE tab. The bot runs the quiz using real audience events, pauses if the connection drops and resumes when it returns. Use End live to stop the quiz.',
++ quizBotActive:'Quiz bot enabled.',
++ quizBotWaiting:'Quiz bot enabled. Waiting for the LIVE connection.',
++});
++Object.assign(labels.fa,{
++ quizBotTitle:'بات مسابقه',
++ quizBot:'اجرای خودکار مسابقه هنگام اتصال',
++ quizBotHelp:'نام کاربری را در تب TikTok LIVE ثبت کن. بات با رویدادهای واقعی مسابقه را اجرا می‌کند، با قطع اتصال مکث می‌کند و پس از اتصال دوباره ادامه می‌دهد. برای توقف از دکمهٔ ختم لایو استفاده کن.',
++ quizBotActive:'بات مسابقه فعال است.',
++ quizBotWaiting:'بات فعال است و منتظر اتصال لایو است.',
++});
++Object.assign(labels.en,{
++ arrivalTab:'New viewers',arrivalSeconds:'Display duration (seconds)',arrivalAppearance:'Profile appearance',arrivalRing:'Round frame',arrivalCard:'Profile card',arrivalY:'Rise distance',
++ positionHelp:'The profile stays below the answers. Adjust its horizontal position or the distance it rises from the bottom.',
++});
++Object.assign(labels.fa,{
++ arrivalTab:'نمایش تازه‌وارد',arrivalSeconds:'زمان نمایش (ثانیه)',arrivalAppearance:'طرح پروفایل',arrivalRing:'قاب حلقه‌ای',arrivalCard:'کارت پروفایل',arrivalY:'فاصلهٔ حرکت از پایین',
++ positionHelp:'پروفایل زیر جواب‌ها می‌ماند. جای افقی و فاصلهٔ حرکت آن از پایین را تنظیم کن.',
++});
++Object.assign(labels.en,{
++ openOutputDemo:'Open demo on the LIVE output',outputDemoTitle:'LIVE output demo · 9:16',
++ audienceDemoTitle:'Audience display demo',audienceDemoHelp:'Simulated events in this panel only.',
++ audienceDemoBelow:'Below the answers',demoArrival:'New viewer',demoGift:'Gift',demoLike:'Like',demoLike500:'500 likes',demoLike1000:'1,000 likes',
++});
++Object.assign(labels.fa,{
++ openOutputDemo:'باز کردن دیمو روی خروجی لایو',outputDemoTitle:'دیموی خروجی لایو · ۹:۱۶',
++ audienceDemoTitle:'دیموی نمایش بیننده‌ها',audienceDemoHelp:'رویداد آزمایشی فقط در این پنل نمایش داده می‌شود.',
++ audienceDemoBelow:'زیر جواب‌ها',demoArrival:'تازه‌وارد',demoGift:'گیفت',demoLike:'لایک',demoLike500:'۵۰۰ لایک',demoLike1000:'۱۰۰۰ لایک',
++});
++Object.assign(labels.en,{
++ giftArtworkSeconds:'Gift artwork duration (seconds)',giftProfileSeconds:'Gifter profile duration (seconds)',
++ arrivalFollowers:'Followers',arrivalFollowing:'Following',arrivalProfileLikes:'Profile likes',
++});
++Object.assign(labels.fa,{
++ giftArtworkSeconds:'زمان نمایش هدیه (ثانیه)',giftProfileSeconds:'زمان نمایش عکس گیفتر (ثانیه)',
++ arrivalFollowers:'فالورها',arrivalFollowing:'فالویینگ',arrivalProfileLikes:'لایک پروفایل',
++});
++function translate(){document.documentElement.lang=language();document.documentElement.dir=language()==='fa'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));$('host').placeholder=panelLang==='fa'?'نام کاربری تیک‌تاک':'TikTok username';$('testName').placeholder=panelLang==='fa'?'نام بازیکن':'Viewer name';$('testAnswer').placeholder=panelLang==='fa'?'پاسخ عددی':'Numeric answer'}
++function row(name,score,person){const r=document.createElement('div'),n=document.createElement('span'),p=document.createElement('b');r.className='row';n.textContent=name;p.textContent=score;if(person){const a=document.createElement('i');a.className='player-avatar';a.textContent=Array.from(person.name||'?')[0];if(person.avatar){try{const u=new URL(person.avatar,location.origin);if(u.protocol==='https:'||u.origin===location.origin){const im=document.createElement('img');im.src=u.href;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();a.append(im)}}catch{}}if(person.countryCode){const flag=document.createElement('span');flag.className='country-flag';flag.textContent=profileFlag(person.countryCode);flag.title=person.countryName||person.countryCode;flag.setAttribute('aria-label',person.countryCode+' · '+flag.title);const im=document.createElement('img');im.src=profileFlagUrl(person.countryCode);im.alt='';im.onerror=()=>im.remove();flag.append(im);a.append(flag)}r.append(a)}r.append(n);if(person?.demo){const badge=document.createElement('em');badge.className='demo-badge';badge.textContent=language()==='fa'?'دمو':'Demo';r.append(badge)}r.append(p);return r}function send(d){if(!authed||socket?.readyState!==1){$('message').textContent=t('offline');return false}socket.send(JSON.stringify(d));return true}function control(action,value){send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action,value})}function disabled(){for(const b of $('controls').querySelectorAll('button,input,select'))b.disabled=(b.dataset.settings||b.dataset.audienceDemo||['panelMonitor','monitorVolume','enableAudio','panelLanguage','copy','testJoin','testThanks','testLike'].includes(b.id))?false:!authed;updateLiveButtons();}
++
++
++function renderSpotlight(event){
++ if(screen)return;
++ audienceFor($('liveActivityLane')).spotlight(event,language());
++}
++
++function renderCommunity(community,focus){if(!community)return;const root=$('communityBoard');root.replaceChildren();for(const[kind,list,label]of[['like',community.likers,'topLikers'],['support',community.supporters,'supporters']]){const h=document.createElement('h3');h.textContent=t(label);root.append(h);if(!list.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('liveEmpty');root.append(empty);}for(const p of list){const card=row(p.name,kind==='like'?fmt(p.likes):'',p);card.classList.add('community-row');card.dataset.community=kind;if(focus?.person.id===p.id)card.classList.add('featured-supporter');const info=document.createElement('small');info.className='community-info';info.textContent=kind==='like'?fmt(p.likePoints||0)+' PT · '+t('likeRule'):(p.lastGift?.name||'Gift')+' ×'+fmt(p.lastGift?.count||1)+' · '+fmt(p.lastGift?.coins||0)+' '+t('coins');if(kind==='support'&&p.lastGift?.image){const im=document.createElement('img');im.className='gift-thumb';try{const u=new URL(p.lastGift.image,location.origin);if(u.protocol==='https:'||u.origin===location.origin){im.src=u.href;im.alt=p.lastGift.name;card.append(im)}}catch{}}card.append(info);root.append(card);}}}
++function renderWaiting(people){const root=$('waitingBoard');root.replaceChildren();if(!people.length)return;const h=document.createElement('h3');h.textContent=t('newViewers');root.append(h);for(const p of people.slice(-2))root.append(row(p.name,t('waitingHint'),p));}
++function renderArrival(event){
++ if(screen)return;
++ audienceFor($('liveActivityLane')).arrival(event,language());
++}
++
++let answerFlightQuestion='',answerFlightSeen=new Set();
++function animateAnswerArrivals(s){if(!screen)return;const firstSnapshot=!answerFlightQuestion;const key=s.round+':'+s.serial;if(key!==answerFlightQuestion){answerFlightQuestion=key;answerFlightSeen.clear();document.querySelectorAll('.answer-flight').forEach(e=>e.remove());}if(firstSnapshot){for(const p of s.choices||[])answerFlightSeen.add(p.id);return;}if(s.phase!=='playing')return;for(const person of s.choices||[]){if(!realLivePerson(person)||answerFlightSeen.has(person.id))continue;answerFlightSeen.add(person.id);const target=[...document.querySelectorAll('#options .voters .player-avatar')].find(e=>e.dataset.respondent===person.id);if(!target||performance.now()-received>2000)continue;const end=target.getBoundingClientRect(),canvas=$('broadcast').getBoundingClientRect(),scale=canvas.width/1080,flight=row('','',person).querySelector('.player-avatar');flight.classList.add('answer-flight');$('broadcast').append(flight);flight.style.left=((end.left-canvas.left)/scale)+'px';flight.style.top=((end.top-canvas.top)/scale)+'px';if(matchMedia('(prefers-reduced-motion: reduce)').matches){flight.remove();continue;}const animation=flight.animate([{transform:'translate('+((canvas.right-end.right)/scale-32)+'px,'+((canvas.bottom-end.bottom)/scale-220)+'px) scale(1.2)',opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.22,.8,.3,1)'});animation.onfinish=()=>flight.remove();animation.oncancel=()=>flight.remove();}}
++function renderCelebration(event){if(event?.kind!=='correct'||!realLivePerson(event?.person))event=null;const root=$('celebrationCard');document.body.classList.toggle('celebrating',!!event);if(!event){root.hidden=true;root.replaceChildren();delete root.dataset.key;return;}root.hidden=false;if(screen){const q=document.querySelector('.quiz');root.style.setProperty('--arrival-top',(q.offsetTop+q.offsetHeight+10)+'px');}const key=event.id+'|'+language();if(root.dataset.key===key)return;root.dataset.key=key;root.dataset.kind=event.kind;root.replaceChildren();const fa=language()==='fa',heading=document.createElement('h2');heading.textContent=event.kind==='winner'?(fa?'🏆 برندهٔ دور':'🏆 ROUND WINNER'):(fa?'⚡ اولین پاسخ صحیح':'⚡ FIRST CORRECT ANSWER');const portrait=row('','',event.person).querySelector('.player-avatar');portrait.classList.add('celebration-portrait');const name=document.createElement('strong');name.className='celebration-name';name.textContent=event.person.name;const points=document.createElement('b');points.className='celebration-points';points.textContent=event.kind==='correct'?'+'+String(event.gained||10):fmt(event.points)+' '+(fa?'پوینت':'POINTS');const order=document.createElement('small');order.textContent=event.total>1?(event.kind==='winner'?(fa?'برندهٔ مشترک · ':'Shared win · '):'')+fmt(event.ordinal)+' / '+fmt(event.total):'';const context=document.createElement('p');context.className='celebration-context';context.textContent=(fa?'سؤال ':'Question ')+fmt(event.serial)+' · '+(fa?event.answerFa:event.answerEn);root.append(heading,context,framePortrait(portrait,'fire'),name,points,order);portrait.classList.add('fastest-ring');if(event.others?.length){const others=document.createElement('div');others.className='other-correct-respondents';others.style.setProperty('--profile-columns',String(Math.min(event.others.length,4)));others.classList.toggle('few-respondents',event.others.length<=4);for(const person of event.others){const item=row(person.name,'+'+String(person.gained||10),person);const avatar=item.querySelector('.player-avatar');const before=avatar.nextSibling;item.insertBefore(framePortrait(avatar),before);others.append(item);}root.append(others);}const follow=profileFollow(event.person,language());if(follow)root.append(follow);}
++
++let positionDraft=null,positionTimer=0,positionLastSent=0,positionDragging=false,positionDragOffset=null;
++const positionClamp=n=>Math.max(0,Math.min(100,Math.round(Number(n)||0)));
++function layoutArrival(scaleOverride){if(!latest)return;const pos=positionDraft||{x:latest.arrivalX??(latest.arrivalSide==='left'?0:100),y:latest.arrivalY??65},scale=scaleOverride??((latest.arrivalSize??100)/100);const width=82*scale,height=width;const stage=$('arrivalPositionPreview'),handle=$('arrivalDragHandle');if(stage.clientWidth){const sx=stage.clientWidth/1080,sy=stage.clientHeight/1920;handle.style.width=(width*sx)+'px';handle.style.height=(height*sy)+'px';handle.style.left=((28+(1080-56-width)*pos.x/100)*sx)+'px';handle.style.top=((28+(1920-56-height)*pos.y/100)*sy)+'px';}for(const key of['x','y']){$('arrival'+key.toUpperCase()).value=String(pos[key]);$('arrival'+key.toUpperCase()+'Value').textContent=String(pos[key])+'%';}}
++function flushArrivalPosition(){clearTimeout(positionTimer);positionTimer=0;positionLastSent=performance.now();if(positionDraft&&!send({type:'uiCommand',command:'mathControl',id:crypto.randomUUID(),action:'arrivalPosition',value:{...positionDraft}}))positionDraft=null;}
++function moveArrivalPosition(x,y,finish=false){positionDraft={x:positionClamp(x),y:positionClamp(y)};layoutArrival();if(finish)flushArrivalPosition();else if(!positionTimer)positionTimer=setTimeout(flushArrivalPosition,Math.max(0,120-(performance.now()-positionLastSent)));}
++labels.en.demoCorrectRanks='Correct answers';
++labels.en.demoWinnerRanks='Round winners';
++labels.fa.demoCorrectRanks='پاسخ‌های درست';
++labels.fa.demoWinnerRanks='برنده‌های دور';
++let outputDemoSnapshot;
++function playRankDemo(kind){
++ const fa=language()==='fa';
++ const players=(fa?['احمد','سارا','عمر','مریم','بلال','فاطمه']:['Ahmad','Sara','Omar','Maryam','Bilal','Fatima']).map((name,index)=>({
++  id:'rank-preview-'+index,name,avatar:'/arena-portraits/0'+(index+1)+'.jpg',
++  score:100-index*10,gained:index===0?13:10,elapsed:1100+index*510
++ }));
++ const reveal={correctOption:1,counts:[players.length,0,0,0],correct:players.length,total:players.length,rankedCorrect:players};
++ render(kind==='correct'?{...outputDemoSnapshot,phase:'reveal',serial:latest?.reveal?latest.serial+1:outputDemoSnapshot.serial,reveal}
+   :{...outputDemoSnapshot,phase:'finished',leaderboards:{match:players,daily:[],monthly:[]}});
+ }
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -39,87 +39,108 @@
+  return frame;
+ }
+-export function profileFollow(person, lang){
+- const username=String(person.uniqueId||'').replace(/^@/,'');
+- const id=String(person.id||'');
+- const url=/^[a-zA-Z0-9_.]{1,30}$/.test(username)?'https://www.tiktok.com/@'+username
+-  :/^[1-9][0-9]{5,24}$/.test(id)?'https://www.tiktok.com/share/user/'+id:'';
+- if(!url)return null;
+- const link=document.createElement('a');
+- link.href=url;
+- link.target='_blank';
+- link.rel='noopener noreferrer';
+- link.className='celebration-follow';
+- link.textContent=lang==='fa'?'＋ فالو':'＋ Follow';
+- link.setAttribute('aria-label',link.textContent+' '+person.name);
+- return link;
+-}
+-export function buildShowOption(value,index,s,ctx){const r=document.createElement('div');r.className='row show-option option-'+index;const letter=document.createElement('span');letter.className='option-letter';letter.textContent='ABCD'[index];const text=document.createElement('b');text.className='option-text';text.textContent=value;const votes=document.createElement('div');votes.className='voters';for(const p of(s.choices||[]).filter(p=>p.answer===index+1).slice(-3)){const avatar=pic(p,ctx.row);avatar.dataset.respondent=p.id;if(p.firstCorrect&&s.reveal)avatar.classList.add('fastest-ring');votes.append(avatar);}r.append(letter,text,votes);if(s.reveal){const correct=s.reveal.correctOption===index+1;r.classList.add(correct?'is-correct':'is-wrong');const pct=document.createElement('strong');pct.className='option-percent';const total=s.reveal.total||0;pct.textContent=(correct?'✓ ':'')+(total?Math.round((s.reveal.counts?.[index]||0)*100/total):0)+'%';r.append(pct);}return r;}
+-function scoreRow(p,i,ctx){const r=ctx.row(p.name,ctx.fmt(p.score??p.answerPoints??p.correct*10??0),p),number=document.createElement('small');number.className='show-rank-number';number.textContent=String(i+1);r.prepend(number);if(i===0){r.classList.add('show-leader');r.querySelector('.player-avatar')?.classList.add('round-leader-ring');}return r;}
+-function fillBoard(id,people,ctx,words){const root=$(id);root.replaceChildren();for(const[p,i]of people.slice(0, document.body.classList.contains('screen') ? 3 : 20).map((p,i)=>[p,i]))root.append(scoreRow(p,i,ctx));if(!people.length){const empty=document.createElement('p');empty.className='show-empty';empty.textContent=words.empty;root.append(empty);}}
+-export function giftArtwork(gift){
+- if(!gift?.image)return null;
+- try{
+-  const url=new URL(gift.image,location.origin);
+-  if(url.protocol!=='https:'&&url.origin!==location.origin)return null;
+-  const image=document.createElement('img');
+-  image.className='live-gift-image';
+-  image.src=url.href;
+-  image.alt=gift.name||'';
+-  image.referrerPolicy='no-referrer';
+-  image.addEventListener('error',()=>image.remove(),{once:true});
+-  return image;
+- }catch{return null;}
+-}
+-
+-function showResultRanks(s,ctx,lang,roundPlayers){
+- const root=$('showResultRanks');
+- if(!root)return false;
+- const finished=s.phase==='finished';
+- const correctChoice=s.reveal?.correctOption??Number(s.reveal?.answerEn);
+- const correct=s.reveal?.rankedCorrect??[...new Map(
+-  [...(s.reveal?.fastest||[]),...(s.choices||[]).filter(p=>p.answer===correctChoice)].map(p=>[p.id,p])
+- ).values()].sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity));
+- const entries=(finished?roundPlayers.filter(p=>p.score>0):s.reveal?correct:[]).filter(ctx.realLivePerson);
+- root.hidden=s.liveEnded||!entries.length;
+- if(root.hidden){
+-  delete root.dataset.renderKey;
+-  return false;
+- }
+- const key=JSON.stringify([lang,finished,s.round,s.serial,entries]);
+- if(root.dataset.renderKey===key)return true;
+- root.dataset.renderKey=key;
+- const fa=lang==='fa';
+- const titles=fa?['پلاتین','طلا','نقره']:['Platinum','Gold','Silver'];
+- $('resultRanksTitle').textContent=finished?(fa?'برنده‌های دور':'Round winners'):(fa?'پاسخ‌دهندگان درست':'Correct answers');
+- const cards=root.querySelector('.result-rank-cards'),others=root.querySelector('.result-rank-others');
+- cards.replaceChildren();
+- others.replaceChildren();
+- others.scrollTop=0;
+- others.dataset.started=String(performance.now());
+- for(const [index,person] of entries.entries()){
+-  const featured=index<3;
+-  const item=document.createElement(featured?'article':'li');
+-  item.className=featured?'result-rank-card':'result-rank-row';
+-  const rank=document.createElement('span');
+-  rank.className='result-rank-number';
+-  rank.textContent=ctx.fmt(index+1);
+-  const name=document.createElement('strong');
+-  name.textContent=person.name;
+-  name.dir='auto';
+-  const points=document.createElement('span');
+-  points.className='result-rank-points';
+-  points.textContent=finished?ctx.fmt(person.score):'+'+ctx.fmt(person.gained??10);
+-  const portrait=pic(person,ctx.row);
+-  if(featured){
+-   item.dataset.grade=['platinum','gold','silver'][index];
+-   const badge=document.createElement('span');
+-   badge.className='result-rank-badge';
+-   badge.append(rank,titles[index]);
+-   item.append(badge,portrait,name,points);
+-   const follow=finished&&profileFollow(person,lang);
+-   if(follow)item.append(follow);
+-   cards.append(item);
+-  }else{
+-   item.append(rank,portrait,name,points);
++export function profileFollow(person, _lang, {showUnavailable=false}={}){
++ const username=String(person.uniqueId||'').replace(/^@/,'');
++ const id=String(person.id||'');
++ const url=/^[a-zA-Z0-9_.]{1,30}$/.test(username)?'https://www.tiktok.com/@'+username
++  :/^[1-9][0-9]{5,24}$/.test(id)?'https://www.tiktok.com/share/user/'+id:'';
++ if(!url&&!showUnavailable)return null;
++ const link=document.createElement(url?'a':'button');
++ if(url){
++  link.href=url;
++  link.target='_blank';
++  link.rel='noopener noreferrer';
++ }else{
++  link.type='button';
++  link.disabled=true;
++ }
++ link.className='celebration-follow';
++ link.dir='ltr';
++ link.lang='en';
++ link.textContent='+ Follow';
++ link.setAttribute('aria-label',link.textContent+' '+person.name);
++ return link;
++}
++export function buildShowOption(value,index,s,ctx){const r=document.createElement('div');r.className='row show-option option-'+index;const letter=document.createElement('span');letter.className='option-letter';letter.textContent='ABCD'[index];const text=document.createElement('b');text.className='option-text';text.textContent=value;const votes=document.createElement('div');votes.className='voters';for(const p of(s.choices||[]).filter(p=>p.answer===index+1).slice(-3)){const avatar=pic(p,ctx.row);avatar.dataset.respondent=p.id;if(p.firstCorrect&&s.reveal)avatar.classList.add('fastest-ring');votes.append(avatar);}r.append(letter,text,votes);if(s.reveal){const correct=s.reveal.correctOption===index+1;r.classList.add(correct?'is-correct':'is-wrong');const pct=document.createElement('strong');pct.className='option-percent';const total=s.reveal.total||0;pct.textContent=(correct?'✓ ':'')+(total?Math.round((s.reveal.counts?.[index]||0)*100/total):0)+'%';r.append(pct);}return r;}
++function scoreRow(p,i,ctx){const r=ctx.row(p.name,ctx.fmt(p.score??p.answerPoints??p.correct*10??0),p),number=document.createElement('small');number.className='show-rank-number';number.textContent=String(i+1);r.prepend(number);if(i===0){r.classList.add('show-leader');r.querySelector('.player-avatar')?.classList.add('round-leader-ring');}return r;}
++function fillBoard(id,people,ctx,words){const root=$(id);root.replaceChildren();for(const[p,i]of people.slice(0, document.body.classList.contains('screen') ? 3 : 20).map((p,i)=>[p,i]))root.append(scoreRow(p,i,ctx));if(!people.length){const empty=document.createElement('p');empty.className='show-empty';empty.textContent=words.empty;root.append(empty);}}
++export function giftArtwork(gift){
++ if(!gift?.image)return null;
++ try{
++  const url=new URL(gift.image,location.origin);
++  if(url.protocol!=='https:'&&url.origin!==location.origin)return null;
++  const image=document.createElement('img');
++  image.className='live-gift-image';
++  image.src=url.href;
++  image.alt=gift.name||'';
++  image.referrerPolicy='no-referrer';
++  image.addEventListener('error',()=>image.remove(),{once:true});
++  return image;
++ }catch{return null;}
++}
++
++const correctCardLooks=['aurora','prism','violet','starlight'];
++const correctCardHistory=new Map();
++function correctCardLook(person,round,serial){
++ const question=round+':'+serial;
++ const previous=correctCardHistory.get(person.id);
++ if(previous?.question===question)return correctCardLooks[previous.index];
++ const index=previous?(previous.index+1)%correctCardLooks.length:serial%correctCardLooks.length;
++ correctCardHistory.set(person.id,{question,index});
++ return correctCardLooks[index];
++}
++
++function showResultRanks(s,ctx,lang,roundPlayers){
++ const root=$('showResultRanks');
++ if(!root)return false;
++ const finished=s.phase==='finished';
++ const correctChoice=s.reveal?.correctOption??Number(s.reveal?.answerEn);
++ const correct=s.reveal?.rankedCorrect??[...new Map(
++  [...(s.reveal?.fastest||[]),...(s.choices||[]).filter(p=>p.answer===correctChoice)].map(p=>[p.id,p])
++ ).values()].sort((a,b)=>(a.elapsed??Infinity)-(b.elapsed??Infinity));
++ const eligible=(finished?roundPlayers.filter(p=>p.score>0):s.reveal?correct:[]).filter(ctx.realLivePerson);
++ const entries=finished?eligible:eligible.slice(0,1);
++ root.dataset.resultKind=finished?'winners':'correct';
++ root.hidden=s.liveEnded||!entries.length;
++ if(root.hidden){
++  delete root.dataset.renderKey;
++  return false;
++ }
++ const key=JSON.stringify([lang,finished,s.round,s.serial,entries]);
++ if(root.dataset.renderKey===key)return true;
++ root.dataset.renderKey=key;
++ const fa=lang==='fa';
++ const titles=fa?['پلاتین','طلا','نقره']:['Platinum','Gold','Silver'];
++ $('resultRanksTitle').textContent=finished?(fa?'برنده‌های دور':'Round winners'):(fa?'پاسخ‌دهندگان درست':'Correct answers');
++ const cards=root.querySelector('.result-rank-cards'),others=root.querySelector('.result-rank-others');
++ cards.replaceChildren();
++ others.replaceChildren();
++ others.scrollTop=0;
++ others.dataset.started=String(performance.now());
++ for(const [index,person] of entries.entries()){
++  const featured=index<3;
++  const item=document.createElement(featured?'article':'li');
++  item.className=featured?'result-rank-card':'result-rank-row';
++  const rank=document.createElement('span');
++  rank.className='result-rank-number';
++  rank.textContent=ctx.fmt(index+1);
++  const name=document.createElement('strong');
++  name.textContent=person.name;
++  name.dir='auto';
++  const points=document.createElement('span');
++  points.className='result-rank-points';
++  points.dir='ltr';
++  points.textContent=finished?ctx.fmt(person.score):'+'+ctx.fmt(person.gained??10);
++  const portrait=pic(person,ctx.row);
++  if(featured){
++   item.dataset.grade=['platinum','gold','silver'][index];
++   const badge=document.createElement('span');
++   badge.className='result-rank-badge';
++   badge.append(rank,titles[index]);
++   item.append(badge,portrait,name,points);
++   if(!finished)item.dataset.look=correctCardLook(person,s.round,s.serial);
++   item.append(profileFollow(person,lang,{showUnavailable:true}));
++   cards.append(item);
++  }else{
++   item.append(rank,portrait,name,points,profileFollow(person,lang,{showUnavailable:true}));
+    others.append(item);
+   }
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1528,2 +1528,30 @@
+   flex:0 0 505px;
+ }
++
++#showResultRanks[data-result-kind="correct"] .result-rank-card {
++  flex-basis:45%;
++  transform:none;
++}
++#showResultRanks[data-result-kind="correct"] [data-look="aurora"] {
++  --rank-glow:#2c887e;
++  --rank-art:linear-gradient(125deg,#63ffe250,transparent 58%,#848dff60);
++}
++#showResultRanks[data-result-kind="correct"] [data-look="prism"] {
++  --rank-glow:#4566ae;
++  --rank-art:repeating-linear-gradient(130deg,#a5daff40 0 2px,transparent 2px 22px);
++}
++#showResultRanks[data-result-kind="correct"] [data-look="violet"] {
++  --rank-glow:#783a86;
++  --rank-art:repeating-conic-gradient(from 3deg at 50% 32%,#f4a8ff35 0deg 5deg,transparent 5deg 21deg);
++}
++#showResultRanks[data-result-kind="correct"] [data-look="starlight"] {
++  --rank-glow:#31547f;
++  --rank-art:radial-gradient(circle,#cdffff8c 0 1px,transparent 3px) 0 0/24px 24px;
++}
++.result-rank-row { grid-template-columns:48px 46px minmax(0,1fr) auto auto; }
++#showResultRanks .celebration-follow {
++  white-space:nowrap;
++  font-size:25px;
++  padding:4px 14px;
++}
++#showResultRanks button.celebration-follow:disabled { opacity:.62; }
