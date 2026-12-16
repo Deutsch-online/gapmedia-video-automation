@@ -1,0 +1,31 @@
+diff --git a/public/math-duel.html b/public/math-duel.html
+index ea86567..ba3d685 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=152"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=153"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left" allow="autoplay"></iframe></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -73,4 +73,4 @@
+   <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=152"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=153"></script></body></html>
+\ No newline at end of file
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index 4933ea8..7d01645 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1367,7 +1367,7 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ 
+ 
+ .screen #broadcast:has(#referenceLiveOutput) { padding-bottom:84px; }
+-#broadcast #demoActivityLane:has(> iframe) { display:block; }
++#broadcast #demoActivityLane:has(> iframe) { display:block !important; }
+ #broadcast #demoActivityLane > iframe {
+   display:block;
+   width:100%;
