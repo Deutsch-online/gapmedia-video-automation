@@ -29,8 +29,9 @@ jobs:
       - name: Prepare and verify the Space update
         run: |
           pip install 'huggingface_hub>=0.34,<2' cryptography
-          sudo apt-get update
-          sudo apt-get install -y espeak-ng
+          apt_sources=(-o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y espeak-ng
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
