@@ -1,0 +1,158 @@
+diff --git a/public/gift-panel/index.html b/public/gift-panel/index.html
+--- a/public/gift-panel/index.html
++++ b/public/gift-panel/index.html
+@@ -517,7 +517,7 @@
+ .quiz-small-arrival strong {font:800 clamp(9px,2.4cqw,15px)/1 Arial,sans-serif}
+ .overlay .center-stage[data-quiz-center-welcome] > .scene-card {gap:10px}
+ .overlay .center-stage[data-quiz-center-welcome] .live-face {width:clamp(72px,25cqw,130px);height:auto;aspect-ratio:1}
+-.overlay .center-stage[data-quiz-center-welcome] :is(#scene-name,#scene-metrics,#scene-follow,#follower-reward) {display:none!important}
++.overlay .center-stage[data-quiz-center-welcome] :is(#scene-follow,#follower-reward) {display:none!important}
+ .overlay .center-stage[data-quiz-center-welcome] #scene-event {font-weight:800;color:#e4ffff}
+ .overlay[data-quiz-hide-arrival] .quiz-small-arrival {display:none!important}
+ @keyframes quiz-center-welcome {0%,100%{opacity:0}7%,90%{opacity:1}}
+@@ -2292,7 +2292,7 @@
+     list.style.setProperty('--rank-count', String(rows.length || 1));
+     list.toggleAttribute('data-dense', rows.length >= 7);
+     const heading = document.createElement('h3');
+-    heading.textContent = translate(type === 'like' ? 'برترین لایکرها' : 'آخرین گیفترها');
++    heading.textContent = preview?(type==='like'?'Top Likers':'Recent Gifters'):translate(type === 'like' ? 'برترین لایکرها' : 'آخرین گیفترها');
+     list.append(heading);
+     const now = Date.now();
+     const deadlines = [];
+@@ -3188,7 +3188,7 @@
+   const label = tier > 1 ? cardGradeLabels[cardGrades[tier - 1]] : '';
+   const achievement = get('scene-achievement');
+   achievement.hidden = !label;
+-  achievement.textContent = label ? translate(label) : '';
++  achievement.textContent = label ? (preview?({bronze:'Bronze',silver:'Silver',gold:'Gold',platinum:'Diamond'}[cardGrades[tier-1]]||label):translate(label)) : '';
+   get('profile-ornaments').hidden = !label;
+   if (sceneActivity !== renderedArrival) {
+     renderedArrival = sceneActivity;
+@@ -3220,10 +3220,13 @@
+   }
+   const notice = get('scene-event');
+   notice.hidden = !kind;
+-  notice.textContent = sceneActivity?.quizWelcome && !priority ? 'WELCOME' : kind === 'join' ? translate('خوش آمدید') : kind === 'like'
+-    ? translate('فعال‌ترین لایکر') + ' · ♥ ' + formatCount(priority.total) : priority?.coins
+-      ? [priority.giftName || translate('گیفت'), translate('مجموع') + ' ' + formatCount(priority.coins) + ' ' + translate('کاینس')].join(' · ')
+-      : translate('نمایش گیفت');
++  notice.textContent = preview
++    ? (kind==='join'?'WELCOME':kind==='like'?'Top Liker · ♥ '+formatCount(priority.total):priority?.coins
++      ? [priority.giftName||'Gift',formatCount(priority.coins)+' coins'].join(' · '):'Gift showcase')
++    : kind === 'join' ? translate('خوش آمدید') : kind === 'like'
++      ? translate('فعال‌ترین لایکر') + ' · ♥ ' + formatCount(priority.total) : priority?.coins
++        ? [priority.giftName || translate('گیفت'), translate('مجموع') + ' ' + formatCount(priority.coins) + ' ' + translate('کاینس')].join(' · ')
++        : translate('نمایش گیفت');
+   const photo = get('scene-photo');
+   const source = latest ? profileImage(latest.avatarUrl) : '';
+   const fallback = profileImage(latest?.directAvatarUrl);
+@@ -3247,6 +3250,16 @@
+   handle.hidden = rising || !handle.textContent;
+   get('scene-metrics').hidden = rising || !latest;
+   renderProfileMetrics(latest, kind !== 'join');
++  if(preview){
++    get('scene-metrics').querySelectorAll('dt').forEach((term,index)=>{
++      term.textContent=['Followers','Likes','Following'][index];
++      term.lang='en';
++    });
++    const follow=get('scene-follow');
++    follow.textContent='+ Follow';
++    follow.lang='en';
++    follow.dir='ltr';
++  }
+   renderFollowerReward(kind === 'gift' ? priority : undefined, now);
+ 
+ }
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=160"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=163"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><ol class="result-rank-others" start="4"></ol></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=162"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=163"></script></body></html>
+\ No newline at end of file
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -1,5 +1,5 @@
+ import {audienceFor} from './reference-audience.mjs?v=148';
+-import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=160';
++import {renderQuizShow,buildShowOption,profileFollow,framePortrait} from './quiz-show-view.mjs?v=163';
+ import {profileFlag,profileFlagUrl} from './fun-styles.mjs';
+ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/screen');document.body.classList.toggle('screen',screen);let panelLang='en';try{panelLang=localStorage.getItem('crown-panel-language')||'en'}catch{}const labels={en:{title:'Math Duel LIVE',roundTime:'ROUND TIME',boss:'👑 Number Boss',points:'Correct answer +10 · free to play',correct:'✅ Correct answers',rank:'🏆 Live leaderboard',enableAudio:'Enable live voice',panel:'Control panel · no password',panelLanguage:'Panel language',start:'▶ Start / resume',pause:'Ⅱ Pause',next:'Next question',reset:'New match',duration:'Round duration (seconds)',save:'Save duration',outputLanguage:'Live output & voice language',voice:'Read questions, welcome viewers & thank supporters',demo:'Practice players · control panel only',showcase:'Demo match · computer players',rival:'Practice rivals · computer players',auto:'Start the next round automatically after 30 seconds',connect:'Connect LIVE',disconnect:'Disconnect',copy:'Copy display link',test:'Manual test · affects this match',testAnswer:'Test answer',testJoin:'Test welcome',testLike:'Test like response',testThanks:'Test appreciation',other:'Other games panel',ready:'Ready',paused:'Paused',finished:'Round finished',exhausted:'All questions used · no repeats',waiting:'Waiting for players',number:'Type the answer as a number in the live chat.',option:'Type A, B, C or D — or the answer.',connected:'Connected to game server',offline:'Reconnecting to server…',success:'Panel ready · no password needed',resetConfirm:'Clear scores for this match? Question history will be kept.',saved:'Display link copied',audioOn:'Live voice enabled',audioBlocked:'Tap Enable live voice to allow playback',audioUnavailable:'Audio could not play; trying the next announcement',previous:'Previous answer: ',question:'Question',round:'Round',level:'Level',seconds:'seconds',countryHint:'Your flag: AF / AFG / country name',countryHelp:'Choose your country with its name, 2-letter or 3-letter code, or flag emoji. Examples: AFG, DE, GER, USA, UK, افغانستان.',countryTest:'Test country comment',history:'Unique questions used',available:'available'},fa:{title:'مسابقهٔ ریاضی و دانستنی‌ها',roundTime:'زمان دور',boss:'👑 قهرمان اعداد',points:'پاسخ درست +۱۰ · بازی رایگان',correct:'✅ پاسخ‌های درست',rank:'🏆 رتبه‌بندی زنده',enableAudio:'فعال‌کردن صدای لایو',panel:'پنل مدیریت · بدون رمز',panelLanguage:'زبان پنل',start:'▶ شروع / ادامه',pause:'Ⅱ توقف',next:'سؤال بعدی',reset:'مسابقهٔ تازه',duration:'زمان دور (ثانیه)',save:'ثبت زمان',outputLanguage:'زبان خروجی لایو و گفتار',voice:'خواندن سؤال، خوشامدگویی و تشکر',demo:'بازیکنان تمرینی · فقط در پنل',showcase:'مسابقهٔ دمو · بازیکنان رایانه‌ای',rival:'رقیب تمرینی · بازیکنان رایانه‌ای',auto:'شروع خودکار دور بعد پس از ۳۰ ثانیه',connect:'اتصال لایو',disconnect:'قطع اتصال',copy:'کپی لینک نمایش',test:'آزمایش دستی · روی همین مسابقه اثر دارد',testAnswer:'آزمایش پاسخ',testJoin:'آزمایش خوشامدگویی',testLike:'آزمایش واکنش لایک',testThanks:'آزمایش قدردانی',other:'پنل سایر بازی‌ها',ready:'آماده',paused:'متوقف',finished:'پایان دور',exhausted:'همهٔ سؤال‌ها استفاده شدند · بدون تکرار',waiting:'منتظر شرکت‌کنندگان',number:'پاسخ عددی را در چت لایو بنویس.',option:'حرف گزینه یا خود پاسخ را بنویس',connected:'متصل به سرور بازی',offline:'در حال اتصال مجدد…',success:'پنل آماده است · رمز لازم نیست',resetConfirm:'امتیازهای این مسابقه پاک شود؟ سابقهٔ سؤال‌ها حفظ می‌شود.',saved:'لینک نمایش کپی شد',audioOn:'صدای لایو فعال است',audioBlocked:'برای پخش، دکمهٔ فعال‌کردن صدا را بزنید',audioUnavailable:'صدای طبیعی در دسترس نیست یا سهمیهٔ روزانه تمام شده',previous:'پاسخ سؤال قبل: ',question:'سؤال',round:'دور',level:'مرحله',seconds:'ثانیه',countryHint:'پرچمت: AF / AFG / نام کشور',countryHelp:'نام کشور، کد دو یا سه‌حرفی یا ایموجی پرچم را کامنت کن؛ مانند AFG، DE، GER، USA، UK، افغانستان.',countryTest:'آزمایش کامنت کشور',history:'سؤال‌های یکتای استفاده‌شده',available:'موجود'}};
+ 
+@@ -167,7 +167,12 @@
+   if(input.type==='checkbox')input.checked=value;
+   else input.value=value;
+  }
+- if(referenceDemoReady)applyQuizAudienceLayout(referenceDemoFrame.contentDocument,layout);
++ if(referenceDemoReady){
++  const doc=referenceDemoFrame.contentDocument;
++  applyQuizAudienceLayout(doc,layout);
++  doc.body.style.setProperty('--quiz-like-ring-width',((s.likePortraitSize??140)*.093)+'cqw');
++  doc.body.style.setProperty('--quiz-gift-ring-width',((s.giftPortraitSize??160)*.085)+'cqw');
++ }
+  if(!screen||outputDemo||!referenceViewport)return;
+  const signature=JSON.stringify(layout);
+  if(signature===referenceLayoutSignature)return;
+@@ -221,6 +226,11 @@
+   .overlay #live-stage > .center-stage{align-self:start;margin-top:clamp(4px,1.5cqh,8px)}
+  `;
+  layout.textContent+="\n.overlay[data-quiz-audience-layout] #live-stage .like-lane .like-cards{top:var(--quiz-like-top,12%);bottom:auto;left:var(--quiz-like-left,4%);right:var(--quiz-like-right,auto);transform:var(--quiz-like-shift,none)}\n.overlay[data-quiz-audience-layout] #live-stage .like-lane .gift-ranks{top:var(--quiz-gift-top,12%);bottom:auto;left:var(--quiz-gift-left,auto);right:var(--quiz-gift-right,4%);transform:var(--quiz-gift-shift,none)}\n.overlay[data-quiz-audience-layout] #live-stage .arrival-toast{top:var(--quiz-arrival-top,35%);bottom:auto;left:var(--quiz-arrival-left,auto);right:var(--quiz-arrival-right,4%);transform:var(--quiz-arrival-shift,none);animation:none}\n.overlay[data-quiz-audience-layout] #live-stage > .center-stage[data-arriving]{position:absolute;top:var(--quiz-arrival-top,35%);left:var(--quiz-arrival-left,auto);right:var(--quiz-arrival-right,4%);margin:0;transform:var(--quiz-arrival-shift,none);animation:none}\n.overlay[data-quiz-hide-like] .like-cards,.overlay[data-quiz-hide-gift] .gift-ranks,.overlay[data-quiz-hide-arrival] :is(.arrival-track,.center-stage[data-arriving]){display:none!important}\n";
++ layout.textContent+=`
++   .overlay #live-stage .like-cards .rank-entry {--rank-portrait:clamp(36px,var(--quiz-like-ring-width,13cqw),115px)}
++   .overlay #live-stage .gift-ranks .rank-entry {--rank-portrait:clamp(38px,var(--quiz-gift-ring-width,13.6cqw),120px)}
++   .overlay #live-stage .rank-entry[data-spotlight] :is(.avatar,.gift-turn){width:min(calc(var(--rank-portrait) + 6px),126px)}
++ `;
+  documentInFrame.head.append(layout);
+  referenceDemoReady=true;
+  updateResultDisplay(latest||{});
+diff --git a/public/quiz-show-view.mjs b/public/quiz-show-view.mjs
+--- a/public/quiz-show-view.mjs
++++ b/public/quiz-show-view.mjs
+@@ -110,9 +110,8 @@
+  const key=JSON.stringify([lang,finished,s.round,s.serial,entries]);
+  if(root.dataset.renderKey===key)return true;
+  root.dataset.renderKey=key;
+- const fa=lang==='fa';
+- const titles=fa?['پلاتین','طلا','نقره']:['Platinum','Gold','Silver'];
+- $('resultRanksTitle').textContent=finished?(fa?'برنده‌های دور':'Round winners'):(fa?'پاسخ‌دهندگان درست':'Correct answers');
++ const titles=['Diamond','Gold','Silver'];
++ $('resultRanksTitle').textContent=finished?'Round Winners':'Correct Answer';
+  const cards=root.querySelector('.result-rank-cards'),others=root.querySelector('.result-rank-others');
+  cards.replaceChildren();
+  others.replaceChildren();
+@@ -135,7 +134,7 @@
+   const portrait=pic(person,ctx.row);
+   const metrics=document.createElement('dl');
+   metrics.className='result-profile-metrics';
+-  for(const [key,label] of [['followers',fa?'فالور':'Followers'],['profileLikes',fa?'لایک':'Likes'],['following',fa?'فالوینگ':'Following']]){
++  for(const [key,label] of [['followers','Followers'],['profileLikes','Likes'],['following','Following']]){
+    const pair=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
+    term.textContent=label;
+    value.textContent=Number.isSafeInteger(person[key])?ctx.fmt(person[key]):'—';
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1586,3 +1586,12 @@
+ .result-profile-metrics dt { font-size:19px;color:#e3daf8; }
+ .result-profile-metrics dd { margin:0;font-size:25px;font-weight:800; }
+ .result-rank-row .result-profile-metrics { grid-column:2/-1; }
++
++/* Keep the featured portrait in flow so neither captions nor the question cover the frame. */
++#showResultRanks:not([hidden]) { position:relative; isolation:isolate; }
++#showResultRanks .result-rank-cards { padding-top:8px; align-items:start; }
++#showResultRanks .result-rank-card[data-grade="platinum"] { transform:none; }
++#showResultRanks[data-result-kind="winners"] .result-rank-card:not([data-grade="platinum"]) { margin-top:23px; }
++#showResultRanks .result-rank-card { overflow:visible; align-self:start; }
++#showResultRanks .result-rank-card::before { border-radius:inherit; }
++#showResultRanks .result-profile-metrics { direction:ltr; }
