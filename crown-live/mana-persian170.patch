@@ -1,0 +1,65 @@
+diff --git a/server.mjs b/server.mjs
+--- a/server.mjs
++++ b/server.mjs
+@@ -98,5 +98,5 @@
+ let backupVoiceChain=Promise.resolve();
+ const englishPiperModel=process.env.CROWN_PIPER_MODEL||'/opt/crown-voice/en_US-ljspeech-medium.onnx';
+-const persianPiperModel=process.env.CROWN_PIPER_FA_MODEL||'/opt/crown-voice/fa_IR-ganji-medium.onnx';
++const persianPiperModel=process.env.CROWN_PIPER_FA_MODEL||'/opt/crown-voice/fa_IR-mana-medium.onnx';
+ const piperPython=process.env.CROWN_PIPER_PYTHON||'/opt/crown-voice/venv/bin/python';
+ function femalePersianSpeech(text){
+@@ -139,5 +139,11 @@
+      }catch{}finally{runningSpeech--;}
+     }
+-    if(language==='fa')return femalePersianSpeech(spokenText);
++    if(language==='fa'){
++     try{return await femalePersianSpeech(spokenText);}
++     catch(error){
++      if(!existsSync(persianPiperModel))throw error;
++      return backupSpeech(spokenText,'fa',persianPiperModel);
++     }
++    }
+     return backupSpeech(spokenText,language);
+    })().then(result=>{speechCache.set(cacheKey,result);while(speechCache.size>128)speechCache.delete(speechCache.keys().next().value);return result;}).finally(()=>speechJobs.delete(cacheKey));
+@@ -157,5 +163,5 @@
+ let sharedLeagueFrame;
+ function serveLeagueFrame(req,res){if(!sharedLeagueFrame){const source=JSON.parse(readFileSync(path.join(root,'football-crests.json'),'utf8'))[0]?.frame,match=/^data:(image\/(?:webp|png));base64,([A-Za-z0-9+/=]+)$/.exec(source||'');if(!match)return json(res,404,{error:'Frame unavailable'});sharedLeagueFrame={type:match[1],data:Buffer.from(match[2],'base64')};}res.writeHead(200,{'Content-Type':sharedLeagueFrame.type,'Content-Length':sharedLeagueFrame.data.length,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:sharedLeagueFrame.data);}
+-const server=http.createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(['/control','/screen','/index.html'].includes(pathname)){const next=new URL(req.url,'http://localhost');next.pathname=pathname==='/control'?'/fun/control':'/fun/screen';res.writeHead(302,{Location:next.pathname+next.search,'Cache-Control':'no-store'});return res.end();}if(pathname==='/'){res.writeHead(302,{Location:'/screen'});return res.end()}if(pathname==='/api/showcase-portraits.png'&&['GET','HEAD'].includes(req.method))return serveShowcasePortraits(req,res);if(pathname==='/api/league-frame'&&['GET','HEAD'].includes(req.method))return serveLeagueFrame(req,res);if(pathname==='/api/league-speech'&&req.method==='GET')return await leagueSpeech(req,res,new URL(req.url,'http://localhost'));if(pathname==='/api/portrait'&&req.method==='GET')return await portrait(req,res,new URL(req.url,'http://localhost').searchParams.get('url'));if(pathname==='/health'){return json(res,200,{ok:true,app:'crown52',build,revision,castleVersion:80,castleEnabled:game.s.fun.castle80?.enabled===true,arenaVersion:78,mathVersion:105,restoredDeploymentRevision,mathPanelVersion:105,questionHistoryReady:questionHistory?.ready??false,questionHistoryRevision:2,questionHistoryDurable:questionHistory?.enabled??false,liveProviderConfigured:Boolean(process.env.SIGN_API_KEY),voiceBackup:true,backupVoice:existsSync(process.env.CROWN_PIPER_MODEL||'/opt/crown-voice/en_US-ljspeech-medium.onnx')?'female-neural':'female-basic',mathEnabled:mathState(game.s.fun).enabled,profileMode:game.profileRound().gameMode,voiceProvider:process.env.CROWN_ELEVEN_API_KEY?'elevenlabs+local-backup':'local-backup',naturalVoiceOnly:false,englishVoiceModel:'eleven_v3',voiceName:process.env.CROWN_ELEVEN_VOICE_NAME||'unavailable',narrationLanguage:game.s.audio?.narrationLanguage||game.s.language||'en',persianVoiceModel:existsSync(persianPiperModel)?'fa_IR-ganji-medium':process.env.CROWN_ELEVEN_FA_MODEL||null,assetsInstalled:[...allowedAssets.keys()].filter(n=>existsSync(path.join(uploads,n))||existsSync(path.join(root,'assets',n))).length,assetsExpected:allowedAssets.size})}if(pathname==='/api/state')return json(res,200,packet(false));if(pathname==='/api/admin/state'){if(!bearer(req))return json(res,401,{error:'Unauthorized'});return json(res,200,{...packet(true),state:game.snapshot()})}if(req.method==='POST'&&pathname.startsWith('/api/assets/')){if(!bearer(req))return json(res,401,{error:'Unauthorized'});const name=pathname.slice('/api/assets/'.length),spec=allowedAssets.get(name);if(!spec)return json(res,404,{error:'Unknown asset'});const chunks=[];let size=0;for await(const b of req){size+=b.length;if(size>spec.size||size>16000000){json(res,413,{error:'Asset too large'});req.destroy();return}chunks.push(b)}const data=Buffer.concat(chunks);if(size!==spec.size||crypto.createHash('sha256').update(data).digest('hex')!==spec.sha256)return json(res,400,{error:'Asset checksum mismatch'});writeFileSync(path.join(uploads,name),data);return json(res,200,{ok:true,name,bytes:size})}
++const server=http.createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(['/control','/screen','/index.html'].includes(pathname)){const next=new URL(req.url,'http://localhost');next.pathname=pathname==='/control'?'/fun/control':'/fun/screen';res.writeHead(302,{Location:next.pathname+next.search,'Cache-Control':'no-store'});return res.end();}if(pathname==='/'){res.writeHead(302,{Location:'/screen'});return res.end()}if(pathname==='/api/showcase-portraits.png'&&['GET','HEAD'].includes(req.method))return serveShowcasePortraits(req,res);if(pathname==='/api/league-frame'&&['GET','HEAD'].includes(req.method))return serveLeagueFrame(req,res);if(pathname==='/api/league-speech'&&req.method==='GET')return await leagueSpeech(req,res,new URL(req.url,'http://localhost'));if(pathname==='/api/portrait'&&req.method==='GET')return await portrait(req,res,new URL(req.url,'http://localhost').searchParams.get('url'));if(pathname==='/health'){return json(res,200,{ok:true,app:'crown52',build,revision,castleVersion:80,castleEnabled:game.s.fun.castle80?.enabled===true,arenaVersion:78,mathVersion:105,restoredDeploymentRevision,mathPanelVersion:105,questionHistoryReady:questionHistory?.ready??false,questionHistoryRevision:2,questionHistoryDurable:questionHistory?.enabled??false,liveProviderConfigured:Boolean(process.env.SIGN_API_KEY),voiceBackup:true,backupVoice:existsSync(process.env.CROWN_PIPER_MODEL||'/opt/crown-voice/en_US-ljspeech-medium.onnx')?'female-neural':'female-basic',mathEnabled:mathState(game.s.fun).enabled,profileMode:game.profileRound().gameMode,voiceProvider:process.env.CROWN_ELEVEN_API_KEY?'elevenlabs+local-backup':'local-backup',naturalVoiceOnly:false,englishVoiceModel:'eleven_v3',voiceName:process.env.CROWN_ELEVEN_VOICE_NAME||'unavailable',narrationLanguage:game.s.audio?.narrationLanguage||game.s.language||'en',persianVoiceModel:existsSync(persianPiperModel)?'fa_IR-mana-medium':process.env.CROWN_ELEVEN_FA_MODEL||null,assetsInstalled:[...allowedAssets.keys()].filter(n=>existsSync(path.join(uploads,n))||existsSync(path.join(root,'assets',n))).length,assetsExpected:allowedAssets.size})}if(pathname==='/api/state')return json(res,200,packet(false));if(pathname==='/api/admin/state'){if(!bearer(req))return json(res,401,{error:'Unauthorized'});return json(res,200,{...packet(true),state:game.snapshot()})}if(req.method==='POST'&&pathname.startsWith('/api/assets/')){if(!bearer(req))return json(res,401,{error:'Unauthorized'});const name=pathname.slice('/api/assets/'.length),spec=allowedAssets.get(name);if(!spec)return json(res,404,{error:'Unknown asset'});const chunks=[];let size=0;for await(const b of req){size+=b.length;if(size>spec.size||size>16000000){json(res,413,{error:'Asset too large'});req.destroy();return}chunks.push(b)}const data=Buffer.concat(chunks);if(size!==spec.size||crypto.createHash('sha256').update(data).digest('hex')!==spec.sha256)return json(res,400,{error:'Asset checksum mismatch'});writeFileSync(path.join(uploads,name),data);return json(res,200,{ok:true,name,bytes:size})}
+  if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed'});
+  const referencePreview=pathname==='/reference/overlay/'&&new URL(req.url,'http://localhost').searchParams.has('preview');
+diff --git a/voice-install.py b/voice-install.py
+--- a/voice-install.py
++++ b/voice-install.py
+@@ -9,11 +9,10 @@
+   while data:=source.read(1024*1024):target.write(data)
+ (root/'ATTRIBUTION.txt').write_text('LJ Speech female English voice. Dataset: https://keithito.com/LJ-Speech-Dataset/ (public domain). Model: rhasspy/piper-voices, revision 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3. Piper: https://github.com/OHF-Voice/piper1-gpl (GPL-3.0).\n')
+-persian_revision='58a8b9408e89ae616f72cdef2df05ebce43aa58d'
+-persian_base=f'https://huggingface.co/rhasspy/piper-voices/resolve/{persian_revision}/fa/fa_IR/ganji/medium/'
+-for filename in ('fa_IR-ganji-medium.onnx','fa_IR-ganji-medium.onnx.json','MODEL_CARD'):
+- target_name='MODEL_CARD.fa-IR' if filename=='MODEL_CARD' else filename
+- with urllib.request.urlopen(persian_base+filename,timeout=180) as source, (root/target_name).open('wb') as target:
++persian_revision='ad9dd8518bedf517bd7cbc9f63b8e5c844bf5bc0'
++persian_base=f'https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/resolve/{persian_revision}/'
++for filename in ('fa_IR-mana-medium.onnx','fa_IR-mana-medium.onnx.json'):
++ with urllib.request.urlopen(persian_base+filename,timeout=180) as source, (root/filename).open('wb') as target:
+   while data:=source.read(1024*1024):target.write(data)
+ with (root/'ATTRIBUTION.txt').open('a') as attribution:
+- attribution.write(f'Ganji Persian voice. Dataset: https://tts.datacula.com/ (CC0). Model: rhasspy/piper-voices, revision {persian_revision}.\n')
++ attribution.write(f'Mana Persian Piper: MahtaFetrat/Mana-Persian-Piper (MIT), revision {persian_revision}. Mana-TTS corpus (CC0): https://huggingface.co/datasets/MahtaFetrat/Mana-TTS.\n')
+ print('ENGLISH_AND_PERSIAN_NEURAL_MODELS_INSTALLED',flush=True)
+diff --git a/Dockerfile b/Dockerfile
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,6 +1,9 @@
+ FROM node:22-bookworm-slim
+ RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng python3 python3-venv && rm -rf /var/lib/apt/lists/*
+-COPY voice-install.py /tmp/voice-install.py
+-RUN python3 /tmp/voice-install.py /opt/crown-voice && rm /tmp/voice-install.py
++COPY voice-install.py voice-backup.py /tmp/
++RUN python3 /tmp/voice-install.py /opt/crown-voice \
++    && printf 'سلام به مسابقه خوش آمدید.' | /opt/crown-voice/venv/bin/python /tmp/voice-backup.py /opt/crown-voice/fa_IR-mana-medium.onnx > /tmp/mana-test.wav \
++    && python3 -c "import wave; audio=wave.open('/tmp/mana-test.wav'); assert audio.getnframes() > audio.getframerate() // 3" \
++    && rm /tmp/voice-install.py /tmp/voice-backup.py /tmp/mana-test.wav
+ WORKDIR /home/node/app
+ COPY --chown=node:node package*.json ./
