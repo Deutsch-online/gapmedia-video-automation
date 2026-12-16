@@ -1,0 +1,89 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index 4093695..ea900ef 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -136,7 +136,7 @@ let audienceDemoTimers=[];
+ function playAudienceDemo(kind){
+  audienceDemoTimers.forEach(clearTimeout);
+  audienceDemoTimers=[];
+- const view=audienceFor($(outputDemo?'liveActivityLane':'demoActivityLane'));
++ const view=audienceFor($(outputDemo?'referenceLiveOutput':'demoActivityLane'));
+  const lang=language(),fa=lang==='fa';
+  const person={id:'audience-demo',name:fa?'بینندهٔ آزمایشی':'Demo viewer',avatar:'/arena-portraits/01.jpg',followers:1240,following:315,profileLikes:5820};
+  const id=String(performance.now());
+@@ -329,6 +329,8 @@ async function loadOutputDemo(){
+  render(demo);
+  buttons.forEach(button=>button.disabled=false);
+  fitOutput();
++ const event=new URLSearchParams(location.search).get('event');
++ playAudienceDemo(['arrival','gift','like','500','1000'].includes(event)?event:'gift');
+ }
+ function connect(){clearTimeout(retry);socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/relay?client=math105');socket.onopen=()=>{$('connection').textContent=t('connected');if(!screen)socket.send(JSON.stringify({type:'mathPanelAccess'}))};socket.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.type==='sceneState'){if(d.state?.fun?.math81)render(d.state.fun.math81);if(!savedHost&&d.state?.liveHost){$('host').value=d.state.liveHost;savedHost=true}}if(d.type==='mathPanelOK'){authed=true;disabled();$('message').textContent=t('success')}if(d.type==='error'||d.type==='uiError')$('message').textContent=d.message||'Command failed';if(d.type==='mathDisplayRefresh'&&screen){location.reload();return}if(d.type==='uiAck'&&d.id===historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=t('bankSaved');}if(d.type==='uiError'&&d.id===historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=d.message||t('bankError');}if(d.type==='uiAck'&&d.id===durationSaveId){$('durationSaveStatus').textContent=t('durationSaved')+' · '+String(durationSaveValue)+' '+t('seconds');durationSaveId='';durationSaveValue=null;}if(d.type==='uiError'&&d.id===durationSaveId){durationSaveId='';durationSaveValue=null;$('durationSaveStatus').textContent=d.message||'Save failed';}if(d.type==='uiAck'&&d.id===refreshRequestId){$('refreshOutputs').disabled=false;$('message').textContent=t('refreshSent');refreshRequestId='';}if(d.type==='bridgeStatus'){const message=d.code==='PROVIDER_AUTH_REQUIRED'?t('providerError'):panelLang==='en'?({idle:'TikTok LIVE not connected',connected:'TikTok LIVE connected',connecting:'Connecting to TikTok LIVE…',disconnected:'TikTok LIVE disconnected',error:'TikTok connection failed: '+(d.code||'check account')})[d.state]||d.state:d.message;$('liveStatus').textContent=message;$('liveEventHealth').textContent=message;$('liveEventHealth').dataset.state=d.state;}if(d.type==='refreshDisplay'&&d.renderVersion!=='castle80'&&(!d.target||screen))location.reload()};socket.onclose=()=>{if(historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=t('offline');}if(durationSaveId){durationSaveId='';durationSaveValue=null;$('durationSaveStatus').textContent=t('offline');}authed=false;disabled();$('connection').textContent=t('offline');retry=setTimeout(connect,2500)};socket.onerror=()=>socket.close()}
+ for(const key of displaySettings)$(key).onchange=()=>{
+@@ -346,9 +348,12 @@ $('testLike').onclick=()=>openAudienceDemo('1000');
+ $('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=()=>setMonitor($('panelMonitor').checked);$('screenAudioUnlock').onclick=()=>{$('screenAudioUnlock').hidden=true;blockedAudio=false;audioEnabled=!mutedPreview;if(latest?.voice)playVoice(latest.voice)};$('monitorVolume').oninput=()=>{monitorVolume=Number($('monitorVolume').value)/100;$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio&&!screen)audio.volume=monitorVolume;try{localStorage.setItem('crown-panel-volume',String(monitorVolume))}catch{}};$('outputVolume').oninput=()=>{$('outputVolumeValue').textContent=$('outputVolume').value+'%'};$('outputVolume').onchange=()=>control('outputVolume',Number($('outputVolume').value)/100);$('questionDuration').onchange=()=>control('questionDuration',Number($('questionDuration').value));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>control('questionMode',b.dataset.mode));document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>selectSettingsTab(b.dataset.settings));for(const list of document.querySelectorAll('[role=tablist]'))list.addEventListener('keydown',e=>{const tabs=[...list.querySelectorAll('[role=tab]')];const i=tabs.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()});$('refreshOutputs').onclick=()=>{refreshRequestId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathRefresh',id:refreshRequestId}))$('refreshOutputs').disabled=true;};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('screenUrl').value);$('message').textContent=t('saved')}catch{$('screenUrl').select()}};let initialTab='game';try{initialTab=localStorage.getItem('crown-settings-tab')||'game'}catch{}selectSettingsTab(initialTab);translate();if(!screen)$('voiceStatus').textContent=t(monitorOn?'panelListening':'panelMuted');disabled();fitOutput();addEventListener('resize',fitOutput);
+ if(screen){
+  const template=$('referenceLiveTemplate');
+- template.replaceWith(template.content.cloneNode(true));
++ const content=template.content.cloneNode(true);
++ if(outputDemo)content.querySelector('iframe').remove();
++ template.replaceWith(content);
+ }
+ if(outputDemo){
++ $('outputDemoTools').hidden=false;
+  fitOutput();
+  loadOutputDemo();
+ }else{
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 5adca3e..6d707c3 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=150"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=151"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left" allow="autoplay"></iframe></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -73,4 +73,4 @@
+   <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=150"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=151"></script></body></html>
+\ No newline at end of file
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index 704fd39..d67f9d5 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1339,8 +1339,7 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ 
+ /* The broadcast stops at the last answer while the audience section is suspended. */
+ .screen #broadcast :is(#answerHint,#showResponseBand,#last,#selectionFeed,
+-  #liveActivityLane,#showJoinTicker,#showCommunityTicker,#showLeaderboards,#celebrationCard),
+-.screen #outputDemoTools {
++  #liveActivityLane,#showJoinTicker,#showCommunityTicker,#showLeaderboards,#celebrationCard) {
+   display:none !important;
+ }
+ .screen #broadcast #showMain:has(>.quiz:not([hidden])),
+@@ -1358,10 +1357,18 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ }
+ .screen #broadcast #referenceLiveOutput iframe {
+   display:block;
+-  width:min(100cqw,56.25cqh);
+-  height:min(100cqh,177.778cqw);
++  width:100%;
++  height:100%;
+   border:0;
+   margin:0;
+   padding:0;
+ }
+ .screen.live-ended #broadcast #referenceLiveOutput { display:none; }
++
++
++.screen #broadcast:has(#referenceLiveOutput) { padding-bottom:84px; }
++.screen #broadcast #referenceLiveOutput > .reference-audience {
++  width:100%;
++  height:100%;
++  background:#080717;
++}
