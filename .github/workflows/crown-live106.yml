@@ -1,4 +1,4 @@
-name: Replace quiz audience visuals with source components
+name: Remove lower sections from the live quiz view
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: d6f07ea7c5097672c500c6318fd54ce1f4b76463
+      CROWN_PARENT: 6fcb927537e644d89357bb74a2aa8cc14f623c09
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,10 +34,9 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/copy148.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/clean149.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
-          git add -N public/reference-audience.mjs public/reference-audience.css
           git diff --check
           node --check public/reference-audience.mjs
           npm ci --ignore-scripts --no-audit --no-fund
@@ -98,12 +97,12 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Replace quiz audience visuals with source components',
+              commit_message='Remove lower sections from the live quiz view',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=148', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=149', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
@@ -111,7 +110,7 @@ jobs:
                       health = json.load(response)
                   with urllib.request.urlopen(origin+'/cards/screen', timeout=15) as response:
                       cards = response.read().decode()
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=148' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=148' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=148' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=148' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=149' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=149' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
