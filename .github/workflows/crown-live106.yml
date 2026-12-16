@@ -1,4 +1,4 @@
-name: Fit gift cards and expand sourced quiz questions
+name: Expand bilingual quiz and restore Persian female narration
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: 2f5b628122604fdb7589dbc70e9327e8ee31071c
+      CROWN_PARENT: e8291df7a7d95a01d146a81529dbabe1341098e5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,10 +35,9 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/quiz167.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/voice-bank168.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
-          git apply "$GITHUB_WORKSPACE/crown-live/quiz167-history.patch"
           git diff --check
           node --check public/reference-audience.mjs
           npm ci --ignore-scripts --no-audit --no-fund
@@ -104,7 +103,7 @@ jobs:
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=167', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=168', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
@@ -112,7 +111,7 @@ jobs:
                       health = json.load(response)
                   with urllib.request.urlopen(origin+'/cards/screen', timeout=15) as response:
                       cards = response.read().decode()
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=148' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=167' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=167' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=148' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=168' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=167' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
