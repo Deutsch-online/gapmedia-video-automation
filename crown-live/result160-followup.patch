@@ -1,0 +1,132 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -139,37 +139,46 @@
+ Object.assign(labels.en,{"resultDisplayTab":"Result and audience display","correctSeconds":"Correct-answer card duration (seconds)","winnerSeconds":"Round winners duration (seconds)","showCorrect":"Show correct-answer card","showWinners":"Show round winners","correctPlace":"Correct-answer card position","showLikes":"Show liker column","showGifts":"Show gifter column","showArrivals":"Show newcomers","likeSide":"Liker column alignment","giftSide":"Gifter column alignment","arrivalSideControl":"Newcomer alignment","likeTop":"Liker column distance from top (%)","giftTop":"Gifter column distance from top (%)","arrivalTop":"Newcomer distance from top (%)","resultAbove":"Above the question","resultBelow":"Below the answers","resultLeft":"Left","resultCenter":"Center","resultRight":"Right"});
+ Object.assign(labels.fa,{"resultDisplayTab":"نمایش نتایج و مخاطبان","correctSeconds":"زمان کارت پاسخ درست (ثانیه)","winnerSeconds":"زمان کارت برنده‌های دور (ثانیه)","showCorrect":"نمایش کارت پاسخ درست","showWinners":"نمایش برنده‌های دور","correctPlace":"موقعیت کارت پاسخ درست","showLikes":"نمایش ستون لایکر","showGifts":"نمایش ستون گیفتر","showArrivals":"نمایش تازه‌وارد","likeSide":"سمت ستون لایکر","giftSide":"سمت ستون گیفتر","arrivalSideControl":"سمت تازه‌وارد","likeTop":"فاصله ستون لایکر از بالا (٪)","giftTop":"فاصله ستون گیفتر از بالا (٪)","arrivalTop":"فاصله تازه‌وارد از بالا (٪)","resultAbove":"بالای سؤال","resultBelow":"زیر جواب‌ها","resultLeft":"چپ","resultCenter":"وسط","resultRight":"راست"});
+-const resultDisplayDefaults={correctSeconds:10,winnerSeconds:20,showCorrect:true,showWinners:true,
+-  showLikes:true,showGifts:true,showArrivals:true,correctPlace:'above',
+-  likeSide:'left',giftSide:'right',arrivalSide:'right',likeTop:12,giftTop:12,arrivalTop:8};
+-function applyQuizAudienceLayout(doc,layout){
+- if(!layout||typeof layout!=='object')return;
+- const body=doc.body;
+- body.dataset.quizAudienceLayout='';
+- for(const [kind,fallbackSide,fallbackTop,key] of [['like','left',12,'showLikes'],['gift','right',12,'showGifts'],['arrival','right',8,'showArrivals']]){
+-  const side=['left','center','right'].includes(layout[kind+'Side'])?layout[kind+'Side']:fallbackSide;
+-  const top=Number.isInteger(layout[kind+'Top'])?Math.min(65,Math.max(0,layout[kind+'Top'])):fallbackTop;
+-  body.toggleAttribute('data-quiz-hide-'+kind,layout[key]===false);
+-  body.style.setProperty('--quiz-'+kind+'-top',top+'%');
+-  body.style.setProperty('--quiz-'+kind+'-left',side==='left'?'4%':side==='center'?'50%':'auto');
+-  body.style.setProperty('--quiz-'+kind+'-right',side==='right'?'4%':'auto');
+-  body.style.setProperty('--quiz-'+kind+'-shift',side==='center'?'translateX(-50%)':'none');
+- }
+-}
+-let resultVisibilityTimer;
+-let referenceLayoutSignature;
+-function updateResultDisplay(s){
+- const layout={...resultDisplayDefaults,...s.resultDisplay};
+- for(const input of document.querySelectorAll('[data-result-setting]')){
+-  if(document.activeElement===input)continue;
+-  const value=layout[input.dataset.resultSetting];
+-  if(input.type==='checkbox')input.checked=value;
+-  else input.value=value;
+- }
+- if(referenceDemoReady)applyQuizAudienceLayout(referenceDemoFrame.contentDocument,layout);
+- if(!screen||outputDemo||!referenceViewport)return;
+- const signature=JSON.stringify(layout);
+- if(signature===referenceLayoutSignature)return;
+- referenceLayoutSignature=signature;
+- referenceViewport.contentWindow.postMessage({channel:'quiz-audience-layout',layout},'https://afgtakrun-fire-wave-gift-panel.hf.space');
++labels.en.audienceLivePlacementNote='The liker position also moves both columns together in LIVE. Independent column and newcomer controls apply to the demo.';
++labels.fa.audienceLivePlacementNote='موقعیت لایکر هر دو ستون را با هم در لایف جابه‌جا می‌کند. کنترل مستقل ستون‌ها و تازه‌وارد در دمو اعمال می‌شود.';
++const resultDisplayDefaults={correctSeconds:10,winnerSeconds:20,showCorrect:true,showWinners:true,
++  showLikes:true,showGifts:true,showArrivals:true,correctPlace:'above',
++  likeSide:'left',giftSide:'right',arrivalSide:'right',likeTop:12,giftTop:12,arrivalTop:8};
++function applyQuizAudienceLayout(doc,layout){
++ if(!layout||typeof layout!=='object')return;
++ const body=doc.body;
++ body.dataset.quizAudienceLayout='';
++ for(const [kind,fallbackSide,fallbackTop,key] of [['like','left',12,'showLikes'],['gift','right',12,'showGifts'],['arrival','right',8,'showArrivals']]){
++  const side=['left','center','right'].includes(layout[kind+'Side'])?layout[kind+'Side']:fallbackSide;
++  const top=Number.isInteger(layout[kind+'Top'])?Math.min(65,Math.max(0,layout[kind+'Top'])):fallbackTop;
++  body.toggleAttribute('data-quiz-hide-'+kind,layout[key]===false);
++  body.style.setProperty('--quiz-'+kind+'-top',top+'%');
++  body.style.setProperty('--quiz-'+kind+'-left',side==='left'?'4%':side==='center'?'50%':'auto');
++  body.style.setProperty('--quiz-'+kind+'-right',side==='right'?'4%':'auto');
++  body.style.setProperty('--quiz-'+kind+'-shift',side==='center'?'translateX(-50%)':'none');
++ }
++}
++let resultVisibilityTimer;
++let referenceLayoutSignature;
++function updateResultDisplay(s){
++ const layout={...resultDisplayDefaults,...s.resultDisplay};
++ for(const input of document.querySelectorAll('[data-result-setting]')){
++  if(document.activeElement===input)continue;
++  const value=layout[input.dataset.resultSetting];
++  if(input.type==='checkbox')input.checked=value;
++  else input.value=value;
++ }
++ if(referenceDemoReady)applyQuizAudienceLayout(referenceDemoFrame.contentDocument,layout);
++ if(!screen||outputDemo||!referenceViewport)return;
++ const signature=JSON.stringify(layout);
++ if(signature===referenceLayoutSignature)return;
++ referenceLayoutSignature=signature;
++ // The reference output supports coordinated column positions through its public URL.
++ const url=new URL(referenceViewport.src);
++ const side=layout.likeSide==='right'?'right':'left';
++ const level=layout.likeTop<25?'upper':layout.likeTop<50?'middle':'lower';
++ url.searchParams.set('like-position',level+'-'+side);
++ if(side==='left'&&layout.likeTop===12)url.searchParams.set('quiz-audience-top','1');
++ else url.searchParams.delete('quiz-audience-top');
++ if(url.href!==referenceViewport.src)referenceViewport.src=url.href;
+ }
+ for(const input of document.querySelectorAll('[data-result-setting]')){
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -34,5 +34,5 @@
+   <ul id="hostReactions"></ul>
+ </div><p><label><input id="auto" type="checkbox"> <span data-t="auto"></span></label></p><p><label><input id="demo" type="checkbox" checked> <span data-t="demo"></span></label></p><p id="history"></p></section>
+-<section id="settings-resultDisplay" role="tabpanel" aria-labelledby="tab-resultDisplay" class="settings-page" hidden><h3 data-t="resultDisplayTab">Result and audience display</h3><label class="setting-field"><span data-t="correctSeconds">Correct-answer card duration (seconds)</span><input data-result-setting="correctSeconds" type="number" min="3" max="60" step="1" value="10" required></label><label class="setting-field"><span data-t="winnerSeconds">Round winners duration (seconds)</span><input data-result-setting="winnerSeconds" type="number" min="3" max="60" step="1" value="20" required></label><label class="setting-field"><span data-t="showCorrect">Show correct-answer card</span><input data-result-setting="showCorrect" type="checkbox" checked></label><label class="setting-field"><span data-t="showWinners">Show round winners</span><input data-result-setting="showWinners" type="checkbox" checked></label><label class="setting-field"><span data-t="correctPlace">Correct-answer card position</span><select data-result-setting="correctPlace"><option value="above" data-t="resultAbove">Above the question</option><option value="below" data-t="resultBelow">Below the answers</option></select></label><label class="setting-field"><span data-t="showLikes">Show liker column</span><input data-result-setting="showLikes" type="checkbox" checked></label><label class="setting-field"><span data-t="likeSide">Liker column alignment</span><select data-result-setting="likeSide"><option value="left" data-t="resultLeft" selected>Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight">Right</option></select></label><label class="setting-field"><span data-t="likeTop">Liker column distance from top (%)</span><input data-result-setting="likeTop" type="number" min="0" max="65" step="1" value="12" required></label><label class="setting-field"><span data-t="showGifts">Show gifter column</span><input data-result-setting="showGifts" type="checkbox" checked></label><label class="setting-field"><span data-t="giftSide">Gifter column alignment</span><select data-result-setting="giftSide"><option value="left" data-t="resultLeft">Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight" selected>Right</option></select></label><label class="setting-field"><span data-t="giftTop">Gifter column distance from top (%)</span><input data-result-setting="giftTop" type="number" min="0" max="65" step="1" value="12" required></label><label class="setting-field"><span data-t="showArrivals">Show newcomers</span><input data-result-setting="showArrivals" type="checkbox" checked></label><label class="setting-field"><span data-t="arrivalSideControl">Newcomer alignment</span><select data-result-setting="arrivalSide"><option value="left" data-t="resultLeft">Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight" selected>Right</option></select></label><label class="setting-field"><span data-t="arrivalTop">Newcomer distance from top (%)</span><input data-result-setting="arrivalTop" type="number" min="0" max="65" step="1" value="8" required></label></section>
++<section id="settings-resultDisplay" role="tabpanel" aria-labelledby="tab-resultDisplay" class="settings-page" hidden><h3 data-t="resultDisplayTab">Result and audience display</h3><p class="setting-note" data-t="audienceLivePlacementNote">The liker position also moves both columns together in LIVE. Independent column and newcomer controls apply to the demo.</p><label class="setting-field"><span data-t="correctSeconds">Correct-answer card duration (seconds)</span><input data-result-setting="correctSeconds" type="number" min="3" max="60" step="1" value="10" required></label><label class="setting-field"><span data-t="winnerSeconds">Round winners duration (seconds)</span><input data-result-setting="winnerSeconds" type="number" min="3" max="60" step="1" value="20" required></label><label class="setting-field"><span data-t="showCorrect">Show correct-answer card</span><input data-result-setting="showCorrect" type="checkbox" checked></label><label class="setting-field"><span data-t="showWinners">Show round winners</span><input data-result-setting="showWinners" type="checkbox" checked></label><label class="setting-field"><span data-t="correctPlace">Correct-answer card position</span><select data-result-setting="correctPlace"><option value="above" data-t="resultAbove">Above the question</option><option value="below" data-t="resultBelow">Below the answers</option></select></label><label class="setting-field"><span data-t="showLikes">Show liker column</span><input data-result-setting="showLikes" type="checkbox" checked></label><label class="setting-field"><span data-t="likeSide">Liker column alignment</span><select data-result-setting="likeSide"><option value="left" data-t="resultLeft" selected>Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight">Right</option></select></label><label class="setting-field"><span data-t="likeTop">Liker column distance from top (%)</span><input data-result-setting="likeTop" type="number" min="0" max="65" step="1" value="12" required></label><label class="setting-field"><span data-t="showGifts">Show gifter column</span><input data-result-setting="showGifts" type="checkbox" checked></label><label class="setting-field"><span data-t="giftSide">Gifter column alignment</span><select data-result-setting="giftSide"><option value="left" data-t="resultLeft">Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight" selected>Right</option></select></label><label class="setting-field"><span data-t="giftTop">Gifter column distance from top (%)</span><input data-result-setting="giftTop" type="number" min="0" max="65" step="1" value="12" required></label><label class="setting-field"><span data-t="showArrivals">Show newcomers</span><input data-result-setting="showArrivals" type="checkbox" checked></label><label class="setting-field"><span data-t="arrivalSideControl">Newcomer alignment</span><select data-result-setting="arrivalSide"><option value="left" data-t="resultLeft">Left</option><option value="center" data-t="resultCenter">Center</option><option value="right" data-t="resultRight" selected>Right</option></select></label><label class="setting-field"><span data-t="arrivalTop">Newcomer distance from top (%)</span><input data-result-setting="arrivalTop" type="number" min="0" max="65" step="1" value="8" required></label></section>
+ <section id="settings-profiles" role="tabpanel" aria-labelledby="tab-profiles" class="settings-page" hidden>
+ <h3 data-t="profilesTab">Profiles</h3>
+diff --git a/tests/celebration92.mjs b/tests/celebration92.mjs
+--- a/tests/celebration92.mjs
++++ b/tests/celebration92.mjs
+@@ -1,5 +1,5 @@
+ import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import vm from'node:vm';import{mathState,mathControl,mathEvent,mathTick,mathView}from'../public/math-duel.mjs';
+ const send=(s,id,correct,now,extra={})=>mathEvent(s,{type:'comment',user:{idStr:id,nickname:'Viewer '+id,displayId:'viewer.'+id},comment:String(correct?s.answer:s.answer===1?2:1),...extra},now);
+-test('only actual correct respondents are enlarged after their question, in response order',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'123456',true,1100);send(s,'123457',true,1200);send(s,'wrong',false,1300);send(s,'manual:test',true,1400,{isTest:true});s.choices.push({id:'demo:sample',name:'Sample',demo:true,answer:s.answer});assert.equal(s.celebration,null);const end=s.questionDeadline;mathTick(s,end);assert.equal(s.phase,'reveal');const c=mathView(s,end).celebration;assert.equal(c.person.id,'123456');assert.equal(c.total,2);assert.equal(c.gained,11);assert.deepEqual(c.others.map(p=>p.id),['123457']);mathTick(s,end+4000);assert.equal(s.celebration.person.id,'123456');mathTick(s,end+8000);assert.equal(s.celebration,null);mathTick(s,end+10000);assert.equal(s.phase,'playing');assert.equal(s.celebrationQueue.length,0);});
++test('only actual correct respondents are enlarged after their question, in response order',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'123456',true,1100);send(s,'123457',true,1200);send(s,'wrong',false,1300);send(s,'manual:test',true,1400,{isTest:true});s.choices.push({id:'demo:sample',name:'Sample',demo:true,answer:s.answer});assert.equal(s.celebration,null);const end=s.questionDeadline;mathTick(s,end);assert.equal(s.phase,'reveal');const c=mathView(s,end).celebration;assert.equal(c.person.id,'123456');assert.equal(c.total,2);assert.equal(c.gained,11);assert.deepEqual(c.others.map(p=>p.id),['123457']);mathTick(s,end+4000);assert.equal(s.celebration.person.id,'123456');mathTick(s,end+8000);assert.equal(s.celebration,null);assert.equal(mathView(s,end+9999).rankResultRemainingMs,1);mathTick(s,s.revealUntil);assert.equal(s.phase,'playing');assert.equal(s.celebrationQueue.length,0);});
+ test('genuine standings contain no demo or test champion and no recurring winner photo',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'123456',true,1100);send(s,'manual:test',true,1200,{isTest:true});s.players.push({id:'demo:champion',name:'Demo',demo:true,correct:100,answerPoints:1000,points:1000});const end=s.deadline;mathTick(s,end);mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');assert.deepEqual(s.roundSummary.winners.map(p=>p.id),['123456']);assert.ok(s.celebrationQueue.every(p=>p.kind==='correct'));assert.equal(s.celebration,null);});
+ test('test-only rounds never generate a public winner or fabricated activity',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'manual:one',true,1100,{isTest:true});mathTick(s,s.deadline);mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');assert.equal(s.celebration,null);assert.deepEqual(s.roundSummary.winners,[]);const round=s.round;mathTick(s,s.finishedAt+30000);assert.equal(s.round,round+1);assert.equal(s.celebration,null);});
+diff --git a/tests/profile-timing.mjs b/tests/profile-timing.mjs
+--- a/tests/profile-timing.mjs
++++ b/tests/profile-timing.mjs
+@@ -17,5 +17,5 @@
+   assert.deepEqual(state.celebration.others.map(person => person.id),
+     Array.from({length: 24}, (_, index) => 'player-' + (index + 1)));
+-  const {endsAt} = state.celebration;
++  const endsAt = Math.max(state.celebration.endsAt,state.rankResultUntil);
+   assert.equal(state.revealUntil, endsAt + 5000);
+   assert.equal(mathView(state, endsAt - 1).questionBreakRemaining, null);
+diff --git a/tests/show99.mjs b/tests/show99.mjs
+--- a/tests/show99.mjs
++++ b/tests/show99.mjs
+@@ -1,5 +1,5 @@
+ import test from'node:test';import assert from'node:assert/strict';import{mathState,mathControl,mathTick,mathEvent,mathView}from'../public/math-duel.mjs';
+ const send=(s,id,text,now,extra={})=>mathEvent(s,{type:'comment',user:{idStr:id,nickname:'Viewer '+id,displayId:'viewer.'+id},comment:text,...extra},now);
+-test('A-D and direct answers map to the same choices; correct answer is disclosed only in timed reveal',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);assert.equal(s.current.enOptions.length,4);assert.equal(mathView(s,1000).reveal,null);send(s,'a','ABCD'[s.answer-1],1200);send(s,'b',s.current.enOptions[s.answer-1],1800);send(s,'manual:x','ABCD'[s.answer-1],2000,{isTest:true});const serial=s.serial,end=s.questionDeadline;mathTick(s,end);assert.equal(s.phase,'reveal');assert.equal(s.serial,serial);const view=mathView(s,end);assert.equal(view.reveal.correct,2);assert.equal(view.reveal.total,2);assert.equal(view.reveal.fastest[0].id,'a');assert.equal(view.reveal.correctOption,s.answer);send(s,'late','ABCD'[s.answer-1],end+100);assert.equal(s.players.some(p=>p.id==='late'),false);mathTick(s,end+4000);assert.equal(s.celebration.others[0].id,'b');mathTick(s,end+10000);assert.equal(s.phase,'playing');assert.equal(s.serial,serial+1);assert.equal(mathView(s,end+10000).reveal,null);assert.equal(s.questionDeadline,end+10000+30000);});
++test('A-D and direct answers map to the same choices; correct answer is disclosed only in timed reveal',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);assert.equal(s.current.enOptions.length,4);assert.equal(mathView(s,1000).reveal,null);send(s,'a','ABCD'[s.answer-1],1200);send(s,'b',s.current.enOptions[s.answer-1],1800);send(s,'manual:x','ABCD'[s.answer-1],2000,{isTest:true});const serial=s.serial,end=s.questionDeadline;mathTick(s,end);assert.equal(s.phase,'reveal');assert.equal(s.serial,serial);const view=mathView(s,end);assert.equal(view.reveal.correct,2);assert.equal(view.reveal.total,2);assert.equal(view.reveal.fastest[0].id,'a');assert.equal(view.reveal.correctOption,s.answer);send(s,'late','ABCD'[s.answer-1],end+100);assert.equal(s.players.some(p=>p.id==='late'),false);mathTick(s,end+4000);assert.equal(s.celebration.others[0].id,'b');const nextAt=s.revealUntil;mathTick(s,nextAt);assert.equal(s.phase,'playing');assert.equal(s.serial,serial+1);assert.equal(mathView(s,nextAt).reveal,null);assert.equal(s.questionDeadline,nextAt+30000);});
+ test('reveal pauses the round clock and supports pause/resume without skipping or replaying the result',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'a','ABCD'[s.answer-1],1200);const end=s.questionDeadline;mathTick(s,end);const remaining=s.roundRemaining;assert.equal(mathView(s,end+1000).remaining,remaining);mathControl(s,'pause',null,end+1000);assert.equal(s.pausedPhase,'reveal');const hold=mathView(s,end+1000).celebration.remainingMs;mathTick(s,end+15000);assert.equal(s.phase,'paused');assert.equal(mathView(s,end+15000).celebration.remainingMs,hold);mathControl(s,'start',null,end+15000);assert.equal(s.phase,'reveal');mathTick(s,end+15000+hold);assert.equal(s.celebration,null);const until=s.revealUntil;mathTick(s,until);assert.equal(s.phase,'playing');assert.equal(s.deadline,until+remaining);});
+ test('final question reveals before real standings; next rounds start after a thirty-second intermission',()=>{const s=mathState({},0);mathControl(s,'start',null,1000);send(s,'a','ABCD'[s.answer-1],1200);const end=s.deadline;mathTick(s,end);assert.equal(s.phase,'reveal');mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');assert.equal(s.roundSummary.winners[0].id,'a');assert.ok(!s.celebration);mathTick(s,s.finishedAt+30000);assert.equal(s.phase,'playing');assert.equal(s.round,2);mathTick(s,s.deadline);assert.equal(s.phase,'reveal');mathTick(s,s.revealUntil);assert.equal(s.phase,'finished');const round=s.round;mathTick(s,s.finishedAt+30000);assert.equal(s.round,round+1);assert.equal(s.phase,'playing');});
+diff --git a/tests/timing94.mjs b/tests/timing94.mjs
+--- a/tests/timing94.mjs
++++ b/tests/timing94.mjs
+@@ -1,4 +1,4 @@
+ import test from'node:test';import assert from'node:assert/strict';import{mathState,mathControl,mathEvent,mathTick,mathView,mathBotTick}from'../public/math-duel.mjs';
+-test('default gives thirty seconds, accepts a late answer, then reveals it and starts the next thirty-second question',()=>{const s=mathState({},0);s.demoEnabled=false;mathControl(s,'start',null,1000);assert.equal(s.questionSeconds,30);assert.equal(s.questionDeadline,31000);const serial=s.serial;mathTick(s,30000);assert.equal(s.serial,serial);mathEvent(s,{type:'comment',user:{idStr:'123456',nickname:'Late Player'},comment:String(s.answer)},30900);assert.equal(s.players[0].correct,1);mathTick(s,31000);assert.equal(s.phase,'reveal');assert.equal(s.serial,serial);assert.equal(s.celebration.person.id,'123456');mathTick(s,s.revealUntil);assert.equal(s.serial,serial+1);assert.equal(s.questionSeconds,30);assert.equal(s.questionDeadline,70000);});
++test('default gives thirty seconds, accepts a late answer, then reveals it and starts the next thirty-second question',()=>{const s=mathState({},0);s.demoEnabled=false;mathControl(s,'start',null,1000);assert.equal(s.questionSeconds,30);assert.equal(s.questionDeadline,31000);const serial=s.serial;mathTick(s,30000);assert.equal(s.serial,serial);mathEvent(s,{type:'comment',user:{idStr:'123456',nickname:'Late Player'},comment:String(s.answer)},30900);assert.equal(s.players[0].correct,1);mathTick(s,31000);assert.equal(s.phase,'reveal');assert.equal(s.serial,serial);assert.equal(s.celebration.person.id,'123456');mathTick(s,s.revealUntil);assert.equal(s.serial,serial+1);assert.equal(s.questionSeconds,30);assert.equal(s.questionDeadline,73000);});
+ test('migration lengthens short legacy timing and preserves longer choices; panel override and automatic timing remain usable',()=>{const short=mathState({math81:{version:93,questionDuration:15,players:[]}},1000);assert.equal(short.questionDuration,30);const long=mathState({math81:{version:93,questionDuration:45,players:[]}},1000);assert.equal(long.questionDuration,45);const s=mathState({},0);s.demoEnabled=false;mathControl(s,'questionDuration',45,500);mathControl(s,'start',null,1000);assert.equal(s.questionSeconds,45);mathControl(s,'questionDuration',0,1100);mathControl(s,'next',null,1200);mathTick(s,s.revealUntil);assert.equal(s.questionSeconds,30);assert.equal(mathView(s,1200).questionDuration,0);});
+ 
