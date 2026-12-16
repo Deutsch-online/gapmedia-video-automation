@@ -1,0 +1,72 @@
+diff --git a/public/gift-panel/index.html b/public/gift-panel/index.html
+--- a/public/gift-panel/index.html
++++ b/public/gift-panel/index.html
+@@ -506,12 +506,19 @@
+ #live-stage:has(.center-stage[data-quiz-center-welcome]) #live-like-thanks {visibility:hidden}
+ .quiz-small-arrival {
+   position:absolute;z-index:11;right:4%;top:46%;pointer-events:none;
+-  display:grid;place-items:center;width:clamp(38px,12cqw,76px);aspect-ratio:1;
+-  border:2px solid #d5faff;border-radius:50%;overflow:hidden;
+-  box-shadow:0 0 15px #8bdffcaa;background:#252442;color:white;
++  display:grid;place-items:center;gap:4px;width:clamp(57px,17cqw,96px);color:white;
+   animation:quiz-small-arrival 5s ease both;
+ }
+-.quiz-small-arrival .avatar {position:relative;width:100%;height:100%;border-radius:50%}
++.quiz-small-arrival .avatar {
++  display:grid;place-items:center;position:relative;width:100%;height:auto;aspect-ratio:1;
++  border:2px solid #d5faff;border-radius:50%;overflow:hidden;
++  box-shadow:0 0 15px #8bdffcaa;background:#252442;
++}
++.quiz-small-arrival strong {font:800 clamp(9px,2.4cqw,15px)/1 Arial,sans-serif}
++.overlay .center-stage[data-quiz-center-welcome] > .scene-card {gap:10px}
++.overlay .center-stage[data-quiz-center-welcome] .live-face {width:clamp(72px,25cqw,130px);height:auto;aspect-ratio:1}
++.overlay .center-stage[data-quiz-center-welcome] :is(#scene-name,#scene-metrics,#scene-follow,#follower-reward) {display:none!important}
++.overlay .center-stage[data-quiz-center-welcome] #scene-event {font-weight:800;color:#e4ffff}
+ .overlay[data-quiz-hide-arrival] .quiz-small-arrival {display:none!important}
+ @keyframes quiz-center-welcome {0%,100%{opacity:0}7%,90%{opacity:1}}
+ @keyframes quiz-small-arrival {
+@@ -2754,7 +2761,14 @@
+   const bubble=document.createElement('span');
+   bubble.className='quiz-small-arrival';
+   bubble.setAttribute('aria-label',profile.displayName||profile.username);
+-  bubble.append(profileAvatar(profile,'♙'));
++  const avatar=profileAvatar(profile,'♙');
++  const photo=avatar.querySelector('img');
++  if(photo)photo.loading='eager';
++  const label=document.createElement('strong');
++  label.lang='en';
++  label.dir='ltr';
++  label.textContent='WELCOME';
++  bubble.append(avatar,label);
+   stage.append(bubble);
+   quizSmallArrivalTimer=setTimeout(()=>bubble.remove(),5000);
+ }
+@@ -3179,7 +3193,7 @@
+   if (sceneActivity !== renderedArrival) {
+     renderedArrival = sceneActivity;
+     center.removeAttribute('data-arriving');
+-    if (renderedArrival) {
++    if (renderedArrival && !renderedArrival.quizWelcome) {
+       void center.offsetWidth;
+       center.setAttribute('data-arriving', '');
+     }
+@@ -3206,7 +3220,7 @@
+   }
+   const notice = get('scene-event');
+   notice.hidden = !kind;
+-  notice.textContent = kind === 'join' ? translate('خوش آمدید') : kind === 'like'
++  notice.textContent = sceneActivity?.quizWelcome && !priority ? 'WELCOME' : kind === 'join' ? translate('خوش آمدید') : kind === 'like'
+     ? translate('فعال‌ترین لایکر') + ' · ♥ ' + formatCount(priority.total) : priority?.coins
+       ? [priority.giftName || translate('گیفت'), translate('مجموع') + ' ' + formatCount(priority.coins) + ' ' + translate('کاینس')].join(' · ')
+       : translate('نمایش گیفت');
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=161"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=162"></script></body></html>
+\ No newline at end of file
