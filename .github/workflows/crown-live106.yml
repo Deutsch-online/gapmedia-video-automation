@@ -1,4 +1,4 @@
-name: Publish audience demos and right-aligned arrivals
+name: Publish isolated LIVE output demos
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: b5d8b81371a42f7b8b9ab100c39cd8c6f0f43588
+      CROWN_PARENT: 250798e28b23eb85243cdde26ef6aebc0335a9a1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/demo142.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/output143.patch" /tmp/answers-session113.patch
           git apply --check /tmp/answers-session113.patch
           git apply /tmp/answers-session113.patch
           git diff --check
@@ -96,12 +96,12 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Add isolated viewer, gift and like demos',
+              commit_message='Add visual demos to the vertical LIVE output',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=142', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=143', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
@@ -109,7 +109,7 @@ jobs:
                       health = json.load(response)
                   with urllib.request.urlopen(origin+'/cards/screen', timeout=15) as response:
                       cards = response.read().decode()
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'id="showArrivals"' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=142' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=142' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'id="showArrivals"' in html and 'id="settings-arrival"' in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=143' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=143' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-ganji-medium' and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
@@ -123,13 +123,12 @@ jobs:
           node --input-type=module - <<'JS'
           import WebSocket from 'ws';
           const ws=new WebSocket(process.env.CROWN_ORIGIN.replace('https:','wss:')+'/relay?client=castle80');
-          const id=crypto.randomUUID(), arrivalId=crypto.randomUUID();
+          const id=crypto.randomUUID();
           const timer=setTimeout(()=>{ws.terminate();process.exitCode=1;},10000);
           ws.on('open',()=>ws.send(JSON.stringify({type:'mathPanelAccess'})));
           ws.on('message',raw=>{
             const message=JSON.parse(raw);
-            if(message.type==='mathPanelOK')ws.send(JSON.stringify({type:'uiCommand',command:'mathControl',action:'arrivalSide',value:'right',id:arrivalId}));
-            if(message.type==='uiAck'&&message.id===arrivalId)ws.send(JSON.stringify({type:'uiCommand',command:'mathRefresh',id}));
+            if(message.type==='mathPanelOK')ws.send(JSON.stringify({type:'uiCommand',command:'mathRefresh',id}));
             if(message.type==='uiAck'&&message.id===id){clearTimeout(timer);ws.close();}
           });
           ws.on('error',()=>{clearTimeout(timer);process.exitCode=1;});

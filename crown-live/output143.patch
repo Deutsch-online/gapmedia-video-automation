@@ -1,0 +1,199 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index b5d6469..b5cb5cb 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id),screen=location.pathname.endsWith('/scre
+ 
+ Object.assign(labels.en,{bankTab:'Question bank',saveQuestions:'Save question history now',bankSaving:'Saving question history…',bankSaved:'Question history saved',bankTotal:'Unique questions in this bank',bankRemaining:'Unused questions available',bankStorage:'History storage',bankDurable:'Private cloud history · reserves questions before use',bankLocal:'Local server history',bankSyncing:'Synchronizing history; new questions wait safely',bankError:'Cloud storage unavailable; retrying automatically',bankNote:'The bank is stored with the application. Used questions are excluded across rounds and resets. Cloud history also protects against a replaced server; unused reservations may be skipped after a restart. Exhausted questions are never recycled.',bankLastSaved:'Last saved',syncing:'Saving question history',durationSaved:'Round duration saved',durationSaving:'Saving…',durationInvalid:'Enter a whole number from 30 to 3600 seconds.',durationHelp:'Changes save automatically. Elapsed time and scores are kept; a shorter duration can end the current round.',finishRound:'End round / standings',next:'Reveal / next',reveal:'Answer reveal',liveOnlyHelp:'Live output shows real audience activity only. Practice samples stay in the control panel.',hostLiveHelp:'Be present and interact with viewers in real time. An automated overlay alone does not guarantee LIVE visibility or monetization.',roundResults:'Round results',noLiveAnswers:'No real answers in this round',liveEmpty:'Waiting for live audience activity',arrivalX:'Horizontal position · left / right',arrivalY:'Vertical position · top / bottom',positionHelp:'Move the sliders, or drag the bubble in the preview. Position saves automatically.',positionPreview:'Preview',positionReset:'Reset bubble position',arrivalSize:'New viewer bubble size',arrivalMotion:'Bubble entrance animation',motionUp:'Upward',motionLeft:'Up toward the left',motionRight:'Up toward the right',motionNone:'No movement',arrivalSide:'Quick edge preset',arrivalLeft:'Left side',arrivalRight:'Right side',voiceBackupHelp:'Natural voice uses the existing allowance. A local female neural voice continues when that service is unavailable.',providerHelp:'If the event provider rejects access, configure SIGN_API_KEY in Space secrets with an authorized EulerStream key. Do not post keys in chat.',hostSettings:'Hosting settings',providerError:'TikTok events blocked: provider key or permissions rejected.',topLikers:'Top likers',supporters:'Supporters',likes:'likes',coins:'coins',welcome:'WELCOME',newViewers:'New viewers',waitingHint:'Answer to join the quiz',rankRule:'Rank: answers · likes add points',likeRule:'10 likes = 1 point',spotlightSetting:'One-minute community portrait spotlight',thankYou:'THANK YOU',spotlightTimer:'Portrait spotlight',panelListen:'Listen / mute this panel only',refreshOutputs:'Refresh live output',refreshSent:'Refresh sent to live outputs. Match state preserved.',numbers:'Numbers only',mixed:'Mixed quiz',titleNumbers:'Math Duel LIVE',titleMixed:'Quiz & Math LIVE',gameTab:'Comment game',liveTab:'TikTok LIVE',audioTab:'Audio',studioTab:'LIVE Studio',languageTab:'Languages',testTab:'Tests',autosaved:'Changes are saved automatically.',questionDuration:'Time per question (applies to the next question)',automaticTime:'Automatic (30 seconds)',broadcastAudio:'Live output audio',voice:'Enable narration on the live output',outputVolume:'Live output volume',panelAudio:'Panel monitoring · this device only',noEcho:'This panel is muted by default. The live output keeps playing.',monitor:'Listen to narration on this panel',monitorVolume:'Panel monitoring volume',panelMuted:'Panel muted · live output unchanged',panelListening:'Panel monitoring enabled',studioIntro:'Add a Link / Browser source using this display URL.',openOutput:'Open live output',sourceSize:'Source size',sourcePosition:'Position X / Y',crop:'Crop (all sides)',fit:'Scale mode',fitContain:'Fit to screen · keep aspect ratio',studioReset:'Source: 1080 × 1920, crop 0, Fit to screen. Stream in portrait 1080p at 30 FPS; use High quality and 4,500–6,000 kbps if supported by your connection. Avoid capturing a zoomed browser window or resizing a low-resolution source.',studioAudio:'Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.',studioPreview:'Muted output preview'});
+ Object.assign(labels.fa,{bankTab:'بانک سؤال‌ها',saveQuestions:'ذخیرهٔ سابقهٔ سؤال‌ها',bankSaving:'در حال ذخیرهٔ سابقه…',bankSaved:'سابقهٔ سؤال‌ها ذخیره شد',bankTotal:'تعداد سؤال‌های یکتای بانک',bankRemaining:'سؤال‌های استفاده‌نشدهٔ باقی‌مانده',bankStorage:'محل ذخیرهٔ سابقه',bankDurable:'سابقهٔ خصوصی ابری · ثبت سؤال‌ها پیش از استفاده',bankLocal:'فایل سرور',bankSyncing:'در حال هماهنگی سابقه؛ سؤال تازه منتظر می‌ماند',bankError:'ذخیرهٔ ابری موقتاً در دسترس نیست؛ تلاش دوباره خودکار است',bankNote:'بانک همراه برنامه ذخیره می‌شود. سؤال‌های مصرف‌شده بعد از دور جدید و بازنشانی تکرار نمی‌شوند. سابقهٔ ابری در صورت تعویض سرور هم محافظت می‌کند؛ برخی سؤال‌های رزروشده ممکن است پس از راه‌اندازی مجدد کنار گذاشته شوند. بانک تمام‌شده از اول پخش نمی‌شود.',bankLastSaved:'آخرین ذخیره',syncing:'در حال ذخیرهٔ سابقهٔ سؤال‌ها',durationSaved:'زمان دور ذخیره شد',durationSaving:'در حال ذخیره…',durationInvalid:'یک عدد صحیح از ۳۰ تا ۳۶۰۰ ثانیه وارد کنید.',durationHelp:'تغییر زمان خودکار ذخیره می‌شود. زمان سپری‌شده و امتیازها حفظ می‌شوند؛ زمان کوتاه‌تر می‌تواند دور جاری را تمام کند.',finishRound:'پایان دور / جدول امتیازها',next:'اعلام پاسخ / سؤال بعد',reveal:'اعلام پاسخ',liveOnlyHelp:'خروجی لایو فقط فعالیت کاربران واقعی را نشان می‌دهد؛ نمونه‌های تمرینی فقط در پنل هستند.',hostLiveHelp:'در لایو حضور داشته باشید و زنده با کاربران صحبت کنید؛ خروجی خودکار به‌تنهایی تضمین نمایش یا درآمدزایی نیست.',roundResults:'نتیجهٔ دور',noLiveAnswers:'در این دور پاسخ واقعی ثبت نشد',liveEmpty:'منتظر فعالیت واقعی کاربران',arrivalX:'موقعیت افقی · چپ / راست',arrivalY:'موقعیت عمودی · بالا / پایین',positionHelp:'اسلایدرها را حرکت دهید یا حباب پیش‌نمایش را بکشید؛ موقعیت خودکار ذخیره می‌شود.',positionPreview:'پیش‌نمایش',positionReset:'بازنشانی موقعیت حباب',arrivalSize:'اندازهٔ حباب تازه‌وارد',arrivalMotion:'جهت ورود حباب',motionUp:'رو به بالا',motionLeft:'رو به بالا و چپ',motionRight:'رو به بالا و راست',motionNone:'بدون حرکت',arrivalSide:'جایگذاری سریع در کنار صفحه',arrivalLeft:'سمت چپ',arrivalRight:'سمت راست',voiceBackupHelp:'صدای اصلی از سهمیهٔ موجود استفاده می‌کند. هنگام خطا یا پایان سهمیه، صدای پشتیبان داخلی ادامه می‌دهد؛ جنس صدای پشتیبان متفاوت است.',providerHelp:'اگر سرویس رویدادها دسترسی را رد کرد، کلید مجاز EulerStream را در Secrets هاست با نام SIGN_API_KEY ثبت کنید؛ کلید را در چت نفرستید.',hostSettings:'تنظیمات هاست',providerError:'رویدادهای تیک‌تاک مسدودند: کلید یا مجوز سرویس پذیرفته نشده است.',topLikers:'لایکرهای برتر',supporters:'حامی‌ها',likes:'لایک',coins:'کوین',welcome:'خوش آمدی',newViewers:'تازه‌واردها',waitingHint:'برای ورود به جدول، جواب بده',rankRule:'رتبه: جواب‌ها · لایک امتیاز دارد',likeRule:'هر ۱۰ لایک = ۱ پوینت',spotlightSetting:'نمایش برجستهٔ عکس برای یک دقیقه',thankYou:'سپاسگزاریم',spotlightTimer:'نمایش ویژهٔ عکس',panelListen:'شنیدن / میوت فقط همین پنل',refreshOutputs:'رفرش خروجی لایو',refreshSent:'فرمان رفرش به نمایشگرها ارسال شد؛ مسابقه حفظ می‌شود.',numbers:'فقط اعداد',mixed:'میکس',titleNumbers:'دوئل ریاضی لایو',titleMixed:'ریاضی و دانستنی‌ها',gameTab:'بازی با کامنت‌ها',liveTab:'اتصال لایو',audioTab:'صدا',studioTab:'LIVE Studio',languageTab:'زبان‌ها',testTab:'آزمایش',autosaved:'تغییرات به‌صورت خودکار ذخیره می‌شوند.',questionDuration:'زمان هر سؤال (از سؤال بعد)',automaticTime:'خودکار (۳۰ ثانیه)',broadcastAudio:'صدای خروجی لایو',voice:'پخش گوینده در خروجی لایو',outputVolume:'بلندی صدای خروجی لایو',panelAudio:'شنیدن در پنل · فقط همین دستگاه',noEcho:'صدای این پنل پیش‌فرض میوت است؛ صدای خروجی لایو ادامه دارد.',monitor:'صدای گوینده را در این پنل هم بشنوم',monitorVolume:'بلندی صدای مانیتور پنل',panelMuted:'پنل میوت است · صدای خروجی تغییر نکرد',panelListening:'صدای مانیتور پنل فعال است',studioIntro:'این لینک را به منبع Link / Browser اضافه کنید.',openOutput:'بازکردن خروجی لایو',sourceSize:'اندازهٔ منبع',sourcePosition:'موقعیت X / Y',crop:'برش از همهٔ طرف‌ها',fit:'حالت اندازه‌گذاری',fitContain:'Fit to screen · حفظ نسبت تصویر',studioReset:'منبع: ۱۰۸۰ × ۱۹۲۰، برش صفر، Fit to screen. پخش عمودی 1080p و ۳۰ فریم؛ کیفیت High و بیت‌ریت ۴۵۰۰ تا ۶۰۰۰ در صورت پشتیبانی اتصال. صفحهٔ مرورگر زوم‌شده یا منبع کم‌وضوح را بزرگ نکنید.',studioAudio:'صدای منبع مرورگر را دریافت کنید؛ مانیتور پنل میوت باشد تا صدا دوبار پخش نشود.',studioPreview:'پیش‌نمایش بی‌صدای خروجی'});
+-const mutedPreview=screen&&new URLSearchParams(location.search).get('mute')==='1';let monitorOn=false,monitorVolume=.5;try{monitorOn=localStorage.getItem('crown-panel-monitor')==='true';monitorVolume=Number(localStorage.getItem('crown-panel-volume')||'.5')}catch{}
++const outputDemo=screen&&new URLSearchParams(location.search).get('demo')==='1';
++const mutedPreview=outputDemo||(screen&&new URLSearchParams(location.search).get('mute')==='1');let monitorOn=false,monitorVolume=.5;try{monitorOn=localStorage.getItem('crown-panel-monitor')==='true';monitorVolume=Number(localStorage.getItem('crown-panel-volume')||'.5')}catch{}
+ let blockedAudio=false,refreshRequestId='';
+ let socket,authed=false,latest=null,received=0,retry,savedHost=false,audioEnabled=screen?!mutedPreview:monitorOn,audio=null,activeVoiceId='',seenVoice=new Set();const language=()=>screen?(latest?.language||'en'):panelLang,t=k=>labels[language()][k]||k,fmt=n=>Math.max(0,Math.ceil(n)).toLocaleString(language()==='fa'?'fa-IR':'en-US'),clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return fmt(Math.floor(n/60))+':'+String(n%60).padStart(2,'0')};$('screenUrl').value=location.origin+'/fun/screen?v=118';$('panelLanguage').value=panelLang;$('panelMonitor').checked=monitorOn;$('monitorVolume').value=Math.round(monitorVolume*100);$('openOutput').href=$('screenUrl').value;
+ const displaySettings=['questionBreak','likePortraitSize','giftPortraitSize','answerFrameSeconds','winnerFrameSeconds','arrivalSeconds'];
+@@ -88,10 +89,12 @@ Object.assign(labels.fa,{
+  positionHelp:'پروفایل زیر جواب‌ها می‌ماند. جای افقی و فاصلهٔ حرکت آن از پایین را تنظیم کن.',
+ });
+ Object.assign(labels.en,{
++ openOutputDemo:'Open demo on the LIVE output',outputDemoTitle:'LIVE output demo · 9:16',
+  audienceDemoTitle:'Audience display demo',audienceDemoHelp:'Simulated events in this panel only.',
+  audienceDemoBelow:'Below the answers',demoArrival:'New viewer',demoGift:'Gift',demoLike:'Like',demoLike500:'500 likes',demoLike1000:'1,000 likes',
+ });
+ Object.assign(labels.fa,{
++ openOutputDemo:'باز کردن دیمو روی خروجی لایو',outputDemoTitle:'دیموی خروجی لایو · ۹:۱۶',
+  audienceDemoTitle:'دیموی نمایش بیننده‌ها',audienceDemoHelp:'رویداد آزمایشی فقط در این پنل نمایش داده می‌شود.',
+  audienceDemoBelow:'زیر جواب‌ها',demoArrival:'تازه‌وارد',demoGift:'گیفت',demoLike:'لایک',demoLike500:'۵۰۰ لایک',demoLike1000:'۱۰۰۰ لایک',
+ });
+@@ -165,7 +168,9 @@ let audienceDemoTimers=[];
+ function playAudienceDemo(kind){
+  audienceDemoTimers.forEach(clearTimeout);
+  audienceDemoTimers=[];
+- const arrival=$('demoArrivalCard'),spotlight=$('demoSpotlightCard'),like=$('demoSmallLike');
++ const arrival=$(outputDemo?'arrivalBanner':'demoArrivalCard');
++ const spotlight=$(outputDemo?'spotlightCard':'demoSpotlightCard'),like=$('demoSmallLike');
++ if(outputDemo&&latest)renderQuizShow(latest,{row,fmt,language,t});
+  renderArrival(null,arrival);
+  renderSpotlight(null,spotlight);
+  like.hidden=true;
+@@ -177,12 +182,16 @@ function playAudienceDemo(kind){
+   const seconds=Math.min(30,Math.max(2,Number($('arrivalSeconds').value)||10));
+   arrival.dataset.appearance=$('arrivalAppearance').value;
+   arrival.dataset.motion=$('arrivalMotion').value;
++  if(outputDemo)document.body.dataset.arrivalMotion=arrival.dataset.motion;
+   arrival.style.setProperty('--bubble-scale',String(Number($('arrivalSize').value)/100));
+   arrival.style.setProperty('--arrival-x',$('arrivalX').value+'%');
+   arrival.style.setProperty('--arrival-rise',String(Number($('arrivalY').value)/100));
+   renderArrival({id,person,fading:false},arrival);
+   finish(600+seconds*1000,()=>arrival.classList.add('arrival-fading'));
+   finish(1400+seconds*1000,()=>renderArrival(null,arrival));
++ }else if(kind==='like'&&outputDemo&&latest){
++  renderQuizShow({...latest,community:{likers:[{...person,likes:125,likePoints:12}],supporters:[]}},{row,fmt,language,t});
++  finish(4000,()=>renderQuizShow(latest,{row,fmt,language,t}));
+  }else if(kind==='like'){
+   const portrait=row('','',person).querySelector('.player-avatar');
+   const label=document.createElement('strong');
+@@ -267,7 +276,20 @@ function drainVoice(){
+ 
+ function setMonitor(enabled){monitorOn=enabled;audioEnabled=enabled;blockedAudio=false;$('panelMonitor').checked=enabled;try{localStorage.setItem('crown-panel-monitor',String(enabled))}catch{}if(!enabled)clearPlayback();$('voiceStatus').textContent=t(enabled?'panelListening':'panelMuted');if(enabled&&latest?.voice)playVoice(latest.voice)}
+ function selectSettingsTab(name,focus=false){if(name==='arrival')requestAnimationFrame(()=>layoutArrival());document.body.dataset.settingsTab=name;if(!['game','live','audio','studio','language','test','bank','profiles','arrival'].includes(name))name='game';for(const b of document.querySelectorAll('[data-settings]')){const active=b.dataset.settings===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.getAttribute('aria-controls')).hidden=!active;if(active&&focus)b.focus()}if(name==='studio'&&!screen){const frame=$('studioPreview');if(!frame.getAttribute('src'))frame.src=frame.dataset.src}try{localStorage.setItem('crown-settings-tab',name)}catch{}}
+-function fitOutput(){if(!screen)return;const scale=Math.min(innerWidth/1080,innerHeight/1920),canvas=document.querySelector('main'),dpr=devicePixelRatio||1;canvas.style.setProperty('--output-scale',String(scale));canvas.style.zoom=String(scale);canvas.style.transform='none';canvas.style.left=(Math.round((innerWidth-1080*scale)/2*dpr)/dpr/scale)+'px';canvas.style.top=(Math.round((innerHeight-1920*scale)/2*dpr)/dpr/scale)+'px';}
++function fitOutput(){
++ if(!screen)return;
++ const viewportWidth=Math.min(innerWidth,document.documentElement.clientWidth||innerWidth);
++ const toolsHeight=outputDemo?$('outputDemoTools').offsetHeight:0;
++ const stageHeight=Math.max(1,innerHeight-toolsHeight);
++ const scale=Math.min(viewportWidth/1080,stageHeight/1920);
++ const canvas=$('broadcast'),dpr=devicePixelRatio||1;
++ canvas.style.setProperty('--output-scale',String(scale));
++ canvas.style.zoom=String(scale);
++ canvas.style.transform='none';
++ canvas.style.left=(Math.round((viewportWidth-1080*scale)/2*dpr)/dpr/scale)+'px';
++ canvas.style.top=(Math.round((stageHeight-1920*scale)/2*dpr)/dpr/scale)+'px';
++}
++
+ function renderHostScript(s){
+  $('quizBot').checked=s.quizBot;
+  $('quizBotStatus').textContent=s.quizBot?t(s.botPaused||s.phase==='ready'?'quizBotWaiting':'quizBotActive'):'';
+@@ -321,6 +343,36 @@ function tick(){if(!latest)return;if(latest.liveEnded){$('nextQuestionStatus').t
+  if(left<=0){card.hidden=true;document.body.classList.remove('showing-spotlight');}
+  else if(latest.spotlight.kind==='support')card.dataset.face=left<=2000?'gift':'profile';
+ }const delta=latest.phase==='playing'?performance.now()-received:0;$('roundTime').textContent=clock(latest.remaining-delta);const q=Math.max(0,latest.questionRemaining-delta);$('seconds').textContent=latest.phase==='playing'?fmt(q/1000):latest.phase==='reveal'?(breakSeconds??'—'):t(latest.phase);$('progress').max=latest.questionSeconds*1000;$('progress').value=q;if(latest.phase==='finished'&&latest.auto&&latest.nextRoundRemaining!==null)$('nextRoundSeconds').textContent=String(Math.ceil(Math.max(0,latest.nextRoundRemaining-(performance.now()-received))/1000));document.body.dataset.timerTone=q>latest.questionSeconds*500?'green':q>latest.questionSeconds*200?'yellow':'red';}
++async function loadOutputDemo(){
++ const controls=$('outputDemoTools');
++ const buttons=controls.querySelectorAll('button');
++ buttons.forEach(button=>button.disabled=true);
++ let state={};
++ try{
++  const response=await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(6000)});
++  if(response.ok)state=(await response.json()).state?.fun?.math81||{};
++ }catch{}
++ const fa=new URLSearchParams(location.search).get('lang')==='fa'||state.language==='fa';
++ const demo={
++  ...state,
++  language:fa?'fa':'en',phase:'playing',liveEnded:false,serial:1,round:1,kind:'general',category:'afghanistan',
++  question:fa?'در نسخهٔ نمایشی، بند امیر در کدام ولایت است؟':'Demo question: Which province is Band-e Amir in?',
++  options:fa?['بامیان','غور','بلخ','کاپیسا']:['Bamyan','Ghor','Balkh','Kapisa'],
++  reveal:null,lastAnswer:null,celebration:null,spotlight:null,arrival:null,voice:null,voiceEnabled:false,
++  waiting:[],responses:[],choices:[],players:[],community:{likers:[],supporters:[]},
++  leaderboards:{match:[],daily:[],monthly:[]},questionDuration:30,questionSeconds:30,questionRemaining:30000,
++  arrivalX:state.arrivalX??100,arrivalY:state.arrivalY??65,arrivalSide:state.arrivalSide||'right',
++  arrivalSize:state.arrivalSize??100,arrivalSeconds:state.arrivalSeconds??10,
++  arrivalMotion:state.arrivalMotion||'up',arrivalAppearance:state.arrivalAppearance||'ring',
++  giftPortraitSize:state.giftPortraitSize??160,likePortraitSize:state.likePortraitSize??140,
++  seconds:180,remaining:180000,questionCount:state.questionCount??0,usedCount:0,
++ };
++ render(demo);
++ buttons.forEach(button=>button.disabled=false);
++ fitOutput();
++ const first=new URLSearchParams(location.search).get('event');
++ if(['arrival','gift','like','500','1000'].includes(first))playAudienceDemo(first);
++}
+ function connect(){clearTimeout(retry);socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/relay?client=math105');socket.onopen=()=>{$('connection').textContent=t('connected');if(!screen)socket.send(JSON.stringify({type:'mathPanelAccess'}))};socket.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.type==='sceneState'){if(d.state?.fun?.math81)render(d.state.fun.math81);if(!savedHost&&d.state?.liveHost){$('host').value=d.state.liveHost;savedHost=true}}if(d.type==='mathPanelOK'){authed=true;disabled();$('message').textContent=t('success')}if(d.type==='error'||d.type==='uiError')$('message').textContent=d.message||'Command failed';if(d.type==='mathDisplayRefresh'&&screen){location.reload();return}if(d.type==='uiAck'&&d.id===historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=t('bankSaved');}if(d.type==='uiError'&&d.id===historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=d.message||t('bankError');}if(d.type==='uiAck'&&d.id===durationSaveId){$('durationSaveStatus').textContent=t('durationSaved')+' · '+String(durationSaveValue)+' '+t('seconds');durationSaveId='';durationSaveValue=null;}if(d.type==='uiError'&&d.id===durationSaveId){durationSaveId='';durationSaveValue=null;$('durationSaveStatus').textContent=d.message||'Save failed';}if(d.type==='uiAck'&&d.id===refreshRequestId){$('refreshOutputs').disabled=false;$('message').textContent=t('refreshSent');refreshRequestId='';}if(d.type==='bridgeStatus'){const message=d.code==='PROVIDER_AUTH_REQUIRED'?t('providerError'):panelLang==='en'?({idle:'TikTok LIVE not connected',connected:'TikTok LIVE connected',connecting:'Connecting to TikTok LIVE…',disconnected:'TikTok LIVE disconnected',error:'TikTok connection failed: '+(d.code||'check account')})[d.state]||d.state:d.message;$('liveStatus').textContent=message;$('liveEventHealth').textContent=message;$('liveEventHealth').dataset.state=d.state;}if(d.type==='refreshDisplay'&&d.renderVersion!=='castle80'&&(!d.target||screen))location.reload()};socket.onclose=()=>{if(historySaveId){historySaveId='';$('saveQuestions').disabled=false;$('bankSaveStatus').textContent=t('offline');}if(durationSaveId){durationSaveId='';durationSaveValue=null;$('durationSaveStatus').textContent=t('offline');}authed=false;disabled();$('connection').textContent=t('offline');retry=setTimeout(connect,2500)};socket.onerror=()=>socket.close()}
+ for(const key of displaySettings)$(key).onchange=()=>{
+  const input=$(key);
+@@ -334,6 +386,14 @@ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{if(b.datase
+ $('testJoin').onclick=()=>openAudienceDemo('arrival');
+ $('testThanks').onclick=()=>openAudienceDemo('gift');
+ $('testLike').onclick=()=>openAudienceDemo('500');
+-$('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=()=>setMonitor($('panelMonitor').checked);$('screenAudioUnlock').onclick=()=>{$('screenAudioUnlock').hidden=true;blockedAudio=false;audioEnabled=!mutedPreview;if(latest?.voice)playVoice(latest.voice)};$('monitorVolume').oninput=()=>{monitorVolume=Number($('monitorVolume').value)/100;$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio&&!screen)audio.volume=monitorVolume;try{localStorage.setItem('crown-panel-volume',String(monitorVolume))}catch{}};$('outputVolume').oninput=()=>{$('outputVolumeValue').textContent=$('outputVolume').value+'%'};$('outputVolume').onchange=()=>control('outputVolume',Number($('outputVolume').value)/100);$('questionDuration').onchange=()=>control('questionDuration',Number($('questionDuration').value));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>control('questionMode',b.dataset.mode));document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>selectSettingsTab(b.dataset.settings));for(const list of document.querySelectorAll('[role=tablist]'))list.addEventListener('keydown',e=>{const tabs=[...list.querySelectorAll('[role=tab]')];const i=tabs.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()});$('refreshOutputs').onclick=()=>{refreshRequestId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathRefresh',id:refreshRequestId}))$('refreshOutputs').disabled=true;};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('screenUrl').value);$('message').textContent=t('saved')}catch{$('screenUrl').select()}};let initialTab='game';try{initialTab=localStorage.getItem('crown-settings-tab')||'game'}catch{}selectSettingsTab(initialTab);translate();if(!screen)$('voiceStatus').textContent=t(monitorOn?'panelListening':'panelMuted');disabled();fitOutput();addEventListener('resize',fitOutput);connect();setInterval(tick,150);
++$('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=()=>setMonitor($('panelMonitor').checked);$('screenAudioUnlock').onclick=()=>{$('screenAudioUnlock').hidden=true;blockedAudio=false;audioEnabled=!mutedPreview;if(latest?.voice)playVoice(latest.voice)};$('monitorVolume').oninput=()=>{monitorVolume=Number($('monitorVolume').value)/100;$('monitorVolumeValue').textContent=Math.round(monitorVolume*100)+'%';if(audio&&!screen)audio.volume=monitorVolume;try{localStorage.setItem('crown-panel-volume',String(monitorVolume))}catch{}};$('outputVolume').oninput=()=>{$('outputVolumeValue').textContent=$('outputVolume').value+'%'};$('outputVolume').onchange=()=>control('outputVolume',Number($('outputVolume').value)/100);$('questionDuration').onchange=()=>control('questionDuration',Number($('questionDuration').value));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>control('questionMode',b.dataset.mode));document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>selectSettingsTab(b.dataset.settings));for(const list of document.querySelectorAll('[role=tablist]'))list.addEventListener('keydown',e=>{const tabs=[...list.querySelectorAll('[role=tab]')];const i=tabs.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()});$('refreshOutputs').onclick=()=>{refreshRequestId=crypto.randomUUID();if(send({type:'uiCommand',command:'mathRefresh',id:refreshRequestId}))$('refreshOutputs').disabled=true;};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('screenUrl').value);$('message').textContent=t('saved')}catch{$('screenUrl').select()}};let initialTab='game';try{initialTab=localStorage.getItem('crown-settings-tab')||'game'}catch{}selectSettingsTab(initialTab);translate();if(!screen)$('voiceStatus').textContent=t(monitorOn?'panelListening':'panelMuted');disabled();fitOutput();addEventListener('resize',fitOutput);
++if(outputDemo){
++ $('outputDemoTools').hidden=false;
++ fitOutput();
++ loadOutputDemo();
++}else{
++ connect();
++ setInterval(tick,150);
++}
+ 
+ installArrivalPositionControls();addEventListener('resize',()=>layoutArrival());
+diff --git a/public/math-duel.html b/public/math-duel.html
+index 2fb2016..52ea799 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=142"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=143"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <div id="liveActivityLane"><section id="spotlightCard" hidden></section><div id="showArrivals"><div id="arrivalBanner" dir="auto" hidden role="status" aria-live="polite"></div></div></div><section id="showCommunity" aria-label="Live audience activity"><div class="community-group"><h3 id="showLikersTitle">TOP LIKERS</h3><div id="showLikers"></div></div><div class="community-group"><h3 id="showSupportersTitle">GIFTS</h3><div id="showSupporters"></div></div></section><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -40,7 +40,7 @@
+ <label class="setting-field"><span data-t="giftPortraitSize">Gift profile size (%)</span><input id="giftPortraitSize" type="range" min="100" max="180" value="160"></label>
+ <p class="setting-note" data-t="providerHelp"></p><a href="https://huggingface.co/spaces/afgtakrun/live-crown-52/settings" target="_blank" rel="noopener" data-t="hostSettings">Hosting settings</a><p data-t="countryHelp"></p></section><section id="settings-arrival" role="tabpanel" aria-labelledby="tab-arrival" class="settings-page" hidden><h3 data-t="arrivalTab">New viewer display</h3>
+ <div class="audience-demo">
+-  <h4 data-t="audienceDemoTitle">Audience display demo</h4>
++  <h4 data-t="audienceDemoTitle">Audience display demo</h4><a class="button" href="/fun/screen?v=143&amp;demo=1&amp;event=arrival" target="_blank" rel="noopener" data-t="openOutputDemo">Open demo on the LIVE output</a>
+   <div class="audience-demo-buttons" role="group" aria-labelledby="audienceDemoHint">
+     <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
+     <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
+@@ -65,4 +65,15 @@
+ <section id="settings-studio" role="tabpanel" aria-labelledby="tab-studio" class="settings-page" hidden><h3 data-t="studioTab">LIVE Studio</h3><p data-t="studioIntro">Add a Link / Browser source using this display URL.</p><input id="screenUrl" readonly aria-label="Live screen URL"><div class="actions"><button id="copy" data-t="copy">Copy display link</button><button id="refreshOutputs" data-t="refreshOutputs">Refresh live output</button><a id="openOutput" target="_blank" rel="noopener" class="button-link" data-t="openOutput">Open live output</a></div><div class="studio-spec"><span data-t="sourceSize">Source size</span><b>1080 × 1920</b><span data-t="sourcePosition">Position X / Y</span><b>0 / 0</b><span data-t="crop">Crop (all sides)</span><b>0</b><span data-t="fit">Scale mode</span><b data-t="fitContain">Fit to screen · keep aspect ratio</b></div><p class="setting-note" data-t="studioReset">For an existing source, reset its crop / transform, set 1080 × 1920, then Fit to screen. Avoid Fill / Stretch.</p><p data-t="studioAudio">Capture audio from the browser source. Keep panel monitoring muted to prevent a second copy.</p><p data-t="studioPreview">Muted output preview</p><div class="studio-preview"><iframe id="studioPreview" title="Muted live output preview" loading="lazy" tabindex="-1" data-src="/fun/screen?v=105&amp;preview=1&amp;mute=1"></iframe></div></section>
+ <section id="settings-language" role="tabpanel" aria-labelledby="tab-language" class="settings-page" hidden><h3 data-t="languageTab">Languages</h3><label class="setting-field"><span data-t="panelLanguage">Panel language</span><select id="panelLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label><label class="setting-field"><span data-t="outputLanguage">Live output & voice language</span><select id="outputLanguage"><option value="en">English</option><option value="fa">فارسی</option></select></label></section>
+ <section id="settings-bank" role="tabpanel" aria-labelledby="tab-bank" class="settings-page" hidden><h3 data-t="bankTab">Question bank</h3><dl class="bank-summary"><dt data-t="bankTotal"></dt><dd id="bankTotal"></dd><dt data-t="bankRemaining"></dt><dd id="bankRemaining"></dd><dt data-t="bankStorage"></dt><dd id="bankStorage"></dd><dt data-t="bankLastSaved"></dt><dd id="bankLastSaved"></dd></dl><button id="saveQuestions" data-t="saveQuestions">Save question history now</button><p id="bankSaveStatus" role="status"></p><p class="setting-note" data-t="bankNote"></p><a href="/question-bank-sources.html" target="_blank" rel="noopener">Sources / منابع</a></section><section id="settings-test" role="tabpanel" aria-labelledby="tab-test" class="settings-page" hidden><h3 data-t="testTab">Tests</h3><p data-t="test">Manual test · affects this match</p><form id="testForm"><input id="testName" placeholder="Viewer name" value="Test player" required><input id="testAnswer" placeholder="Numeric answer" inputmode="numeric" required><button data-t="testAnswer">Test answer</button></form><p data-t="countryHelp"></p><form id="countryForm"><input id="testCountry" placeholder="AFG / DE / USA / افغانستان" aria-label="Country comment" required><button data-t="countryTest">Test country comment</button></form><div class="actions"><button id="testJoin" data-t="testJoin">Test welcome</button><button id="testThanks" data-t="testThanks">Test appreciation</button><button id="testLike" data-t="testLike">Test thanks</button></div></section>
+-</div><p id="message" role="alert"></p></aside></main><script type="module" src="/math-duel-ui.mjs?v=142"></script></body></html>
+\ No newline at end of file
++</div><p id="message" role="alert"></p></aside></main>
++<nav id="outputDemoTools" hidden aria-labelledby="outputDemoTitle">
++ <strong id="outputDemoTitle" data-t="outputDemoTitle">LIVE output demo · 9:16</strong>
++ <div class="audience-demo-buttons">
++  <button type="button" data-audience-demo="arrival" data-t="demoArrival">New viewer</button>
++  <button type="button" data-audience-demo="gift" data-t="demoGift">Gift</button>
++  <button type="button" data-audience-demo="like" data-t="demoLike">Like</button>
++  <button type="button" data-audience-demo="500" data-t="demoLike500">500 likes</button>
++  <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
++ </div>
++</nav>
++<script type="module" src="/math-duel-ui.mjs?v=143"></script></body></html>
+\ No newline at end of file
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index d0dbea3..07f8155 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1199,3 +1199,26 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ #demoArrivalCard .arrival-name { color: #c3ffed; font-size: 16px; }
+ #demoArrivalCard p { display: none; }
+ #demoSmallLike { margin-inline: 0 auto; direction: ltr; }
++
++#outputDemoTools:not([hidden]) {
++  position: fixed;
++  inset: auto 0 0;
++  display: grid;
++  justify-items: center;
++  gap: 6px;
++  padding: 8px 10px max(8px,env(safe-area-inset-bottom));
++  border-top: 1px solid #6f7fae;
++  color: #eef4ff;
++  background: #101629;
++  font: 14px/1.3 system-ui,sans-serif;
++}
++#outputDemoTools .audience-demo-buttons { justify-content: center; }
++#outputDemoTools button {
++  min-height: 36px;
++  padding: 5px 10px;
++  border: 1px solid #6f7fae;
++  border-radius: 8px;
++  background: #263a63;
++  color: #fff;
++  font: inherit;
++}
