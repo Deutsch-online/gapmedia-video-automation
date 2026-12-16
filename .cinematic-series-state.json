@@ -8397,7 +8397,282 @@
       "render_style": "pedro-mani-live-action-v1"
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-auto-einkaufstuete-v1",
+      "episode": 43,
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 8,
+      "series_name": "Pedro & Mani",
+      "series_version": "wg-alltag-v1",
+      "title_de": "Alle Einkaufstaschen sind zu Hause",
+      "title_fa": "تمام خریطه‌های خرید در خانه مانده",
+      "summary": "Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "cliffhanger": "A complete original comedy; tomorrow has a fresh everyday situation.",
+      "duration_seconds": 45,
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-auto-einkaufstuete-v1",
+      "setting_type": "shop",
+      "location_description": "A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.",
+      "visual_hook": "Open immediately on Pedro physically handling shopping bag as the everyday problem becomes visible.",
+      "everyday_problem": "Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "practical_resolution": "The couple face the situation together and end with a connected playful reversal: Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "marta_goal": "Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "marta_decision": "Pedro makes one visible practical decision involving shopping bag, melon, bread loaf in this situation: Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "visual_payoff": "Pedro reacts with a final visible object gesture connected to the opening problem: Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "creative_review": {
+        "previous_weakness_addressed": "Keep original photoreal adult identities, two distinct calm voices and short single-sentence dialogue with a prepared semantic timing alternative.",
+        "visible_comic_action": "Show the real named objects with deliberate hand contact and three coherent compositions in a fresh setting: Pedro tries to avoid buying another bag because they own many at home, then faces the impossibility of carrying the groceries.",
+        "next_experiment": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+        "daily_evidence_review": {
+          "day": "2026-12-16",
+          "status": "available",
+          "selected_test": {
+            "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+            "measure": "Same-age views, shares and comments; watch time only when verified",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "derived_keyframes": {
+        "p-close": {
+          "source_group": "p-action",
+          "crop": [
+            0.05,
+            0,
+            0.95,
+            0.9
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Eine Tüte bitte.",
+          "fa": "یک خریطه لطفاً.",
+          "scene": "One visible human character pedro in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping bag",
+            "melon",
+            "bread loaf"
+          ],
+          "object_action": "Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping bag",
+          "demonstration": "Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Wir haben doch genug.",
+          "fa": "ما که به اندازه کافی داریم.",
+          "scene": "One visible human character mani in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping basket",
+            "smartphone"
+          ],
+          "object_action": "Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping basket",
+          "demonstration": "Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Alle sind zu Hause.",
+          "fa": "همه در خانه هستند.",
+          "scene": "One visible human character pedro in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping bag",
+            "melon",
+            "bread loaf"
+          ],
+          "object_action": "Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "melon",
+          "demonstration": "Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Dann keine neue.",
+          "fa": "پس خریطه تازه نگیریم.",
+          "scene": "One visible human character mani in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping basket",
+            "smartphone"
+          ],
+          "object_action": "Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Ich trage einfach alles.",
+          "fa": "خودم همه را می‌برم.",
+          "scene": "One visible human character pedro in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Pedro gently lifts and examines the bread loaf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the bread loaf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping bag",
+            "melon",
+            "bread loaf"
+          ],
+          "object_action": "Pedro gently lifts and examines the bread loaf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "bread loaf",
+          "demonstration": "Pedro gently lifts and examines the bread loaf. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Auch die Melone?",
+          "fa": "تربوز را هم؟",
+          "scene": "One visible human character mani in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping basket",
+            "smartphone"
+          ],
+          "object_action": "Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping basket",
+          "demonstration": "Mani opens the shopping basket with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Die rollt allein.",
+          "fa": "آن خودش قل می‌خورد.",
+          "scene": "One visible human character pedro in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping bag",
+            "melon",
+            "bread loaf"
+          ],
+          "object_action": "Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "shopping bag",
+          "demonstration": "Pedro opens the shopping bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Bis zur nächsten Kreuzung?",
+          "fa": "تا چهارراه بعدی؟",
+          "scene": "One visible human character mani in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping basket",
+            "smartphone"
+          ],
+          "object_action": "Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Mani checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann doch die Tüte!",
+          "fa": "پس همان خریطه را بگیریم!",
+          "scene": "One visible human character pedro in the same A real supermarket packing counter away from the checkout queue; no cashier or other customer in frame.. The friend is off camera. Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-einkaufstuete-v1",
+          "visible_objects": [
+            "shopping bag",
+            "melon",
+            "bread loaf"
+          ],
+          "object_action": "Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "melon",
+          "demonstration": "Pedro gently lifts and examines the melon. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        }
+      ],
+      "timing_alternatives": {
+        "0": {
+          "original_de": "Eine Tüte bitte.",
+          "de": "Eine Tüte.",
+          "fa": "یک خریطه لطفاً."
+        },
+        "1": {
+          "original_de": "Wir haben doch genug.",
+          "de": "Wir haben genug.",
+          "fa": "ما که به اندازه کافی داریم."
+        },
+        "2": {
+          "original_de": "Alle sind zu Hause.",
+          "de": "Alle zu Hause.",
+          "fa": "همه در خانه هستند."
+        },
+        "3": {
+          "original_de": "Dann keine neue.",
+          "de": "Keine neue.",
+          "fa": "پس خریطه تازه نگیریم."
+        },
+        "4": {
+          "original_de": "Ich trage einfach alles.",
+          "de": "Ich trage alles.",
+          "fa": "خودم همه را می‌برم."
+        },
+        "7": {
+          "original_de": "Bis zur nächsten Kreuzung?",
+          "de": "Bis zur Kreuzung?",
+          "fa": "تا چهارراه بعدی؟"
+        },
+        "8": {
+          "original_de": "Dann doch die Tüte!",
+          "de": "Doch die Tüte!",
+          "fa": "پس همان خریطه را بگیریم!"
+        }
+      },
+      "story_provider": "daily-original-reserve-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1"
+    },
+    "date": "2026-12-16",
+    "status": "render-failed",
+    "time_budget_blocked": true,
+    "budget_reason": "full-episode forecast does not fit"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -8473,7 +8748,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-15T10:45:55.032150+00:00",
+    "checked_at": "2026-12-16T07:31:56.095229+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -8482,7 +8757,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 2400.0,
+    "remaining_seconds": 810.421073,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -8586,27 +8861,27 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "attempted": true,
-    "checked_at": "2026-12-15T10:45:50.746564+00:00",
+    "checked_at": "2026-12-16T07:31:52.916023+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
     "experiments": [
       {
-        "change": "visually engaging, culturally relevant prop in the first 3 seconds",
-        "measure": "median watch ratio and share rate comparison",
-        "evidence": "hypothesis_not_proven"
+        "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+        "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+        "evidence": "proposed_test_not_proven"
       },
       {
-        "change": "captions placed in safe areas vs. random placement",
-        "measure": "completion rates and comments indicating understanding",
-        "evidence": "hypothesis_not_proven"
+        "change": "یک نمای عمل و یک نمای نزدیکِ شیء را متناوب کن؛ زیرنویس از صورت و شیء دور باشد و در ناحیهٔ امن بماند.",
+        "measure": "افت نگه‌داشت در کات‌ها و مقایسهٔ تکمیل در بازهٔ زمانی مشابه",
+        "evidence": "proposed_test_not_proven"
       },
       {
-        "change": "content with natural, spontaneous movements vs. static shots",
-        "measure": "engagement through likes, shares, and comments",
-        "evidence": "hypothesis_not_proven"
+        "change": "یک گرفتاری آشنا، دو تشدید کوتاه و یک نتیجهٔ شاد و کمیک دیدنی در همان ۴۵ ثانیه طراحی کن؛ هر بار فقط یک تغییر آزمایش شود.",
+        "measure": "نرخ تکمیل، اشتراک‌گذاری به ازای بازدید و بازخورد واقعی مخاطب",
+        "evidence": "test_against_matched_baseline"
       }
     ],
     "prior_post_observations": [
@@ -8614,7 +8889,7 @@
         "id": "7707919548778876192",
         "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
         "views": 928,
-        "relative_to_median": 1.4706814580031695
+        "relative_to_median": 1.4741858617950754
       }
     ],
     "missing": [
@@ -8622,8 +8897,8 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-15",
-      "checked_at": "2026-12-15T10:45:50.746626+00:00",
+      "day": "2026-12-16",
+      "checked_at": "2026-12-16T07:31:52.916089+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -8645,7 +8920,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-15T09:50:58.049000+00:00",
+    "source_updated_at": "2026-12-16T07:30:58.130000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -8660,9 +8935,9 @@
       "evidence": "proposed_test_not_proven"
     },
     "external_suggestion_not_applied": {
-      "change": "visually engaging, culturally relevant prop in the first 3 seconds",
-      "measure": "median watch ratio and share rate comparison",
-      "evidence": "hypothesis_not_proven"
+      "change": "در دو ثانیهٔ اول مشکل واقعی مارتا و شیء مرتبط را نشان بده؛ معرفی طولانی را حذف کن.",
+      "measure": "نگه‌داشت سه ثانیهٔ اول و نسبت زمان تماشا به طول ویدیو",
+      "evidence": "proposed_test_not_proven"
     }
   },
   "full_episode_admission": {
@@ -8682,30 +8957,37 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 2400.0,
-    "estimated_generation_units": 2000.7689423999984,
-    "required_units_with_headroom": 2300.7268343999986,
-    "admitted": true,
+    "available_units": 810.421073,
+    "estimated_generation_units": 2030.537976000001,
+    "required_units_with_headroom": 2327.188197600001,
+    "admitted": false,
     "image_bound": 55.19498519999997,
-    "video_bound": 210.0421079999998,
+    "video_bound": 213.3497784000001,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 269.9578920000002,
+    "final_request_headroom": 266.6502215999999,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-15",
-    "episode": 42,
-    "plan_sha": "6e5f77e764901f90ba6682713efa1073d11090f3a3d3303519b771bd9003a315",
+    "day": "2026-12-16",
+    "episode": 43,
+    "plan_sha": "bd56bf146419e36a43ff79f33da1fa22988e00d6ba513149561bcba2adcc45c2",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-15T09:50:58.049000+00:00",
+    "review_source_at": "2026-12-16T07:30:58.130000+00:00",
     "selected_test": {
       "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
       "measure": "Same-age views, shares and comments; watch time only when verified",
       "evidence": "proposed_test_not_proven"
     }
+  },
+  "quota_recovery": {
+    "date": "2026-12-16",
+    "kind": "included-quota",
+    "not_before": "2026-12-16T10:48:14.460000+00:00",
+    "reason": "Waiting for verified included quota",
+    "reset_verified": true
   }
 }
