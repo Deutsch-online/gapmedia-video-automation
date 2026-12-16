@@ -1,0 +1,25 @@
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1354,14 +1354,1 @@
+-  background:#080717;
+-}
+-.screen > .reference-live-viewport {
+-  position:fixed;
+-  display:block;
+-  z-index:3;
+-  box-sizing:border-box;
+-  border:0;
+-  margin:0;
+-  padding:0;
+-  background:#080717;
+-}
+-.screen > .reference-live-viewport[hidden],
+-.screen.live-ended > .reference-live-viewport { display:none; }
++}
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,1 +1,1 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=169"><link rel="stylesheet" href="/reference-audience.css?v=169"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=171"><link rel="stylesheet" href="/reference-audience.css?v=169"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
