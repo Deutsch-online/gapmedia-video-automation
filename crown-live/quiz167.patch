@@ -1,0 +1,208 @@
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -11,6 +11,7 @@
+ const pool=[];for(let a=2;a<=20;a++)for(let b=a;b<=20;b++)for(const op of ['×','+'])pool.push({id:`math:${a}:${op}:${b}`,en:`${a} ${op} ${b} = ?`,fa:`${a} ${op} ${b} = ?`,answer:op==='×'?a*b:a+b,spoken:`What is ${a} ${op==='×'?'times':'plus'} ${b}?`,kind:'math',enOptions:[],faOptions:[]});
+ const challenge=enlargeMathPools(challengePools(pool)),allMathPool=[...challenge.easy,...challenge.medium,...challenge.hard];
+ const featuredQuestions=[
++{"id":"studio-daily-launch-1","category":"afghanistan","en":"Which Afghan site has two giant niches in a sandstone cliff?","fa":"کدام محوطهٔ افغانستان دو طاق بزرگ در صخرهٔ ماسه‌سنگی دارد؟","enOptions":["Minaret of Jam","Herat Citadel","Bamyan Valley","Band-e Amir"],"faOptions":["منار جام","قلعهٔ اختیارالدین","درهٔ بامیان","بند امیر"],"answer":3,"source":"https://whc.unesco.org/en/list/208/"},{"id":"studio-daily-launch-2","category":"afghanistan","en":"The Minaret of Jam stands in which Afghan province?","fa":"منار جام در کدام ولایت افغانستان قرار دارد؟","enOptions":["Farah","Ghor","Bamyan","Herat"],"faOptions":["فراه","غور","بامیان","هرات"],"answer":2,"source":"https://whc.unesco.org/en/list/211/"},{"id":"studio-daily-launch-3","category":"afghanistan","en":"Which western Afghan city is associated with the Hari River valley?","fa":"کدام شهر غرب افغانستان با درهٔ هریرود پیوند دارد؟","enOptions":["Herat","Khost","Kunduz","Jalalabad"],"faOptions":["هرات","خوست","کندز","جلال‌آباد"],"answer":1,"source":"https://www.britannica.com/place/Herat-Afghanistan"},{"id":"studio-daily-launch-4","category":"afghanistan","en":"The Salang route north of Kabul crosses which mountain range?","fa":"مسیر سالنگ در شمال کابل از کدام رشته‌کوه می‌گذرد؟","enOptions":["Alps","Andes","Zagros","Hindu Kush"],"faOptions":["آلپ","آند","زاگرس","هندوکش"],"answer":4,"source":"https://www.britannica.com/place/Hindu-Kush"},{"id":"studio-daily-launch-5","category":"afghanistan","en":"Which country borders the far eastern end of the Wakhan Corridor?","fa":"انتهای شرقی دهلیز واخان با کدام کشور هم‌مرز است؟","enOptions":["Mongolia","Iran","China","Russia"],"faOptions":["مغولستان","ایران","چین","روسیه"],"answer":3,"source":"https://www.britannica.com/place/Wakhan"},{"id":"studio-daily-launch-6","category":"afghanistan","en":"The Ghaznavids took their name from which city?","fa":"غزنویان نام‌شان را از کدام شهر گرفته‌اند؟","enOptions":["Balkh","Ghazni","Ghor","Kabul"],"faOptions":["بلخ","غزنی","غور","کابل"],"answer":2,"source":"https://www.britannica.com/topic/Ghaznavid-dynasty"},{"id":"studio-daily-launch-7","category":"afghanistan","en":"Where was Ahmad Shah Durrani crowned in 1747?","fa":"احمدشاه درانی در سال ۱۷۴۷ میلادی در کدام شهر تاج‌گذاری کرد؟","enOptions":["Kandahar","Kabul","Bamyan","Herat"],"faOptions":["قندهار","کابل","بامیان","هرات"],"answer":1,"source":"https://www.britannica.com/biography/Ahmad-Shah-Durrani"},{"id":"studio-daily-launch-8","category":"world","en":"What sea is directly north of Turkey?","fa":"کدام دریا در شمال ترکیه است؟","enOptions":["Caspian Sea","Red Sea","Baltic Sea","Black Sea"],"faOptions":["دریای خزر","دریای سرخ","دریای بالتیک","دریای سیاه"],"answer":4,"source":"https://www.britannica.com/place/Black-Sea"},{"id":"studio-daily-launch-9","category":"world","en":"At what latitude is the equator?","fa":"عرض جغرافیایی خط استوا چند درجه است؟","enOptions":["66.5° south","90° north","0°","23.5° north"],"faOptions":["۶۶٫۵° جنوبی","۹۰° شمالی","۰°","۲۳٫۵° شمالی"],"answer":3,"source":"https://www.britannica.com/place/Equator"},{"id":"studio-daily-launch-10","category":"history","en":"How many scripts appear on the Rosetta Stone?","fa":"روی سنگ روزتا چند شیوهٔ نوشتاری دیده می‌شود؟","enOptions":["Five","Three","Two","Four"],"faOptions":["پنج","سه","دو","چهار"],"answer":2,"source":"https://www.britishmuseum.org/collection/object/Y_EA24"},{"id":"studio-daily-launch-11","category":"history","en":"Which volcano buried Pompeii in 79 CE?","fa":"کدام آتش‌فشان پمپئی را در سال ۷۹ میلادی دفن کرد؟","enOptions":["Vesuvius","Etna","Krakatoa","Fuji"],"faOptions":["وزوو","اتنا","کراکتوآ","فوجی"],"answer":1,"source":"https://whc.unesco.org/en/list/829/"},{"id":"studio-daily-launch-12","category":"physics","en":"What net force is needed to keep a puck moving at constant velocity on a frictionless level surface?","fa":"برای ادامهٔ حرکت با سرعت ثابت روی سطح صاف و بدون اصطکاک، نیروی خالص چقدر باید باشد؟","enOptions":["Equal to its weight","Always increasing","Equal to its speed","Zero"],"faOptions":["برابر وزن","همیشه رو به افزایش","برابر سرعت","صفر"],"answer":4,"source":"https://www.grc.nasa.gov/www/k-12/airplane/newton.html"},{"id":"studio-daily-launch-13","category":"physics","en":"What property lets you distinguish two instruments that play the same note at the same loudness?","fa":"دو ساز یک نُت را با بلندی یکسان می‌نوازند. کدام ویژگی آن‌ها را از هم متمایز می‌کند؟","enOptions":["Duration","Sound speed","Timbre","Pitch"],"faOptions":["مدت","سرعت صوت","رنگ صوت","زیر و بمی"],"answer":3,"source":"https://www.britannica.com/science/timbre"},{"id":"studio-daily-launch-14","category":"science","en":"On which planet does one rotation take longer than one orbit around the Sun?","fa":"گردش کدام سیاره به دور محور خود از گردش آن به دور آفتاب طولانی‌تر است؟","enOptions":["Jupiter","Venus","Mars","Earth"],"faOptions":["مشتری","زهره","مریخ","زمین"],"answer":2,"source":"https://science.nasa.gov/venus/facts/"},{"id":"studio-daily-launch-15","category":"science","en":"Which planet does Ganymede orbit?","fa":"گانیمد به دور کدام سیاره می‌چرخد؟","enOptions":["Jupiter","Saturn","Neptune","Uranus"],"faOptions":["مشتری","زحل","نپتون","اورانوس"],"answer":1,"source":"https://science.nasa.gov/jupiter/moons/ganymede/"},{"id":"studio-daily-launch-16","category":"nature","en":"What gas do plants take in to make sugars during photosynthesis?","fa":"گیاهان هنگام فتوسنتز برای ساختن قند کدام گاز را می‌گیرند؟","enOptions":["Helium","Nitrogen","Hydrogen","Carbon dioxide"],"faOptions":["هلیوم","نایتروجن","هایدروجن","دی‌اکسید کربن"],"answer":4,"source":"https://www.britannica.com/science/photosynthesis"},{"id":"studio-daily-launch-17","category":"nature","en":"What is the name for water vapor turning into liquid droplets?","fa":"تبدیل بخار آب به قطره‌های آب چه نام دارد؟","enOptions":["Infiltration","Runoff","Condensation","Evaporation"],"faOptions":["نفوذ","رواناب","میعان","تبخیر"],"answer":3,"source":"https://www.usgs.gov/water-science-school/science/water-cycle"},{"id":"studio-daily-launch-18","category":"general","en":"The label on a jar says NaCl. What is inside?","fa":"روی یک بوتل نوشته شده NaCl. چه چیزی داخل آن است؟","enOptions":["Vinegar","Table salt","Sugar","Baking soda"],"faOptions":["سرکه","نمک خوراکی","شکر","جوش شیرین"],"answer":2,"source":"https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride"},{"id":"studio-daily-launch-19","category":"general","en":"Which organ pushes oxygenated blood into the aorta?","fa":"کدام اندام خون اکسیجن‌دار را به آئورت می‌فرستد؟","enOptions":["Heart","Liver","Lung","Kidney"],"faOptions":["قلب","جگر","شش","گرده"],"answer":1,"source":"https://www.nhlbi.nih.gov/health/heart"},{"id":"studio-daily-launch-20","category":"story","en":"In a fable, a thirsty crow drops pebbles into a pitcher. What happens to the water level?","fa":"در حکایتی، زاغ تشنه سنگ‌ریزه در کوزه می‌اندازد. سطح آب چه می‌شود؟","enOptions":["It falls","It freezes","It disappears","It rises"],"faOptions":["پایین می‌رود","یخ می‌زند","ناپدید می‌شود","بالا می‌آید"],"answer":4,"source":"https://www.britannica.com/topic/Aesops-Fables"},{"id":"studio-daily-launch-21","category":"humor","en":"Which has keys but cannot unlock a door?","fa":"چه چیزی کلید دارد اما هیچ دروازه‌ای را باز نمی‌کند؟","enOptions":["A door key","A smart lock","A piano","A locksmith"],"faOptions":["کلید دروازه","قفل هوشمند","پیانو","قفل‌ساز"],"answer":3},{"id":"studio-daily-launch-22","category":"humor","en":"Which has hands but cannot shake yours?","fa":"چه چیزی عقربه دارد اما نمی‌تواند با تو دست بدهد؟","enOptions":["A mirror","A clock","A glove","A robot"],"faOptions":["آینه","ساعت عقربه‌دار","دستکش","ربات"],"answer":2},{"id":"studio-daily-launch-23","category":"humor","en":"You overtake the runner in second place. What place are you in now?","fa":"از دوندهٔ دوم سبقت می‌گیری. اکنون چندم هستی؟","enOptions":["Second","First","Third","Fourth"],"faOptions":["دوم","اول","سوم","چهارم"],"answer":1},{"id":"studio-daily-launch-24","category":"humor","en":"Which weighs more: one kilogram of feathers or one kilogram of stones?","fa":"یک کیلو پَر سنگین‌تر است یا یک کیلو سنگ؟","enOptions":["Feathers","Stones","Neither weighs anything","They weigh the same"],"faOptions":["پر","سنگ","هیچ‌کدام وزن ندارد","هر دو برابرند"],"answer":4},{"id":"studio-daily-launch-25","category":"humor","en":"What gets wetter while drying you?","fa":"چه چیزی وقتی تو را خشک می‌کند، خودش خیس‌تر می‌شود؟","enOptions":["A comb","A calendar","A towel","A lamp"],"faOptions":["شانه","تقویم","حوله","چراغ"],"answer":3},{"id":"studio-daily-launch-26","category":"humor","en":"A farmer had 17 sheep. All but nine ran away. How many stayed?","fa":"دهقانی ۱۷ گوسفند داشت. همه به جز نُه تا فرار کردند. چند تا باقی ماند؟","enOptions":["Zero","Nine","Eight","Seventeen"],"faOptions":["صفر","نُه","هشت","هفده"],"answer":2},{"id":"studio-daily-launch-27","category":"humor","en":"How many months of a year have at least 28 days?","fa":"چند ماه سال دست‌کم ۲۸ روز دارند؟","enOptions":["Twelve","One","Two","Six"],"faOptions":["دوازده","یک","دو","شش"],"answer":1},{"id":"studio-daily-launch-28","category":"humor","en":"What can travel around the world in one corner of an envelope?","fa":"چه چیزی می‌تواند در گوشهٔ پاکت نامه دور دنیا سفر کند؟","enOptions":["A drawer","A telescope","A wheel","A postage stamp"],"faOptions":["کشو","تلسکوپ","چرخ","تمبر"],"answer":4},{"id":"studio-daily-launch-29","category":"humor","en":"There are three apples in a basket. You take two. How many are in your hands?","fa":"در سبد سه سیب است. دو تا برمی‌داری. چند سیب در دستت است؟","enOptions":["Three","Zero","Two","One"],"faOptions":["سه","صفر","دو","یک"],"answer":3},{"id":"studio-daily-launch-30","category":"humor","en":"What can you catch without your hands and should avoid passing on?","fa":"چه چیزی را بدون دست می‌توانی بگیری و بهتر است به کسی انتقال ندهی؟","enOptions":["A plate","A cold","A football","A kite"],"faOptions":["بشقاب","سرماخوردگی","توپ فوتبال","بادبادک"],"answer":2},{"id":"studio-daily-launch-31","category":"humor","en":"What has many teeth yet never bites your hair?","fa":"چه چیزی دندانه‌های بسیار دارد اما مویت را گاز نمی‌گیرد؟","enOptions":["A comb","A pillow","A clock","A cup"],"faOptions":["شانه","بالش","ساعت","پیاله"],"answer":1},{"id":"studio-daily-launch-32","category":"humor","en":"A bus driver walks the wrong way down a one-way street. Why is there no driving violation?","fa":"رانندهٔ بس در جهت مخالف یک سرک یک‌طرفه می‌رود. چرا تخلف رانندگی نکرده است؟","enOptions":["The bus has two doors","The driver is wearing a hat","The street is long","The driver is walking"],"faOptions":["بس دو در دارد","کلاه پوشیده است","سرک دراز است","پیاده می‌رود"],"answer":4},{"id":"studio-daily-launch-33","category":"humor","en":"What goes up every year but never comes back down?","fa":"چه چیزی هر سال بالا می‌رود اما پایین نمی‌آید؟","enOptions":["A balloon","A seesaw","Your age","An elevator"],"faOptions":["بادکنک","الاکلنگ","سن تو","آسانسور"],"answer":3},{"id":"studio-daily-launch-34","category":"humor","en":"You enter a dark room with one match, a candle and an oil lamp. What do you light first?","fa":"با یک کبریت وارد اتاق تاریکی می‌شوی که شمع و چراغ نفتی دارد. اول چه چیزی را روشن می‌کنی؟","enOptions":["The door","The match","The candle","The oil lamp"],"faOptions":["دروازه","کبریت","شمع","چراغ نفتی"],"answer":2},{"id":"studio-daily-launch-35","category":"humor","en":"What has a neck but no head and often wears a cap?","fa":"چه چیزی گردن دارد، سر ندارد و معمولاً درپوش دارد؟","enOptions":["A bottle","A hat","A pencil","A chair"],"faOptions":["بوتل","کلاه","پنسل","چوکی"],"answer":1},{"id":"studio-daily-launch-36","category":"humor","en":"What can you break without touching it?","fa":"چه چیزی را می‌توانی بدون لمس‌کردن بشکنی؟","enOptions":["A glass","A branch","A pencil","A promise"],"faOptions":["گیلاس","شاخه","پنسل","قول"],"answer":4},
+  {
+   "id": "studio-variety-1",
+   "category": "history",
+@@ -360,7 +361,8 @@
+ ];
+ const generalPool=[...featuredQuestions,...general].map(q=>({...q,id:'general:'+q.id,kind:'general'})).filter(q=>canonicalQuestionId(q.id)===q.id);
+ const featuredGeneral=generalPool.filter(q=>q.id.startsWith('general:studio-variety-')&&!q.difficulty);
+-const regularGeneral=generalPool.filter(q=>q.difficulty!=='very-hard');
++const humorPool=featuredGeneral.filter(q=>q.category==='humor');
++const regularGeneral=generalPool.filter(q=>q.difficulty!=='very-hard'&&q.category!=='humor');
+ const afghanistanPool=generalPool.filter(q=>q.category==='afghanistan');
+ const expertAfghanistan=afghanistanPool.filter(q=>q.difficulty==='very-hard');
+ const expertGeneral=generalPool.filter(q=>q.category!=='afghanistan'&&q.difficulty==='very-hard');
+@@ -393,7 +395,7 @@
+ export function questionInventory(){
+  return {
+   easy:challenge.easy.map(q=>q.id),medium:challenge.medium.map(q=>q.id),hard:challenge.hard.map(q=>q.id),
+-  featured:featuredGeneral.map(q=>q.id),
++  featured:featuredGeneral.filter(q=>q.category!=='humor').map(q=>q.id),humor:humorPool.map(q=>q.id),
+   general:regularGeneral.filter(q=>q.category!=='afghanistan'&&!featuredGeneral.includes(q)).map(q=>q.id),
+   afghanistan:afghanistanPool.filter(q=>!q.difficulty&&!featuredGeneral.includes(q)).map(q=>q.id),
+   expertAfghanistan:expertAfghanistan.map(q=>q.id),
+@@ -404,13 +406,14 @@
+ function preferredQuestionPool(s,plan,eligible){
+  if(s.questionMode==='numbers'||plan.slot%2===0)return plan.pool;
+  if(plan.difficulty==='very-hard'){
+-  const first=(s.language==='fa')===(plan.slot===2)?expertAfghanistan:expertGeneral;
++  const first=s.language==='fa'?expertAfghanistan:expertGeneral;
+   const second=first===expertAfghanistan?expertGeneral:expertAfghanistan;
+   return first.some(eligible)?first:second.some(eligible)?second:plan.pool;
+  }
++ if(plan.slot===1&&humorPool.some(eligible))return humorPool;
+  const local=s.language==='fa'&&plan.slot%3===1?afghanistanPool.filter(q=>!q.difficulty):[];
+  if(local.some(eligible)&&s.lastGeneralCategory!=='afghanistan')return local;
+- const reserved=featuredGeneral.filter(eligible);
++ const reserved=featuredGeneral.filter(q=>q.category!=='humor'&&eligible(q));
+  if(reserved.some(q=>categoryFor(q)!==s.lastGeneralCategory))return reserved;
+  return regularGeneral.some(eligible)?regularGeneral:plan.pool;
+ }
+@@ -419,6 +422,12 @@
+  if(!list.length&&allowed&&preferred.some(q=>!used.has(q.id))){
+   s.historyResume=true;s.phase='syncing';s.remaining=Math.max(1000,s.deadline-now);s.deadline=null;s.questionDeadline=null;s.current=null;s.question=null;s.answer=null;s.voice=null;s.voiceQueue=[];return;
+  }
++ if(s.questionMode!=='numbers'&&plan.slot===1&&humorPool.every(q=>used.has(q.id))&&used.size>2000){
++  const reviewed=new Set(s.humorCycleUsed||[]);
++  const fresh=humorPool.filter(q=>q.id!==s.lastHumorId&&!reviewed.has(q.id));
++  if(fresh.length)list=fresh;
++  else{s.humorCycleUsed=[];list=humorPool.filter(q=>q.id!==s.lastHumorId);}
++ }
+  const generalExhausted=preferred===regularGeneral&&!list.length&&regularGeneral.every(q=>used.has(q.id));
+  if(generalExhausted&&used.size>2000){
+   const reviewed=new Set(s.generalCycleUsed||[]);
+@@ -436,7 +445,9 @@
+   if(differentCategory.length)list=differentCategory;
+  }
+  if(!list.length){s.phase='exhausted';s.remaining=Math.max(0,s.deadline-now);s.deadline=null;s.voice=null;return;}let q={...list[Math.floor(Math.random()*list.length)]};if(q.kind==='math'){const actual=q.answer,values=new Set([actual]);for(const n of [actual-1,actual+1,actual+2,actual+3])if(n>=0&&values.size<4)values.add(n);const options=[...values];for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}q={...q,enOptions:options.map(String),faOptions:options.map(String),answer:options.indexOf(actual)+1};}s.used??=[];if(!used.has(q.id))s.used.push(q.id);
++ else if(q.category==='humor')(s.humorCycleUsed??=[]).push(q.id);
+  else if(q.kind==='general')(s.generalCycleUsed??=[]).push(q.id);
++ if(q.category==='humor')s.lastHumorId=q.id;
+  if(q.kind==='general')s.lastGeneralId=q.id;
+  s.roundQuestionIndex=plan.slot;s.difficulty=plan.difficulty;s.serial++;s.current={id:q.id,en:q.en,fa:q.fa,enOptions:q.enOptions,faOptions:q.faOptions,kind:q.kind,spoken:q.spoken};s.category=categoryFor(q);if(q.kind==='general')s.lastGeneralCategory=s.category;s.questionStartedAt=now;s.reveal=null;s.revealUntil=null;s.question=q.en;s.answer=q.answer;s.questionSeconds=s.questionDuration||30;s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=Math.min(s.deadline,now+s.questionRemaining,plan.slot<3?now+Math.max(1000,Math.floor((s.deadline-now)/(4-plan.slot))):Infinity);s.questionRemaining=Math.max(0,s.questionDeadline-now);s.answered=[];s.choices=[];announceQuestion(s,now);}
+ function announceQuestion(s,now){if(!s.current)return;const lang=s.language==='fa'?'fa':'en',q=s.current,options=q[lang+'Options']||[],letters=lang==='fa'?['یک','دو','سه','چهار']:['A','B','C','D'],text=(lang==='en'?'Question '+s.serial+'. ':'سؤال '+s.serial+'. ')+(lang==='en'?(q.spoken||q.en):q.fa)+(options.length?' '+options.map((v,i)=>lang==='fa'?'گزینهٔ '+letters[i]+'، '+v:letters[i]+'. '+v).join('. ')+'. '+(lang==='en'?'Choose A, B, C or D, or type the answer.':'شمارهٔ گزینه یا خود پاسخ را بنویس.'):' '+phrase(s,'invite','',now));speak(s,text,'question',now);}
+diff --git a/public/math-duel.html b/public/math-duel.html
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=166"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=167"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><div id="answerParticipants" class="answer-profile-strip" hidden aria-label="Participants"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left&amp;hide-follower-reward=1&amp;quiz-audience-top=1" allow="autoplay"></iframe><section id="showResultRanks" hidden aria-labelledby="resultRanksTitle"><h2 id="resultRanksTitle"></h2><div class="result-rank-cards"></div><div id="otherCorrectProfiles" class="answer-profile-strip" hidden aria-label="Other correct answers"></div><p id="resultRoundSummary" hidden></p><ol class="result-rank-others" start="4"></ol><nav id="resultRankPager" hidden aria-label="Participant pages"><button id="resultRankPrevious" type="button" aria-label="Previous page">‹</button><span id="resultRankPage"></span><button id="resultRankNext" type="button" aria-label="Next page">›</button></nav></section></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -77,4 +77,4 @@
+   <button type="button" data-audience-demo="winners" data-t="demoWinnerRanks">Round winners</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=166"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=167"></script></body></html>
+\ No newline at end of file
+diff --git a/public/gift-panel/index.html b/public/gift-panel/index.html
+--- a/public/gift-panel/index.html
++++ b/public/gift-panel/index.html
+@@ -530,6 +530,19 @@
+   .quiz-small-arrival {animation-name:quiz-center-welcome}
+ }
+ 
++
++.overlay #live-stage > .center-stage[data-gift-stage] > .scene-card {
++  max-height:calc(100cqh - 12px);
++  overflow:auto;
++  gap:clamp(4px,1.2cqh,10px);
++  padding:clamp(8px,2.4cqh,16px);
++}
++.overlay #live-stage > .center-stage[data-gift-stage] :is(.live-face,#scene-photo-placeholder) {
++  max-width:min(23cqw,26cqh);max-height:26cqh;
++}
++.overlay #live-stage > .center-stage[data-gift-stage] .profile-metrics {padding-top:4px;margin:2px 0;}
++.overlay #live-stage > .center-stage[data-gift-stage] .profile-metrics div {padding:4px 2px;}
++.overlay #live-stage > .center-stage[data-gift-stage] .scene-follow {min-height:26px;padding:4px 14px;}
+ </style>
+ </head>
+ <body>
+diff --git a/server.mjs b/server.mjs
+--- a/server.mjs
++++ b/server.mjs
+@@ -117,15 +117,12 @@
+  if(!data){
+   if(!speechJobs.has(cacheKey)){
+    const job=(async()=>{
+-    if(language==='fa'&&existsSync(persianPiperModel)){
+-     try{return await backupSpeech(spokenText,language,persianPiperModel);}catch{}
+-    }
+     const day=new Date().toISOString().slice(0,10),usageKey=purpose==='name'?'nameSpeechUsage':'speechUsage',limit=purpose==='name'?1000:5000,usage=game.s[usageKey]?.day===day?game.s[usageKey]:{day,characters:0};
+     if(process.env.CROWN_ELEVEN_API_KEY&&usage.characters+spokenText.length<=limit&&runningSpeech<3){
+      runningSpeech++;usage.characters+=spokenText.length;game.s[usageKey]=usage;persist();
+      try{
+-      const voice=process.env.CROWN_ELEVEN_VOICE_ID||'EXAVITQu4vr4xnSDxMaL';
+-      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(voice)+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':process.env.CROWN_ELEVEN_API_KEY,'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify({text:spokenText,model_id:language==='fa'?(process.env.CROWN_ELEVEN_FA_MODEL||'eleven_v3'):'eleven_v3',language_code:language,voice_settings:{stability:.5,similarity_boost:.75,speed:.96}}),signal:AbortSignal.timeout(12000)});
++      const voice=(language==='fa'?process.env.CROWN_ELEVEN_FA_VOICE_ID:process.env.CROWN_ELEVEN_VOICE_ID)||'EXAVITQu4vr4xnSDxMaL';
++      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(voice)+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':process.env.CROWN_ELEVEN_API_KEY,'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify({text:spokenText,model_id:language==='fa'?(process.env.CROWN_ELEVEN_FA_MODEL||'eleven_v3'):'eleven_v3',language_code:language,voice_settings:{stability:.5,similarity_boost:.75,speed:language==='fa'?.92:.96}}),signal:AbortSignal.timeout(12000)});
+       if(!response.ok)throw Error('Voice provider unavailable');
+       const bytes=Buffer.from(await response.arrayBuffer());if(bytes.length<100||bytes.length>3000000)throw Error('Invalid voice audio');
+       return{bytes,type:'audio/mpeg',provider:'elevenlabs',mode:'primary'};
+diff --git a/question-history.mjs b/question-history.mjs
+--- a/question-history.mjs
++++ b/question-history.mjs
+@@ -2,7 +2,7 @@
+ import{spawn}from'node:child_process';
+ export function reserveRemote(payload){return new Promise((resolve,reject)=>{const child=spawn('python3',['history-store.py'],{env:process.env,stdio:['pipe','pipe','pipe']}),chunks=[];let size=0;const timer=setTimeout(()=>{child.kill();reject(Error('History storage timed out'));},140000);child.stdout.on('data',b=>{size+=b.length;if(size>15000000){child.kill();reject(Error('History response too large'));}else chunks.push(b);});child.stderr.resume();child.on('error',e=>{clearTimeout(timer);reject(e)});child.on('close',code=>{clearTimeout(timer);if(code!==0)return reject(Error('Question history storage unavailable'));try{resolve(JSON.parse(Buffer.concat(chunks).toString()))}catch{reject(Error('Invalid history response'));}});child.stdin.end(JSON.stringify(payload));});}
+ export function createQuestionHistory({state,candidates,start,persist,store=reserveRemote,enabled=Boolean(process.env.CROWN_HISTORY_REPO&&process.env.CROWN_HISTORY_TOKEN),now=Date.now}){
+- const counts={featured:14,easy:8,medium:24,hard:8,general:16,afghanistan:12,expertAfghanistan:12,expertGeneral:6},minimum={featured:4,easy:2,medium:6,hard:2,general:4,afghanistan:3,expertAfghanistan:3,expertGeneral:2};
++ const counts={featured:14,humor:10,easy:8,medium:24,hard:8,general:16,afghanistan:12,expertAfghanistan:12,expertGeneral:6},minimum={featured:4,humor:3,easy:2,medium:6,hard:2,general:4,afghanistan:3,expertAfghanistan:3,expertGeneral:2};
+  let inflight=null,active=[],initialized=false,nextAttempt=0;
+  if(enabled){
+   state.used=[...new Set((state.used||[]).map(canonicalQuestionId))];
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1368,7 +1368,7 @@
+ .screen.live-ended #broadcast #referenceLiveOutput { display:none; }
+ 
+ 
+-.screen #broadcast:has(#referenceLiveOutput) { padding-bottom:84px; }
++.screen #broadcast:has(#referenceLiveOutput) { padding-bottom:38px; }
+ #broadcast #demoActivityLane:has(> iframe) { display:block !important; }
+ #broadcast #demoActivityLane > iframe {
+   display:block;
+diff --git a/tests/bank105.mjs b/tests/bank105.mjs
+--- a/tests/bank105.mjs
++++ b/tests/bank105.mjs
+@@ -8,7 +8,7 @@
+ test('refill preserves existing unused reservations and does not mark them consumed',async()=>{const store=memoryStore(),s={phase:'ready',used:[],seconds:180,remaining:180000},h=createQuestionHistory({state:s,candidates:types(),store,enabled:true,start(){},persist(){}});await h.save();const first=[...s.historyReservations];s.used.push(first[0]);await h.save();assert.ok(!s.historyReservations.includes(first[0]));assert.ok(first.slice(1).every(id=>s.historyReservations.includes(id)&&!s.used.includes(id)));});
+ test('an empty active reservation pauses selection until cloud refill instead of silently choosing an unreserved question',()=>{const s=mathState({},0);s.historyReservations=[];mathControl(s,'start',null,1000);assert.equal(s.phase,'syncing');assert.equal(s.serial,0);assert.equal(s.current,null);assert.equal(s.historyResume,true);mathTick(s,2000);assert.equal(s.phase,'syncing');});
+ 
+-test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23457);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
++test('bank totals remain global in numbers mode and an exhausted easy pool never recycles',()=>{const s=mathState({},0);mathControl(s,'questionMode','numbers',0);assert.equal(mathView(s,0).bankTotal,23493);s.used=[...questionInventory().easy];mathControl(s,'start',null,1000);assert.equal(s.phase,'exhausted');assert.equal(s.serial,0);assert.ok(!s.current);});
+ 
+ test('cloud initialization preserves manual pause and the existing finished-round intermission',async()=>{for(const phase of ['paused','finished']){const s={phase,auto:true,nextRoundAt:999999,pausedPhase:'reveal',used:[],seconds:180,remaining:170000};let starts=0;const h=createQuestionHistory({state:s,candidates:types(),enabled:true,store:memoryStore(),start:()=>starts++,persist(){}});await h.save();assert.equal(s.phase,phase);assert.equal(starts,0);assert.equal(s.nextRoundAt,999999);assert.equal(s.pausedPhase,undefined);}});
+ 
+@@ -18,15 +18,15 @@
+  assert.ok(questionInventory().general.includes(kept));
+  assert.ok(!questionInventory().general.includes(retired));
+  state.used=[retired,kept];
+- assert.equal(mathView(state,0).bankRemaining,23456);
++ assert.equal(mathView(state,0).bankRemaining,23492);
+ });
+ 
+ test('mixed review waits for a new question, then cycles after 2000 unique history entries',()=>{
+  const s=mathState({},0);
+- const {general,featured,medium,afghanistan,expertAfghanistan,expertGeneral}=questionInventory();
++ const {general,featured,humor,medium,afghanistan,expertAfghanistan,expertGeneral}=questionInventory();
+  const fresh=general.find(id=>id.startsWith('general:inverse-'));
+  s.demoEnabled=false;
+- s.used=[...general.filter(id=>id!==fresh),...featured,...afghanistan,...expertAfghanistan,...expertGeneral,...medium.slice(0,2001)];
++ s.used=[...general.filter(id=>id!==fresh),...featured,...humor,...afghanistan,...expertAfghanistan,...expertGeneral,...medium.slice(0,2001)];
+  s.historyReservations=[fresh];
+  mathControl(s,'start',null,1000);
+  assert.equal(s.current.id,fresh);
+@@ -42,5 +42,5 @@
+  assert.equal(s.current.kind,'general');
+  assert.notEqual(s.current.id,reviewed);
+  assert.equal(s.used.length,usedCount);
+- assert.equal(s.generalCycleUsed.length,2);
++ assert.equal(s.humorCycleUsed.length,2);
+ });
+diff --git a/tests/challenge104.mjs b/tests/challenge104.mjs
+--- a/tests/challenge104.mjs
++++ b/tests/challenge104.mjs
+@@ -47,9 +47,9 @@
+    advance(s,2000+i*20000);
+   }
+   if(mode==='mixed'){
+-  assert.equal(categories[0],'afghanistan');
++  assert.equal(categories[0],'humor');
+   assert.equal(categories[1],'math');
+-  assert.notEqual(categories[2],'math');
++  assert.equal(categories[2],'afghanistan');
+   assert.equal(categories[3],'math');
+  }else assert.deepEqual(categories,['math','math','math','math']);
+  }
