@@ -1,0 +1,8 @@
+diff --git a/public/math-duel.mjs b/public/math-duel.mjs
+--- a/public/math-duel.mjs
++++ b/public/math-duel.mjs
+@@ -424,3 +424,3 @@
+  }
+- if(s.questionMode!=='numbers'&&plan.slot===1&&humorPool.every(q=>used.has(q.id))&&used.size>2000){
++ if(!list.length&&s.questionMode!=='numbers'&&plan.slot===1&&humorPool.every(q=>used.has(q.id))&&used.size>2000){
+   const reviewed=new Set(s.humorCycleUsed||[]);
