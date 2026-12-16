@@ -17,7 +17,7 @@ jobs:
     env:
       CROWN_SPACE: afgtakrun/live-crown-52
       CROWN_ORIGIN: https://afgtakrun-live-crown-52.hf.space
-      CROWN_PARENT: 95c5e1b7e02f3b1b08c0a34fc80ecc4ad43526f1
+      CROWN_PARENT: 1fa8584f7d887ef8e1fb74c1a23f0ef16717ed08
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +35,7 @@ jobs:
           git clone --quiet --depth 1 "https://huggingface.co/spaces/$CROWN_SPACE" /tmp/crown-app
           cd /tmp/crown-app
           test "$(git rev-parse HEAD)" = "$CROWN_PARENT"
-          cp "$GITHUB_WORKSPACE/crown-live/live-audience-background171.patch" /tmp/answers-session113.patch
+          cp "$GITHUB_WORKSPACE/crown-live/restore-reference172.patch" /tmp/answers-session113.patch
           git apply --unidiff-zero --check /tmp/answers-session113.patch
           git apply --unidiff-zero /tmp/answers-session113.patch
           git diff --check
@@ -98,12 +98,12 @@ jobs:
           tracked = subprocess.check_output(['git','diff','--name-only'], cwd=root, text=True).splitlines()
           files = tracked
           commit = api.create_commit(repo_id=repo, repo_type='space', parent_commit=parent,
-              commit_message='Blend the live audience area into the quiz background',
+              commit_message='Restore the original gift panel overlay',
               operations=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(root/f)) for f in files])
           print('Published Space commit:', commit.oid, flush=True)
           for _ in range(65):
               try:
-                  with urllib.request.urlopen(origin+'/fun/control?v=171', timeout=15) as response:
+                  with urllib.request.urlopen(origin+'/fun/control?v=172', timeout=15) as response:
                       html = response.read().decode()
                   with urllib.request.urlopen(origin+'/api/state', timeout=15) as response:
                       state = json.load(response)['state']['fun']['math81']
@@ -111,7 +111,7 @@ jobs:
                       health = json.load(response)
                   with urllib.request.urlopen(origin+'/cards/screen', timeout=15) as response:
                       cards = response.read().decode()
-                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=169' in html and 'id="settings-arrival"' in html and 'id="questionDuration"' in html and 'id="questionBreak"' in html and 'id="progress"' not in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=169' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=171' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-mana-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
+                  if health.get('restoredDeploymentRevision') == current['revision'] and 'id="liveOutro"' in html and 'id="liveActivityLane"' in html and 'reference-audience.css?v=169' in html and 'id="settings-arrival"' in html and 'id="questionDuration"' in html and 'id="questionBreak"' in html and 'id="progress"' not in html and 'id="demoActivityLane"' in html and 'id="outputDemoTools"' in html and 'data-action="endLive"' in html and 'liveEnded' in state and 'id="hostScript"' in html and 'data-action="hostLivePreset"' in html and 'id="quizBot"' in html and 'id="hostControl"' in html and 'id="settings-profiles"' in html and 'math-duel-ui.mjs?v=172' in html and 'questionBreakRemaining' in state and 'winnerFrameRemaining' in state and 'id="winnerFrameSeconds"' in html and 'quiz-show.css?v=172' in html and 'game.mjs?v=panels131' in cards and health.get('persianVoiceModel')=='fa_IR-mana-medium' and 'audienceColumns' in state and 'giftArtworkSeconds' in state and 'winnerLook' in state and 'generalRemaining' in state and 'questionBreak' in state and state.get('historyStatus')=='synced':
                       break
               except (OSError, ValueError, KeyError):
                   pass
