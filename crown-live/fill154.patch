@@ -1,0 +1,115 @@
+diff --git a/public/math-duel-ui.mjs b/public/math-duel-ui.mjs
+index e78c43b..41fc7b5 100644
+--- a/public/math-duel-ui.mjs
++++ b/public/math-duel-ui.mjs
+@@ -155,7 +155,8 @@ function playAudienceDemo(kind){
+   referenceDemoFrame=document.createElement('iframe');
+   referenceDemoFrame.title=t('outputDemoTitle');
+   referenceDemoFrame.src='/reference/overlay/?preview=1&lang='+language()+'&like-position=upper-left';
+-  $(outputDemo?'referenceLiveOutput':'demoActivityLane').replaceChildren(referenceDemoFrame);
++  if(outputDemo)mountReferenceViewport(referenceDemoFrame);
++  else $('demoActivityLane').replaceChildren(referenceDemoFrame);
+  }
+  sendReferenceDemo();
+ }
+@@ -226,6 +227,28 @@ function drainVoice(){
+ 
+ function setMonitor(enabled){monitorOn=enabled;audioEnabled=enabled;blockedAudio=false;$('panelMonitor').checked=enabled;try{localStorage.setItem('crown-panel-monitor',String(enabled))}catch{}if(!enabled)clearPlayback();$('voiceStatus').textContent=t(enabled?'panelListening':'panelMuted');if(enabled&&latest?.voice)playVoice(latest.voice)}
+ function selectSettingsTab(name,focus=false){if(name==='arrival')requestAnimationFrame(()=>layoutArrival());document.body.dataset.settingsTab=name;if(!['game','live','audio','studio','language','test','bank','profiles','arrival'].includes(name))name='game';for(const b of document.querySelectorAll('[data-settings]')){const active=b.dataset.settings===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.getAttribute('aria-controls')).hidden=!active;if(active&&focus)b.focus()}if(name==='studio'&&!screen){const frame=$('studioPreview');if(!frame.getAttribute('src'))frame.src=frame.dataset.src}try{localStorage.setItem('crown-settings-tab',name)}catch{}}
++// Keep the iframe outside the zoomed canvas so mobile WebKit lays it out in screen pixels.
++let referenceViewport;
++function positionReferenceViewport(){
++ if(!referenceViewport)return;
++ const rect=$('referenceLiveOutput').getBoundingClientRect();
++ referenceViewport.hidden=!rect.width||!rect.height;
++ if(referenceViewport.hidden)return;
++ Object.assign(referenceViewport.style,{
++  left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'
++ });
++}
++function mountReferenceViewport(frame){
++ referenceViewport=frame;
++ frame.classList.add('reference-live-viewport');
++ frame.hidden=true;
++ document.body.append(frame);
++ new ResizeObserver(positionReferenceViewport).observe($('referenceLiveOutput'));
++ window.visualViewport?.addEventListener('resize',positionReferenceViewport);
++ window.visualViewport?.addEventListener('scroll',positionReferenceViewport);
++ addEventListener('scroll',positionReferenceViewport,{passive:true});
++ positionReferenceViewport();
++}
+ function fitOutput(){
+  if(!screen)return;
+  const viewportWidth=Math.min(innerWidth,document.documentElement.clientWidth||innerWidth);
+@@ -238,6 +261,7 @@ function fitOutput(){
+  canvas.style.transform='none';
+  canvas.style.left=(Math.round((viewportWidth-1080*scale)/2*dpr)/dpr/scale)+'px';
+  canvas.style.top=(Math.round((stageHeight-1920*scale)/2*dpr)/dpr/scale)+'px';
++ positionReferenceViewport();
+ }
+ 
+ function renderHostScript(s){
+@@ -341,8 +365,10 @@ $('enableAudio').onclick=()=>setMonitor(!monitorOn);$('panelMonitor').onchange=(
+ if(screen){
+  const template=$('referenceLiveTemplate');
+  const content=template.content.cloneNode(true);
+- if(outputDemo)content.querySelector('iframe').remove();
++ const frame=content.querySelector('iframe');
++ frame.remove();
+  template.replaceWith(content);
++ if(!outputDemo)mountReferenceViewport(frame);
+ }
+ if(outputDemo){
+  $('outputDemoTools').hidden=false;
+diff --git a/public/math-duel.html b/public/math-duel.html
+index ba3d685..6dcff04 100644
+--- a/public/math-duel.html
++++ b/public/math-duel.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=153"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
++<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Duel LIVE · Crown Panel</title><link rel="stylesheet" href="/math-duel.css?v=107"><link rel="stylesheet" href="/quiz-show.css?v=154"><link rel="stylesheet" href="/reference-audience.css?v=148"><body><main id="broadcast"><header class="show-header"><h1>QUIZ SHOW</h1><div class="show-meta"><span id="showCategory">GENERAL KNOWLEDGE</span><span>·</span><strong id="serial"></strong></div><div class="clock"><b id="roundTime">3:00</b></div></header>
+ <div id="showMain"><section class="quiz"><div class="show-timer"><progress id="progress" max="30000" value="30000"></progress><b id="seconds"></b></div><div id="question" dir="ltr">Ready to start</div><div id="options"></div><p id="answerHint"></p><div id="showResponseBand"><div id="showAnswerCount"></div><div id="showAvatars"></div><div id="showFastest" hidden></div></div><small id="last" hidden></small><div id="selectionFeed" hidden></div></section>
+ <section id="showStandings" hidden><h2 id="showStandingsTitle">🏆 LEADERBOARD 🏆</h2><div id="nextRoundCountdown" hidden role="timer" aria-live="off"><span id="nextRoundLabel">NEXT ROUND IN</span><b id="nextRoundSeconds">30</b><span id="nextRoundUnit">seconds</span></div><div id="showPodium"></div><div id="showStandingsRows"></div></section></div>
+ <template id="referenceLiveTemplate"><div id="referenceLiveOutput"><iframe title="پیش‌نمایش خروجی پنل الگو" src="https://afgtakrun-fire-wave-gift-panel.hf.space/live?lang=fa&amp;like-position=upper-left" allow="autoplay"></iframe></div></template><div id="liveActivityLane"></div><div id="showJoinTicker" role="status"></div><div id="showCommunityTicker" hidden></div><div id="showLeaderboards" class="show-boards"><section class="show-board match"><h3 id="showmatchTitle">SHOW</h3><div id="showmatchRows"></div></section><section class="show-board daily"><h3 id="showdailyTitle">TODAY</h3><div id="showdailyRows"></div></section><section class="show-board monthly"><h3 id="showmonthlyTitle">MONTH</h3><div id="showmonthlyRows"></div></section></div>
+@@ -73,4 +73,4 @@
+   <button type="button" data-audience-demo="1000" data-t="demoLike1000">1,000 likes</button>
+  </div>
+ </nav>
+-<script type="module" src="/math-duel-ui.mjs?v=153"></script></body></html>
+\ No newline at end of file
++<script type="module" src="/math-duel-ui.mjs?v=154"></script></body></html>
+\ No newline at end of file
+diff --git a/public/quiz-show.css b/public/quiz-show.css
+index 7d01645..9d09bea 100644
+--- a/public/quiz-show.css
++++ b/public/quiz-show.css
+@@ -1348,21 +1348,23 @@ body:not(.screen) #broadcast #celebrationCard:not([hidden]) {
+ }
+ 
+ .screen #broadcast #referenceLiveOutput {
+-  display:grid;
+-  place-items:center;
+-  container-type:size;
+   flex:1 1 0;
+   min-height:0;
+   width:100%;
++  background:#080717;
+ }
+-.screen #broadcast #referenceLiveOutput iframe {
++.screen > .reference-live-viewport {
++  position:fixed;
+   display:block;
+-  width:100%;
+-  height:100%;
++  z-index:3;
++  box-sizing:border-box;
+   border:0;
+   margin:0;
+   padding:0;
++  background:#080717;
+ }
++.screen > .reference-live-viewport[hidden],
++.screen.live-ended > .reference-live-viewport { display:none; }
+ .screen.live-ended #broadcast #referenceLiveOutput { display:none; }
+ 
+ 
