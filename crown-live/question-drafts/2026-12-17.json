@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-17",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-17-01",
+      "category": "afghanistan",
+      "en": "Which valley within the UNESCO-listed Bamiyan landscape contains a group of Buddhist caves and a niche for a standing Buddha?",
+      "fa": "در چشم‌انداز ثبت‌شدهٔ بامیان، کدام دره مجموعه‌ای از مغاره‌های بودایی و طاقچهٔ یک بودای ایستاده دارد؟",
+      "enOptions": [
+        "Andarab Valley",
+        "Kakrak Valley",
+        "Panjshir Valley",
+        "Wakhan Valley"
+      ],
+      "faOptions": [
+        "درهٔ اندراب",
+        "درهٔ ککرک",
+        "درهٔ پنجشیر",
+        "درهٔ واخان"
+      ],
+      "answer": 2,
+      "source": "https://whc.unesco.org/en/list/208/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-02",
+      "category": "afghanistan",
+      "en": "Which material forms most of the structure of the Minaret of Jam?",
+      "fa": "بدنهٔ اصلی منار جام بیشتر از کدام ماده ساخته شده است؟",
+      "enOptions": [
+        "Fired brick",
+        "Carved marble",
+        "Granite blocks",
+        "Cast concrete"
+      ],
+      "faOptions": [
+        "خشت پخته",
+        "مرمر تراشیده",
+        "قطعه‌های سنگ خارا",
+        "بتن ریخته‌شده"
+      ],
+      "answer": 1,
+      "source": "https://whc.unesco.org/en/list/211/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-03",
+      "category": "afghanistan",
+      "en": "Which author of the Humayun-nama is listed among the people buried in the Gardens of Babur in Kabul?",
+      "fa": "کدام نویسندهٔ همایون‌نامه از کسانی است که در باغ بابر کابل دفن شده‌اند؟",
+      "enOptions": [
+        "Jahanara Begum",
+        "Nur Jahan",
+        "Zeb-un-Nissa",
+        "Gulbadan Begum"
+      ],
+      "faOptions": [
+        "جهان‌آرا بیگم",
+        "نورجهان",
+        "زیب‌النسا",
+        "گلبدن بیگم"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Gardens_of_Babur#Notable_people_also_buried_here"
+    },
+    {
+      "id": "studio-daily-2026-12-17-04",
+      "category": "afghanistan",
+      "en": "Which musical instrument was the focus of a multinational UNESCO inscription involving Afghanistan in 2024?",
+      "fa": "در سال ۲۰۲۴، یونسکو هنر ساختن و نواختن کدام ساز را با مشارکت افغانستان در فهرست میراث فرهنگی ناملموس ثبت کرد؟",
+      "enOptions": [
+        "Tabla",
+        "Surnay",
+        "Rubab",
+        "Ney"
+      ],
+      "faOptions": [
+        "طبله",
+        "سرنا",
+        "رباب",
+        "نی"
+      ],
+      "answer": 3,
+      "source": "https://ich.unesco.org/en/RL/02143"
+    },
+    {
+      "id": "studio-daily-2026-12-17-05",
+      "category": "science",
+      "en": "What is the name of the enormous crater that dominates the appearance of Saturn’s moon Mimas?",
+      "fa": "نام دهانهٔ بزرگی که نمای قمر میماسِ زحل را شکل داده چیست؟",
+      "enOptions": [
+        "Stickney",
+        "Herschel",
+        "Tycho",
+        "Copernicus"
+      ],
+      "faOptions": [
+        "استیکنی",
+        "هرشل",
+        "تیکو",
+        "کوپرنیک"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/saturn/moons/mimas/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-06",
+      "category": "science",
+      "en": "Which NASA spacecraft entered orbit around the dwarf planet Ceres in 2015?",
+      "fa": "در سال ۲۰۱۵ کدام فضاپیمای ناسا وارد مدار سیارهٔ کوتولهٔ سرس شد؟",
+      "enOptions": [
+        "Dawn",
+        "New Horizons",
+        "Juno",
+        "Cassini"
+      ],
+      "faOptions": [
+        "داون",
+        "نیو هورایزنز",
+        "جونو",
+        "کاسینی"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/dawn/science/ceres/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-07",
+      "category": "science",
+      "en": "Which moon of Saturn has a mountain ridge running along its equator?",
+      "fa": "کدام قمر زحل رشته‌کوهی در امتداد خط استوای خود دارد؟",
+      "enOptions": [
+        "Titan",
+        "Dione",
+        "Enceladus",
+        "Iapetus"
+      ],
+      "faOptions": [
+        "تیتان",
+        "دیونه",
+        "انسلادوس",
+        "یاپتوس"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/saturn/moons/iapetus/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-08",
+      "category": "science",
+      "en": "Which large moon of Neptune revolves in the opposite direction to the planet’s rotation?",
+      "fa": "کدام قمر بزرگ نپتون در جهتی مخالف چرخش خودِ سیاره به دور آن می‌گردد؟",
+      "enOptions": [
+        "Proteus",
+        "Larissa",
+        "Triton",
+        "Nereid"
+      ],
+      "faOptions": [
+        "پروتئوس",
+        "لاریسا",
+        "تریتون",
+        "نرئید"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/neptune/moons/triton/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-09",
+      "category": "nature",
+      "en": "Which mangrove forest spans the delta region shared by Bangladesh and India at the Bay of Bengal?",
+      "fa": "کدام جنگل مانگرو در منطقهٔ دلتا در مرز بنگلادیش و هند، کنار خلیج بنگال گسترده است؟",
+      "enOptions": [
+        "The Pantanal",
+        "The Sundarbans",
+        "The Okavango",
+        "The Everglades"
+      ],
+      "faOptions": [
+        "پانتانال",
+        "سونداربانس",
+        "اوکاوانگو",
+        "اِورگلیدز"
+      ],
+      "answer": 2,
+      "source": "https://whc.unesco.org/en/list/798/"
+    },
+    {
+      "id": "studio-daily-2026-12-17-10",
+      "category": "humor",
+      "en": "A café gives free refills of tea only after a customer has bought and finished one cup. Who can ask for a free refill now?",
+      "fa": "قهوه‌خانه تنها به کسی چای رایگانِ دوباره می‌دهد که یک پیاله چای خریده و نوشیده باشد. حالا کدام مشتری می‌تواند چای دوباره بگیرد؟",
+      "enOptions": [
+        "Someone who bought and finished a cup of tea",
+        "Someone who finished a cup of coffee",
+        "Someone who has just ordered a sandwich",
+        "Someone whose first cup of tea is full"
+      ],
+      "faOptions": [
+        "کسی که یک پیاله چای خریده و نوشیده است",
+        "کسی که یک پیاله قهوه نوشیده است",
+        "کسی که تازه ساندویچ سفارش داده است",
+        "کسی که پیالهٔ اول چایش هنوز پُر است"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-17-11",
+      "category": "humor",
+      "en": "A museum clock loses exactly five minutes each hour. It was set correctly at noon. What does it show after two real hours?",
+      "fa": "ساعت موزیم در هر ساعت واقعی دقیقاً پنج دقیقه عقب می‌ماند. ظهر آن را درست تنظیم کردند. پس از دو ساعت واقعی، ساعت چند را نشان می‌دهد؟",
+      "enOptions": [
+        "2:00",
+        "2:10",
+        "1:55",
+        "1:50"
+      ],
+      "faOptions": [
+        "۲:۰۰",
+        "۲:۱۰",
+        "۱:۵۵",
+        "۱:۵۰"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-17-12",
+      "category": "humor",
+      "en": "Four friends stand in line. Leila is immediately ahead of Mina, Ramin is last, and Farid is ahead of Leila. Who is second?",
+      "fa": "چهار دوست در صف‌اند. لیلا درست پیش از مینا ایستاده، رامین آخر است و فرید پیش از لیلاست. نفر دوم کیست؟",
+      "enOptions": [
+        "Farid",
+        "Ramin",
+        "Leila",
+        "Mina"
+      ],
+      "faOptions": [
+        "فرید",
+        "رامین",
+        "لیلا",
+        "مینا"
+      ],
+      "answer": 3
+    }
+  ]
+}
