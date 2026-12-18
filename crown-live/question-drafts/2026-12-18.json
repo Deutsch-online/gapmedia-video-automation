@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-18",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-18-01",
+      "category": "afghanistan",
+      "en": "In dog-breed classifications, which group includes the long-haired Afghan Hound?",
+      "fa": "در دسته‌بندی نژادهای سگ، سگ شکاری مو‌بلند افغان در کدام گروه قرار می‌گیرد؟",
+      "enOptions": [
+        "Retrievers",
+        "Terriers",
+        "Sighthounds",
+        "Scent hounds"
+      ],
+      "faOptions": [
+        "سگ‌های بازیاب شکار",
+        "تریرها",
+        "سگ‌های شکاریِ بینایی‌محور",
+        "سگ‌های شکاریِ بویایی‌محور"
+      ],
+      "answer": 3,
+      "source": "https://www.akc.org/expert-advice/dog-breeds/afghan-hound-history-ancient-breed-afghanistan/"
+    },
+    {
+      "id": "studio-daily-2026-12-18-02",
+      "category": "afghanistan",
+      "en": "Which country gained full ICC membership alongside Afghanistan in June 2017?",
+      "fa": "در جون ۲۰۱۷، کدام کشور هم‌زمان با افغانستان عضویت کامل شورای بین‌المللی کریکت را گرفت؟",
+      "enOptions": [
+        "The Netherlands",
+        "Ireland",
+        "Scotland",
+        "Nepal"
+      ],
+      "faOptions": [
+        "هالند",
+        "آیرلند",
+        "اسکاتلند",
+        "نیپال"
+      ],
+      "answer": 2,
+      "source": "https://www.icc-cricket.com/news/536335"
+    },
+    {
+      "id": "studio-daily-2026-12-18-03",
+      "category": "afghanistan",
+      "en": "Which dynasty laid the foundation of Herat’s Friday Mosque around 1200 CE?",
+      "fa": "حدود سال ۱۲۰۰ میلادی، کدام دودمان بنای مسجد جامع هرات را پایه‌گذاری کرد؟",
+      "enOptions": [
+        "Ghurids",
+        "Timurids",
+        "Safavids",
+        "Samanids"
+      ],
+      "faOptions": [
+        "غوریان",
+        "تیموریان",
+        "صفویان",
+        "سامانیان"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Herat#Ghurid_rulers"
+    },
+    {
+      "id": "studio-daily-2026-12-18-04",
+      "category": "afghanistan",
+      "en": "What type of transport historically linked the planned district of Darul Aman to Kabul?",
+      "fa": "در گذشته، کدام وسیلهٔ ترابری ناحیهٔ طرح‌ریزی‌شدهٔ دارالامان را به کابل وصل می‌کرد؟",
+      "enOptions": [
+        "A cable car",
+        "A river ferry",
+        "An underground metro",
+        "A narrow-gauge railway"
+      ],
+      "faOptions": [
+        "تله‌کابین",
+        "کشتی مسافربری رودخانه‌ای",
+        "متروی زیرزمینی",
+        "خط آهن باریک"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Darul_Aman_Palace#History"
+    },
+    {
+      "id": "studio-daily-2026-12-18-05",
+      "category": "science",
+      "en": "On which moon of Mars is the Stickney impact crater located?",
+      "fa": "دهانهٔ برخوردی استیکنی روی کدام قمر مریخ قرار دارد؟",
+      "enOptions": [
+        "Neither moon",
+        "Both moons",
+        "Phobos",
+        "Deimos"
+      ],
+      "faOptions": [
+        "هیچ‌کدام از دو قمر",
+        "هر دو قمر",
+        "فوبوس",
+        "دیموس"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mars/moons/phobos/"
+    },
+    {
+      "id": "studio-daily-2026-12-18-06",
+      "category": "science",
+      "en": "Which NASA lander recorded marsquakes to study the interior of Mars?",
+      "fa": "کدام مریخ‌نشین ناسا لرزه‌های مریخ را برای بررسی ساختار درونی آن ثبت کرد؟",
+      "enOptions": [
+        "Mars Pathfinder",
+        "InSight",
+        "Phoenix",
+        "Viking 1"
+      ],
+      "faOptions": [
+        "مریخ رهیاب",
+        "این‌سایت",
+        "فینیکس",
+        "وایکینگ ۱"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/insight/"
+    },
+    {
+      "id": "studio-daily-2026-12-18-07",
+      "category": "nature",
+      "en": "What do we call water formed by mixing fresh river water with seawater in a typical coastal estuary?",
+      "fa": "در یک مصب ساحلی معمولی، به آب حاصل از آمیختن آب شیرین رود با آب دریا چه می‌گویند؟",
+      "enOptions": [
+        "Brackish water",
+        "Distilled water",
+        "Glacial meltwater",
+        "Brine"
+      ],
+      "faOptions": [
+        "آب نیمه‌شور",
+        "آب مقطر",
+        "آب حاصل از ذوب یخچال",
+        "آب‌نمکِ بسیار غلیظ"
+      ],
+      "answer": 1,
+      "source": "https://oceanservice.noaa.gov/facts/estuary.html"
+    },
+    {
+      "id": "studio-daily-2026-12-18-08",
+      "category": "science",
+      "en": "In which direction would the Sun rise for an observer on the surface of Venus?",
+      "fa": "برای ناظری روی سطح زهره، خورشید از کدام جهت طلوع می‌کند؟",
+      "enOptions": [
+        "East",
+        "North",
+        "South",
+        "West"
+      ],
+      "faOptions": [
+        "شرق",
+        "شمال",
+        "جنوب",
+        "غرب"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/venus/facts/"
+    },
+    {
+      "id": "studio-daily-2026-12-18-09",
+      "category": "nature",
+      "en": "What is depleted when a coastal region becomes a marine dead zone?",
+      "fa": "وقتی بخشی از آب ساحلی به «منطقهٔ مرده» تبدیل می‌شود، مقدار کدام ماده در آب کم می‌شود؟",
+      "enOptions": [
+        "Sea salt",
+        "Dissolved calcium",
+        "Dissolved oxygen",
+        "Dissolved sodium"
+      ],
+      "faOptions": [
+        "نمک دریا",
+        "کلسیمِ حل‌شده",
+        "اکسیجنِ حل‌شده",
+        "سودیمِ حل‌شده"
+      ],
+      "answer": 3,
+      "source": "https://oceanservice.noaa.gov/facts/deadzone.html"
+    },
+    {
+      "id": "studio-daily-2026-12-18-10",
+      "category": "humor",
+      "en": "A barber’s sign says “Every haircut is half price on Mondays.” Hari comes in on Monday for a beard trim that the shop lists separately. Which price applies?",
+      "fa": "تابلوی سلمانی می‌گوید «دوشنبه‌ها هر اصلاح موی سر نیم‌بهاست.» هری دوشنبه برای کوتاه‌کردن ریش می‌آید که نرخ جداگانه دارد. کدام نرخ بر او تطبیق می‌شود؟",
+      "enOptions": [
+        "No charge",
+        "The regular beard-trim price",
+        "Half the haircut price",
+        "Half the beard-trim price"
+      ],
+      "faOptions": [
+        "رایگان",
+        "نرخ عادی کوتاه‌کردن ریش",
+        "نیمِ نرخ اصلاح موی سر",
+        "نیمِ نرخ کوتاه‌کردن ریش"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "studio-daily-2026-12-18-11",
+      "category": "humor",
+      "en": "A library has three stacked books. The red book is above the green one. The blue book is below the green one. Which is on top?",
+      "fa": "در کتابخانه سه کتاب روی هم‌اند. کتاب سرخ بالاتر از سبز است و کتاب آبی پایین‌تر از سبز است. کدام کتاب روی همه قرار دارد؟",
+      "enOptions": [
+        "Red",
+        "Green",
+        "Blue",
+        "There is no single top book"
+      ],
+      "faOptions": [
+        "سرخ",
+        "سبز",
+        "آبی",
+        "کتابی به‌تنهایی بالا نیست"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-18-12",
+      "category": "humor",
+      "en": "An empty bus starts its route. At the first stop four passengers get on, and at the second stop three of them leave. No one else boards. How many passengers remain, excluding the driver?",
+      "fa": "بس خالی حرکت می‌کند. در ایستگاه اول چهار مسافر سوار می‌شوند و در ایستگاه دوم سه نفرشان پیاده می‌شوند. کسی دیگر سوار نمی‌شود. غیر از راننده، چند مسافر مانده است؟",
+      "enOptions": [
+        "Zero",
+        "Two",
+        "Three",
+        "One"
+      ],
+      "faOptions": [
+        "هیچ‌کس",
+        "دو نفر",
+        "سه نفر",
+        "یک نفر"
+      ],
+      "answer": 4
+    }
+  ]
+}
