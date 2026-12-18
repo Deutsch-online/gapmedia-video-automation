@@ -1,20 +1,38 @@
 {
-  "at": "2026-12-16T17:56:45.931Z",
+  "at": "2026-12-18T21:08:05.398Z",
   "rows": [
     {
       "cat": "tiktok",
-      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
-      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html",
-      "date": "2026-12-16",
+      "title": "TikTok adds holiday personalization features",
+      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html",
+      "date": "2026-12-17",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tools",
+      "title": "Meta Muse Video 2 Tested on My Real Face and Voice",
+      "url": "https://www.youtube.com/watch?v=QpdAcudxnKs",
+      "date": "2026-12-17",
       "sources": 7,
       "clear": true,
       "score": 29
     },
     {
       "cat": "instagram",
-      "title": "Meta Launches Edits Plus Subscription, Free Cloud Tier For Creators",
-      "url": "https://www.netinfluencer.com/meta-launches-edits-plus-subscription-free-cloud-tier-for-creators/",
-      "date": "2026-12-14",
+      "title": "You can edit your videos with AI on Instagram’s new desktop Edits app",
+      "url": "https://aichief.com/news/you-can-edit-your-videos-with-ai-on-instagrams-new-desktop-edits-app/",
+      "date": "2026-12-16",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/",
+      "date": "2026-12-17",
       "sources": 8,
       "clear": true,
       "score": 28
@@ -26,16 +44,25 @@
       "date": "2026-12-14",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "tiktok",
-      "title": "You’ll start seeing TikTok videos on Disney Plus this week. | The Verge",
-      "url": "https://www.theverge.com/tech/1055762/youll-start-seeing-tiktok-videos-on-disney-plus-this-week",
+      "title": "Disney, TikTok to bring short-form creator videos to Disney+ streaming service By Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/disney-tiktok-to-bring-shortform-creator-videos-to-disney-streaming-service-5085713",
       "date": "2026-12-14",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
+    },
+    {
+      "cat": "tools",
+      "title": "Google Nano Banana 3 Character Creation in Flow Tested - Geeky Gadgets",
+      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-free-limits/",
+      "date": "2026-12-15",
+      "sources": 7,
+      "clear": true,
+      "score": 26
     },
     {
       "cat": "tools",
@@ -44,7 +71,25 @@
       "date": "2026-12-14",
       "sources": 7,
       "clear": true,
-      "score": 28
+      "score": 26
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram May Launch Trial Carousels: What It Means for Creators — Lindsey Gamble",
+      "url": "https://www.lindseygamble.com/blog/instagram-may-launch-a-trial-carousels-feature",
+      "date": "2026-12-13",
+      "sources": 7,
+      "clear": true,
+      "score": 25
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram's Series Feature: Reels Get Seasons and Episodes · Episodo",
+      "url": "https://episodo.ai/blog/instagram-s-series-feature-reels-get-seasons-and-episodes",
+      "date": "2026-12-14",
+      "sources": 8,
+      "clear": true,
+      "score": 25
     },
     {
       "cat": "tools",
@@ -53,70 +98,16 @@
       "date": "2026-12-13",
       "sources": 7,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
-      "cat": "tools",
-      "title": "FLUX 3.1 Video in Recraft: What's New and How to Use It",
-      "url": "https://www.recraft.ai/blog/flux-3-1-video",
-      "date": "2026-12-14",
-      "sources": 7,
-      "clear": true,
-      "score": 27
-    },
-    {
-      "cat": "tools",
-      "title": "Kling 4.5 Preview Released – 45-Second Generations, 480p Draft Mode, and 18 New Dialogue Languages | CineD",
-      "url": "https://www.cined.com/kling-4-5-preview-released-45-second-generations-480p-draft-mode-18-new-dialogue-languages/",
-      "date": "2026-12-16",
+      "cat": "instagram",
+      "title": "TechJuice: Instagram reportedly offers some creators up to $500,000 for long-form video on its new Features product | Creator Toolkit",
+      "url": "https://creatortoolkit.connectblue.org/articles/techjuice-instagram-reportedly-offers-some-creators-up-to-500-000-for-342",
+      "date": "2026-12-15",
       "sources": 8,
       "clear": false,
-      "score": 27
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Rolls Out Story Editing Feature, Letting Users Fix Posts After Publishing - NewsLantern",
-      "url": "https://newslantern.com/news/17675/2026-12-12/instagram-rolls-out-story-editing-feature-letting-users-fix-posts",
-      "date": "2026-12-12",
-      "sources": 8,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tools",
-      "title": "We Relit Flat Photos With Google's New Nano Banana 3, Then S — VP Land",
-      "url": "https://www.vp-land.com/stories/we-relit-flat-photos-with-googles-new-nano-banana-3-then-sized-up-happywans-45-second-vide",
-      "date": "2026-12-12",
-      "sources": 6,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Long-Form Video 2027: 90-Minute Features Guide",
-      "url": "https://cutpromedia.com/instagram-long-form-video-2027-features-creators-editors/",
-      "date": "2026-12-11",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram lanza Edits Plus: 200 GB en la nube por $4.99 al mes - Infobae",
-      "url": "https://www.infobae.com/tecno/2026/12/11/instagram-empieza-a-cobrar-por-su-editor-de-videos-casi-5-dolares-por-mes/",
-      "date": "2026-12-11",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "(December 14) 2026 TikTok updates, news, and features - SocialBee",
-      "url": "https://socialbee.com/blog/tiktok-updates-news-features/",
-      "date": "2026-12-14",
-      "sources": 4,
-      "clear": true,
-      "score": 24
+      "score": 23
     },
     {
       "cat": "tiktok",
@@ -125,24 +116,33 @@
       "date": "2026-12-14",
       "sources": 8,
       "clear": false,
-      "score": 24
+      "score": 22
     },
     {
       "cat": "instagram",
-      "title": "Instagram Edits gets its own free cloud storage and a paid plan with more perks for video editing - Digital Trends",
-      "url": "https://www.digitaltrends.com/phones/instagram-edits-cloud-free-10gb-storage/",
-      "date": "2026-12-10",
+      "title": "What’s the Angle? Instagram takes on YouTube with long-form videos, TV push in India - The Economic Times",
+      "url": "https://economictimes.indiatimes.com/entertainment/whats-the-angle-instagram-takes-on-youtube-with-long-form-videos-tv-push-in-india/articleshow/136694028.cms",
+      "date": "2026-12-13",
       "sources": 8,
       "clear": false,
       "score": 21
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Testing Exclusive Sub Space for Live Creators [What We Know] - CoreTutor.blog",
+      "url": "https://coretutor.blog/tiktok-testing-exclusive-sub-space-live-creators",
+      "date": "2026-12-12",
+      "sources": 4,
+      "clear": true,
+      "score": 20
     }
   ],
   "shown": [
     {
       "n": 1,
       "cat": "tiktok",
-      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
-      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html"
+      "title": "TikTok adds holiday personalization features",
+      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html"
     },
     {
       "n": 2,
@@ -153,44 +153,44 @@
     {
       "n": 3,
       "cat": "tiktok",
-      "title": "You’ll start seeing TikTok videos on Disney Plus this week. | The Verge",
-      "url": "https://www.theverge.com/tech/1055762/youll-start-seeing-tiktok-videos-on-disney-plus-this-week"
+      "title": "Disney, TikTok to bring short-form creator videos to Disney+ streaming service By Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/disney-tiktok-to-bring-shortform-creator-videos-to-disney-streaming-service-5085713"
     },
     {
       "n": 4,
-      "cat": "instagram",
-      "title": "Meta Launches Edits Plus Subscription, Free Cloud Tier For Creators",
-      "url": "https://www.netinfluencer.com/meta-launches-edits-plus-subscription-free-cloud-tier-for-creators/"
+      "cat": "tools",
+      "title": "Meta Muse Video 2 Tested on My Real Face and Voice",
+      "url": "https://www.youtube.com/watch?v=QpdAcudxnKs"
     },
     {
       "n": 5,
-      "cat": "instagram",
-      "title": "Instagram Rolls Out Story Editing Feature, Letting Users Fix Posts After Publishing - NewsLantern",
-      "url": "https://newslantern.com/news/17675/2026-12-12/instagram-rolls-out-story-editing-feature-letting-users-fix-posts"
+      "cat": "tools",
+      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/"
     },
     {
       "n": 6,
-      "cat": "instagram",
-      "title": "Instagram Long-Form Video 2027: 90-Minute Features Guide",
-      "url": "https://cutpromedia.com/instagram-long-form-video-2027-features-creators-editors/"
+      "cat": "tools",
+      "title": "Google Nano Banana 3 Character Creation in Flow Tested - Geeky Gadgets",
+      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-free-limits/"
     },
     {
       "n": 7,
-      "cat": "tools",
-      "title": "Kling is Back! Is it the Best New Video Model?  Kling 4.5 - Full Test",
-      "url": "https://www.youtube.com/watch?v=IlZbxT5Iuso"
+      "cat": "instagram",
+      "title": "You can edit your videos with AI on Instagram’s new desktop Edits app",
+      "url": "https://aichief.com/news/you-can-edit-your-videos-with-ai-on-instagrams-new-desktop-edits-app/"
     },
     {
       "n": 8,
-      "cat": "tools",
-      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here | WIRED",
-      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+      "cat": "instagram",
+      "title": "Instagram May Launch Trial Carousels: What It Means for Creators — Lindsey Gamble",
+      "url": "https://www.lindseygamble.com/blog/instagram-may-launch-a-trial-carousels-feature"
     },
     {
       "n": 9,
-      "cat": "tools",
-      "title": "FLUX 3.1 Video in Recraft: What's New and How to Use It",
-      "url": "https://www.recraft.ai/blog/flux-3-1-video"
+      "cat": "instagram",
+      "title": "Instagram's Series Feature: Reels Get Seasons and Episodes · Episodo",
+      "url": "https://episodo.ai/blog/instagram-s-series-feature-reels-get-seasons-and-episodes"
     }
   ]
 }
