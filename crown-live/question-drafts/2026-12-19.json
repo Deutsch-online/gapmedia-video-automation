@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-19",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-19-01",
+      "category": "afghanistan",
+      "en": "How many graves yielded the gold objects excavated at Tillya Tepe in northern Afghanistan?",
+      "fa": "اشیای زرینِ کشف‌شده در طلاتپهٔ شمال افغانستان از چند گور به‌دست آمد؟",
+      "enOptions": [
+        "Three",
+        "Nine",
+        "Twelve",
+        "Six"
+      ],
+      "faOptions": [
+        "سه",
+        "نه",
+        "دوازده",
+        "شش"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Tilya_Tepe"
+    },
+    {
+      "id": "studio-daily-2026-12-19-02",
+      "category": "afghanistan",
+      "en": "Which Afghan city held the title of Islamic Capital of Culture in 2013?",
+      "fa": "کدام شهر افغانستان در سال ۲۰۱۳ میلادی عنوان پایتخت فرهنگی جهان اسلام را داشت؟",
+      "enOptions": [
+        "Kandahar",
+        "Kunduz",
+        "Ghazni",
+        "Herat"
+      ],
+      "faOptions": [
+        "قندهار",
+        "کندز",
+        "غزنی",
+        "هرات"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Ghazni"
+    },
+    {
+      "id": "studio-daily-2026-12-19-03",
+      "category": "afghanistan",
+      "en": "At which refugee camp was the photograph of Afghan refugee Sharbat Gula taken before its appearance on the cover of National Geographic?",
+      "fa": "عکس شربت‌گل، پناهندهٔ افغان، که بعداً روی جلد نشنل جیوگرافیک چاپ شد، در کدام اردوگاه گرفته شد؟",
+      "enOptions": [
+        "Kacha Garhi",
+        "Nasir Bagh",
+        "Jalozai",
+        "Shamshatoo"
+      ],
+      "faOptions": [
+        "کچه‌گری",
+        "ناصر باغ",
+        "جلوزی",
+        "شمشتو"
+      ],
+      "answer": 2,
+      "source": "https://web.archive.org/web/20120113085238/http://ngm.nationalgeographic.com/2002/04/afghan-girl/index-text"
+    },
+    {
+      "id": "studio-daily-2026-12-19-04",
+      "category": "afghanistan",
+      "en": "In what year was the Durand Line agreement signed?",
+      "fa": "توافق‌نامهٔ خط دیورند در کدام سال میلادی امضا شد؟",
+      "enOptions": [
+        "1893",
+        "1842",
+        "1919",
+        "1921"
+      ],
+      "faOptions": [
+        "۱۸۹۳",
+        "۱۸۴۲",
+        "۱۹۱۹",
+        "۱۹۲۱"
+      ],
+      "answer": 1,
+      "source": "https://www.britannica.com/event/Durand-Line"
+    },
+    {
+      "id": "studio-daily-2026-12-19-05",
+      "category": "science",
+      "en": "Which physical constant has a fixed numerical value in the SI definition of the kelvin?",
+      "fa": "در تعریف کلوین در دستگاه بین‌المللی یکاها، مقدار عددی کدام ثابت فزیکی دقیقاً تعیین شده است؟",
+      "enOptions": [
+        "The speed of light",
+        "The elementary charge",
+        "The Avogadro constant",
+        "The Boltzmann constant"
+      ],
+      "faOptions": [
+        "سرعت نور",
+        "بار بنیادی",
+        "ثابت آووگادرو",
+        "ثابت بولتسمان"
+      ],
+      "answer": 4,
+      "source": "https://www.nist.gov/si-redefinition/kelvin-introduction"
+    },
+    {
+      "id": "studio-daily-2026-12-19-06",
+      "category": "history",
+      "en": "Who received half of the 1903 Nobel Prize in Physics for discovering spontaneous radioactivity?",
+      "fa": "چه کسی نصف جایزهٔ نوبل فزیک سال ۱۹۰۳ را برای کشف پرتوزایی خودبه‌خودی دریافت کرد؟",
+      "enOptions": [
+        "Marie Curie",
+        "Wilhelm Röntgen",
+        "Henri Becquerel",
+        "Pierre Curie"
+      ],
+      "faOptions": [
+        "ماری کوری",
+        "ویلهلم رونتگن",
+        "هانری بکرل",
+        "پیر کوری"
+      ],
+      "answer": 3,
+      "source": "https://www.nobelprize.org/prizes/physics/1903/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-19-07",
+      "category": "world",
+      "en": "What marks the boundaries of the Sargasso Sea?",
+      "fa": "مرزهای دریای سارگاسو را چه چیزی مشخص می‌کند؟",
+      "enOptions": [
+        "Seasonal sea-ice walls",
+        "Ocean currents",
+        "Coastal mountain ranges",
+        "A chain of artificial islands"
+      ],
+      "faOptions": [
+        "دیواره‌های فصلی یخ دریا",
+        "جریان‌های اقیانوسی",
+        "رشته‌کوه‌های ساحلی",
+        "زنجیره‌ای از جزیره‌های مصنوعی"
+      ],
+      "answer": 2,
+      "source": "https://oceanservice.noaa.gov/facts/sargassosea.html"
+    },
+    {
+      "id": "studio-daily-2026-12-19-08",
+      "category": "nature",
+      "en": "What usually remains at the centre of a mature coral atoll after its volcanic island sinks?",
+      "fa": "پس از فرونشستن جزیرهٔ آتشفشانی، معمولاً در مرکز یک آب‌سنگ حلقوی مرجانی چه می‌ماند؟",
+      "enOptions": [
+        "A lagoon",
+        "An exposed lava dome",
+        "A freshwater glacier",
+        "A mountain summit above the sea"
+      ],
+      "faOptions": [
+        "تالاب دریایی",
+        "گنبد گدازه‌ای روباز",
+        "یخچال آب شیرین",
+        "قلهٔ کوه بالاتر از سطح دریا"
+      ],
+      "answer": 1,
+      "source": "https://oceanservice.noaa.gov/facts/atoll.html"
+    },
+    {
+      "id": "studio-daily-2026-12-19-09",
+      "category": "science",
+      "en": "From which asteroid did NASA’s OSIRIS-REx mission return a sample to Earth?",
+      "fa": "مأموریت اُسیریس‌ـ‌رِکس ناسا نمونه‌ای از کدام سیارک به زمین آورد؟",
+      "enOptions": [
+        "Ryugu",
+        "Vesta",
+        "Eros",
+        "Bennu"
+      ],
+      "faOptions": [
+        "ریوگو",
+        "وِستا",
+        "اِروس",
+        "بِنو"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/mission/osiris-rex/"
+    },
+    {
+      "id": "studio-daily-2026-12-19-10",
+      "category": "humor",
+      "en": "A lock uses a three-digit code. Its hundreds digit is twice its tens digit, its units digit is zero, and all three digits add to 9. What is the code?",
+      "fa": "رمز قفل سه رقم دارد. رقم صدگان دو برابر رقم دهگان است، رقم یکان صفر است و جمع سه رقم ۹ می‌شود. رمز چیست؟",
+      "enOptions": [
+        "720",
+        "540",
+        "630",
+        "360"
+      ],
+      "faOptions": [
+        "۷۲۰",
+        "۵۴۰",
+        "۶۳۰",
+        "۳۶۰"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "studio-daily-2026-12-19-11",
+      "category": "humor",
+      "en": "A photo shows two fathers and two sons, but only three people. Each father’s son is in the photo. How are the three related?",
+      "fa": "در عکسی دو پدر و دو پسر دیده می‌شوند، اما فقط سه نفر در عکس‌اند. پسر هر پدر هم در عکس است. نسبت این سه نفر چیست؟",
+      "enOptions": [
+        "Three unrelated people",
+        "Grandfather, father and son",
+        "Three brothers",
+        "Three cousins"
+      ],
+      "faOptions": [
+        "سه نفر بی‌نسبت",
+        "پدربزرگ، پدر و پسر",
+        "سه برادر",
+        "سه پسرکاکا"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "studio-daily-2026-12-19-12",
+      "category": "humor",
+      "en": "At a race, you overtake the runner in second place without passing anyone else. What place are you in immediately afterward?",
+      "fa": "در مسابقهٔ دو، از دوندهٔ مقام دوم سبقت می‌گیری و از کس دیگری نمی‌گذری. همان لحظه در کدام مقام قرار داری؟",
+      "enOptions": [
+        "Second",
+        "First",
+        "Third",
+        "Fourth"
+      ],
+      "faOptions": [
+        "دوم",
+        "اول",
+        "سوم",
+        "چهارم"
+      ],
+      "answer": 1
+    }
+  ]
+}
