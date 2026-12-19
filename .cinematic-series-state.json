@@ -9528,7 +9528,12 @@
       "render_style": "pedro-mani-live-action-v1"
     },
     "date": "2026-12-19",
-    "status": "rendering"
+    "status": "rendering",
+    "image_preview": {
+      "file": "renders/cinematic-series/e0046-pedro-mani-human-v1/image-preview.jpg",
+      "sha256": "960995e65d64ab419316670b5bc4490ede056480a14067557c812d12493b9dac",
+      "status": "dispatching"
+    }
   },
   "attempts": {
     "2026-10-15": 2,
