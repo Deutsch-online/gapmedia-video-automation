@@ -1,6 +1,42 @@
 {
-  "at": "2026-12-18T21:08:05.398Z",
+  "at": "2026-12-20T23:29:31.835Z",
   "rows": [
+    {
+      "cat": "instagram",
+      "title": "Instagram for TV Expands to 7 Countries: What Creators Gain | The Creator Economy News",
+      "url": "https://thecreatoreconomynews.com/instagram/instagram-for-tv-seven-new-countries-reels-creators-living-room/",
+      "date": "2026-12-19",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok gives Stories a Close Friends list, eight years after Instagram",
+      "url": "https://ppc.land/tiktok-gives-stories-a-close-friends-list-eight-years-after-instagram/",
+      "date": "2026-12-19",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Seedance 2.5 Launch: Now Available on Dreamina",
+      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch",
+      "date": "2026-12-19",
+      "sources": 5,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Use as Reference: Turn Any Reel Into Yours",
+      "url": "https://technosports.co.in/instagram-use-as-reference-reels/",
+      "date": "2026-12-18",
+      "sources": 8,
+      "clear": true,
+      "score": 27
+    },
     {
       "cat": "tiktok",
       "title": "TikTok adds holiday personalization features",
@@ -8,16 +44,7 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 29
-    },
-    {
-      "cat": "tools",
-      "title": "Meta Muse Video 2 Tested on My Real Face and Voice",
-      "url": "https://www.youtube.com/watch?v=QpdAcudxnKs",
-      "date": "2026-12-17",
-      "sources": 7,
-      "clear": true,
-      "score": 29
+      "score": 27
     },
     {
       "cat": "instagram",
@@ -26,7 +53,25 @@
       "date": "2026-12-16",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Close Friends for Stories: share with only the people you pick | Use & Like",
+      "url": "https://useandlike.com/news/tiktok-close-friends-stories-violet-ring/",
+      "date": "2026-12-17",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "tools",
+      "title": "Muse Image 2 and Muse Video 2: Six Real Tests | Flixly",
+      "url": "https://www.flixly.ai/blog/muse-image-2-muse-video-2",
+      "date": "2026-12-17",
+      "sources": 8,
+      "clear": true,
+      "score": 26
     },
     {
       "cat": "tools",
@@ -35,7 +80,25 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
+    },
+    {
+      "cat": "tools",
+      "title": "Kling 4.5 Preview in Recraft: What's New and How to Use It",
+      "url": "https://www.recraft.ai/blog/kling-4-5-preview",
+      "date": "2026-12-17",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
+      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html",
+      "date": "2026-12-16",
+      "sources": 7,
+      "clear": true,
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -44,61 +107,25 @@
       "date": "2026-12-14",
       "sources": 8,
       "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tiktok",
-      "title": "Disney, TikTok to bring short-form creator videos to Disney+ streaming service By Reuters",
-      "url": "https://www.investing.com/news/stock-market-news/disney-tiktok-to-bring-shortform-creator-videos-to-disney-streaming-service-5085713",
-      "date": "2026-12-14",
-      "sources": 8,
-      "clear": true,
-      "score": 26
+      "score": 24
     },
     {
       "cat": "tools",
-      "title": "Google Nano Banana 3 Character Creation in Flow Tested - Geeky Gadgets",
-      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-free-limits/",
+      "title": "Nano Banana 3 vs GPT Image 2.6: Pricing and Hands-On Tests | DataCamp",
+      "url": "https://www.datacamp.com/blog/nano-banana-3-vs-gpt-image-2-6",
       "date": "2026-12-15",
       "sources": 7,
       "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tools",
-      "title": "Kling is Back! Is it the Best New Video Model?  Kling 4.5 - Full Test",
-      "url": "https://www.youtube.com/watch?v=IlZbxT5Iuso",
-      "date": "2026-12-14",
-      "sources": 7,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram May Launch Trial Carousels: What It Means for Creators — Lindsey Gamble",
-      "url": "https://www.lindseygamble.com/blog/instagram-may-launch-a-trial-carousels-feature",
-      "date": "2026-12-13",
-      "sources": 7,
-      "clear": true,
-      "score": 25
+      "score": 24
     },
     {
       "cat": "instagram",
       "title": "Instagram's Series Feature: Reels Get Seasons and Episodes · Episodo",
       "url": "https://episodo.ai/blog/instagram-s-series-feature-reels-get-seasons-and-episodes",
       "date": "2026-12-14",
-      "sources": 8,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tools",
-      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here | WIRED",
-      "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
-      "date": "2026-12-13",
       "sources": 7,
       "clear": true,
-      "score": 25
+      "score": 23
     },
     {
       "cat": "instagram",
@@ -107,90 +134,63 @@
       "date": "2026-12-15",
       "sources": 8,
       "clear": false,
-      "score": 23
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok on Disney+ Launches With Creator Content Inspired by Marvel Studios' Avengers: Doomsday - Newsroom | TikTok",
-      "url": "https://newsroom.tiktok.com/tiktok-on-disney-launches-with-creator-content-inspired-by-marvel-studios-avengers-doomsday?lang=en",
-      "date": "2026-12-14",
-      "sources": 8,
-      "clear": false,
-      "score": 22
-    },
-    {
-      "cat": "instagram",
-      "title": "What’s the Angle? Instagram takes on YouTube with long-form videos, TV push in India - The Economic Times",
-      "url": "https://economictimes.indiatimes.com/entertainment/whats-the-angle-instagram-takes-on-youtube-with-long-form-videos-tv-push-in-india/articleshow/136694028.cms",
-      "date": "2026-12-13",
-      "sources": 8,
-      "clear": false,
       "score": 21
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Testing Exclusive Sub Space for Live Creators [What We Know] - CoreTutor.blog",
-      "url": "https://coretutor.blog/tiktok-testing-exclusive-sub-space-live-creators",
-      "date": "2026-12-12",
-      "sources": 4,
-      "clear": true,
-      "score": 20
     }
   ],
   "shown": [
     {
       "n": 1,
-      "cat": "tiktok",
-      "title": "TikTok adds holiday personalization features",
-      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html"
+      "cat": "instagram",
+      "title": "Instagram for TV Expands to 7 Countries: What Creators Gain | The Creator Economy News",
+      "url": "https://thecreatoreconomynews.com/instagram/instagram-for-tv-seven-new-countries-reels-creators-living-room/"
     },
     {
       "n": 2,
-      "cat": "tiktok",
-      "title": "Disney+ will soon include TikTok videos from fans and creators | TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/"
+      "cat": "instagram",
+      "title": "Instagram Use as Reference: Turn Any Reel Into Yours",
+      "url": "https://technosports.co.in/instagram-use-as-reference-reels/"
     },
     {
       "n": 3,
-      "cat": "tiktok",
-      "title": "Disney, TikTok to bring short-form creator videos to Disney+ streaming service By Reuters",
-      "url": "https://www.investing.com/news/stock-market-news/disney-tiktok-to-bring-shortform-creator-videos-to-disney-streaming-service-5085713"
-    },
-    {
-      "n": 4,
-      "cat": "tools",
-      "title": "Meta Muse Video 2 Tested on My Real Face and Voice",
-      "url": "https://www.youtube.com/watch?v=QpdAcudxnKs"
-    },
-    {
-      "n": 5,
-      "cat": "tools",
-      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/"
-    },
-    {
-      "n": 6,
-      "cat": "tools",
-      "title": "Google Nano Banana 3 Character Creation in Flow Tested - Geeky Gadgets",
-      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-free-limits/"
-    },
-    {
-      "n": 7,
       "cat": "instagram",
       "title": "You can edit your videos with AI on Instagram’s new desktop Edits app",
       "url": "https://aichief.com/news/you-can-edit-your-videos-with-ai-on-instagrams-new-desktop-edits-app/"
     },
     {
+      "n": 4,
+      "cat": "tiktok",
+      "title": "TikTok gives Stories a Close Friends list, eight years after Instagram",
+      "url": "https://ppc.land/tiktok-gives-stories-a-close-friends-list-eight-years-after-instagram/"
+    },
+    {
+      "n": 5,
+      "cat": "tiktok",
+      "title": "TikTok adds holiday personalization features",
+      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html"
+    },
+    {
+      "n": 6,
+      "cat": "tiktok",
+      "title": "TikTok Close Friends for Stories: share with only the people you pick | Use & Like",
+      "url": "https://useandlike.com/news/tiktok-close-friends-stories-violet-ring/"
+    },
+    {
+      "n": 7,
+      "cat": "tools",
+      "title": "Seedance 2.5 Launch: Now Available on Dreamina",
+      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch"
+    },
+    {
       "n": 8,
-      "cat": "instagram",
-      "title": "Instagram May Launch Trial Carousels: What It Means for Creators — Lindsey Gamble",
-      "url": "https://www.lindseygamble.com/blog/instagram-may-launch-a-trial-carousels-feature"
+      "cat": "tools",
+      "title": "Muse Image 2 and Muse Video 2: Six Real Tests | Flixly",
+      "url": "https://www.flixly.ai/blog/muse-image-2-muse-video-2"
     },
     {
       "n": 9,
-      "cat": "instagram",
-      "title": "Instagram's Series Feature: Reels Get Seasons and Episodes · Episodo",
-      "url": "https://episodo.ai/blog/instagram-s-series-feature-reels-get-seasons-and-episodes"
+      "cat": "tools",
+      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/"
     }
   ]
 }
