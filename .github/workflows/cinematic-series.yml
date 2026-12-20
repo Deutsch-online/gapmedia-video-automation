@@ -13,6 +13,10 @@ on:
       - .cinematic-series.json
       - .github/workflows/cinematic-series.yml
       - ai-cast/cinematic-series.py
+      - scripts/install-cinetic.py
+      - scripts/review-cinetic.py
+      - tools/cinetic.lock.json
+      - tests/test_cinetic.py
       - ai-cast/cinematic_couple.py
       - ai-cast/pedro-mani-daily-bank.json
       - tests/test_daily_couple_autonomy.py
@@ -123,6 +127,7 @@ jobs:
         run: |
           python -m py_compile ai-cast/cinematic-series.py ai-cast/cinematic_openfilm.py
           python -m unittest discover -s tests -p test_cinematic_openfilm.py -v
+          python -m unittest discover -s tests -p test_cinetic.py -v
           python -m unittest discover -s tests -p test_daily_couple_autonomy.py -v
           python -m unittest discover -s tests -p test_cinematic_prebuilt.py -v
           python -m unittest discover -s tests -p test_cinematic_couple.py -v
@@ -294,6 +299,10 @@ jobs:
         with:
           path: renders/cinematic-series-cache
           key: cinematic-series-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Cinetic optional local review of the checked master
+        if: success() && steps.gate.outputs.go == 'true'
+        continue-on-error: true
+        run: python scripts/review-cinetic.py --latest renders/cinematic-series --install --skip-empty
       - name: Keep final episodes and quality evidence
         if: always() && github.ref == 'refs/heads/main' && steps.gate.outputs.go == 'true'
         uses: actions/upload-artifact@v4
@@ -313,6 +322,7 @@ jobs:
             renders/cinematic-series/**/contact.jpg
             renders/cinematic-series/**/openfilm/**
             renders/cinematic-series/**/openfilm-export.json
+            renders/cinematic-series/**/cinetic-review/**
             renders/cinematic-series-cache/**/narration-timing.json
             renders/cinematic-series-cache/budgets/*.json
             renders/cinematic-series-cache/readiness/**

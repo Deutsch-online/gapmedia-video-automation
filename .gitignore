@@ -75,3 +75,7 @@ __pycache__/
 
 # Private local Mausbot pairing/session state and task receipts
 .mausbot-telegram/
+
+# Reproducible project-local Cinetic install (pinned in tools/cinetic.lock.json)
+.agents/skills/cinetic-studio/
+.agents/skills/.cinetic-download-*/

@@ -100,3 +100,16 @@ Fix all errors before presenting the result. Warnings should be reviewed before 
 4. Videos use `muted` with a separate `<audio>` element for the audio track
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+## Cinetic Studio companion
+
+Cinetic Studio is available through the project-pinned installer:
+`python scripts/install-cinetic.py`. Read `.agents/skills/cinetic-studio/SKILL.md`
+and `docs/cinetic-project-brief.md` when using it for motion planning or export
+review. The complete upstream skill stays unmodified; project format, duration,
+voice, credit, media-preservation and delivery rules take precedence over its
+landscape launch-film defaults. The daily workflow runs its CPU-only review after
+the checked master is delivered. Findings are inspection cues, not verified humor,
+semantic lip sync or a prediction of views. Do not regenerate media to make a
+reviewer score improve. Use `python scripts/install-cinetic.py --check` to verify
+an existing installation; do not silently replace modified skill files.
