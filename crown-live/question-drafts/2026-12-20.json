@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-20",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-20-01",
+      "category": "afghanistan",
+      "en": "In which year was the Kushan-era Rabatak inscription discovered in Afghanistan?",
+      "fa": "کتیبهٔ رباطک، از دورهٔ کوشانی، در کدام سال میلادی در افغانستان پیدا شد؟",
+      "enOptions": [
+        "2001",
+        "1993",
+        "1951",
+        "1964"
+      ],
+      "faOptions": [
+        "۲۰۰۱",
+        "۱۹۹۳",
+        "۱۹۵۱",
+        "۱۹۶۴"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Rabatak_inscription"
+    },
+    {
+      "id": "studio-daily-2026-12-20-02",
+      "category": "afghanistan",
+      "en": "Before its designation as a nature reserve, what was the Ajar Valley traditionally used for by Afghanistan’s royal family?",
+      "fa": "درهٔ آجر پیش از آن‌که منطقهٔ حفاظت‌شده شود، در گذشته برای چه کاری در اختیار خانوادهٔ شاهی افغانستان بود؟",
+      "enOptions": [
+        "Hunting",
+        "Shipbuilding",
+        "Salt refining",
+        "Military aviation"
+      ],
+      "faOptions": [
+        "شکار",
+        "کشتی‌سازی",
+        "تصفیهٔ نمک",
+        "هوانوردی نظامی"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Ajar_Valley_Nature_Reserve"
+    },
+    {
+      "id": "studio-daily-2026-12-20-03",
+      "category": "afghanistan",
+      "en": "Which city lies about 18 kilometres south of the archaeological site of Surkh Kotal?",
+      "fa": "کدام شهر حدود ۱۸ کیلومتر در جنوب محوطهٔ باستانی سرخ‌کوتل قرار دارد؟",
+      "enOptions": [
+        "Taloqan",
+        "Kunduz",
+        "Aybak",
+        "Pul-e Khumri"
+      ],
+      "faOptions": [
+        "تالقان",
+        "کندز",
+        "ایبک",
+        "پلخمری"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Surkh_Kotal"
+    },
+    {
+      "id": "studio-daily-2026-12-20-04",
+      "category": "afghanistan",
+      "en": "At which fortified site did the Siege of Bamiyan take place in 1221?",
+      "fa": "محاصرهٔ بامیان در سال ۱۲۲۱ میلادی در کدام محوطهٔ حصاردار رخ داد؟",
+      "enOptions": [
+        "Bala Hissar of Kabul",
+        "Qala-e Bost",
+        "Shahr-e Gholghola",
+        "Qala-e Ikhtyaruddin"
+      ],
+      "faOptions": [
+        "بالاحصار کابل",
+        "قلعهٔ بُست",
+        "شهر غلغله",
+        "قلعهٔ اختیارالدین"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Shahr-e_Gholghola"
+    },
+    {
+      "id": "studio-daily-2026-12-20-05",
+      "category": "history",
+      "en": "Which two elements were cited in Marie Curie’s 1911 Nobel Prize in Chemistry for their discovery?",
+      "fa": "در دلیل اعطای جایزهٔ نوبل کیمیا به ماری کوری در سال ۱۹۱۱، از کشف کدام دو عنصر نام برده شد؟",
+      "enOptions": [
+        "Radon and francium",
+        "Radium and polonium",
+        "Uranium and thorium",
+        "Helium and neon"
+      ],
+      "faOptions": [
+        "رادون و فرانسیم",
+        "رادیوم و پولونیوم",
+        "یورانیوم و توریوم",
+        "هلیوم و نئون"
+      ],
+      "answer": 2,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1911/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-20-06",
+      "category": "science",
+      "en": "What property of the Moon did NASA’s twin GRAIL spacecraft map?",
+      "fa": "دو فضاپیمای مأموریت گریل ناسا کدام ویژگی ماه را نقشه‌برداری کردند؟",
+      "enOptions": [
+        "Its gravitational field",
+        "Its cloud cover",
+        "Its seasonal rainfall",
+        "Its ocean tides"
+      ],
+      "faOptions": [
+        "میدان جاذبهٔ آن",
+        "پوشش ابری آن",
+        "بارندگی فصلی آن",
+        "جزرومد اقیانوس‌های آن"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/grail/"
+    },
+    {
+      "id": "studio-daily-2026-12-20-07",
+      "category": "nature",
+      "en": "Why can coastal upwelling help phytoplankton grow?",
+      "fa": "چرا فراچاهشِ آب در نزدیکی ساحل می‌تواند به رشد فیتوپلانکتون‌ها کمک کند؟",
+      "enOptions": [
+        "It makes all seawater fresh",
+        "It shuts out sunlight",
+        "It stops all surface currents",
+        "It carries nutrient-rich deep water to the surface"
+      ],
+      "faOptions": [
+        "تمام آب دریا را شیرین می‌کند",
+        "جلوی نور خورشید را می‌گیرد",
+        "تمام جریان‌های سطحی را متوقف می‌کند",
+        "آب‌های عمیقِ غنی از مواد مغذی را به سطح می‌آورد"
+      ],
+      "answer": 4,
+      "source": "https://oceanservice.noaa.gov/facts/upwelling.html"
+    },
+    {
+      "id": "studio-daily-2026-12-20-08",
+      "category": "science",
+      "en": "What is the name of the Sun’s outer atmosphere that NASA’s Parker Solar Probe flew through?",
+      "fa": "کاوشگر خورشیدی پارکر ناسا از بخش بیرونی جو خورشید گذشت. نام آن بخش چیست؟",
+      "enOptions": [
+        "Core",
+        "Radiative zone",
+        "Corona",
+        "Photosphere"
+      ],
+      "faOptions": [
+        "هسته",
+        "ناحیهٔ تابشی",
+        "تاج خورشید",
+        "شیدسپهر"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/parker-solar-probe/"
+    },
+    {
+      "id": "studio-daily-2026-12-20-09",
+      "category": "science",
+      "en": "What changes rapidly with depth in an ocean thermocline?",
+      "fa": "در لایهٔ گرماشیب اقیانوس، چه چیزی با افزایش عمق به‌سرعت تغییر می‌کند؟",
+      "enOptions": [
+        "The direction of magnetic north",
+        "Water temperature",
+        "The strength of gravity",
+        "The length of the day"
+      ],
+      "faOptions": [
+        "جهت شمال مقناطیسی",
+        "دمای آب",
+        "شدت جاذبه",
+        "طول روز"
+      ],
+      "answer": 2,
+      "source": "https://oceanservice.noaa.gov/facts/thermocline.html"
+    },
+    {
+      "id": "studio-daily-2026-12-20-10",
+      "category": "humor",
+      "en": "Three switches are numbered 1, 2 and 3. Only one is on. Switch 1 is off, and switches 2 and 3 are in the same position. Can the claims all be true?",
+      "fa": "سه کلید شماره‌های ۱، ۲ و ۳ دارند. فقط یکی روشن است. کلید ۱ خاموش است و کلیدهای ۲ و ۳ در وضعیت یکسان‌اند. آیا همهٔ این گفته‌ها می‌توانند درست باشند؟",
+      "enOptions": [
+        "No, because 2 and 3 must both be on or both be off",
+        "Yes, with only 2 on",
+        "Yes, with only 3 on",
+        "Yes, with only 1 on"
+      ],
+      "faOptions": [
+        "نخیر، چون ۲ و ۳ یا هر دو روشن‌اند یا هر دو خاموش",
+        "بلی، اگر فقط ۲ روشن باشد",
+        "بلی، اگر فقط ۳ روشن باشد",
+        "بلی، اگر فقط ۱ روشن باشد"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-20-11",
+      "category": "humor",
+      "en": "A restaurant offers four desserts and four sauces. You may choose exactly one dessert and no sauce. How many different orders fit the rule?",
+      "fa": "رستوران چهار دسر و چهار سس دارد. باید دقیقاً یک دسر بگیری و هیچ سسی نگیری. چند سفارش متفاوت با این شرط ممکن است؟",
+      "enOptions": [
+        "Eight",
+        "Twelve",
+        "Sixteen",
+        "Four"
+      ],
+      "faOptions": [
+        "هشت",
+        "دوازده",
+        "شانزده",
+        "چهار"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-20-12",
+      "category": "humor",
+      "en": "A sign says that a store opens every day except Tuesday. Today is the day immediately after the only closed day. What day is today?",
+      "fa": "تابلو می‌گوید دکان هر روز باز است، جز سه‌شنبه. امروز درست بعد از تنها روز تعطیل است. امروز چه روزی است؟",
+      "enOptions": [
+        "Tuesday",
+        "Thursday",
+        "Wednesday",
+        "Monday"
+      ],
+      "faOptions": [
+        "سه‌شنبه",
+        "پنجشنبه",
+        "چهارشنبه",
+        "دوشنبه"
+      ],
+      "answer": 3
+    }
+  ]
+}
