@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-21",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-21-01",
+      "category": "afghanistan",
+      "en": "What material builds the natural dams separating many of the lakes at Band-e Amir?",
+      "fa": "بندهای طبیعی که بسیاری از دریاچه‌های بند امیر را از هم جدا می‌کنند، از کدام ماده شکل گرفته‌اند؟",
+      "enOptions": [
+        "Travertine",
+        "Granite",
+        "Obsidian",
+        "Coal"
+      ],
+      "faOptions": [
+        "تراورتن",
+        "سنگ خارا",
+        "شیشهٔ آتشفشانی",
+        "زغال‌سنگ"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Band-e_Amir_National_Park"
+    },
+    {
+      "id": "studio-daily-2026-12-21-02",
+      "category": "afghanistan",
+      "en": "Which space station did Afghan cosmonaut Abdul Ahad Momand visit in 1988?",
+      "fa": "عبدالاحد مومند، فضانورد افغان، در سال ۱۹۸۸ به کدام ایستگاه فضایی رفت؟",
+      "enOptions": [
+        "Skylab",
+        "Salyut 7",
+        "International Space Station",
+        "Mir"
+      ],
+      "faOptions": [
+        "اسکای‌لب",
+        "سالیوت ۷",
+        "ایستگاه فضایی بین‌المللی",
+        "میر"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Abdul_Ahad_Momand"
+    },
+    {
+      "id": "studio-daily-2026-12-21-03",
+      "category": "afghanistan",
+      "en": "Which conqueror is traditionally associated with the earliest fortification at the site of Herat Citadel?",
+      "fa": "ساخت نخستین استحکامات در محل قلعهٔ اختیارالدین هرات، در روایت‌های تاریخی به کدام فاتح نسبت داده می‌شود؟",
+      "enOptions": [
+        "Genghis Khan",
+        "Nader Shah",
+        "Alexander the Great",
+        "Timur"
+      ],
+      "faOptions": [
+        "چنگیز خان",
+        "نادرشاه",
+        "اسکندر مقدونی",
+        "تیمور"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Herat_Citadel"
+    },
+    {
+      "id": "studio-daily-2026-12-21-04",
+      "category": "afghanistan",
+      "en": "What was the name of the fort on an Oxus river crossing about 1.5 kilometres north of Ai-Khanoum?",
+      "fa": "قلعه‌ای که در گذرگاه آمودریا، حدود یک‌ونیم کیلومتر شمال آی‌خانم قرار داشت، چه نام داشت؟",
+      "enOptions": [
+        "Bala Hissar",
+        "Kohna Qala",
+        "Qala-e Bost",
+        "Shahr-e Gholghola"
+      ],
+      "faOptions": [
+        "بالاحصار",
+        "کهنه‌قلعه",
+        "قلعهٔ بُست",
+        "شهر غلغله"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Ai-Khanoum"
+    },
+    {
+      "id": "studio-daily-2026-12-21-05",
+      "category": "science",
+      "en": "What material did NASA report dominates the polar deposits identified by MESSENGER on Mercury?",
+      "fa": "ناسا گزارش داد که ذخایر قطبی عطارد که مسنجر بررسی کرد عمدتاً از کدام ماده‌اند؟",
+      "enOptions": [
+        "Water ice",
+        "Solid carbon dioxide",
+        "Rock salt",
+        "Solid methane"
+      ],
+      "faOptions": [
+        "یخ آب",
+        "کاربن‌دای‌اکساید جامد",
+        "سنگ نمک",
+        "میتان جامد"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/messenger/"
+    },
+    {
+      "id": "studio-daily-2026-12-21-06",
+      "category": "science",
+      "en": "Which radar technique produced high-resolution maps during Magellan’s Venus mission?",
+      "fa": "در مأموریت ماژلان در زهره، کدام فن راداری برای تهیهٔ نقشه‌های پُروضوح به کار رفت؟",
+      "enOptions": [
+        "Weather Doppler radar",
+        "Ground-penetrating radar",
+        "Marine navigation radar",
+        "Synthetic aperture radar"
+      ],
+      "faOptions": [
+        "رادار داپلر هواشناسی",
+        "رادار نفوذی زمین",
+        "رادار ناوبری دریایی",
+        "رادار دهانهٔ مصنوعی"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/mission/magellan/"
+    },
+    {
+      "id": "studio-daily-2026-12-21-07",
+      "category": "science",
+      "en": "In what year did NASA’s Juno spacecraft arrive at Jupiter?",
+      "fa": "فضاپیمای جونو ناسا در کدام سال میلادی به مشتری رسید؟",
+      "enOptions": [
+        "2011",
+        "2020",
+        "2016",
+        "2004"
+      ],
+      "faOptions": [
+        "۲۰۱۱",
+        "۲۰۲۰",
+        "۲۰۱۶",
+        "۲۰۰۴"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+      "id": "studio-daily-2026-12-21-08",
+      "category": "history",
+      "en": "Who won the 1922 Nobel Prize in Chemistry for discoveries involving isotopes and the whole-number rule?",
+      "fa": "چه کسی در سال ۱۹۲۲ برای کشف‌های مربوط به ایزوتوپ‌ها و قانون عدد صحیح جایزهٔ نوبل کیمیا را گرفت؟",
+      "enOptions": [
+        "J. J. Thomson",
+        "Francis William Aston",
+        "Ernest Rutherford",
+        "Niels Bohr"
+      ],
+      "faOptions": [
+        "جی. جی. تامسون",
+        "فرانسیس ویلیام استون",
+        "ارنست رادرفورد",
+        "نیلز بور"
+      ],
+      "answer": 2,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1922/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-21-09",
+      "category": "science",
+      "en": "Which NASA spacecraft was the first to orbit Mercury?",
+      "fa": "کدام فضاپیمای ناسا برای نخستین بار وارد مدار عطارد شد؟",
+      "enOptions": [
+        "MESSENGER",
+        "Mariner 10",
+        "Pioneer 10",
+        "Galileo"
+      ],
+      "faOptions": [
+        "مسنجر",
+        "مارینر ۱۰",
+        "پایونیر ۱۰",
+        "گالیله"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/messenger/"
+    },
+    {
+      "id": "studio-daily-2026-12-21-10",
+      "category": "humor",
+      "en": "A shop has a bell that rings once whenever the door opens and never when it closes. Three customers enter separately and leave together through one opening. How many rings are heard?",
+      "fa": "زنگ دکان هر بار که دروازه باز می‌شود یک بار صدا می‌کند و هنگام بسته‌شدن خاموش است. سه مشتری جداگانه داخل می‌شوند و با یک بار بازشدن دروازه با هم بیرون می‌روند. زنگ چند بار صدا می‌کند؟",
+      "enOptions": [
+        "Three",
+        "Six",
+        "Two",
+        "Four"
+      ],
+      "faOptions": [
+        "سه",
+        "شش",
+        "دو",
+        "چهار"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-21-11",
+      "category": "humor",
+      "en": "A shelf has four slots numbered from left to right. The blue cup is in slot 1, and the red cup is immediately to the left of the green cup. Slot 2 is empty. Where is the red cup?",
+      "fa": "طاقچه چهار جای شماره‌دار از چپ به راست دارد. پیالهٔ آبی در جای ۱ است و پیالهٔ سرخ درست در چپ پیالهٔ سبز است. جای ۲ خالی است. پیالهٔ سرخ کجاست؟",
+      "enOptions": [
+        "Slot 2",
+        "Slot 4",
+        "Slot 3",
+        "Slot 1"
+      ],
+      "faOptions": [
+        "جای ۲",
+        "جای ۴",
+        "جای ۳",
+        "جای ۱"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "studio-daily-2026-12-21-12",
+      "category": "humor",
+      "en": "A baker puts a candle on every second cupcake in a row, starting at cupcake 2. There are nine cupcakes. How many have no candle?",
+      "fa": "نانوا از کیک شمارهٔ ۲ شروع می‌کند و روی هر دومین کیک یک شمع می‌گذارد. در صف نُه کیک است. چند کیک شمع ندارد؟",
+      "enOptions": [
+        "Nine",
+        "Five",
+        "Four",
+        "Six"
+      ],
+      "faOptions": [
+        "نُه",
+        "پنج",
+        "چهار",
+        "شش"
+      ],
+      "answer": 2
+    }
+  ]
+}
