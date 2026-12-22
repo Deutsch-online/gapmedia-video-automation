@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-22",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-22-01",
+      "category": "afghanistan",
+      "en": "In which Kabul neighbourhood is the Abdul Rahman Mosque located?",
+      "fa": "مسجد عبدالرحمان در کدام محلهٔ کابل قرار دارد؟",
+      "enOptions": [
+        "Khair Khana",
+        "Afshar",
+        "Deh Afghanan",
+        "Kart-e Seh"
+      ],
+      "faOptions": [
+        "خیرخانه",
+        "افشار",
+        "ده افغانان",
+        "کارتهٔ سه"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Abdul_Rahman_Mosque"
+    },
+    {
+      "id": "studio-daily-2026-12-22-02",
+      "category": "afghanistan",
+      "en": "Which Timurid ruler was Gawhar Shad married to?",
+      "fa": "گوهرشاد همسر کدام فرمانروای تیموری بود؟",
+      "enOptions": [
+        "Khalil Sultan",
+        "Shah Rukh",
+        "Sultan Husayn Bayqara",
+        "Abu Sa'id Mirza"
+      ],
+      "faOptions": [
+        "خلیل سلطان",
+        "شاهرخ",
+        "سلطان حسین بایقرا",
+        "ابوسعید میرزا"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Gawhar_Shad"
+    },
+    {
+      "id": "studio-daily-2026-12-22-03",
+      "category": "afghanistan",
+      "en": "Which peak is higher than Noshaq in the Hindu Kush?",
+      "fa": "در رشته‌کوه هندوکش کدام قله از نوشاخ بلندتر است؟",
+      "enOptions": [
+        "Tirich Mir",
+        "Koh-e Baba",
+        "Koh-e Asamayi",
+        "Koh-e Safi"
+      ],
+      "faOptions": [
+        "تریچ میر",
+        "کوه بابا",
+        "کوه آسمایی",
+        "کوه صافی"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Noshak"
+    },
+    {
+      "id": "studio-daily-2026-12-22-04",
+      "category": "afghanistan",
+      "en": "Into which river does the Kunar River flow near Jalalabad?",
+      "fa": "دریای کنر در نزدیکی جلال‌آباد به کدام دریا می‌ریزد؟",
+      "enOptions": [
+        "Logar River",
+        "Panjshir River",
+        "Hari Rud",
+        "Kabul River"
+      ],
+      "faOptions": [
+        "دریای لوگر",
+        "دریای پنجشیر",
+        "هریرود",
+        "دریای کابل"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Kunar_River"
+    },
+    {
+      "id": "studio-daily-2026-12-22-05",
+      "category": "science",
+      "en": "From which comet did NASA’s Stardust mission collect dust for return to Earth?",
+      "fa": "مأموریت استارداست ناسا گردوغبار کدام دنباله‌دار را برای بازگرداندن به زمین جمع‌آوری کرد؟",
+      "enOptions": [
+        "Hale–Bopp",
+        "Borrelly",
+        "Wild 2",
+        "Halley"
+      ],
+      "faOptions": [
+        "هیل–باپ",
+        "بورلی",
+        "ویلت ۲",
+        "هالی"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/stardust/"
+    },
+    {
+      "id": "studio-daily-2026-12-22-06",
+      "category": "nature",
+      "en": "What supplies the energy for the light emitted by a bioluminescent marine organism?",
+      "fa": "انرژی نوری که یک جاندار دریاییِ زیست‌تاب تولید می‌کند، از چه چیزی به‌دست می‌آید؟",
+      "enOptions": [
+        "Friction with sand",
+        "Chemical reactions",
+        "Reflected moonlight",
+        "Ocean pressure alone"
+      ],
+      "faOptions": [
+        "سایش با ریگ",
+        "واکنش‌های کیمیایی",
+        "بازتاب نور ماه",
+        "تنها فشار آب اقیانوس"
+      ],
+      "answer": 2,
+      "source": "https://oceanservice.noaa.gov/facts/biolum.html"
+    },
+    {
+      "id": "studio-daily-2026-12-22-07",
+      "category": "history",
+      "en": "Who was awarded the 1944 Nobel Prize in Chemistry for discovering the fission of heavy nuclei?",
+      "fa": "جایزهٔ نوبل کیمیا برای سال ۱۹۴۴، به‌خاطر کشف شکافت هسته‌های سنگین، به چه کسی اعطا شد؟",
+      "enOptions": [
+        "Otto Hahn",
+        "Max Planck",
+        "Niels Bohr",
+        "James Chadwick"
+      ],
+      "faOptions": [
+        "اتو هان",
+        "ماکس پلانک",
+        "نیلز بور",
+        "جیمز چادویک"
+      ],
+      "answer": 1,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1944/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-22-08",
+      "category": "science",
+      "en": "Which planet shares its orbit around the Sun with the Trojan asteroids targeted by NASA’s Lucy mission?",
+      "fa": "سیارک‌های تروجان که مأموریت لوسی ناسا آن‌ها را بررسی می‌کند، در مدار کدام سیاره به دور خورشید می‌گردند؟",
+      "enOptions": [
+        "Mars",
+        "Mercury",
+        "Saturn",
+        "Jupiter"
+      ],
+      "faOptions": [
+        "مریخ",
+        "عطارد",
+        "زحل",
+        "مشتری"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/mission/lucy/"
+    },
+    {
+      "id": "studio-daily-2026-12-22-09",
+      "category": "history",
+      "en": "Who was the sole recipient of the very first Nobel Prize in Physics, in 1901?",
+      "fa": "نخستین جایزهٔ نوبل فزیک در سال ۱۹۰۱ تنها به چه کسی اعطا شد؟",
+      "enOptions": [
+        "Pierre Curie",
+        "Albert Einstein",
+        "Wilhelm Conrad Röntgen",
+        "Henri Becquerel"
+      ],
+      "faOptions": [
+        "پیر کوری",
+        "آلبرت انشتین",
+        "ویلهلم کنراد رونتگن",
+        "هانری بکرل"
+      ],
+      "answer": 3,
+      "source": "https://www.nobelprize.org/prizes/physics/1901/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-22-10",
+      "category": "humor",
+      "en": "Three parcels weigh 1 kg, 2 kg and 3 kg. The red parcel weighs twice as much as the blue parcel. The green parcel is heavier than the red parcel. Which one weighs 3 kg?",
+      "fa": "سه بسته وزن‌های ۱، ۲ و ۳ کیلوگرام دارند. بستهٔ سرخ دو برابر بستهٔ آبی وزن دارد. بستهٔ سبز از سرخ سنگین‌تر است. کدام بسته ۳ کیلوگرام وزن دارد؟",
+      "enOptions": [
+        "It cannot be determined",
+        "Green",
+        "Blue",
+        "Red"
+      ],
+      "faOptions": [
+        "معلوم نمی‌شود",
+        "سبز",
+        "آبی",
+        "سرخ"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "studio-daily-2026-12-22-11",
+      "category": "humor",
+      "en": "A library lends either a book or a magazine with each ticket. You used three tickets and borrowed two books. How many magazines did you borrow?",
+      "fa": "کتابخانه با هر تکت یا یک کتاب امانت می‌دهد یا یک مجله. سه تکت مصرف کردی و دو کتاب گرفتی. چند مجله گرفتی؟",
+      "enOptions": [
+        "One",
+        "Zero",
+        "Two",
+        "Three"
+      ],
+      "faOptions": [
+        "یک",
+        "صفر",
+        "دو",
+        "سه"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-22-12",
+      "category": "humor",
+      "en": "A four-seat bench has seats numbered 1 through 4. Only seat 3 is empty. You sit there and the person in seat 1 leaves. Which seat is now empty?",
+      "fa": "یک چوکی دراز چهار جای شماره‌دار از ۱ تا ۴ دارد. تنها جای ۳ خالی است. تو آن‌جا می‌نشینی و شخصِ جای ۱ برمی‌خیزد و می‌رود. حالا کدام جای خالی است؟",
+      "enOptions": [
+        "Seat 2",
+        "Seat 3",
+        "Seat 4",
+        "Seat 1"
+      ],
+      "faOptions": [
+        "جای ۲",
+        "جای ۳",
+        "جای ۴",
+        "جای ۱"
+      ],
+      "answer": 4
+    }
+  ]
+}
