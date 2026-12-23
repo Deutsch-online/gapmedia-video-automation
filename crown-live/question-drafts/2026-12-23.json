@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-23",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-23-01",
+      "category": "afghanistan",
+      "en": "Which two scripts appear in alternating bands on the Minaret of Jam?",
+      "fa": "در منار جام، نوارهای خوش‌نویسی به نوبت با کدام دو خط نوشته شده‌اند؟",
+      "enOptions": [
+        "Nastaʿliq and Shikasta",
+        "Kufic and Naskh",
+        "Kufic and Nastaʿliq",
+        "Naskh and Shikasta"
+      ],
+      "faOptions": [
+        "نستعلیق و شکسته",
+        "کوفی و نسخ",
+        "کوفی و نستعلیق",
+        "نسخ و شکسته"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Minaret_of_Jam"
+    },
+    {
+      "id": "studio-daily-2026-12-23-02",
+      "category": "afghanistan",
+      "en": "Which metal deposit lies beneath the Buddhist archaeological site of Mes Aynak?",
+      "fa": "در زیر محوطهٔ باستانی بوداییِ مس عینک ذخیرهٔ کدام فلز قرار دارد؟",
+      "enOptions": [
+        "Copper",
+        "Tin",
+        "Silver",
+        "Lead"
+      ],
+      "faOptions": [
+        "مس",
+        "قلع",
+        "نقره",
+        "سرب"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Mes_Aynak"
+    },
+    {
+      "id": "studio-daily-2026-12-23-03",
+      "category": "afghanistan",
+      "en": "Which present-day Afghan city was known as Bactra to the ancient Greeks?",
+      "fa": "یونانیان باستان کدام شهر امروزی افغانستان را باکترا می‌نامیدند؟",
+      "enOptions": [
+        "Ghazni",
+        "Herat",
+        "Kabul",
+        "Balkh"
+      ],
+      "faOptions": [
+        "غزنی",
+        "هرات",
+        "کابل",
+        "بلخ"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Balkh"
+    },
+    {
+      "id": "studio-daily-2026-12-23-04",
+      "category": "afghanistan",
+      "en": "Near which city does the Kabul River join the Indus?",
+      "fa": "دریای کابل در نزدیکی کدام شهر به دریای سند می‌پیوندد؟",
+      "enOptions": [
+        "Quetta",
+        "Lahore",
+        "Attock",
+        "Multan"
+      ],
+      "faOptions": [
+        "کویته",
+        "لاهور",
+        "اتک",
+        "ملتان"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Kabul_River"
+    },
+    {
+      "id": "studio-daily-2026-12-23-05",
+      "category": "science",
+      "en": "Which asteroid was the first known to have a moon after Galileo photographed it?",
+      "fa": "فضاپیمای گالیله از کدام سیارک عکس گرفت که نخستین سیارکِ شناخته‌شده با قمر شد؟",
+      "enOptions": [
+        "Vesta",
+        "Ida",
+        "Gaspra",
+        "Eros"
+      ],
+      "faOptions": [
+        "وستا",
+        "آیدا",
+        "گاسپرا",
+        "اروس"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/galileo/"
+    },
+    {
+      "id": "studio-daily-2026-12-23-06",
+      "category": "history",
+      "en": "For synthesising which compound from its elements did Fritz Haber receive the 1918 Nobel Prize in Chemistry?",
+      "fa": "فریتس هابر برای ساخت کدام ترکیب از عنصرهای سازنده‌اش جایزهٔ نوبل کیمیای ۱۹۱۸ را گرفت؟",
+      "enOptions": [
+        "Ammonia",
+        "Methane",
+        "Ethanol",
+        "Hydrogen peroxide"
+      ],
+      "faOptions": [
+        "آمونیاک",
+        "میتان",
+        "ایتانول",
+        "هایدروجن پراکساید"
+      ],
+      "answer": 1,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1918/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-23-07",
+      "category": "nature",
+      "en": "In marine science, the common term red tide usually refers to what?",
+      "fa": "در علوم دریایی، اصطلاح رایج «کشند سرخ» معمولاً به چه پدیده‌ای گفته می‌شود؟",
+      "enOptions": [
+        "A lunar eclipse",
+        "A tide caused by an earthquake",
+        "An unusually salty current",
+        "A harmful algal bloom"
+      ],
+      "faOptions": [
+        "ماه‌گرفتگی",
+        "جزرومد ناشی از زمین‌لرزه",
+        "جریان آب بیش از حد شور",
+        "رشد انبوه جلبک‌های زیان‌آور"
+      ],
+      "answer": 4,
+      "source": "https://oceanservice.noaa.gov/facts/redtide.html"
+    },
+    {
+      "id": "studio-daily-2026-12-23-08",
+      "category": "science",
+      "en": "Which planet has an axial tilt of about 98 degrees?",
+      "fa": "محور چرخش کدام سیاره حدود ۹۸ درجه کج است؟",
+      "enOptions": [
+        "Saturn",
+        "Mars",
+        "Uranus",
+        "Neptune"
+      ],
+      "faOptions": [
+        "زحل",
+        "مریخ",
+        "اورانوس",
+        "نپتون"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/uranus/facts/"
+    },
+    {
+      "id": "studio-daily-2026-12-23-09",
+      "category": "science",
+      "en": "After Pluto, which Kuiper Belt object did New Horizons fly past in 2019?",
+      "fa": "فضاپیمای نیوهورایزنز پس از پلوتون، در سال ۲۰۱۹ از کنار کدام جرم کمربند کویپر گذشت؟",
+      "enOptions": [
+        "Makemake",
+        "Arrokoth",
+        "Eris",
+        "Haumea"
+      ],
+      "faOptions": [
+        "ماکی‌ماکی",
+        "آروکوت",
+        "اریس",
+        "هائومیا"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/new-horizons/"
+    },
+    {
+      "id": "studio-daily-2026-12-23-10",
+      "category": "humor",
+      "en": "A cook sets a timer for seven minutes. When it rings, she immediately sets it for five more minutes. How much time passes from the first start to the second ring?",
+      "fa": "آشپز زمان‌سنج را روی هفت دقیقه می‌گذارد. وقتی زنگ می‌زند، فوراً آن را برای پنج دقیقهٔ دیگر تنظیم می‌کند. از شروع اول تا زنگ دوم چند دقیقه می‌گذرد؟",
+      "enOptions": [
+        "12 minutes",
+        "7 minutes",
+        "5 minutes",
+        "35 minutes"
+      ],
+      "faOptions": [
+        "۱۲ دقیقه",
+        "۷ دقیقه",
+        "۵ دقیقه",
+        "۳۵ دقیقه"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-23-11",
+      "category": "humor",
+      "en": "One of three cups hides a coin. The coin is not in the middle cup, and the right cup is empty. Which cup hides it?",
+      "fa": "یک سکه زیر یکی از سه پیاله پنهان است. سکه زیر پیالهٔ وسط نیست و زیر پیالهٔ راست هم چیزی نیست. سکه زیر کدام پیاله است؟",
+      "enOptions": [
+        "Middle",
+        "Right",
+        "Cannot be determined",
+        "Left"
+      ],
+      "faOptions": [
+        "وسط",
+        "راست",
+        "معلوم نمی‌شود",
+        "چپ"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-23-12",
+      "category": "humor",
+      "en": "A cat crosses a room twice, once each way. A dog crosses the same room once. How many crossings are made in total?",
+      "fa": "پشک دو بار از اتاق می‌گذرد، یک بار در هر جهت. سگ یک بار از همان اتاق می‌گذرد. در مجموع چند بار از اتاق گذشته‌اند؟",
+      "enOptions": [
+        "One",
+        "Four",
+        "Three",
+        "Two"
+      ],
+      "faOptions": [
+        "یک",
+        "چهار",
+        "سه",
+        "دو"
+      ],
+      "answer": 3
+    }
+  ]
+}
