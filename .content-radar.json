@@ -1,14 +1,59 @@
 {
-  "at": "2026-12-20T23:29:31.835Z",
+  "at": "2026-12-23T00:27:11.035Z",
   "rows": [
     {
       "cat": "instagram",
-      "title": "Instagram for TV Expands to 7 Countries: What Creators Gain | The Creator Economy News",
-      "url": "https://thecreatoreconomynews.com/instagram/instagram-for-tv-seven-new-countries-reels-creators-living-room/",
-      "date": "2026-12-19",
+      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
+      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/",
+      "date": "2026-12-21",
       "sources": 8,
       "clear": true,
       "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Promi: The AI Assistant Inside Promote, Explained | The Creator Economy News",
+      "url": "https://thecreatoreconomynews.com/tiktok/tiktok-promi-ai-promotions-assistant-promote-creators/",
+      "date": "2026-12-22",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Long-Form Video: What This Might Mean",
+      "url": "https://metricool.com/instagram-long-form-video/",
+      "date": "2026-12-21",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Tests 90-Minute Videos for US Creators — Reach Brief",
+      "url": "https://reachbrief.com/articles/instagram-opens-90-minute-video-test-to-us-creators",
+      "date": "2026-12-21",
+      "sources": 7,
+      "clear": true,
+      "score": 28
+    },
+    {
+      "cat": "tools",
+      "title": "Проверил новый Kandinsky 6.5 от Сбера: генерит фото на уровне топов без VPN и делает видео в 2K",
+      "url": "https://www.iphones.ru/iNotes/proveril-novyy-kandinsky-6-5-ot-sbera-generit-foto-na-urovne-topov-bez-vpn-i-delaet-video-v-2k",
+      "date": "2026-12-20",
+      "sources": 7,
+      "clear": true,
+      "score": 27
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
+      "url": "https://pulsetech.news/article.php?id=20908",
+      "date": "2026-12-22",
+      "sources": 8,
+      "clear": false,
+      "score": 26
     },
     {
       "cat": "tiktok",
@@ -17,16 +62,7 @@
       "date": "2026-12-19",
       "sources": 8,
       "clear": true,
-      "score": 28
-    },
-    {
-      "cat": "tools",
-      "title": "Seedance 2.5 Launch: Now Available on Dreamina",
-      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch",
-      "date": "2026-12-19",
-      "sources": 5,
-      "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "instagram",
@@ -35,7 +71,7 @@
       "date": "2026-12-18",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -44,16 +80,34 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
-      "cat": "instagram",
-      "title": "You can edit your videos with AI on Instagram’s new desktop Edits app",
-      "url": "https://aichief.com/news/you-can-edit-your-videos-with-ai-on-instagrams-new-desktop-edits-app/",
-      "date": "2026-12-16",
+      "cat": "tiktok",
+      "title": "TikTok 2026 Recap: Release Date and How to Find It << Smartphones :: Gadget Hacks",
+      "url": "https://smartphones.gadgethacks.com/news/tiktok-2026-recap-release-date-and-how-to-find-it/",
+      "date": "2026-12-18",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 25
+    },
+    {
+      "cat": "tools",
+      "title": "Muse Video 2 first look: my short film KAAMOS, every prompt",
+      "url": "https://higgsfield.ai/@thomas_lundstrom/blogs/muse-video-2-first-look-my-short-film-kaamos-every-prompt",
+      "date": "2026-12-17",
+      "sources": 6,
+      "clear": true,
+      "score": 25
+    },
+    {
+      "cat": "tools",
+      "title": "Kling 4.5 Preview: What Its 45-Second Clips Mean for Filmmakers | FilmDaft",
+      "url": "https://filmdaft.com/kling-4-5/",
+      "date": "2026-12-18",
+      "sources": 8,
+      "clear": true,
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -62,7 +116,7 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
     },
     {
       "cat": "tools",
@@ -71,7 +125,7 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
     },
     {
       "cat": "tools",
@@ -80,117 +134,63 @@
       "date": "2026-12-17",
       "sources": 8,
       "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tools",
-      "title": "Kling 4.5 Preview in Recraft: What's New and How to Use It",
-      "url": "https://www.recraft.ai/blog/kling-4-5-preview",
-      "date": "2026-12-17",
-      "sources": 8,
-      "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Releases Campaign Assistant For Advertisers, Creators 12/16/2026",
-      "url": "https://www.mediapost.com/publications/article/420150/tiktok-releases-campaign-assistant-for-advertisers.html",
-      "date": "2026-12-16",
-      "sources": 7,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "Disney+ will soon include TikTok videos from fans and creators | TechCrunch",
-      "url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/",
-      "date": "2026-12-14",
-      "sources": 8,
-      "clear": true,
       "score": 24
-    },
-    {
-      "cat": "tools",
-      "title": "Nano Banana 3 vs GPT Image 2.6: Pricing and Hands-On Tests | DataCamp",
-      "url": "https://www.datacamp.com/blog/nano-banana-3-vs-gpt-image-2-6",
-      "date": "2026-12-15",
-      "sources": 7,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram's Series Feature: Reels Get Seasons and Episodes · Episodo",
-      "url": "https://episodo.ai/blog/instagram-s-series-feature-reels-get-seasons-and-episodes",
-      "date": "2026-12-14",
-      "sources": 7,
-      "clear": true,
-      "score": 23
-    },
-    {
-      "cat": "instagram",
-      "title": "TechJuice: Instagram reportedly offers some creators up to $500,000 for long-form video on its new Features product | Creator Toolkit",
-      "url": "https://creatortoolkit.connectblue.org/articles/techjuice-instagram-reportedly-offers-some-creators-up-to-500-000-for-342",
-      "date": "2026-12-15",
-      "sources": 8,
-      "clear": false,
-      "score": 21
     }
   ],
   "shown": [
     {
       "n": 1,
       "cat": "instagram",
-      "title": "Instagram for TV Expands to 7 Countries: What Creators Gain | The Creator Economy News",
-      "url": "https://thecreatoreconomynews.com/instagram/instagram-for-tv-seven-new-countries-reels-creators-living-room/"
+      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
+      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/"
     },
     {
       "n": 2,
       "cat": "instagram",
-      "title": "Instagram Use as Reference: Turn Any Reel Into Yours",
-      "url": "https://technosports.co.in/instagram-use-as-reference-reels/"
+      "title": "Instagram Long-Form Video: What This Might Mean",
+      "url": "https://metricool.com/instagram-long-form-video/"
     },
     {
       "n": 3,
       "cat": "instagram",
-      "title": "You can edit your videos with AI on Instagram’s new desktop Edits app",
-      "url": "https://aichief.com/news/you-can-edit-your-videos-with-ai-on-instagrams-new-desktop-edits-app/"
+      "title": "Instagram Tests 90-Minute Videos for US Creators — Reach Brief",
+      "url": "https://reachbrief.com/articles/instagram-opens-90-minute-video-test-to-us-creators"
     },
     {
       "n": 4,
+      "cat": "tiktok",
+      "title": "TikTok Promi: The AI Assistant Inside Promote, Explained | The Creator Economy News",
+      "url": "https://thecreatoreconomynews.com/tiktok/tiktok-promi-ai-promotions-assistant-promote-creators/"
+    },
+    {
+      "n": 5,
       "cat": "tiktok",
       "title": "TikTok gives Stories a Close Friends list, eight years after Instagram",
       "url": "https://ppc.land/tiktok-gives-stories-a-close-friends-list-eight-years-after-instagram/"
     },
     {
-      "n": 5,
+      "n": 6,
       "cat": "tiktok",
       "title": "TikTok adds holiday personalization features",
       "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html"
     },
     {
-      "n": 6,
-      "cat": "tiktok",
-      "title": "TikTok Close Friends for Stories: share with only the people you pick | Use & Like",
-      "url": "https://useandlike.com/news/tiktok-close-friends-stories-violet-ring/"
-    },
-    {
       "n": 7,
       "cat": "tools",
-      "title": "Seedance 2.5 Launch: Now Available on Dreamina",
-      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch"
+      "title": "Проверил новый Kandinsky 6.5 от Сбера: генерит фото на уровне топов без VPN и делает видео в 2K",
+      "url": "https://www.iphones.ru/iNotes/proveril-novyy-kandinsky-6-5-ot-sbera-generit-foto-na-urovne-topov-bez-vpn-i-delaet-video-v-2k"
     },
     {
       "n": 8,
       "cat": "tools",
-      "title": "Muse Image 2 and Muse Video 2: Six Real Tests | Flixly",
-      "url": "https://www.flixly.ai/blog/muse-image-2-muse-video-2"
+      "title": "Muse Video 2 first look: my short film KAAMOS, every prompt",
+      "url": "https://higgsfield.ai/@thomas_lundstrom/blogs/muse-video-2-first-look-my-short-film-kaamos-every-prompt"
     },
     {
       "n": 9,
       "cat": "tools",
-      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/"
+      "title": "Kling 4.5 Preview: What Its 45-Second Clips Mean for Filmmakers | FilmDaft",
+      "url": "https://filmdaft.com/kling-4-5/"
     }
   ]
 }
