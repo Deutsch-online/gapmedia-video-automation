@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-24",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-24-01",
+      "category": "afghanistan",
+      "en": "Who commanded Soyuz TM-6 when Afghan cosmonaut Abdul Ahad Momand launched in 1988?",
+      "fa": "هنگامی که عبدالاحد مومند، فضانورد افغان، در سال ۱۹۸۸ به فضا رفت، فرماندهٔ سایوز تی‌ام ۶ چه کسی بود؟",
+      "enOptions": [
+        "Alexei Leonov",
+        "Vladimir Lyakhov",
+        "Valery Polyakov",
+        "Yuri Gagarin"
+      ],
+      "faOptions": [
+        "الکسی لئونوف",
+        "ولادیمیر لیاخوف",
+        "والری پولیاکوف",
+        "یوری گاگارین"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Abdul_Ahad_Momand"
+    },
+    {
+      "id": "studio-daily-2026-12-24-02",
+      "category": "afghanistan",
+      "en": "Which Timurid ruler and astronomer was a son of Gawhar Shad?",
+      "fa": "کدام فرمانروای تیموری و ستاره‌شناس، پسر گوهرشاد بود؟",
+      "enOptions": [
+        "Ulugh Beg",
+        "Babur",
+        "Husayn Bayqara",
+        "Abu Sa'id Mirza"
+      ],
+      "faOptions": [
+        "الغ‌بیگ",
+        "بابر",
+        "حسین بایقرا",
+        "ابوسعید میرزا"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Gawhar_Shad"
+    },
+    {
+      "id": "studio-daily-2026-12-24-03",
+      "category": "afghanistan",
+      "en": "Which mountain pass separates the drainage basins of the Kabul and Helmand rivers near the source of the Kabul River?",
+      "fa": "در نزدیکی سرچشمهٔ دریای کابل، کدام کوتل حوضه‌های آبریز دریاهای کابل و هلمند را از هم جدا می‌کند؟",
+      "enOptions": [
+        "Salang Pass",
+        "Shibar Pass",
+        "Khyber Pass",
+        "Unai Pass"
+      ],
+      "faOptions": [
+        "کوتل سالنگ",
+        "کوتل شیبر",
+        "کوتل خیبر",
+        "کوتل اونی"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Kabul_River"
+    },
+    {
+      "id": "studio-daily-2026-12-24-04",
+      "category": "afghanistan",
+      "en": "Which son of Babur is buried in the Gardens of Babur in Kabul beside his daughter Ruqaiya Sultan Begum?",
+      "fa": "کدام پسر بابر در باغ بابر کابل، در کنار دخترش رقیه سلطان بیگم، دفن شده است؟",
+      "enOptions": [
+        "Kamran Mirza",
+        "Askari Mirza",
+        "Hindal Mirza",
+        "Humayun"
+      ],
+      "faOptions": [
+        "کامران میرزا",
+        "عسکری میرزا",
+        "هندال میرزا",
+        "همایون"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Gardens_of_Babur#Notable_people_also_buried_here"
+    },
+    {
+      "id": "studio-daily-2026-12-24-05",
+      "category": "science",
+      "en": "Which asteroid moonlet did NASA’s DART spacecraft strike in 2022?",
+      "fa": "فضاپیمای دارت ناسا در سال ۲۰۲۲ به کدام قمر کوچکِ یک سیارک برخورد کرد؟",
+      "enOptions": [
+        "Phobos",
+        "Dimorphos",
+        "Dactyl",
+        "Selam"
+      ],
+      "faOptions": [
+        "فوبوس",
+        "دیمورفوس",
+        "داکتیل",
+        "سلام"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/dart/"
+    },
+    {
+      "id": "studio-daily-2026-12-24-06",
+      "category": "science",
+      "en": "What did NASA’s Genesis spacecraft collect and bring back to Earth?",
+      "fa": "فضاپیمای جنسیس ناسا از چه چیزی نمونه گرفت و آن را به زمین آورد؟",
+      "enOptions": [
+        "Solar wind particles",
+        "Martian soil",
+        "Dust from the Moon",
+        "Water from a comet"
+      ],
+      "faOptions": [
+        "ذرات باد خورشیدی",
+        "خاک مریخ",
+        "گردوغبار ماه",
+        "آب یک دنباله‌دار"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/genesis/"
+    },
+    {
+      "id": "studio-daily-2026-12-24-07",
+      "category": "history",
+      "en": "Who was awarded the 1932 Nobel Prize in Physics for the creation of quantum mechanics?",
+      "fa": "جایزهٔ نوبل فزیک سال ۱۹۳۲ به‌خاطر بنیان‌گذاری مکانیک کوانتومی به چه کسی اعطا شد؟",
+      "enOptions": [
+        "Max Born",
+        "Paul Dirac",
+        "Erwin Schrödinger",
+        "Werner Heisenberg"
+      ],
+      "faOptions": [
+        "ماکس بورن",
+        "پل دیراک",
+        "اروین شرودینگر",
+        "ورنر هایزنبرگ"
+      ],
+      "answer": 4,
+      "source": "https://www.nobelprize.org/prizes/physics/1932/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-24-08",
+      "category": "science",
+      "en": "What part of the electromagnetic spectrum did NASA’s Spitzer Space Telescope primarily observe?",
+      "fa": "تلسکوپ فضایی اسپیتزر ناسا عمدتاً کدام بخش طیف الکترومقناطیسی را رصد می‌کرد؟",
+      "enOptions": [
+        "X-rays",
+        "Ultraviolet",
+        "Infrared",
+        "Gamma rays"
+      ],
+      "faOptions": [
+        "پرتوهای ایکس",
+        "فرابنفش",
+        "فروسرخ",
+        "پرتوهای گاما"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/spitzer/"
+    },
+    {
+      "id": "studio-daily-2026-12-24-09",
+      "category": "science",
+      "en": "Which moon was the first natural satellite found to have its own magnetic field during NASA’s Galileo mission?",
+      "fa": "در مأموریت گالیلهٔ ناسا، کدام قمر نخستین قمر طبیعی شناخته شد که میدان مقناطیسیِ خودش را دارد؟",
+      "enOptions": [
+        "Io",
+        "Ganymede",
+        "Europa",
+        "Callisto"
+      ],
+      "faOptions": [
+        "آیو",
+        "گانیمد",
+        "اروپا",
+        "کالیستو"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/galileo/"
+    },
+    {
+      "id": "studio-daily-2026-12-24-10",
+      "category": "humor",
+      "en": "A crate has six apples. You take two out and put one of those two back. How many apples are in the crate now?",
+      "fa": "در یک صندوق شش سیب است. دو سیب بیرون می‌کنی و یکی از همان دو را برمی‌گردانی. حالا چند سیب در صندوق است؟",
+      "enOptions": [
+        "Five",
+        "Four",
+        "Three",
+        "Seven"
+      ],
+      "faOptions": [
+        "پنج",
+        "چهار",
+        "سه",
+        "هفت"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-24-11",
+      "category": "humor",
+      "en": "A key opens exactly one of three doors. Tests show it does not open the door marked 1 or the door marked 3. Which door does it open?",
+      "fa": "یک کلید دقیقاً یکی از سه دروازه را باز می‌کند. آزمایش نشان داد که دروازه‌های شمارهٔ ۱ و ۳ را باز نمی‌کند. کدام دروازه را باز می‌کند؟",
+      "enOptions": [
+        "Door 1",
+        "Door 3",
+        "None",
+        "Door 2"
+      ],
+      "faOptions": [
+        "دروازهٔ ۱",
+        "دروازهٔ ۳",
+        "هیچ‌کدام",
+        "دروازهٔ ۲"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-24-12",
+      "category": "humor",
+      "en": "Aria walks north for one block, turns right, and walks one more block. In which direction is she walking on the second block?",
+      "fa": "آریا یک بلاک به طرف شمال می‌رود، به راست می‌پیچد و یک بلاک دیگر راه می‌رود. در بلاک دوم به کدام جهت می‌رود؟",
+      "enOptions": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "faOptions": [
+        "شمال",
+        "جنوب",
+        "شرق",
+        "غرب"
+      ],
+      "answer": 3
+    }
+  ]
+}
