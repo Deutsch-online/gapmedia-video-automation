@@ -1,0 +1,43 @@
+name: Isolated cinematic romance preview
+on:
+  push:
+    branches: [codex/romantic-preview-45s]
+    paths: [ai-cast/romantic-preview.py]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gapmedia-lesson
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare included-only renderer
+        run: |
+          python -m pip install --disable-pip-version-check 'pillow==12.3.0' 'gradio_client==2.7.2' 'huggingface_hub>=0.34' numpy
+          python -m py_compile ai-cast/romantic-preview.py
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render fictional romantic preview
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PAID_FALLBACK: 'off'
+          PYTHONUNBUFFERED: '1'
+        run: python ai-cast/romantic-preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-romantic-preview-${{ github.run_id }}
+          path: |
+            renders/romantic-preview/A-quiet-evening-45s.mp4
+            renders/romantic-preview/contact.jpg
+            renders/romantic-preview/quality.json
+            renders/romantic-preview/readiness.json
+            renders/cinematic-series-cache/budgets/**
+          retention-days: 7
