@@ -9541,7 +9541,15 @@
       "instagram": "renders/cinematic-series/e0046-pedro-mani-human-v1/instagram/e0046-instagram-45s.mp4"
     },
     "file": "renders/cinematic-series/e0046-pedro-mani-human-v1/tiktok/e0046-tiktok-45s.mp4",
-    "platform": "tiktok"
+    "platform": "tiktok",
+    "recovery_46": {
+      "request": "owner-e46-private-resend-20261224",
+      "source_artifact": 17324577495,
+      "previous_dispatch": "tiktok-unverified",
+      "attempted": [
+        "tiktok"
+      ]
+    }
   },
   "attempts": {
     "2026-10-15": 2,
