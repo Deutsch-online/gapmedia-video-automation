@@ -9536,7 +9536,287 @@
       "render_style": "pedro-mani-live-action-v1"
     }
   ],
-  "pending": null,
+  "pending": {
+    "plan": {
+      "story_id": "pedro-mani-auto-parkplatz-v1",
+      "episode": 47,
+      "cast_profile": "pedro-mani-human-v1",
+      "serial_id": "pedro-mani-alltag-v1",
+      "serial_chapter": 12,
+      "series_name": "Pedro & Mani",
+      "series_version": "wg-alltag-v1",
+      "title_de": "Wir haben das Auto gefunden",
+      "title_fa": "موتر را پیدا کردیم",
+      "summary": "The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "cliffhanger": "A complete original comedy; tomorrow has a fresh everyday situation.",
+      "duration_seconds": 45,
+      "content_mode": "original-comedy",
+      "fiction_disclosure": "Fiktive Comedy. Originalfiguren.",
+      "content_basis": "everyday-reenactment",
+      "mood": "comic",
+      "location_key": "pedro-mani-auto-parkplatz-v1",
+      "setting_type": "park-path",
+      "location_description": "A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.",
+      "visual_hook": "Open immediately on Pedro physically handling car key as the everyday problem becomes visible.",
+      "everyday_problem": "The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "practical_resolution": "The couple face the situation together and end with a connected playful reversal: The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "marta_goal": "The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "marta_decision": "Pedro makes one visible practical decision involving car key, smartphone, folded parking ticket in this situation: The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "visual_payoff": "Pedro reacts with a final visible object gesture connected to the opening problem: The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+      "comedy_beats": {
+        "setup": 0,
+        "escalations": [
+          3,
+          5
+        ],
+        "payoff": 8
+      },
+      "creative_review": {
+        "previous_weakness_addressed": "Keep original photoreal adult identities, two distinct calm voices and short single-sentence dialogue with a prepared semantic timing alternative.",
+        "visible_comic_action": "Show the real named objects with deliberate hand contact and three coherent compositions in a fresh setting: The couple forget where they parked; Pedro trusts his memory until his own parking photograph reveals they are in the wrong place.",
+        "next_experiment": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+        "daily_evidence_review": {
+          "day": "2026-12-25",
+          "status": "available",
+          "selected_test": {
+            "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
+            "measure": "Same-age views, shares and comments; watch time only when verified",
+            "evidence": "proposed_test_not_proven"
+          },
+          "causal_explanation_verified": false
+        }
+      },
+      "derived_keyframes": {
+        "p-close": {
+          "source_group": "p-action",
+          "crop": [
+            0.05,
+            0,
+            0.95,
+            0.9
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "speaker": "pedro",
+          "de": "Hier stand unser Auto.",
+          "fa": "موتر ما همین‌جا بود.",
+          "scene": "One visible human character pedro in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "car key",
+            "smartphone",
+            "folded parking ticket"
+          ],
+          "object_action": "Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "car key",
+          "demonstration": "Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Das war letzte Woche.",
+          "fa": "آن هفته گذشته بود.",
+          "scene": "One visible human character mani in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "shoulder bag",
+            "water bottle"
+          ],
+          "object_action": "Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "shoulder bag",
+          "demonstration": "Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Ich habe ein Foto.",
+          "fa": "من یک عکس دارم.",
+          "scene": "One visible human character pedro in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "car key",
+            "smartphone",
+            "folded parking ticket"
+          ],
+          "object_action": "Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-action",
+          "framing": "medium-wide-action",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Dann zeig es mir.",
+          "fa": "پس به من نشان بده.",
+          "scene": "One visible human character mani in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "shoulder bag",
+            "water bottle"
+          ],
+          "object_action": "Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "water bottle",
+          "demonstration": "Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Hier neben dem Baum.",
+          "fa": "اینجا کنار درخت.",
+          "scene": "One visible human character pedro in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Pedro holds and examines the folded parking ticket. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro holds and examines the folded parking ticket. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "car key",
+            "smartphone",
+            "folded parking ticket"
+          ],
+          "object_action": "Pedro holds and examines the folded parking ticket. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "folded parking ticket",
+          "demonstration": "Pedro holds and examines the folded parking ticket. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Welchem von diesen Bäumen?",
+          "fa": "کدام یک از این درخت‌ها؟",
+          "scene": "One visible human character mani in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "shoulder bag",
+            "water bottle"
+          ],
+          "object_action": "Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "shoulder bag",
+          "demonstration": "Mani opens the shoulder bag with a calm deliberate hand movement. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Der sah eindeutig aus.",
+          "fa": "آن درخت کاملاً مشخص بود.",
+          "scene": "One visible human character pedro in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "car key",
+            "smartphone",
+            "folded parking ticket"
+          ],
+          "object_action": "Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "car key",
+          "demonstration": "Pedro gently lifts and examines the car key. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "mani",
+          "de": "Da steht unser Fahrrad.",
+          "fa": "آنجا بایسکل ماست.",
+          "scene": "One visible human character mani in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult mani speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "shoulder bag",
+            "water bottle"
+          ],
+          "object_action": "Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "m-action",
+          "framing": "medium-demonstration",
+          "camera_action": "locked",
+          "demonstrated_object": "water bottle",
+          "demonstration": "Mani gently lifts and examines the water bottle. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        },
+        {
+          "speaker": "pedro",
+          "de": "Dann fehlt nur das Auto!",
+          "fa": "پس فقط موتر مانده است!",
+          "scene": "One visible human character pedro in the same A quiet park footpath beside a marked parking area; both people stand safely on the path away from any road or moving cars.. The friend is off camera. Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "motion": "Only the visible adult pedro speaks to the friend off camera. Mouth and jaw follow the supplied German audio at natural speed; lips close during silence. One small intentional gesture only: Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.. Keep head largely steady and mouth visible; restrained expression, natural blinking. No simultaneous speech, exaggerated mouth, camera shake, extra limbs or new objects.",
+          "location_key": "pedro-mani-auto-parkplatz-v1",
+          "visible_objects": [
+            "car key",
+            "smartphone",
+            "folded parking ticket"
+          ],
+          "object_action": "Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera.",
+          "keyframe_group": "p-close",
+          "framing": "closer-face-and-object",
+          "camera_action": "locked",
+          "demonstrated_object": "smartphone",
+          "demonstration": "Pedro checks the smartphone display at chest height. Keep face, hands and this object visible above the subtitle area; the partner stays fully off camera."
+        }
+      ],
+      "timing_alternatives": {
+        "0": {
+          "original_de": "Hier stand unser Auto.",
+          "de": "Hier stand es.",
+          "fa": "موتر ما همین‌جا بود."
+        },
+        "1": {
+          "original_de": "Das war letzte Woche.",
+          "de": "Letzte Woche!",
+          "fa": "آن هفته گذشته بود."
+        },
+        "2": {
+          "original_de": "Ich habe ein Foto.",
+          "de": "Ich habe Fotos.",
+          "fa": "من یک عکس دارم."
+        },
+        "3": {
+          "original_de": "Dann zeig es mir.",
+          "de": "Zeig das Foto.",
+          "fa": "پس به من نشان بده."
+        },
+        "4": {
+          "original_de": "Hier neben dem Baum.",
+          "de": "Neben dem Baum.",
+          "fa": "اینجا کنار درخت."
+        },
+        "5": {
+          "original_de": "Welchem von diesen Bäumen?",
+          "de": "Welcher Baum?",
+          "fa": "کدام یک از این درخت‌ها؟"
+        },
+        "6": {
+          "original_de": "Der sah eindeutig aus.",
+          "de": "Er war eindeutig.",
+          "fa": "آن درخت کاملاً مشخص بود."
+        },
+        "8": {
+          "original_de": "Dann fehlt nur das Auto!",
+          "de": "Nur das Auto fehlt!",
+          "fa": "پس فقط موتر مانده است!"
+        }
+      },
+      "story_provider": "daily-original-reserve-v1",
+      "visual_profile": "storybook-duo-glass-v2",
+      "render_style": "pedro-mani-live-action-v1"
+    },
+    "date": "2026-12-25",
+    "status": "render-failed",
+    "time_budget_blocked": true,
+    "budget_reason": "full-episode forecast does not fit"
+  },
   "attempts": {
     "2026-10-15": 2,
     "2026-10-16": 4,
@@ -9616,7 +9896,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-19T18:22:11.021036+00:00",
+    "checked_at": "2026-12-25T10:56:20.349822+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -9625,7 +9905,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 2400.0,
+    "remaining_seconds": 957.7942639999999,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -9729,9 +10009,9 @@
     }
   },
   "daily_review": {
-    "day": "2026-12-19",
+    "day": "2026-12-25",
     "attempted": true,
-    "checked_at": "2026-12-19T18:22:08.134550+00:00",
+    "checked_at": "2026-12-25T10:56:17.104134+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -9757,7 +10037,7 @@
         "id": "7707919548778876192",
         "url": "https://www.tiktok.com/@easydeutsches/video/7707919548778876192",
         "views": 928,
-        "relative_to_median": 1.4741858617950754
+        "relative_to_median": 1.4706814580031695
       }
     ],
     "missing": [
@@ -9765,8 +10045,8 @@
     ],
     "platform_research": {
       "version": 2,
-      "day": "2026-12-19",
-      "checked_at": "2026-12-19T07:31:50.690096+00:00",
+      "day": "2026-12-25",
+      "checked_at": "2026-12-25T10:56:17.104207+00:00",
       "sources": [
         {
           "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
@@ -9778,7 +10058,7 @@
         {
           "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
           "status": "fetched",
-          "content_sha256": "10fb11037e39574e2686ff887141e1871d6ca6937f49a678aac5e01642e37886",
+          "content_sha256": "85591983e363e4e5f23a3d024b19458238905627bba306eda2df5be6f0cfd514",
           "relevant_excerpt": null,
           "semantic_guidance_found": false
         }
@@ -9788,7 +10068,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-19T17:40:58.096000+00:00",
+    "source_updated_at": "2026-12-25T10:00:58.006000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
@@ -9825,30 +10105,37 @@
       ],
       "cached_videos": 0
     },
-    "available_units": 2400.0,
-    "estimated_generation_units": 2008.6264175999993,
-    "required_units_with_headroom": 2307.7112567999993,
-    "admitted": true,
-    "image_bound": 55.19498519999997,
-    "video_bound": 210.9151607999999,
+    "available_units": 957.7942639999999,
+    "estimated_generation_units": 2003.3672928000049,
+    "required_units_with_headroom": 2302.926388800004,
+    "admitted": false,
+    "image_bound": 54.69957839999988,
+    "video_bound": 210.4409040000006,
     "image_basis": "recent_account_debit_upper_plus_20_percent",
     "video_basis": "recent_account_debit_upper_plus_20_percent",
     "reserve_units": 30,
-    "final_request_headroom": 269.0848392000001,
+    "final_request_headroom": 269.5590959999994,
     "full_episode_guaranteed": false,
     "per_call_live_guard_required": true,
     "paid_fallback": false,
     "quota_status": "verified",
-    "day": "2026-12-19",
-    "episode": 46,
-    "plan_sha": "dfeffd9b9db0d5e3042f5595aaf448b2a5a6927492183b0904913b06ca4f028b",
+    "day": "2026-12-25",
+    "episode": 47,
+    "plan_sha": "7f22728023b81c2605b7288af14020c2e21e809f8911b206c21f9020c37166ea",
     "review_attempted": true,
     "review_status": "available",
-    "review_source_at": "2026-12-19T17:40:58.096000+00:00",
+    "review_source_at": "2026-12-25T10:00:58.006000+00:00",
     "selected_test": {
       "change": "Test the immediate everyday problem and final couple reversal; compare posts at equal ages without inventing retention or promising virality.",
       "measure": "Same-age views, shares and comments; watch time only when verified",
       "evidence": "proposed_test_not_proven"
     }
+  },
+  "quota_recovery": {
+    "date": "2026-12-25",
+    "kind": "included-quota",
+    "not_before": "2026-12-26T08:17:59.789000+00:00",
+    "reason": "Waiting for verified included quota",
+    "reset_verified": true
   }
 }
