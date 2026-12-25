@@ -47,6 +47,9 @@ on:
       - ai-cast/cinematic_transport.py
       - public/ai-cast/lina-oma-human/**
       - ai-cast/cinematic_readiness.py
+      - ai-cast/cinematic_native_comedy.py
+      - ai-cast/native-comedy-bank.json
+      - tests/test_cinematic_native_comedy.py
       - tests/test_cinematic_readiness.py
       - tests/test_cinematic_economy.py
       - tests/test_light_budget_recovery.py
@@ -133,6 +136,7 @@ jobs:
           python -m unittest discover -s tests -p test_cinematic_couple.py -v
           python -m unittest discover -s tests -p test_cinematic_economy.py -v
           python -m unittest discover -s tests -p test_cinematic_readiness.py -v
+          python -m unittest discover -s tests -p test_cinematic_native_comedy.py -v
           python -m unittest discover -s tests -p test_cinematic_series.py -v
           python -m unittest discover -s tests -p test_wan2gp_backend.py -v
           python -m unittest discover -s tests -p test_cinematic_budget.py -v

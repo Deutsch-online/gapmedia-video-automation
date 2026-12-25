@@ -270,5 +270,14 @@
       "maximum_generated_stills": 2,
       "staged_compositions": 3
     }
+  },
+  "native_visual_comedy": {
+    "enabled": true,
+    "from_episode": 47,
+    "bank": "ai-cast/native-comedy-bank.json",
+    "duration_seconds": 45,
+    "backend": "wan-2.2-5b-native",
+    "reservation_units": 220,
+    "style": "Seven real native takes, visual hook, physical escalation, original ambience, human reaction and payoff. No dialogue-led portraits or graphics."
   }
 }

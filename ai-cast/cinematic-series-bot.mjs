@@ -49,7 +49,10 @@ if (action === 'verify') {
   // Validate duration before private delivery.
   execFileSync('python3', ['ai-cast/cinematic-series.py', 'conform', '--file', file, '--seconds', String(expected)], { stdio: ['ignore', 'ignore', 'pipe'] });
   const qc = JSON.parse(readFileSync(qualityPath, 'utf8'));
-  if (qc.duration !== expected || !qc.genuine_motion || !qc.German_audio || !qc.bilingual_subtitles || !qc.audio_conditioned_lips || !qc.no_slow_motion || !qc.pause_music || qc.music_during_speech_samples !== 0) {
+  if (p.plan.render_mode === 'native-visual-comedy-v1') {
+    // Explicit visual-comedy contract, not fabricated speech/lip-sync metrics.
+    if (expected !== 45 || qc.render_mode !== p.plan.render_mode || qc.duration !== 45 || qc.genuine_motion !== true || qc.bilingual_subtitles !== true || qc.no_slow_motion !== true || qc.speech_intentionally_absent !== true || qc.German_audio !== false || qc.audio_conditioned_lips !== false || qc.original_sound_design !== true || qc.distinct_native_takes !== 7 || qc.native_takes?.length !== 7 || new Set(qc.native_takes.map(x=>x.sha256)).size !== 7 || !(qc.frozen_seconds < 11.25)) throw new Error('Native visual-comedy quality gates did not pass');
+  } else if (qc.duration !== expected || !qc.genuine_motion || !qc.German_audio || !qc.bilingual_subtitles || !qc.audio_conditioned_lips || !qc.no_slow_motion || !qc.pause_music || qc.music_during_speech_samples !== 0) {
     throw new Error('Video quality gates did not pass');
   }
   // Metadata stays German; Persian belongs only to the in-video subtitles.

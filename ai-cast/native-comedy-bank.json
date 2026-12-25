@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "story_id": "pedro-mani-native-mini-fitness-v1",
+      "title_de": "Das härteste Training",
+      "title_fa": "سخت‌ترین تمرین",
+      "setting_type": "living-room",
+      "location_description": "Bright modern apartment living room, yoga mat on carpet, neutral sofa, natural daylight; stay in this coherent setting.",
+      "summary": "Pedro treats exercise with a ridiculously tiny pink dumbbell as heroic work; Mani casually carries her grocery bags, and Pedro celebrates his absurdly short workout.",
+      "visual_hook": "The tiny pink dumbbell is immediately obvious while Pedro visibly strains like a champion.",
+      "visual_payoff": "Mani laughs at the contrast; Pedro proudly calls three days of rest after one tiny lift.",
+      "scenes": [
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro in the navy overshirt stands on a yoga mat, holds a very small pink hand dumbbell in one hand at chest height, carefully curls it once while making an absurdly serious effort face.",
+          "de": "Mein härtestes Training",
+          "fa": "سخت‌ترین تمرین من",
+          "sound": "reveal",
+          "seconds": 5
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Close practical insert: the tiny pink dumbbell fits entirely in one adult palm, the hand turns it over in the light and puts it gently on the yoga mat.",
+          "de": "",
+          "fa": "",
+          "sound": "click",
+          "seconds": 6
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Same man in the same clothing and location slowly lowers the tiny pink dumbbell and wipes his brow with his free hand as if he just lifted a huge weight.",
+          "de": "Fast geschafft!",
+          "fa": "تقریباً تمام شد!",
+          "sound": "reaction",
+          "seconds": 6,
+          "anchor_from": 0
+        },
+        {
+          "role": "mani",
+          "framing": "wide",
+          "action": "Mani walks in holding two ordinary visibly full reusable grocery bags, sets one down and raises her eyebrows at the dramatic workout happening offscreen.",
+          "de": "",
+          "fa": "",
+          "sound": "thud",
+          "seconds": 7
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "On the floor, hands place two large grocery bags gently beside the comically tiny pink dumbbell, then release the handles so the absurd size contrast remains clear.",
+          "de": "Mani: Das war’s?",
+          "fa": "مانی: همین بود؟",
+          "sound": "reveal",
+          "seconds": 7
+        },
+        {
+          "role": "mani",
+          "framing": "medium",
+          "action": "Mani in the same living room looks at the unseen man, slowly covers her mouth with a hand, then breaks into an amused natural grin and shakes her head.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7,
+          "anchor_from": 3
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Pedro holds up the tiny pink dumbbell like a trophy and smiles proudly, then slowly sits down on the yoga mat with his shoulders relaxed in exaggerated relief.",
+          "de": "Jetzt drei Tage Pause!",
+          "fa": "حالا سه روز استراحت!",
+          "sound": "reveal",
+          "seconds": 7,
+          "anchor_from": 2
+        }
+      ]
+    },
+    {
+      "story_id": "pedro-mani-native-koffer-kissen-v1",
+      "title_de": "Nur Handgepäck",
+      "title_fa": "فقط بکس دستی",
+      "setting_type": "hallway",
+      "location_description": "Apartment entrance hallway, small suitcase open on floor, huge soft blue pillow on carpet, comfortable natural indoor light.",
+      "summary": "Pedro tries to pack a gigantic pillow into a tiny suitcase. Mani shows the spare space disappears. Pedro triumphantly carries the pillow separately.",
+      "visual_hook": "An oversized fluffy blue pillow towers over a miniature carry-on suitcase.",
+      "visual_payoff": "Pedro carries the huge pillow under his arm while the tiny suitcase closes easily.",
+      "scenes": [
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro kneels on the floor beside a small OPEN hard-shell carry-on and holds an enormous fluffy blue pillow much wider than the case, tries to set it across the opening.",
+          "de": "Nur Handgepäck!",
+          "fa": "فقط بکس دستی!",
+          "sound": "reveal",
+          "seconds": 5
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Hands compress the enormous soft blue pillow against the tiny open case; the pillow expands back out above the rim, clearly too large to fit.",
+          "de": "",
+          "fa": "",
+          "sound": "rustle",
+          "seconds": 6
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Pedro pushes the soft pillow gently with both hands, pauses, and looks at the tiny case with comic disbelief, keeping the open case visible.",
+          "de": "Das passt doch…",
+          "fa": "حتماً جا می‌شود…",
+          "sound": "reaction",
+          "seconds": 6,
+          "anchor_from": 0
+        },
+        {
+          "role": "mani",
+          "framing": "medium",
+          "action": "Mani stands in the hallway with a small travel pouch and looks at the enormous pillow offscreen; she laughs quietly, then gestures to the doorway.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Hands lift the enormous blue pillow out of the little suitcase and set it alongside; the case is now almost empty, its lid closes with a simple firm click.",
+          "de": "Problem gelöst!",
+          "fa": "مشکل حل شد!",
+          "sound": "click",
+          "seconds": 7
+        },
+        {
+          "role": "mani",
+          "framing": "wide",
+          "action": "Mani holds the small travel pouch and watches the oversized pillow offscreen, raising her eyebrows and giving an incredulous half smile.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7,
+          "anchor_from": 3
+        },
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro proudly stands in the hallway holding the huge fluffy blue pillow tucked under his arm while pulling the tiny closed carry-on suitcase a short distance.",
+          "de": "Ein Koffer. Ein Kissen.",
+          "fa": "یک بکس، یک بالشت!",
+          "sound": "reveal",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "story_id": "pedro-mani-native-buch-stapel-v1",
+      "title_de": "Nur ein Buch",
+      "title_fa": "فقط یک کتاب",
+      "setting_type": "library",
+      "location_description": "Quiet modern library reading area, sturdy wooden table, low shelves, soft window light, no visible logos or legible text.",
+      "summary": "Pedro promises to borrow just one book, then carries a giant stack and sits smiling while Mani watches.",
+      "visual_hook": "Pedro balances a tall stack of colorful ordinary books in his arms.",
+      "visual_payoff": "He places the whole stack down and pulls out one tiny pocket book as the absurd answer.",
+      "scenes": [
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro walks slowly on a safe library carpet balancing an enormous stack of books in his arms, with a sheepish smile and clear view of the entire stack.",
+          "de": "Nur ein Buch!",
+          "fa": "فقط یک کتاب!",
+          "sound": "reveal",
+          "seconds": 5
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "A hand places one additional thin book on top of a tall stack on a solid wooden table; the stack stays stable, no books fall.",
+          "de": "",
+          "fa": "",
+          "sound": "thud",
+          "seconds": 6
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Pedro stands near the same table and picks up one book from the stack, studies it seriously, then places it back with a determined nod.",
+          "de": "Dieses auch…",
+          "fa": "این هم…",
+          "sound": "rustle",
+          "seconds": 6,
+          "anchor_from": 0
+        },
+        {
+          "role": "mani",
+          "framing": "medium",
+          "action": "Mani holds one slim book close to chest and looks at the tall book stack offscreen, eyebrows rising before a warm amused smile.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Two hands slide a tiny pocket-sized book from beside the much taller colorful stack, keeping both sizes in the same close frame.",
+          "de": "Ein einziges?",
+          "fa": "فقط یک کتاب؟",
+          "sound": "reveal",
+          "seconds": 7
+        },
+        {
+          "role": "mani",
+          "framing": "wide",
+          "action": "Mani gently sets her single normal book on the reading table and looks toward the unseen stack with an incredulous laugh.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7,
+          "anchor_from": 3
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Pedro holds a very tiny pocket book up proudly in front of the large stable stack on the table, tilts his head and smiles with triumph.",
+          "de": "Das kleine zählt!",
+          "fa": "همین کوچک حساب است!",
+          "sound": "reveal",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "story_id": "pedro-mani-native-tasche-mini-v1",
+      "title_de": "Die kleinste Einkaufstasche",
+      "title_fa": "کوچک‌ترین خریطه",
+      "setting_type": "shop",
+      "location_description": "Bright quiet neighborhood shop checkout with a neutral counter, no brand names, safe uncluttered real setting.",
+      "summary": "Pedro forgot his shopping bag and uses a ridiculously tiny fabric pouch for just one fruit, while Mani packs everything else into a normal bag.",
+      "visual_hook": "A tiny cloth drawstring pouch is visibly far too small for a row of groceries.",
+      "visual_payoff": "Pedro proudly carries one small apple in the tiny pouch while Mani carries a normal grocery bag.",
+      "scenes": [
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro stands beside a shop counter with several groceries and holds a tiny drawstring cloth pouch between both hands with a confidently serious expression.",
+          "de": "Ich habe eine Tasche!",
+          "fa": "من خریطه دارم!",
+          "sound": "reveal",
+          "seconds": 5
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Close-up of the tiny fabric pouch opened on the counter beside ordinary apples and a packet of bread, a clear comic mismatch in size.",
+          "de": "",
+          "fa": "",
+          "sound": "rustle",
+          "seconds": 6
+        },
+        {
+          "role": "pedro",
+          "framing": "medium",
+          "action": "Pedro tries gently to fit a normal apple into the tiny fabric pouch, quickly gives up on the bread and looks at the fruit with a small nervous smile.",
+          "de": "Fast alles passt.",
+          "fa": "تقریباً همه چیز جا می‌شود.",
+          "sound": "reaction",
+          "seconds": 6,
+          "anchor_from": 0
+        },
+        {
+          "role": "mani",
+          "framing": "wide",
+          "action": "Mani opens a normal large reusable cloth shopping bag on the counter and effortlessly places a packet of bread inside, shoots an amused glance offscreen.",
+          "de": "",
+          "fa": "",
+          "sound": "rustle",
+          "seconds": 7
+        },
+        {
+          "role": "object",
+          "framing": "close",
+          "action": "Hands carefully place one small apple into the little pouch, close the drawstring, and leave the larger groceries visibly on the counter next to it.",
+          "de": "Genau ein Apfel.",
+          "fa": "دقیقاً یک سیب.",
+          "sound": "click",
+          "seconds": 7
+        },
+        {
+          "role": "mani",
+          "framing": "medium",
+          "action": "Mani lifts her large grocery bag, looks toward Pedro and begins to laugh, tilting her head with a disbelieving smile.",
+          "de": "",
+          "fa": "",
+          "sound": "reaction",
+          "seconds": 7,
+          "anchor_from": 3
+        },
+        {
+          "role": "pedro",
+          "framing": "wide",
+          "action": "Pedro proudly walks away slowly along the shop aisle holding his ridiculously tiny cloth pouch with one apple inside, gives a triumphant thumbs-up with his free hand.",
+          "de": "Ich trage den Apfel!",
+          "fa": "من سیب را می‌برم!",
+          "sound": "reveal",
+          "seconds": 7
+        }
+      ]
+    }
+  ]
+}

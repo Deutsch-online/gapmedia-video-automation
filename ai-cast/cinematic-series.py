@@ -277,6 +277,9 @@ def validate_plan(plan, episode, history, config=None):
     from cinematic_couple import is_plan as couple_plan
     from cinematic_lina import is_plan as child_plan, validate as validate_child, entertainment
     config = config if config is not None else load_json(CONFIG)
+    import cinematic_native_comedy as native
+    if native.is_plan(plan):
+        return native.validate(plan, episode, history, config)
     comedy = (child_plan(plan) or couple_plan(plan)) and entertainment(config, episode)
     protagonist = 'pedro' if couple_plan(plan) else 'lina' if child_plan(plan) else 'marta'
     if couple_plan(plan):
@@ -724,10 +727,37 @@ def generate_daily_couple(history, recent_settings):
         except Exception as exc:failures.append(model+': '+provider_error(exc))
     raise RuntimeError('Verified-free daily story providers unavailable: '+'; '.join(failures))
 
+def generate_native_couple(state, config):
+    """Use only the existing verified-free text catalog after the authored bank."""
+    import cinematic_native_comedy as native
+    key=os.getenv('BEATAPI_API_KEY') or os.getenv('BEAT_API_KEY') or os.getenv('BEATAPI_KEY')
+    if not key:raise RuntimeError('Native story bank exhausted; no verified-free story provider configured')
+    history=state['history'];episode=state['next_episode']
+    prompt=('Write one original visually funny short film with fictional adults Pedro and Mani, no education, no dialogue-led portraits, no graphics. '
+      'Return ONLY compact JSON fields story_id (unique slug), title_de, title_fa, summary, setting_type, location_description, visual_hook, visual_payoff, scenes. '
+      'Seven distinct live-action native takes, duration values exactly [5,6,6,7,7,7,7], one coherent everyday setting. Each shot has role pedro/mani/object, framing wide/medium/close, seconds, action (English concrete physical action 35–520 chars), de and fa (both empty or paired short German and Dari captions), sound one of room,rain,rustle,thud,click,squeak,reveal,reaction. '
+      'Use at least one of both actors and a close practical object insert; three framings; opening and final visual payoff center on Pedro or prop, 3–5 useful captions including opening and ending. '
+      'An optional anchor_from integer can be an earlier same-actor scene only; preserve identical location and clothing. No hidden transformations, danger, impossible physics, imitation, or claims of real events. Make the physical joke visible in the first second, two linked escalation beats, a genuine reaction, and a funny visual reversal. '
+      'Never repeat these delivered plots or recent settings: '+json.dumps([{k:h.get(k) for k in ('story_id','title_de','summary','setting_type')} for h in history[-15:]],ensure_ascii=False))
+    errors=[]
+    for model in beatapi_free_models()[:2]:
+        try:
+            response=beatapi_story_request({'model':model,'messages':[{'role':'user','content':prompt}], 'temperature':.8,'max_tokens':3800},key)
+            if response.get('model')!=model:raise ValueError('Unverified-free response identity')
+            raw=response['choices'][0]['message']['content'].strip()
+            if raw.startswith('```'):raw=re.sub(r'^```(?:json)?\s*|\s*```$','',raw)
+            item=json.loads(raw);native.validate(native.compile_item(item,episode),episode,history,config);return item
+        except Exception as exc:errors.append(model+': '+provider_error(exc))
+    raise RuntimeError('Verified-free native story plan unavailable: '+'; '.join(errors))
+
+
 def make_plan(state):
     episode = state['next_episode']
     from cinematic_lina import active as child_active, SOURCE as CHILD_SOURCE
     config = load_json(CONFIG)
+    import cinematic_native_comedy as native
+    if native.active(config,episode):
+        return native.choose(state,config,generate=generate_native_couple)
     from cinematic_couple import active as couple_active, approved_plan
     if couple_active(config, episode):
         return approved_plan(ROOT, config, episode, state['history'], validate_plan, generate=generate_daily_couple)
@@ -1314,6 +1344,12 @@ def render(plan, config, preview=False, history=(), persist_plan=None, persist_p
         raise RuntimeError('quota: unbudgeted video previews cannot consume the daily episode allowance')
     if not preview:
         assert_prepared(plan, config)
+    import cinematic_native_comedy as native
+    if native.is_plan(plan):
+        if preview:raise ValueError('Native mode has no unbudgeted preview route')
+        result=native.render(plan,config,before_gpu=before_gpu)
+        report_render_measurements(plan,load_json(Path(result).parent/'quality.json'))
+        return result
     # Heavy model dependencies are loaded only for an actual production run.
     sys.path.insert(0, str(ROOT / 'ai-cast'))
     import shots
@@ -1554,7 +1590,10 @@ def export_platforms(master):
     master = Path(master)
     quality = load_json(master.parent / 'quality.json')
     target_seconds = quality.get('duration')
-    if target_seconds not in ALLOWED_SECONDS or not all(quality.get(k) for k in
+    import cinematic_native_comedy as native
+    if quality.get('render_mode')==native.MODE:
+        if not native.quality_ok(quality):raise RuntimeError('Native platform exports require all visual-comedy quality gates')
+    elif target_seconds not in ALLOWED_SECONDS or not all(quality.get(k) for k in
             ('genuine_motion', 'German_audio', 'bilingual_subtitles', 'audio_conditioned_lips', 'no_slow_motion')):
         raise RuntimeError('Platform exports require an approved exact-duration master')
     target_seconds = int(target_seconds)

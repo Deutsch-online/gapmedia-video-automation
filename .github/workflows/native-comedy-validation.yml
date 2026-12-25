@@ -1,0 +1,49 @@
+name: Validate 45-second native visual comedy
+on:
+  push:
+    branches: [codex/native-comedy-45s-test]
+    paths: [ai-cast/native-comedy-validation.py]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gapmedia-lesson
+  cancel-in-progress: false
+jobs:
+  isolated-test:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate format and existing safeguards
+        run: |
+          python -m pip install --disable-pip-version-check 'pillow==12.3.0' 'gradio_client==2.7.2' 'huggingface_hub>=0.34'
+          python -m unittest discover -s tests -p test_cinematic_native_comedy.py -v
+          python -m unittest discover -s tests -p test_cinematic_daily.py -v
+          python -m unittest discover -s tests -p test_cinematic_readiness.py -v
+          python ai-cast/cinematic-series.py check
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+      - name: Generate the exact 45-second test using verified included allowance only
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PAID_FALLBACK: 'off'
+          NATIVE_COMEDY_VALIDATION: 'on'
+          PYTHONUNBUFFERED: '1'
+        run: python ai-cast/native-comedy-validation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-native-comedy-${{ github.run_id }}
+          path: |
+            renders/cinematic-series/**/e*-cinematic-fa-de.mp4
+            renders/cinematic-series/**/*-45s.mp4
+            renders/cinematic-series/**/episode.json
+            renders/cinematic-series/**/quality.json
+            renders/cinematic-series/**/contact.jpg
+            renders/cinematic-series-cache/readiness/**
+            renders/cinematic-series-cache/budgets/**
+          retention-days: 7

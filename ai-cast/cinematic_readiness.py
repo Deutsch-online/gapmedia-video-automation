@@ -183,6 +183,18 @@ def proof_path(plan):
 
 def prepare(plan,config,quota,review,narration_signature):
     if not active(config,plan['episode']):return None
+    import cinematic_native_comedy as native
+    if native.is_plan(plan):
+        missing=native.remaining(plan);available=quota.get('remaining_seconds') if quota.get('status')=='verified' else 0
+        available=float(available or 0);reserve=config['time_budget']['reserve_seconds']
+        required=len(missing)*native.RESERVATION+reserve if missing else 0
+        value={'work':{'images':0,'videos':len(missing),'video_indices':missing,'cached_videos':7-len(missing)},'available_units':available,
+            'estimated_generation_units':len(missing)*native.RESERVATION,'required_units_with_headroom':required,'admitted':available>=required,
+            'video_bound':native.RESERVATION,'video_basis':'verified_public_space_110s_ceiling_times_2_quota_units','reserve_units':reserve,
+            'full_episode_guaranteed':False,'per_call_live_guard_required':True,'paid_fallback':False,'quota_status':quota.get('status','unverified'),
+            'day':berlin_day(),'episode':plan['episode'],'plan_sha':digest(plan),'review_attempted':review.get('attempted') is True,
+            'review_status':review.get('status'),'review_source_at':review.get('source_updated_at'),'selected_test':review.get('next_test')}
+        save(proof_path(plan),value);return value
     if config['visual_profile'].get('speech_backend')!='longcat-light':
         raise ValueError('Whole-episode budget profile needs a reviewed provider cost model')
     cache=Path('renders/cinematic-series-cache')/f"e{plan['episode']:04}-{plan.get('cast_profile') or 'lina-oma-v1'}"
