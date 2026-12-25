@@ -1,0 +1,46 @@
+name: Recover episode 46 private Telegram exports
+on:
+  push:
+    branches: [main]
+    paths: [ai-cast/recover-cinematic-episode46.py]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gapmedia-lesson
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test one-time delivery safeguards
+        run: |
+          python -m unittest discover -s tests -p test_cinematic_episode46_recovery.py -v
+          node --test tests/test-cinematic-long-upload.mjs
+      - name: Install media validation tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: cinematic-series-50522856765
+          run-id: 50522856765
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: renders
+      - name: Validate original files and deliver to private bot once
+        env:
+          CINEMATIC_RECOVER_46: owner-e46-private-resend-20261224
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_REVIEW_CHAT_ID: ${{ secrets.TELEGRAM_REVIEW_CHAT_ID }}
+          PAID_FALLBACK: 'off'
+        run: python ai-cast/recover-cinematic-episode46.py

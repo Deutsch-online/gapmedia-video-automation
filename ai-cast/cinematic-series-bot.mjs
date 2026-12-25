@@ -10,6 +10,7 @@ const tg = telegramConfig(process.env);
 if (!tg.enabled) throw new Error('Telegram credentials are not configured');
 const verified = await verifyDelivery({ token: tg.token, chatId: tg.reviewChatId, requirePrivate: true });
 if (!verified.ok) throw new Error(verified.reason);
+if (process.env.CINEMATIC_RECOVER_46 && verified.warning) throw new Error("Private Telegram destination could not be verified; no upload");
 if (action === 'verify') {
   console.log(JSON.stringify({ ok: true }));
 } else if (action === 'preview') {
@@ -59,7 +60,7 @@ if (action === 'verify') {
     ? (p.plan.cast_profile==='pedro-mani-human-v1'?'#Alltagscomedy #PedroUndMani':'#Familiencomedy #OmaUndEnkelin')
     : `#DeutschLernen ${platform === "instagram" ? "#Alltagsdeutsch" : "#LearnGerman"}`;
   const caption = `${shortTitle}\n${tags}`;
-  const result = await sendVideo({ token: tg.token, chatId: tg.reviewChatId, file, attempts: 1, caption });
+  const result = await sendVideo({ token: tg.token, chatId: tg.reviewChatId, file, attempts: 1, uploadTimeoutMs: 720000, caption });
   if (!result?.message_id) throw new Error('Telegram did not confirm delivery');
   console.log(JSON.stringify({ message_id: result.message_id }));
 }
