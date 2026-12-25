@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-25",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-25-01",
+      "category": "afghanistan",
+      "en": "Which Quranic chapter appears in interlaced stucco bands on the Minaret of Jam?",
+      "fa": "در نوارهای گچ‌بریِ درهم‌تنیدهٔ منار جام کدام سورهٔ قرآن نوشته شده است؟",
+      "enOptions": [
+        "Al-Kawthar",
+        "Maryam",
+        "Yusuf",
+        "Al-Fil"
+      ],
+      "faOptions": [
+        "کوثر",
+        "مریم",
+        "یوسف",
+        "فیل"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Minaret_of_Jam"
+    },
+    {
+      "id": "studio-daily-2026-12-25-02",
+      "category": "afghanistan",
+      "en": "Which river flows out of Lake Zorkul along the Afghanistan–Tajikistan border?",
+      "fa": "کدام دریا از جهیل زورکول بیرون می‌آید و در امتداد مرز افغانستان و تاجیکستان جاری می‌شود؟",
+      "enOptions": [
+        "Pamir River",
+        "Kunar River",
+        "Kokcha River",
+        "Logar River"
+      ],
+      "faOptions": [
+        "دریای پامیر",
+        "دریای کنر",
+        "دریای کوکچه",
+        "دریای لوگر"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Zorkul"
+    },
+    {
+      "id": "studio-daily-2026-12-25-03",
+      "category": "afghanistan",
+      "en": "Which Timurid ruler ordered the reconstruction of the shrine now known as the Blue Mosque in Mazar-i-Sharif?",
+      "fa": "کدام فرمانروای تیموری دستور بازسازی زیارتگاهی را داد که امروز به نام روضهٔ شریف در مزار شریف شناخته می‌شود؟",
+      "enOptions": [
+        "Shah Rukh",
+        "Ulugh Beg",
+        "Khalil Sultan",
+        "Sultan Husayn Bayqara"
+      ],
+      "faOptions": [
+        "شاهرخ",
+        "الغ‌بیگ",
+        "خلیل سلطان",
+        "سلطان حسین بایقرا"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Blue_Mosque_(Mazar-i-Sharif)"
+    },
+    {
+      "id": "studio-daily-2026-12-25-04",
+      "category": "afghanistan",
+      "en": "Which city is home to the Afghan Eidgah Mosque associated with Abdur Rahman Khan?",
+      "fa": "مسجد عیدگاه افغانستان که با عبدالرحمان خان پیوند دارد، در کدام شهر قرار دارد؟",
+      "enOptions": [
+        "Kandahar",
+        "Ghazni",
+        "Kabul",
+        "Herat"
+      ],
+      "faOptions": [
+        "قندهار",
+        "غزنی",
+        "کابل",
+        "هرات"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Id_Gah_Mosque"
+    },
+    {
+      "id": "studio-daily-2026-12-25-05",
+      "category": "science",
+      "en": "Which spacecraft made the first flyby of Neptune?",
+      "fa": "کدام فضاپیما برای نخستین بار از کنار نپتون گذشت؟",
+      "enOptions": [
+        "Galileo",
+        "Voyager 2",
+        "Voyager 1",
+        "Cassini"
+      ],
+      "faOptions": [
+        "گالیله",
+        "وویجر ۲",
+        "وویجر ۱",
+        "کاسینی"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/voyager/voyager-2/"
+    },
+    {
+      "id": "studio-daily-2026-12-25-06",
+      "category": "science",
+      "en": "What change in a star’s light did NASA’s Kepler telescope use to detect a planet passing in front of it?",
+      "fa": "تلسکوپ کپلر ناسا برای تشخیص گذر یک سیاره از مقابل ستاره، کدام تغییر را در نور ستاره بررسی می‌کرد؟",
+      "enOptions": [
+        "A slight temporary drop in brightness",
+        "A permanent doubling of brightness",
+        "A sudden disappearance of all starlight forever",
+        "A change to radio waves only"
+      ],
+      "faOptions": [
+        "کاهش اندک و موقتی روشنایی",
+        "دو برابر شدن دایمی روشنایی",
+        "ناپدیدشدن همیشگی تمام نور ستاره",
+        "تبدیل نور تنها به امواج رادیویی"
+      ],
+      "answer": 1,
+      "source": "https://science.nasa.gov/mission/kepler/"
+    },
+    {
+      "id": "studio-daily-2026-12-25-07",
+      "category": "history",
+      "en": "What achievement earned Irène and Frédéric Joliot-Curie the 1935 Nobel Prize in Chemistry?",
+      "fa": "ایرن و فردریک ژولیو–کوری برای کدام دستاورد جایزهٔ نوبل کیمیای سال ۱۹۳۵ را گرفتند؟",
+      "enOptions": [
+        "Discovering the electron",
+        "Measuring the speed of light",
+        "Inventing the first telescope",
+        "Synthesising new radioactive elements"
+      ],
+      "faOptions": [
+        "کشف الکترون",
+        "اندازه‌گیری سرعت نور",
+        "اختراع نخستین تلسکوپ",
+        "ساخت عنصرهای پرتوزای تازه"
+      ],
+      "answer": 4,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1935/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-25-08",
+      "category": "science",
+      "en": "In which medium does sound travel faster under ordinary conditions, seawater or air?",
+      "fa": "در شرایط معمول، صدا در کدام محیط سریع‌تر حرکت می‌کند؟",
+      "enOptions": [
+        "Both at the same speed",
+        "Neither can carry sound",
+        "Seawater",
+        "Air"
+      ],
+      "faOptions": [
+        "در هر دو با سرعت برابر",
+        "هیچ‌یک صدا را منتقل نمی‌کند",
+        "آب دریا",
+        "هوا"
+      ],
+      "answer": 3,
+      "source": "https://oceanservice.noaa.gov/facts/sound.html"
+    },
+    {
+      "id": "studio-daily-2026-12-25-09",
+      "category": "science",
+      "en": "Which instrument on NASA’s Lunar Reconnaissance Orbiter measures elevations using laser pulses?",
+      "fa": "کدام ابزار مدارگرد شناسایی ماهِ ناسا ارتفاع سطح ماه را با پالس‌های لیزری اندازه می‌گیرد؟",
+      "enOptions": [
+        "Lyman Alpha Mapping Project",
+        "Lunar Orbiter Laser Altimeter",
+        "Cosmic Ray Telescope",
+        "Lunar Reconnaissance Orbiter Camera"
+      ],
+      "faOptions": [
+        "ابزار نقشه‌برداری لایمن آلفا",
+        "ارتفاع‌سنج لیزری مدارگرد ماه",
+        "تلسکوپ پرتوهای کیهانی",
+        "کمرهٔ مدارگرد شناسایی ماه"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/lro/"
+    },
+    {
+      "id": "studio-daily-2026-12-25-10",
+      "category": "humor",
+      "en": "A baker cuts one loaf into four pieces and then cuts just one of those pieces in half. How many pieces are there now?",
+      "fa": "نانوا یک نان را به چهار تکه تقسیم می‌کند و سپس فقط یکی از آن تکه‌ها را نصف می‌کند. حالا چند تکه نان است؟",
+      "enOptions": [
+        "Five",
+        "Four",
+        "Six",
+        "Eight"
+      ],
+      "faOptions": [
+        "پنج",
+        "چهار",
+        "شش",
+        "هشت"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-25-11",
+      "category": "humor",
+      "en": "A drawer has black and white socks. How many socks must you pull out in the dark to guarantee that at least two are the same colour?",
+      "fa": "یک کشو جوراب‌های سیاه و سفید دارد. در تاریکی دست‌کم چند جوراب باید بیرون کنی تا مطمئن باشی دو تا هم‌رنگ‌اند؟",
+      "enOptions": [
+        "Two",
+        "Four",
+        "Five",
+        "Three"
+      ],
+      "faOptions": [
+        "دو",
+        "چهار",
+        "پنج",
+        "سه"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-25-12",
+      "category": "humor",
+      "en": "Two boxes hold six eggs in total. The first box holds twice as many eggs as the second. How many are in the second box?",
+      "fa": "در دو جعبه در مجموع شش تخم‌مرغ است. جعبهٔ اول دو برابر جعبهٔ دوم تخم‌مرغ دارد. جعبهٔ دوم چند تخم‌مرغ دارد؟",
+      "enOptions": [
+        "Three",
+        "Four",
+        "Two",
+        "One"
+      ],
+      "faOptions": [
+        "سه",
+        "چهار",
+        "دو",
+        "یک"
+      ],
+      "answer": 3
+    }
+  ]
+}
