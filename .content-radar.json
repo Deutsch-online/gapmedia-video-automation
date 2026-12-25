@@ -1,11 +1,29 @@
 {
-  "at": "2026-12-23T00:27:11.035Z",
+  "at": "2026-12-25T03:03:12.561Z",
   "rows": [
     {
       "cat": "instagram",
-      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
-      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/",
-      "date": "2026-12-21",
+      "title": "Nova IA da Meta transforma uma foto em vídeo cinematográfico para Stories do Instagram — The Insider",
+      "url": "https://www.theinsider.com.br/tech/nova-ia-da-meta-transforma-uma-foto-em-video-cinematografico-para-stories-do-ins",
+      "date": "2026-12-24",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Purple Story Ring Meaning: Close Friends Explained << Smartphones :: Gadget Hacks",
+      "url": "https://smartphones.gadgethacks.com/news/tiktok-purple-story-ring-meaning-close-friends-explained/",
+      "date": "2026-12-23",
+      "sources": 8,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tools",
+      "title": "Muse Video 2 Hands-On Test: Realism, Audio, Limits",
+      "url": "https://www.bottlerocketcontent.com/joey-muse-video-2-test-realism-native-audio-continuity-limits/",
+      "date": "2026-12-24",
       "sources": 8,
       "clear": true,
       "score": 29
@@ -17,7 +35,7 @@
       "date": "2026-12-22",
       "sources": 8,
       "clear": true,
-      "score": 29
+      "score": 27
     },
     {
       "cat": "instagram",
@@ -26,34 +44,61 @@
       "date": "2026-12-21",
       "sources": 8,
       "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "instagram",
-      "title": "Instagram Tests 90-Minute Videos for US Creators — Reach Brief",
-      "url": "https://reachbrief.com/articles/instagram-opens-90-minute-video-test-to-us-creators",
+      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
+      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/",
+      "date": "2026-12-21",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
+      "url": "https://pulsetech.news/article.php?id=20908",
+      "date": "2026-12-24",
+      "sources": 8,
+      "clear": false,
+      "score": 26
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok adds Autocut and 2026 Recap for holidays",
+      "url": "https://www.like.tg/library/tiktok-adds-autocut-two-thousand-twenty-six-recap-holidays",
+      "date": "2026-12-21",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "tools",
+      "title": "Google Nano Banana 3 Image Editing in Gemini Tested - Geeky Gadgets",
+      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-gemini-edits/",
       "date": "2026-12-21",
       "sources": 7,
       "clear": true,
-      "score": 28
+      "score": 26
     },
     {
       "cat": "tools",
       "title": "Проверил новый Kandinsky 6.5 от Сбера: генерит фото на уровне топов без VPN и делает видео в 2K",
       "url": "https://www.iphones.ru/iNotes/proveril-novyy-kandinsky-6-5-ot-sbera-generit-foto-na-urovne-topov-bez-vpn-i-delaet-video-v-2k",
       "date": "2026-12-20",
-      "sources": 7,
+      "sources": 6,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
-      "cat": "instagram",
-      "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
-      "url": "https://pulsetech.news/article.php?id=20908",
-      "date": "2026-12-22",
+      "cat": "tiktok",
+      "title": "TikTok wants you to spend the holidays in its DMs - Tubefilter",
+      "url": "https://www.tubefilter.com/2026/12/18/tiktok-holiday-guide-dms-autocut/",
+      "date": "2026-12-18",
       "sources": 8,
-      "clear": false,
-      "score": 26
+      "clear": true,
+      "score": 24
     },
     {
       "cat": "tiktok",
@@ -62,7 +107,16 @@
       "date": "2026-12-19",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
+    },
+    {
+      "cat": "tools",
+      "title": "Meta Muse Video 2 Is Basically Sora 3 (AI Film Breakdown)",
+      "url": "https://www.youtube.com/watch?v=MAkBpsgcjeY",
+      "date": "2026-12-18",
+      "sources": 8,
+      "clear": true,
+      "score": 24
     },
     {
       "cat": "instagram",
@@ -71,34 +125,7 @@
       "date": "2026-12-18",
       "sources": 8,
       "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok adds holiday personalization features",
-      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html",
-      "date": "2026-12-17",
-      "sources": 8,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok 2026 Recap: Release Date and How to Find It << Smartphones :: Gadget Hacks",
-      "url": "https://smartphones.gadgethacks.com/news/tiktok-2026-recap-release-date-and-how-to-find-it/",
-      "date": "2026-12-18",
-      "sources": 8,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tools",
-      "title": "Muse Video 2 first look: my short film KAAMOS, every prompt",
-      "url": "https://higgsfield.ai/@thomas_lundstrom/blogs/muse-video-2-first-look-my-short-film-kaamos-every-prompt",
-      "date": "2026-12-17",
-      "sources": 6,
-      "clear": true,
-      "score": 25
+      "score": 23
     },
     {
       "cat": "tools",
@@ -107,42 +134,15 @@
       "date": "2026-12-18",
       "sources": 8,
       "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Close Friends for Stories: share with only the people you pick | Use & Like",
-      "url": "https://useandlike.com/news/tiktok-close-friends-stories-violet-ring/",
-      "date": "2026-12-17",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tools",
-      "title": "Muse Image 2 and Muse Video 2: Six Real Tests | Flixly",
-      "url": "https://www.flixly.ai/blog/muse-image-2-muse-video-2",
-      "date": "2026-12-17",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tools",
-      "title": "Muse Video 2 turns rough ideas into polished videos you can keep refining with Muse - Digital Trends",
-      "url": "https://www.digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse/",
-      "date": "2026-12-17",
-      "sources": 8,
-      "clear": true,
-      "score": 24
+      "score": 23
     }
   ],
   "shown": [
     {
       "n": 1,
       "cat": "instagram",
-      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
-      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/"
+      "title": "Nova IA da Meta transforma uma foto em vídeo cinematográfico para Stories do Instagram — The Insider",
+      "url": "https://www.theinsider.com.br/tech/nova-ia-da-meta-transforma-uma-foto-em-video-cinematografico-para-stories-do-ins"
     },
     {
       "n": 2,
@@ -153,44 +153,44 @@
     {
       "n": 3,
       "cat": "instagram",
-      "title": "Instagram Tests 90-Minute Videos for US Creators — Reach Brief",
-      "url": "https://reachbrief.com/articles/instagram-opens-90-minute-video-test-to-us-creators"
+      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
+      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/"
     },
     {
       "n": 4,
+      "cat": "tiktok",
+      "title": "TikTok Purple Story Ring Meaning: Close Friends Explained << Smartphones :: Gadget Hacks",
+      "url": "https://smartphones.gadgethacks.com/news/tiktok-purple-story-ring-meaning-close-friends-explained/"
+    },
+    {
+      "n": 5,
       "cat": "tiktok",
       "title": "TikTok Promi: The AI Assistant Inside Promote, Explained | The Creator Economy News",
       "url": "https://thecreatoreconomynews.com/tiktok/tiktok-promi-ai-promotions-assistant-promote-creators/"
     },
     {
-      "n": 5,
-      "cat": "tiktok",
-      "title": "TikTok gives Stories a Close Friends list, eight years after Instagram",
-      "url": "https://ppc.land/tiktok-gives-stories-a-close-friends-list-eight-years-after-instagram/"
-    },
-    {
       "n": 6,
       "cat": "tiktok",
-      "title": "TikTok adds holiday personalization features",
-      "url": "https://tech.yahoo.com/social-media/articles/tiktok-adds-holiday-personalization-features-230527270.html"
+      "title": "TikTok adds Autocut and 2026 Recap for holidays",
+      "url": "https://www.like.tg/library/tiktok-adds-autocut-two-thousand-twenty-six-recap-holidays"
     },
     {
       "n": 7,
       "cat": "tools",
-      "title": "Проверил новый Kandinsky 6.5 от Сбера: генерит фото на уровне топов без VPN и делает видео в 2K",
-      "url": "https://www.iphones.ru/iNotes/proveril-novyy-kandinsky-6-5-ot-sbera-generit-foto-na-urovne-topov-bez-vpn-i-delaet-video-v-2k"
+      "title": "Muse Video 2 Hands-On Test: Realism, Audio, Limits",
+      "url": "https://www.bottlerocketcontent.com/joey-muse-video-2-test-realism-native-audio-continuity-limits/"
     },
     {
       "n": 8,
       "cat": "tools",
-      "title": "Muse Video 2 first look: my short film KAAMOS, every prompt",
-      "url": "https://higgsfield.ai/@thomas_lundstrom/blogs/muse-video-2-first-look-my-short-film-kaamos-every-prompt"
+      "title": "Google Nano Banana 3 Image Editing in Gemini Tested - Geeky Gadgets",
+      "url": "https://www.geeky-gadgets.com/google-nano-banana-3-gemini-edits/"
     },
     {
       "n": 9,
       "cat": "tools",
-      "title": "Kling 4.5 Preview: What Its 45-Second Clips Mean for Filmmakers | FilmDaft",
-      "url": "https://filmdaft.com/kling-4-5/"
+      "title": "Проверил новый Kandinsky 6.5 от Сбера: генерит фото на уровне топов без VPN и делает видео в 2K",
+      "url": "https://www.iphones.ru/iNotes/proveril-novyy-kandinsky-6-5-ot-sbera-generit-foto-na-urovne-topov-bez-vpn-i-delaet-video-v-2k"
     }
   ]
 }
