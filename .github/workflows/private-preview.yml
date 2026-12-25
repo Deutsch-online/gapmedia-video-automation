@@ -1,0 +1,38 @@
+name: Isolated private media render
+on:
+  push:
+    branches: [codex/private-preview-x5k9]
+    paths: [ai-cast/private-preview.py]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gapmedia-lesson
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare included-only renderer
+        run: |
+          python -m pip install --disable-pip-version-check 'pillow==12.3.0' 'gradio_client==2.7.2' 'huggingface_hub>=0.34' numpy cryptography
+          python -m py_compile ai-cast/private-preview.py
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render and encrypt approved private input
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PAID_FALLBACK: 'off'
+          PYTHONUNBUFFERED: '1'
+        run: python ai-cast/private-preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-preview-encrypted-${{ github.run_id }}
+          path: renders/private-delivery/private-output.bin
+          retention-days: 7
