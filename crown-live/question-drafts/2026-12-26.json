@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-26",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-26-01",
+      "category": "afghanistan",
+      "en": "At which Olympic Games did Afghanistan win its first summer Olympic medal?",
+      "fa": "افغانستان نخستین مدال المپیک تابستانی خود را در کدام دوره به دست آورد؟",
+      "enOptions": [
+        "London 2012",
+        "Rio 2016",
+        "Beijing 2008",
+        "Athens 2004"
+      ],
+      "faOptions": [
+        "لندن ۲۰۱۲",
+        "ریو ۲۰۱۶",
+        "بیجینگ ۲۰۰۸",
+        "آتن ۲۰۰۴"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Afghanistan_at_the_Olympics"
+    },
+    {
+      "id": "studio-daily-2026-12-26-02",
+      "category": "afghanistan",
+      "en": "Which Durrani ruler developed the Chihil Sutun site in Kabul in the late eighteenth century?",
+      "fa": "در اواخر سدهٔ هجدهم میلادی کدام فرمانروای درانی محوطهٔ چهل‌ستون کابل را آباد کرد؟",
+      "enOptions": [
+        "Mahmud Shah",
+        "Zaman Shah",
+        "Ahmad Shah",
+        "Shah Shuja"
+      ],
+      "faOptions": [
+        "محمودشاه",
+        "زمان‌شاه",
+        "احمدشاه",
+        "شاه شجاع"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Chihil_Sutun"
+    },
+    {
+      "id": "studio-daily-2026-12-26-03",
+      "category": "afghanistan",
+      "en": "Tala wa Barfak is a district of which Afghan province?",
+      "fa": "تاله و برفک از ولسوالی‌های کدام ولایت افغانستان است؟",
+      "enOptions": [
+        "Baghlan",
+        "Faryab",
+        "Kapisa",
+        "Farah"
+      ],
+      "faOptions": [
+        "بغلان",
+        "فاریاب",
+        "کاپیسا",
+        "فراه"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Baghlan_Province"
+    },
+    {
+      "id": "studio-daily-2026-12-26-04",
+      "category": "afghanistan",
+      "en": "Which city lies about ten kilometres north of the Buddhist archaeological site of Hadda?",
+      "fa": "کدام شهر در حدود ده کیلومتری شمال محوطهٔ باستانی بودایی هده قرار دارد؟",
+      "enOptions": [
+        "Ghazni",
+        "Khost",
+        "Farah",
+        "Jalalabad"
+      ],
+      "faOptions": [
+        "غزنی",
+        "خوست",
+        "فراه",
+        "جلال‌آباد"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Hadda,_Afghanistan"
+    },
+    {
+      "id": "studio-daily-2026-12-26-05",
+      "category": "science",
+      "en": "Which planet and its moons were the main targets of NASA’s Cassini mission?",
+      "fa": "کدام سیاره و قمرهایش هدف اصلی مأموریت کاسینی ناسا بودند؟",
+      "enOptions": [
+        "Uranus",
+        "Neptune",
+        "Saturn",
+        "Jupiter"
+      ],
+      "faOptions": [
+        "اورانوس",
+        "نپتون",
+        "زحل",
+        "مشتری"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/cassini/"
+    },
+    {
+      "id": "studio-daily-2026-12-26-06",
+      "category": "history",
+      "en": "Dorothy Crowfoot Hodgkin won the 1964 Nobel Prize in Chemistry for determining molecular structures with which technique?",
+      "fa": "دوروتی کراوفوت هاجکین برای تعیین ساختار مولکولی مواد زیستی با کدام روش جایزهٔ نوبل کیمیای ۱۹۶۴ را گرفت؟",
+      "enOptions": [
+        "Thermal imaging",
+        "X-ray analysis",
+        "Ultrasound imaging",
+        "Radio tracking"
+      ],
+      "faOptions": [
+        "تصویربرداری حرارتی",
+        "تحلیل با پرتو ایکس",
+        "تصویربرداری با فراصوت",
+        "ردیابی رادیویی"
+      ],
+      "answer": 2,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1964/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-26-07",
+      "category": "nature",
+      "en": "According to NOAA’s definition, microplastic pieces are shorter than what length?",
+      "fa": "طبق تعریف ادارهٔ ملی اقیانوسی و جوی امریکا، درازای ذرات ریزپلاستیک از چه اندازه کمتر است؟",
+      "enOptions": [
+        "Five millimetres",
+        "Five centimetres",
+        "Fifty centimetres",
+        "One metre"
+      ],
+      "faOptions": [
+        "پنج میلی‌متر",
+        "پنج سانتی‌متر",
+        "پنجاه سانتی‌متر",
+        "یک متر"
+      ],
+      "answer": 1,
+      "source": "https://oceanservice.noaa.gov/facts/microplastics.html"
+    },
+    {
+      "id": "studio-daily-2026-12-26-08",
+      "category": "science",
+      "en": "Which NASA orbiter studied the Moon’s thin atmosphere and dust environment?",
+      "fa": "کدام مدارگرد ناسا جو رقیق ماه و محیط گردوغبار اطراف آن را بررسی کرد؟",
+      "enOptions": [
+        "DART",
+        "Kepler",
+        "Parker Solar Probe",
+        "LADEE"
+      ],
+      "faOptions": [
+        "دارت",
+        "کپلر",
+        "کاوشگر خورشیدی پارکر",
+        "لَدی"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/mission/ladee/"
+    },
+    {
+      "id": "studio-daily-2026-12-26-09",
+      "category": "science",
+      "en": "NASA’s MAVEN mission investigated the upper atmosphere of which planet?",
+      "fa": "مأموریت میون ناسا بخش بالایی جو کدام سیاره را بررسی کرد؟",
+      "enOptions": [
+        "Mercury",
+        "Earth",
+        "Mars",
+        "Venus"
+      ],
+      "faOptions": [
+        "عطارد",
+        "زمین",
+        "مریخ",
+        "زهره"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/maven/"
+    },
+    {
+      "id": "studio-daily-2026-12-26-10",
+      "category": "humor",
+      "en": "Three boxes are red, blue and green. Only the red box is empty. You move everything from the green box to the red box. Which box is now empty?",
+      "fa": "سه جعبهٔ سرخ، آبی و سبز داریم. فقط جعبهٔ سرخ خالی است. همهٔ چیزهای جعبهٔ سبز را به جعبهٔ سرخ منتقل می‌کنی. حالا کدام جعبه خالی است؟",
+      "enOptions": [
+        "None",
+        "Green",
+        "Red",
+        "Blue"
+      ],
+      "faOptions": [
+        "هیچ‌کدام",
+        "سبز",
+        "سرخ",
+        "آبی"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "studio-daily-2026-12-26-11",
+      "category": "humor",
+      "en": "A shop opens at eight in the morning and closes at noon. The owner leaves halfway through that period. At what time does the owner leave?",
+      "fa": "دکان ساعت هشت صبح باز می‌شود و ساعت دوازده چاشت بسته می‌شود. دکاندار در نیمهٔ این فاصله می‌رود. چه ساعتی می‌رود؟",
+      "enOptions": [
+        "10:00 a.m.",
+        "9:00 a.m.",
+        "11:00 a.m.",
+        "12:00 noon"
+      ],
+      "faOptions": [
+        "۱۰ صبح",
+        "۹ صبح",
+        "۱۱ صبح",
+        "۱۲ چاشت"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-26-12",
+      "category": "humor",
+      "en": "You need three stamps. Each sheet has two stamps and only whole sheets are sold. What is the fewest sheets you must buy to have enough?",
+      "fa": "به سه تمبر نیاز داری. هر ورق دو تمبر دارد و فقط ورق کامل فروخته می‌شود. دست‌کم چند ورق باید بخری تا تمبر کافی داشته باشی؟",
+      "enOptions": [
+        "One",
+        "Three",
+        "Four",
+        "Two"
+      ],
+      "faOptions": [
+        "یک",
+        "سه",
+        "چهار",
+        "دو"
+      ],
+      "answer": 4
+    }
+  ]
+}
