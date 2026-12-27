@@ -9900,7 +9900,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-27T15:31:38.430111+00:00",
+    "checked_at": "2026-12-27T16:02:04.494352+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -9995,7 +9995,7 @@
       "gpu_requested": false
     },
     "2026-12-27": {
-      "count": 4,
+      "count": 5,
       "error": "RuntimeError",
       "gpu_requested": false
     }
