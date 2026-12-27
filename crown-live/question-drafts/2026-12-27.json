@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-27",
+  "space": "afgtakrun/live-crown-52",
+  "status": "pending-live-safe-deployment",
+  "questions": [
+    {
+      "id": "studio-daily-2026-12-27-01",
+      "category": "afghanistan",
+      "en": "Which river runs alongside Fayzabad, the capital of Badakhshan?",
+      "fa": "کدام دریا از کنار فیض‌آباد، مرکز بدخشان، می‌گذرد؟",
+      "enOptions": [
+        "Hari Rud",
+        "Kokcha",
+        "Kunar",
+        "Helmand"
+      ],
+      "faOptions": [
+        "هریرود",
+        "کوکچه",
+        "کنر",
+        "هلمند"
+      ],
+      "answer": 2,
+      "source": "https://en.wikipedia.org/wiki/Faizabad,_Badakhshan"
+    },
+    {
+      "id": "studio-daily-2026-12-27-02",
+      "category": "afghanistan",
+      "en": "Which dynasty used the palaces of Lashkari Bazar in Helmand as a winter retreat?",
+      "fa": "کدام دودمان از کاخ‌های لشکری‌بازار در هلمند به‌عنوان اقامتگاه زمستانی استفاده می‌کرد؟",
+      "enOptions": [
+        "Ghaznavids",
+        "Samanids",
+        "Safavids",
+        "Durranis"
+      ],
+      "faOptions": [
+        "غزنویان",
+        "سامانیان",
+        "صفویان",
+        "درانیان"
+      ],
+      "answer": 1,
+      "source": "https://en.wikipedia.org/wiki/Lashkari_Bazar"
+    },
+    {
+      "id": "studio-daily-2026-12-27-03",
+      "category": "afghanistan",
+      "en": "Which sport did Friba Rezayee compete in for Afghanistan at the 2004 Athens Olympics?",
+      "fa": "فریبا رضایی در المپیک ۲۰۰۴ آتن در کدام ورزش از افغانستان نمایندگی کرد؟",
+      "enOptions": [
+        "Boxing",
+        "Wrestling",
+        "Taekwondo",
+        "Judo"
+      ],
+      "faOptions": [
+        "بوکس",
+        "کشتی",
+        "تکواندو",
+        "جودو"
+      ],
+      "answer": 4,
+      "source": "https://en.wikipedia.org/wiki/Afghanistan_at_the_2004_Summer_Olympics"
+    },
+    {
+      "id": "studio-daily-2026-12-27-04",
+      "category": "afghanistan",
+      "en": "Whom did Mohammad Zahir Shah succeed as king of Afghanistan in 1933?",
+      "fa": "محمدظاهر شاه در سال ۱۹۳۳ میلادی پس از کدام پادشاه به تخت افغانستان نشست؟",
+      "enOptions": [
+        "Habibullah Khan",
+        "Abdur Rahman Khan",
+        "Mohammad Nadir Shah",
+        "Amanullah Khan"
+      ],
+      "faOptions": [
+        "حبیب‌الله خان",
+        "عبدالرحمان خان",
+        "محمدنادر شاه",
+        "امان‌الله خان"
+      ],
+      "answer": 3,
+      "source": "https://en.wikipedia.org/wiki/Zahir_Shah"
+    },
+    {
+      "id": "studio-daily-2026-12-27-05",
+      "category": "science",
+      "en": "Which joint ESA–NASA mission surveyed the space above and below the Sun’s poles?",
+      "fa": "کدام مأموریت مشترک سازمان فضایی اروپا و ناسا فضای فراز قطب‌های خورشید را بررسی کرد؟",
+      "enOptions": [
+        "Cassini",
+        "Ulysses",
+        "Voyager 1",
+        "Juno"
+      ],
+      "faOptions": [
+        "کاسینی",
+        "اولیس",
+        "وویجر ۱",
+        "جونو"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/ulysses/"
+    },
+    {
+      "id": "studio-daily-2026-12-27-06",
+      "category": "history",
+      "en": "Who won the 1954 Nobel Prize in Chemistry for research into the nature of the chemical bond?",
+      "fa": "چه کسی برای پژوهش دربارهٔ ماهیت پیوند کیمیایی جایزهٔ نوبل کیمیای ۱۹۵۴ را گرفت؟",
+      "enOptions": [
+        "Linus Pauling",
+        "Dorothy Hodgkin",
+        "Otto Hahn",
+        "Fritz Haber"
+      ],
+      "faOptions": [
+        "لینوس پاولینگ",
+        "دوروتی هاجکین",
+        "اتو هان",
+        "فریتس هابر"
+      ],
+      "answer": 1,
+      "source": "https://www.nobelprize.org/prizes/chemistry/1954/summary/"
+    },
+    {
+      "id": "studio-daily-2026-12-27-07",
+      "category": "science",
+      "en": "What does the DSCOVR spacecraft monitor in real time to help warn of geomagnetic storms?",
+      "fa": "فضاپیمای دی‌اس‌کاور چه چیزی را لحظه‌به‌لحظه زیر نظر می‌گیرد تا دربارهٔ توفان‌های مقناطیسی زمین هشدار داده شود؟",
+      "enOptions": [
+        "Ocean tides",
+        "Lunar dust",
+        "Seismic waves",
+        "Solar wind"
+      ],
+      "faOptions": [
+        "جزرومد اقیانوس",
+        "گردوغبار ماه",
+        "امواج لرزه‌ای",
+        "باد خورشیدی"
+      ],
+      "answer": 4,
+      "source": "https://science.nasa.gov/mission/dscovr/"
+    },
+    {
+      "id": "studio-daily-2026-12-27-08",
+      "category": "science",
+      "en": "On what date did the OSIRIS-REx sample capsule reach Earth?",
+      "fa": "کپسول نمونهٔ مأموریت اُسیریس‌رکس در کدام تاریخ به زمین رسید؟",
+      "enOptions": [
+        "20 October 2020",
+        "1 January 2019",
+        "24 September 2023",
+        "8 September 2016"
+      ],
+      "faOptions": [
+        "۲۰ اکتوبر ۲۰۲۰",
+        "۱ جنوری ۲۰۱۹",
+        "۲۴ سپتمبر ۲۰۲۳",
+        "۸ سپتمبر ۲۰۱۶"
+      ],
+      "answer": 3,
+      "source": "https://science.nasa.gov/mission/osiris-rex/"
+    },
+    {
+      "id": "studio-daily-2026-12-27-09",
+      "category": "science",
+      "en": "Which planet was explored by the Viking Project’s orbiters and landers?",
+      "fa": "مدارگردها و سطح‌نشین‌های پروژهٔ وایکینگ کدام سیاره را بررسی کردند؟",
+      "enOptions": [
+        "Jupiter",
+        "Mars",
+        "Venus",
+        "Mercury"
+      ],
+      "faOptions": [
+        "مشتری",
+        "مریخ",
+        "زهره",
+        "عطارد"
+      ],
+      "answer": 2,
+      "source": "https://science.nasa.gov/mission/viking/"
+    },
+    {
+      "id": "studio-daily-2026-12-27-10",
+      "category": "humor",
+      "en": "A waiter sets one spoon at each of five places, then removes the spoons from two unused places. How many spoons remain on the table?",
+      "fa": "پیشخدمت در هر یک از پنج جا یک قاشق می‌گذارد و سپس قاشق‌های دو جای خالی را برمی‌دارد. چند قاشق روی میز می‌ماند؟",
+      "enOptions": [
+        "Three",
+        "Two",
+        "Five",
+        "Seven"
+      ],
+      "faOptions": [
+        "سه",
+        "دو",
+        "پنج",
+        "هفت"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "studio-daily-2026-12-27-11",
+      "category": "humor",
+      "en": "A book has numbered pages from 1 to 20. What is the next page number after 9 if you turn one page forward?",
+      "fa": "شمارهٔ صفحه‌های کتاب از ۱ تا ۲۰ است. اگر از صفحهٔ ۹ یک صفحه پیش بروی، شمارهٔ بعدی چیست؟",
+      "enOptions": [
+        "8",
+        "11",
+        "19",
+        "10"
+      ],
+      "faOptions": [
+        "۸",
+        "۱۱",
+        "۱۹",
+        "۱۰"
+      ],
+      "answer": 4
+    },
+    {
+      "id": "studio-daily-2026-12-27-12",
+      "category": "humor",
+      "en": "All three bowls start empty. You put an orange in the blue bowl and place that bowl inside the larger red bowl. Which bowl directly holds the orange?",
+      "fa": "هر سه کاسه نخست خالی‌اند. یک مالته در کاسهٔ آبی می‌گذاری و کاسهٔ آبی را داخل کاسهٔ بزرگ‌ترِ سرخ می‌گذاری. مالته مستقیماً در کدام کاسه است؟",
+      "enOptions": [
+        "The third bowl",
+        "None",
+        "The blue bowl",
+        "The red bowl"
+      ],
+      "faOptions": [
+        "کاسهٔ سوم",
+        "هیچ‌کدام",
+        "کاسهٔ آبی",
+        "کاسهٔ سرخ"
+      ],
+      "answer": 3
+    }
+  ]
+}
