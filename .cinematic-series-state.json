@@ -9900,7 +9900,7 @@
     "paid_authorized": false
   },
   "gpu_preflight": {
-    "checked_at": "2026-12-27T07:35:49.617942+00:00",
+    "checked_at": "2026-12-27T11:58:46.000553+00:00",
     "generation_requested": false,
     "order": [
       "hf-included"
@@ -9909,7 +9909,7 @@
     "paid_route": false,
     "can_admit_minimum_stage": true,
     "status": "verified",
-    "remaining_seconds": 766.0111649999999,
+    "remaining_seconds": 2400.0,
     "can_admit_one_speaking_take": true,
     "fallback": null
   },
@@ -9995,7 +9995,7 @@
       "gpu_requested": false
     },
     "2026-12-27": {
-      "count": 2,
+      "count": 3,
       "error": "RuntimeError",
       "gpu_requested": false
     }
@@ -10020,7 +10020,7 @@
   "daily_review": {
     "day": "2026-12-27",
     "attempted": true,
-    "checked_at": "2026-12-27T07:32:00.574980+00:00",
+    "checked_at": "2026-12-27T11:58:44.852199+00:00",
     "status": "available",
     "causal_explanation_verified": false,
     "visual_reviewed": false,
@@ -10077,7 +10077,7 @@
       "status": "available"
     },
     "refresh": "requested",
-    "source_updated_at": "2026-12-27T07:25:58.195000+00:00",
+    "source_updated_at": "2026-12-27T11:45:58.075000+00:00",
     "evidence_level": "matched_observations_not_causal",
     "render_qc": {
       "duration": null,
