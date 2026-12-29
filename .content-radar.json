@@ -1,6 +1,24 @@
 {
-  "at": "2026-12-27T07:07:28.700Z",
+  "at": "2026-12-29T09:26:58.648Z",
   "rows": [
+    {
+      "cat": "instagram",
+      "title": "Nova IA da Meta transforma uma foto em vídeo cinematográfico para Stories do Instagram — The Insider",
+      "url": "https://www.theinsider.com.br/tech/nova-ia-da-meta-transforma-uma-foto-em-video-cinematografico-para-stories-do-ins",
+      "date": "2026-12-28",
+      "sources": 7,
+      "clear": true,
+      "score": 29
+    },
+    {
+      "cat": "tiktok",
+      "title": "TheRadar - TikTok Recap 2026: how to find yours and what is in it",
+      "url": "https://theradar.ng/tech/tiktok-recap-2026-how-to-look-for-yours-what-is-in-it-and-the-reported-6-january-cut-off",
+      "date": "2026-12-27",
+      "sources": 8,
+      "clear": true,
+      "score": 28
+    },
     {
       "cat": "instagram",
       "title": "Best Instagram Features Introduced in 2026 | Gadgets 360",
@@ -8,25 +26,52 @@
       "date": "2026-12-26",
       "sources": 8,
       "clear": true,
-      "score": 29
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Now is the latest attempt to clone BeReal-December 2024-www.yitit.com",
-      "url": "https://www.yitit.com/tiktok-now-is-the-latest-attempt-to-clone-bereal-61014.htm",
-      "date": "2026-12-26",
-      "sources": 5,
-      "clear": true,
-      "score": 29
+      "score": 27
     },
     {
       "cat": "instagram",
       "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
       "url": "https://pulsetech.news/article.php?id=20908",
-      "date": "2026-12-27",
+      "date": "2026-12-29",
       "sources": 8,
       "clear": false,
       "score": 27
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Siapkan Fitur Menyunting Stories Tanpa Harus Hapus Postingan",
+      "url": "https://tekno.sindonews.com/read/1787161/207/instagram-siapkan-fitur-menyunting-stories-tanpa-harus-hapus-postingan-1798168329",
+      "date": "2026-12-25",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "instagram",
+      "title": "Instagram Launches 15-Minute Edit Window for Stories Alongside New Meta AI Tools",
+      "url": "https://www.miscw.com/instagram-launches-15-minute-edit-window-for-stories-alongside-new-meta-ai-tools-158682.html",
+      "date": "2026-12-24",
+      "sources": 8,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Now is the latest attempt to clone BeReal-December 2024-www.yitit.com",
+      "url": "https://www.yitit.com/tiktok-now-is-the-latest-attempt-to-clone-bereal-61014.htm",
+      "date": "2026-12-29",
+      "sources": 4,
+      "clear": true,
+      "score": 26
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Rolls Out a Manual AI Detection Tool for Users, Officially Launches ‘Likeness Detection’ for Global Creators – Over View – Your Daily News Source",
+      "url": "https://voxvine.com/lifestyle/tiktok-rolls-out-a-manual-ai-detection-tool-for-users-officially-launches-likeness-detection-for-global-creators/",
+      "date": "2026-12-27",
+      "sources": 8,
+      "clear": false,
+      "score": 25
     },
     {
       "cat": "tools",
@@ -35,16 +80,16 @@
       "date": "2026-12-24",
       "sources": 6,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
       "cat": "tools",
       "title": "Muse Video 2 Hands-On Test: Realism, Audio, Limits",
       "url": "https://www.bottlerocketcontent.com/joey-muse-video-2-test-realism-native-audio-continuity-limits/",
       "date": "2026-12-24",
-      "sources": 7,
+      "sources": 8,
       "clear": true,
-      "score": 27
+      "score": 25
     },
     {
       "cat": "tiktok",
@@ -53,126 +98,81 @@
       "date": "2026-12-23",
       "sources": 8,
       "clear": true,
-      "score": 26
+      "score": 24
+    },
+    {
+      "cat": "tiktok",
+      "title": "TikTok Launches Its First Official Year-in-Review — Reach Brief",
+      "url": "https://reachbrief.com/articles/tiktok-launches-official-year-in-review-with-recap-your",
+      "date": "2026-12-23",
+      "sources": 8,
+      "clear": true,
+      "score": 24
+    },
+    {
+      "cat": "tools",
+      "title": "Meta Muse Video 2: 30-second clips with sound, why it topped the video leaderboard, and where it falls short | CSAi",
+      "url": "https://csai.kr/en/meta-muse-video-2-image-2-roundup/",
+      "date": "2026-12-24",
+      "sources": 8,
+      "clear": false,
+      "score": 22
     },
     {
       "cat": "tools",
       "title": "Introducing Firegoat 1.0: Picsart's Own AI Video Model - Picsart Blog",
       "url": "https://picsart.com/blog/introducing-firegoat-ai-video-model/",
       "date": "2026-12-23",
-      "sources": 5,
+      "sources": 4,
       "clear": true,
-      "score": 26
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Promi: The AI Assistant Inside Promote, Explained | The Creator Economy News",
-      "url": "https://thecreatoreconomynews.com/tiktok/tiktok-promi-ai-promotions-assistant-promote-creators/",
-      "date": "2026-12-22",
-      "sources": 8,
-      "clear": true,
-      "score": 25
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Long-Form Video: What This Might Mean",
-      "url": "https://metricool.com/instagram-long-form-video/",
-      "date": "2026-12-21",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram’s Edits App Adds Horizontal And Square Video Formats",
-      "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/",
-      "date": "2026-12-21",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "instagram",
-      "title": "Instagram Tests 90-Minute Videos for US Creators — Reach Brief",
-      "url": "https://reachbrief.com/articles/instagram-opens-90-minute-video-test-to-us-creators",
-      "date": "2026-12-21",
-      "sources": 8,
-      "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok Gives Holiday Greetings a Set of Tools | Making Creator Headlines",
-      "url": "https://headlinechaos.com/news/2026-12-21/am/creators/articles/9/2",
-      "date": "2026-12-21",
-      "sources": 7,
-      "clear": true,
-      "score": 24
+      "score": 20
     },
     {
       "cat": "tools",
-      "title": "One Prompt And Kling 4.5 Made a Full Anime Fight",
-      "url": "https://deeperinsights.com/ai-review/hands-on-experience-with-kling-4-5-preview/",
-      "date": "2026-12-21",
-      "sources": 5,
+      "title": "🌊🦭 Proteus 1.3 arrives January 1: everything that’s in it | Mythical Creator on Patreon",
+      "url": "https://www.patreon.com/MythicalC/posts/proteus-1-3-1-in-179479311",
+      "date": "2026-12-27",
+      "sources": 3,
       "clear": true,
-      "score": 24
-    },
-    {
-      "cat": "tiktok",
-      "title": "TikTok releases “AutoCut”",
-      "url": "https://creatorstoolbox.beehiiv.com/p/tiktok-releases-autocut",
-      "date": "2026-12-20",
-      "sources": 8,
-      "clear": true,
-      "score": 23
-    },
-    {
-      "cat": "tools",
-      "title": "I Tested the #1 AI Video Model, Muse Video 2 (Here's My Honest Review)",
-      "url": "https://www.youtube.com/watch?v=ZY1gQNusH3c",
-      "date": "2026-12-20",
-      "sources": 6,
-      "clear": true,
-      "score": 23
+      "score": 20
     }
   ],
   "shown": [
     {
       "n": 1,
       "cat": "instagram",
+      "title": "Nova IA da Meta transforma uma foto em vídeo cinematográfico para Stories do Instagram — The Insider",
+      "url": "https://www.theinsider.com.br/tech/nova-ia-da-meta-transforma-uma-foto-em-video-cinematografico-para-stories-do-ins"
+    },
+    {
+      "n": 2,
+      "cat": "instagram",
       "title": "Best Instagram Features Introduced in 2026 | Gadgets 360",
       "url": "https://www.gadgets360.com/apps/features/best-instagram-features-introduced-in-2026-12495064"
     },
     {
-      "n": 2,
+      "n": 3,
       "cat": "instagram",
       "title": "Instagram can now create Reels automatically – but Meta doesn’t want to upset creators | PulseTech.news",
       "url": "https://pulsetech.news/article.php?id=20908"
     },
     {
-      "n": 3,
-      "cat": "instagram",
-      "title": "Instagram Long-Form Video: What This Might Mean",
-      "url": "https://metricool.com/instagram-long-form-video/"
+      "n": 4,
+      "cat": "tiktok",
+      "title": "TheRadar - TikTok Recap 2026: how to find yours and what is in it",
+      "url": "https://theradar.ng/tech/tiktok-recap-2026-how-to-look-for-yours-what-is-in-it-and-the-reported-6-january-cut-off"
     },
     {
-      "n": 4,
+      "n": 5,
       "cat": "tiktok",
       "title": "TikTok Now is the latest attempt to clone BeReal-December 2024-www.yitit.com",
       "url": "https://www.yitit.com/tiktok-now-is-the-latest-attempt-to-clone-bereal-61014.htm"
     },
     {
-      "n": 5,
-      "cat": "tiktok",
-      "title": "TikTok Purple Story Ring Meaning: Close Friends Explained << Smartphones :: Gadget Hacks",
-      "url": "https://smartphones.gadgethacks.com/news/tiktok-purple-story-ring-meaning-close-friends-explained/"
-    },
-    {
       "n": 6,
       "cat": "tiktok",
-      "title": "TikTok Promi: The AI Assistant Inside Promote, Explained | The Creator Economy News",
-      "url": "https://thecreatoreconomynews.com/tiktok/tiktok-promi-ai-promotions-assistant-promote-creators/"
+      "title": "TikTok Rolls Out a Manual AI Detection Tool for Users, Officially Launches ‘Likeness Detection’ for Global Creators – Over View – Your Daily News Source",
+      "url": "https://voxvine.com/lifestyle/tiktok-rolls-out-a-manual-ai-detection-tool-for-users-officially-launches-likeness-detection-for-global-creators/"
     },
     {
       "n": 7,
@@ -189,8 +189,8 @@
     {
       "n": 9,
       "cat": "tools",
-      "title": "Introducing Firegoat 1.0: Picsart's Own AI Video Model - Picsart Blog",
-      "url": "https://picsart.com/blog/introducing-firegoat-ai-video-model/"
+      "title": "Meta Muse Video 2: 30-second clips with sound, why it topped the video leaderboard, and where it falls short | CSAi",
+      "url": "https://csai.kr/en/meta-muse-video-2-image-2-roundup/"
     }
   ]
 }
